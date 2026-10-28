@@ -1,0 +1,205 @@
+export type Zone = 'Old Quarter' | 'Lake Area' | 'French Quarter';
+
+export type MealType = 'Breakfast' | 'Lunch' | 'Dinner';
+
+export type ReviewerRole = 'Local resident' | 'Visitor';
+
+export type ContributorRole = 'Local Guide' | 'Food Reviewer' | 'Community Admin';
+
+export type PriceLevel = 1 | 2 | 3;
+
+export interface Coordinates {
+  x: number;
+  y: number;
+}
+
+export interface GeoCoordinates {
+  lat: number;
+  lng: number;
+}
+
+export interface PlaceFilters {
+  establishmentType: string;
+  mealTypes: MealType[];
+  cuisines: string[];
+  dietary: string[];
+  dishes: string[];
+  badges: string[];
+}
+
+export interface Place {
+  id: string;
+  name: string;
+  featuredDish: string;
+  vietnameseDish: string;
+  address: string;
+  zone: Zone;
+  avgRating: number;
+  rating: number;
+  reviewCount: number;
+  reviewsCount: number;
+  meals: MealType[];
+  cuisines: string[];
+  dietary: string[];
+  dishes?: string[];
+  badges: string[];
+  filters?: PlaceFilters;
+  coordinates: Coordinates;
+  geoCoordinates: GeoCoordinates;
+  topQuote: string;
+  imageUrl: string;
+  imagePrompt: string;
+  pinNumber: number;
+  priceLevel: PriceLevel;
+  openHours?: string;
+  priceRange?: string;
+  phone?: string;
+  website?: string;
+  googleCategory?: string;
+  googleReviewsText?: string;
+  embedMapUrl?: string;
+  googleMapsUrl?: string;
+  createdByUid?: string;
+  createdAt?: string;
+}
+
+export interface Review {
+  id: string;
+  placeId: string;
+  placeName: string;
+  uid?: string;
+  authorName: string;
+  author: string;
+  isAnonymous?: boolean;
+  role: ReviewerRole;
+  rating: number;
+  comment: string;
+  time: string;
+  isCurrentUser?: boolean;
+}
+
+export interface Contributor {
+  id: string;
+  uid: string;
+  displayName: string;
+  role: ContributorRole;
+  badges: string[];
+  verifiedReviewsCount: number;
+  neighborhood?: string;
+  createdAt?: string;
+}
+
+export type SortOption = 'default' | 'rating-desc' | 'reviews-desc' | 'price-asc';
+
+export interface FilterState {
+  zone: 'all' | Zone;
+  meal: MealType | null;
+  cuisine?: string | null;
+  dietary?: string | null;
+  minRating: number;
+  dish: string | null;
+  badge: string | null;
+  searchQuery: string;
+  sortBy?: SortOption;
+}
+
+export type ActiveModal = 'trails' | 'street-food' | 'curator-picks' | 'guidelines' | null;
+
+export type PortionMultiplier = 0.5 | 1 | 1.5;
+
+export interface MacroModifier {
+  id: string;
+  label: string;
+  vietnameseNote: string;
+  caloriesDelta: number;
+  proteinDelta: number;
+  carbsDelta: number;
+  fatDelta: number;
+  sodiumDelta: number;
+  fiberDelta?: number;
+}
+
+export interface VddIngredientItem {
+  nameVi: string;
+  nameEn: string;
+  weightG: number;
+  calories: number | null;
+  note?: string;
+}
+
+export interface VddMicronutrientProfile {
+  vitaminAUg?: number;
+  betaCaroteneUg?: number;
+  vitaminCMg?: number;
+  calciumMg?: number;
+  ironMg?: number;
+  zincMg?: number;
+  magnesiumMg?: number;
+  potassiumMg?: number;
+  sodiumMg: number;
+  saltEquivalentG: number;
+  cholesterolMg?: number;
+  mufaPufaG?: number;
+  transfatMg?: number;
+}
+
+export interface DishMacroProfile {
+  id?: string;
+  placeId: string;
+  placeName: string;
+  dishName: string;
+  vietnameseTitle?: string;
+  englishTitle?: string;
+  vddCode?: string;
+  vddPdfUrl?: string;
+  vddSourceAuthority?: string;
+  servingSizeLabel: string;
+  totalWeightG?: number;
+  calories: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+  fiber: number;
+  sodium: number;
+  satietyTag: string;
+  nutritionNote: string;
+  ingredients?: VddIngredientItem[];
+  micronutrients?: VddMicronutrientProfile;
+  modifiers: MacroModifier[];
+}
+
+export interface MacroLogEntry {
+  id: string;
+  placeId: string;
+  profileId?: string;
+  placeName: string;
+  dishName: string;
+  portion: PortionMultiplier;
+  selectedModifierIds: string[];
+  mealSlot: MealType;
+}
+
+export interface MacroGoalPreset {
+  id: string;
+  name: string;
+  subtitle: string;
+  calories: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+  sodiumLimit: number;
+}
+
+export interface MacroTotals {
+  calories: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+  fiber: number;
+  sodium: number;
+  proteinPct: number;
+  carbsPct: number;
+  fatPct: number;
+}
+
+

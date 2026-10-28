@@ -1,0 +1,211 @@
+{
+  "entities": {
+    "Place": {
+      "title": "Place",
+      "description": "A culinary establishment or street stall in Hoàn Kiếm District, Hanoi.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Establishment name (e.g., Café Giảng, Phở Bát Đàn).",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "featuredDish": {
+          "type": "string",
+          "description": "Signature Vietnamese dish served at the spot.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "address": {
+          "type": "string",
+          "description": "Street address in Hoàn Kiếm.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "zone": {
+          "type": "string",
+          "description": "Hoàn Kiếm sub-district zone.",
+          "enum": ["Old Quarter", "Lake Area", "French Quarter"],
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "coordinates": {
+          "type": "object",
+          "description": "Geographic coordinates bounded within Hoàn Kiếm (Lat 21.0200-21.0420, Lng 105.8400-105.8620)."
+        },
+        "filters": {
+          "type": "object",
+          "description": "Structured filter metadata including establishmentType, mealTypes, cuisines, dietary, dishes, and badges."
+        },
+        "avgRating": {
+          "type": "number",
+          "description": "Average community rating from 0 to 5."
+        },
+        "reviewCount": {
+          "type": "number",
+          "description": "Total number of reviews for this establishment."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL or asset path for the spot photo.",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the place was added."
+        }
+      },
+      "required": [
+        "name",
+        "featuredDish",
+        "address",
+        "zone",
+        "coordinates",
+        "filters",
+        "avgRating",
+        "reviewCount",
+        "imageUrl",
+        "createdAt"
+      ]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "A community review submitted by a local resident or visitor for a Hoàn Kiếm establishment.",
+      "type": "object",
+      "properties": {
+        "placeId": {
+          "type": "string",
+          "description": "Reference ID to places/{placeId}.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "placeName": {
+          "type": "string",
+          "description": "Snapshot of the establishment name for quick display.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "uid": {
+          "type": "string",
+          "description": "Firebase Authentication UID of the author.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Display name of the reviewer or Anonymous.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "isAnonymous": {
+          "type": "boolean",
+          "description": "Whether the author signed in anonymously."
+        },
+        "role": {
+          "type": "string",
+          "description": "Self-declared diner perspective.",
+          "enum": ["Local resident", "Visitor"],
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "rating": {
+          "type": "number",
+          "description": "Bubble rating from 1 to 5."
+        },
+        "comment": {
+          "type": "string",
+          "description": "Review text and tasting notes.",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the review was created."
+        }
+      },
+      "required": [
+        "placeId",
+        "placeName",
+        "uid",
+        "authorName",
+        "isAnonymous",
+        "role",
+        "rating",
+        "comment",
+        "createdAt"
+      ]
+    },
+    "Contributor": {
+      "title": "Contributor",
+      "description": "A verified community curator or food reviewer in Hoàn Kiếm.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Authentication UID of the contributor.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public curator display name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "description": "Community role of the contributor.",
+          "enum": ["Local Guide", "Food Reviewer", "Community Admin"],
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "badges": {
+          "type": "array",
+          "description": "Curator accolades and neighborhood credentials."
+        },
+        "verifiedReviewsCount": {
+          "type": "number",
+          "description": "Count of verified reviews contributed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the contributor registered."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "role",
+        "badges",
+        "verifiedReviewsCount",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/places/{placeId}": {
+      "schema": {
+        "$ref": "#/entities/Place"
+      },
+      "description": "Publicly readable directory of Hoàn Kiếm food spots."
+    },
+    "/reviews/{reviewId}": {
+      "schema": {
+        "$ref": "#/entities/Review"
+      },
+      "description": "Publicly readable community reviews with strict author ownership for edits and deletes."
+    },
+    "/contributors/{contributorId}": {
+      "schema": {
+        "$ref": "#/entities/Contributor"
+      },
+      "description": "Publicly readable list of local food curators and contributors."
+    }
+  }
+}

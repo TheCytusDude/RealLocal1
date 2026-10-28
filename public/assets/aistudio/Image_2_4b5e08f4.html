@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-dim":"#e0d8d5","primary-fixed":"#77fbb5","surface-variant":"#e9e1dd","on-tertiary-fixed-variant":"#653e00","on-error":"#ffffff","secondary-fixed-dim":"#91d5ae","surface":"#fff8f5","primary-fixed-dim":"#58de9b","surface-container-highest":"#e9e1dd","primary-container":"#00aa6c","on-secondary-fixed":"#002112","surface-bright":"#fff8f5","primary":"#006d43","secondary":"#276a4b","on-primary-fixed":"#002111","secondary-container":"#aaefc7","inverse-surface":"#33302d","surface-container-lowest":"#ffffff","on-surface-variant":"#3d4a41","error-container":"#ffdad6","error":"#ba1a1a","on-primary":"#ffffff","on-primary-fixed-variant":"#005232","outline-variant":"#bccabe","on-error-container":"#93000a","on-secondary-fixed-variant":"#045134","on-tertiary-container":"#422700","surface-container":"#f4ece8","tertiary-fixed":"#ffddb8","outline":"#6d7a70","inverse-on-surface":"#f7efeb","on-secondary-container":"#2c6e4f","on-surface":"#1e1b19","on-primary-container":"#00351e","on-tertiary-fixed":"#2a1700","inverse-primary":"#58de9b","on-background":"#1e1b19","surface-tint":"#006d43","surface-container-low":"#faf2ee","secondary-fixed":"#adf1c9","surface-container-high":"#eee7e3","background":"#fff8f5","on-tertiary":"#ffffff","tertiary-container":"#cf8400","tertiary-fixed-dim":"#ffb95f","tertiary":"#855300","on-secondary":"#ffffff"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-md":"1rem","space-xs":"0.25rem","space-xl":"2.5rem","gutter-desktop":"1.5rem","margin-desktop":"2rem","space-lg":"1.5rem","gutter":"1rem","space-sm":"0.5rem","margin":"1rem"},fontFamily:{"label-lg":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"display-lg-mobile":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"display-lg":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"]},fontSize:{"label-lg":["14px",{"lineHeight":"20px","letterSpacing":"0.01em","fontWeight":"700"}],"headline-lg":["28px",{"lineHeight":"34px","letterSpacing":"-0.015em","fontWeight":"700"}],"display-lg-mobile":["30px",{"lineHeight":"36px","letterSpacing":"-0.02em","fontWeight":"800"}],"headline-md":["22px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"22px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.04em","fontWeight":"700"}],"display-lg":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"800"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"body-lg":["16px",{"lineHeight":"26px","fontWeight":"400"}],"headline-sm":["18px",{"lineHeight":"24px","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.02em","fontWeight":"600"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen flex flex-col"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-7xl mx-auto px-margin md:px-margin-desktop flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md"><a class="flex items-center gap-space-sm group" data-path="explore-directory" href="#"><span class="font-headline-md text-headline-md tracking-tight text-on-surface">Real<span class="text-primary-container">Local</span></span><span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm tracking-wide">Hoan Kiem Edition</span></a></div><nav class="hidden md:flex items-center gap-space-lg" data-active-classes="text-primary-container font-label-lg"><a aria-current="page" class="transition-colors text-primary-container font-label-lg" data-path="explore-directory" href="#">Explore</a><a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="neighborhood-curations" href="#">Old Quarter Trails</a><a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="street-food-gems" href="#">Street Food</a><a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="curators-choice" href="#">Curator Picks</a><a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-lg text-label-lg" data-path="community-guide" href="#">Guidelines</a></nav><div class="flex items-center gap-space-md"><button class="flex items-center gap-space-sm px-3.5 py-2 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface transition-colors shadow-[0_1px_4px_rgba(0,0,0,0.05)]" type="button"><svg class="w-4 h-4 shrink-0" viewbox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"></path><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"></path></svg><span class="font-label-md text-label-md hidden sm:inline">Sign in with Google</span><span class="font-label-md text-label-md sm:hidden">Sign in</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface flex-1"><div class="flex flex-col w-full">
+<!-- Dynamic Notification Toast Container -->
+<div class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none" id="toast-container"></div>
+<!-- SECTION 1: TOP APP / AUTH BAR (Secondary action stripe below shell) -->
+<section class="w-full bg-surface-container-lowest shadow-sm">
+<div class="max-w-7xl mx-auto px-margin md:px-margin-desktop py-space-sm flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container/15 text-primary font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+          Live Old Quarter Data Feed
+        </span>
+<span class="text-on-surface-variant font-body-sm text-body-sm hidden sm:inline">• 100% Unsponsored Community Ledger</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<!-- Auth state badge & toggle -->
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low" id="auth-state-badge">
+<span class="material-symbols-outlined text-[18px] text-primary" id="user-role-icon">account_circle</span>
+<span class="font-label-md text-label-md text-on-surface" id="current-user-display">Anonymous Diner</span>
+<button class="ml-2 font-label-sm text-label-sm text-primary underline hover:text-primary-container transition-colors" id="toggle-auth-btn">
+            Switch to Google Local
+          </button>
+</div>
+<!-- Dev Seed Data Utility -->
+<button class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all shadow-sm" id="seed-db-btn">
+<span class="material-symbols-outlined text-[16px] text-tertiary">database</span>
+<span>Reset Sample Places</span>
+</button>
+</div>
+</div>
+</section>
+<!-- SECTION 2: HERO BANNER -->
+<section class="relative w-full bg-gradient-to-b from-surface-container-low via-surface to-surface overflow-hidden py-10 md:py-16">
+<div class="max-w-7xl mx-auto px-margin md:px-margin-desktop relative z-10 flex flex-col items-center text-center">
+<!-- Badge -->
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm tracking-wider uppercase mb-space-md">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+        Bảo Chứng Ẩm Thực Phố Cổ • No Paid Placements
+      </div>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface tracking-tight max-w-4xl mb-space-sm">
+        Authentic Hoàn Kiếm food, verified by Hanoi locals &amp; seasoned diners.
+      </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-space-xl">
+        Bypass tourist traps across the 36 guild streets. Direct ratings split by generational Hanoi neighborhood residents versus worldwide travelers.
+      </p>
+<!-- Live Search Box with Real-time Filter -->
+<div class="w-full max-w-3xl bg-surface-container-lowest rounded-xl shadow-md p-2 flex flex-col sm:flex-row items-center gap-2">
+<div class="flex items-center gap-3 w-full px-3 py-2 flex-1">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none" id="search-input" placeholder="Search dish (e.g., Phở, Bún chả), spot name, or street (Hàng Mành, Bát Đàn)..." type="text"/>
+<button class="hidden text-outline hover:text-on-surface" id="clear-search-btn">
+<span class="material-symbols-outlined text-[20px]">cancel</span>
+</button>
+</div>
+<a class="w-full sm:w-auto px-6 py-3 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg transition-colors flex items-center justify-center gap-2 shrink-0" href="#directory-grid">
+<span>Find Spot</span>
+<span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+</a>
+</div>
+<!-- Quick Metrics Ribbon -->
+<div class="flex flex-wrap items-center justify-center gap-6 mt-8 text-on-surface-variant font-body-sm text-body-sm">
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary-container"></span> 6 Legacy Heritage Stalls Indexed</span>
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-tertiary-container"></span> 3 Food Zones (Phố Cổ, Hồ Gươm, French Qtr)</span>
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-secondary"></span> 100% Street-Level Tested</span>
+</div>
+</div>
+</section>
+<!-- SECTION 3: FILTER BAR (Sticky on Scroll) -->
+<section class="sticky top-16 z-30 w-full bg-surface-container-lowest/95 backdrop-blur-md shadow-sm" id="filter-section">
+<div class="max-w-7xl mx-auto px-margin md:px-margin-desktop py-space-sm flex flex-col gap-space-sm">
+<!-- Top Filter Meta Stripe -->
+<div class="flex items-center justify-between gap-space-md flex-wrap">
+<div class="flex items-center gap-space-sm overflow-x-auto scrollbar-none py-1">
+<!-- District Locked Pill -->
+<span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm shrink-0">
+<span class="material-symbols-outlined text-[14px] text-primary">lock</span> Hoàn Kiếm District
+          </span>
+<!-- Food Zone Selectors -->
+<button class="zone-pill inline-flex items-center px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm shrink-0 transition-colors" data-zone="all">
+            All Zones
+          </button>
+<button class="zone-pill inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm shrink-0 transition-colors" data-zone="Old Quarter">
+            Phố Cổ (Old Quarter)
+          </button>
+<button class="zone-pill inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm shrink-0 transition-colors" data-zone="Lake Area">
+            Lake Area (Bờ Hồ)
+          </button>
+<button class="zone-pill inline-flex items-center px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm shrink-0 transition-colors" data-zone="French Quarter">
+            French Quarter
+          </button>
+</div>
+<div class="flex items-center gap-space-sm ml-auto">
+<span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm" id="active-filter-badge">
+            0 filters active
+          </span>
+<button class="font-label-sm text-label-sm text-primary hover:underline flex items-center gap-1" id="clear-all-filters-btn">
+<span class="material-symbols-outlined text-[14px]">restart_alt</span> Clear all
+          </button>
+</div>
+</div>
+<!-- Second Filter Stripe: Dietary, Meal, Min Rating & Dishes -->
+<div class="flex items-center gap-2 overflow-x-auto scrollbar-none py-1">
+<!-- Meal Type Chips -->
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider shrink-0 mr-1">Meal:</span>
+<button class="chip-toggle px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-high shrink-0" data-filter-type="meal" data-val="Breakfast">Breakfast</button>
+<button class="chip-toggle px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-high shrink-0" data-filter-type="meal" data-val="Lunch">Lunch</button>
+<button class="chip-toggle px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-high shrink-0" data-filter-type="meal" data-val="Dinner">Dinner</button>
+<span class="text-outline-variant mx-1">|</span>
+<!-- Rating Filter -->
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider shrink-0 mr-1">Rating:</span>
+<button class="chip-toggle px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-high shrink-0" data-filter-type="rating" data-val="4.5">4.5+ ★</button>
+<button class="chip-toggle px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-high shrink-0" data-filter-type="rating" data-val="4.0">4.0+ ★</button>
+<span class="text-outline-variant mx-1">|</span>
+<!-- Specific Iconic Dishes -->
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider shrink-0 mr-1">Craving:</span>
+<button class="chip-toggle px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-high shrink-0" data-filter-type="dish" data-val="Phở">Phở</button>
+<button class="chip-toggle px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-high shrink-0" data-filter-type="dish" data-val="Bún chả">Bún chả</button>
+<button class="chip-toggle px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-high shrink-0" data-filter-type="dish" data-val="Bánh mì">Bánh mì</button>
+<button class="chip-toggle px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-high shrink-0" data-filter-type="dish" data-val="Cà phê trứng">Cà phê trứng</button>
+<button class="chip-toggle px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-high shrink-0" data-filter-type="dish" data-val="Chả cá">Chả cá Lã Vọng</button>
+<button class="chip-toggle px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container-high shrink-0" data-filter-type="dish" data-val="Nộm bò khô">Nộm</button>
+<span class="text-outline-variant mx-1">|</span>
+<!-- Travelers' Choice Badge Filter -->
+<button class="chip-toggle px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm hover:bg-tertiary-fixed-dim shrink-0 flex items-center gap-1" data-filter-type="badge" data-val="Travelers' Choice">
+<span class="material-symbols-outlined text-[14px]">stars</span> Travelers' Choice
+        </button>
+</div>
+</div>
+</section>
+<!-- SECTION 4: FAMOUS DISHES AROUND HOÀN KIẾM (DIRECTORY GRID) -->
+<section class="w-full py-10 md:py-16" id="directory-grid">
+<div class="max-w-7xl mx-auto px-margin md:px-margin-desktop">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<div class="flex items-center gap-2 text-primary font-label-sm text-label-sm uppercase tracking-wider mb-1">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+            Documented Heritage Counters
+          </div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Famous Dishes around Hoàn Kiếm</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+          Showing <span class="font-label-md text-on-surface" id="visible-count">6</span> authentic establishments vetted across municipal archives and neighborhood elder consensus.
+        </p>
+</div>
+<!-- Places Card Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="places-container">
+<!-- Cards injected via JavaScript -->
+</div>
+<!-- Empty State -->
+<div class="hidden flex-col items-center justify-center p-12 text-center bg-surface-container-lowest rounded-2xl shadow-sm" id="no-results-state">
+<span class="material-symbols-outlined text-outline text-[48px] mb-2">soup_kitchen</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">No Hoàn Kiếm vendor matches these filters</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Try clearing active dietary, meal, or keyword constraints.</p>
+<button class="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md" id="reset-filter-action">
+          Reset all filters
+        </button>
+</div>
+</div>
+</section>
+<!-- SECTION 5: INTERACTIVE SVG VECTOR MAP OF HOÀN KIẾM -->
+<section class="w-full bg-surface-container-low py-12 md:py-16" id="interactive-map-section">
+<div class="max-w-7xl mx-auto px-margin md:px-margin-desktop">
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-6 gap-4">
+<div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm mb-2">
+<span class="material-symbols-outlined text-[14px]">map</span>
+            Cartographic Vector Explorer
+          </span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Hoàn Kiếm Spatial Radar</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Hover or tap any numbered pin to preview vendor details, or click a card to locate.</p>
+</div>
+<!-- Google Maps JS API Mock Switch -->
+<div class="flex items-center gap-3 bg-surface-container-lowest p-2 rounded-xl shadow-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Interactive Vector Map</span>
+<button aria-checked="true" class="relative inline-flex h-6 w-11 items-center rounded-full bg-primary-container transition-colors focus:outline-none" id="map-mode-toggle" role="switch">
+<span class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-6" id="map-toggle-knob"></span>
+</button>
+<span class="font-label-sm text-label-sm text-primary font-semibold">Street Grid Mode</span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-6 items-start">
+<!-- SVG Map Container (3 cols) -->
+<div class="lg:col-span-3 bg-surface-container-lowest rounded-2xl shadow-md p-4 sm:p-6 relative overflow-hidden">
+<!-- Map Legend Overlay -->
+<div class="absolute top-8 left-8 z-10 bg-surface/90 backdrop-blur-md rounded-xl p-3 shadow-sm text-xs flex flex-col gap-1.5 pointer-events-none hidden sm:flex">
+<div class="font-label-sm text-label-sm text-on-surface">District Landmarks</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm"><span class="w-3 h-3 rounded-full bg-[#38bdf8]"></span> Hồ Hoàn Kiếm / Tháp Rùa</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm"><span class="w-3 h-1 bg-[#ef4444] border-dashed"></span> Hoàn Kiếm Boundary Line</div>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm"><span class="w-3 h-3 rounded-full bg-primary-container"></span> Verified Food Spot</div>
+</div>
+<!-- SVG Hoan Kiem Map -->
+<div class="w-full aspect-[4/3.2] max-h-[580px] flex items-center justify-center">
+<svg class="w-full h-full select-none" id="hoan-kiem-svg-map" viewbox="0 0 800 700" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="lakeGradient" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"></stop>
+<stop offset="100%" stop-color="#0284c7" stop-opacity="0.6"></stop>
+</lineargradient>
+<lineargradient id="riverGradient" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#fdba74" stop-opacity="0.4"></stop>
+<stop offset="100%" stop-color="#fb923c" stop-opacity="0.6"></stop>
+</lineargradient>
+</defs>
+<!-- Canvas Substrate -->
+<rect fill="#faf2ee" height="700" rx="16" width="800"></rect>
+<!-- Red River (Sông Hồng) in NE -->
+<path d="M 520 0 C 580 80, 680 180, 800 240 L 800 0 Z" fill="url(#riverGradient)"></path>
+<text fill="#c2410c" font-size="12" font-weight="700" letter-spacing="1" x="680" y="80">SÔNG HỒNG (RED RIVER)</text>
+<!-- Con Đường Gốm Sứ (Hanoi Ceramic Mosaic Mural) -->
+<path d="M 500 10 C 560 90, 660 190, 780 260" fill="none" stroke="#f97316" stroke-dasharray="4,4" stroke-width="4"></path>
+<text fill="#ea580c" font-size="10" font-weight="600" transform="rotate(38 540 140)" x="540" y="140">Con Đường Gốm Sứ</text>
+<!-- Train Street Corridor (Rue du Train) -->
+<path d="M 120 40 L 140 320 L 160 620" fill="none" opacity="0.6" stroke="#78716c" stroke-dasharray="6,4" stroke-width="3"></path>
+<text fill="#57534e" font-size="10" font-weight="600" transform="rotate(82 110 220)" x="110" y="220">Train Street (Phố Đường Tàu)</text>
+<!-- Hoàn Kiếm District Boundary (Dashed coral outline) -->
+<polygon fill="#ffffff" fill-opacity="0.8" points="170,50 490,40 680,240 650,460 520,640 280,640 160,420 140,200" stroke="#f43f5e" stroke-dasharray="8,6" stroke-width="2.5"></polygon>
+<!-- Main Street Grid Network -->
+<!-- Hàng Đậu / Phan Đình Phùng axis -->
+<line stroke="#d6d3d1" stroke-width="3" x1="170" x2="490" y1="50" y2="40"></line>
+<text fill="#78716c" font-size="10" x="300" y="36">Phố Hàng Đậu</text>
+<!-- Phố Cổ Arterials -->
+<line stroke="#e7e5e4" stroke-width="2" x1="220" x2="480" y1="80" y2="180"></line>
+<line stroke="#e7e5e4" stroke-width="2" x1="180" x2="460" y1="140" y2="230"></line>
+<line stroke="#e7e5e4" stroke-width="2" x1="260" x2="280" y1="50" y2="280"></line>
+<text fill="#a8a29e" font-size="9" x="235" y="160">Bát Đàn</text>
+<line stroke="#e7e5e4" stroke-width="2" x1="330" x2="350" y1="50" y2="270"></line>
+<text fill="#a8a29e" font-size="9" x="355" y="110">Hàng Buồm</text>
+<line stroke="#e7e5e4" stroke-width="2" x1="400" x2="420" y1="50" y2="270"></line>
+<text fill="#a8a29e" font-size="9" x="425" y="160">Hàng Bạc</text>
+<!-- Tràng Tiền & French Quarter Grand Avenues -->
+<line stroke="#d6d3d1" stroke-width="3.5" x1="380" x2="620" y1="410" y2="440"></line>
+<text fill="#78716c" font-size="10" font-weight="600" x="470" y="405">Phố Tràng Tiền</text>
+<line stroke="#e7e5e4" stroke-width="2.5" x1="320" x2="600" y1="480" y2="520"></line>
+<line stroke="#e7e5e4" stroke-width="2.5" x1="360" x2="570" y1="540" y2="580"></line>
+<line stroke="#e7e5e4" stroke-width="2.5" x1="450" x2="440" y1="410" y2="640"></line>
+<line stroke="#e7e5e4" stroke-width="2.5" x1="530" x2="520" y1="420" y2="640"></line>
+<!-- Zone Labels in SVG -->
+<text fill="#1e293b" font-size="14" font-weight="800" letter-spacing="1.5" x="240" y="95">PHỐ CỔ HÀ NỘI (OLD QUARTER)</text>
+<text fill="#475569" font-size="14" font-weight="800" letter-spacing="2" x="440" y="580">FRENCH QUARTER</text>
+<!-- Hoàn Kiếm Lake Geometry -->
+<path d="M 360 270 C 400 280, 420 330, 410 390 C 400 430, 360 440, 345 390 C 335 340, 335 280, 360 270 Z" fill="url(#lakeGradient)" stroke="#0284c7" stroke-width="1.5"></path>
+<!-- Tháp Rùa (Turtle Tower) Center Icon -->
+<circle cx="375" cy="345" fill="#fbbf24" r="7" stroke="#d97706" stroke-width="1.5"></circle>
+<text fill="#0369a1" font-size="11" font-weight="700" x="390" y="348">HỒ HOÀN KIẾM (Tháp Rùa)</text>
+<!-- Key Cultural Landmarks -->
+<!-- St. Joseph's Cathedral -->
+<g class="cursor-pointer group" transform="translate(260, 330)">
+<rect fill="#64748b" height="12" rx="2" width="12" x="-6" y="-6"></rect>
+<path d="M 0 -4 L 0 4 M -3 -1 L 3 -1" stroke="#ffffff" stroke-width="1.5"></path>
+<text fill="#475569" font-size="10" font-weight="600" x="12" y="4">Nhà Thờ Lớn (St. Joseph's)</text>
+</g>
+<!-- Hỏa Lò Prison -->
+<g class="cursor-pointer" transform="translate(240, 470)">
+<circle cx="0" cy="0" fill="#475569" r="5"></circle>
+<text fill="#475569" font-size="10" font-weight="600" x="10" y="4">Nhà Tù Hỏa Lò</text>
+</g>
+<!-- Hanoi Opera House -->
+<g class="cursor-pointer" transform="translate(580, 450)">
+<rect fill="#d97706" height="10" rx="2" width="10" x="-5" y="-5"></rect>
+<text fill="#78350f" font-size="10" font-weight="600" x="10" y="4">Nhà Hát Lớn (Opera)</text>
+</g>
+<!-- DYNAMIC INTERACTIVE PINS INJECTED HERE -->
+<g id="map-pins-layer">
+<!-- Map pins populated via JS -->
+</g>
+</svg>
+</div>
+</div>
+<!-- Selected Spot Quick Preview Card (1 col) -->
+<div class="lg:col-span-1 flex flex-col gap-4">
+<div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm border-none flex flex-col" id="map-detail-panel">
+<span class="text-xs uppercase font-label-sm tracking-wider text-outline mb-1">Active Map Selection</span>
+<div id="panel-content">
+<h4 class="font-headline-sm text-headline-sm text-on-surface mb-1">Click a Pin on Map</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Explore food spots geo-located across Hoàn Kiếm alleys and heritage boulevards.</p>
+</div>
+</div>
+<!-- Micro Location Insight Box -->
+<div class="bg-surface-container p-4 rounded-xl flex flex-col gap-2">
+<div class="flex items-center gap-2 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[18px]">navigation</span>
+              Hanoi Navigation Note
+            </div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Hoàn Kiếm addresses use house numbers alongside alley prefixes (<span class="font-semibold text-on-surface">Ngõ / Ngách</span>). Most legacy vendors sit on ground level sidewalks with low plastic stools (<span class="italic">ghế nhựa</span>).
+            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 6: COMMUNITY REVIEWS & SUBMISSION LEDGER -->
+<section class="w-full py-12 md:py-20" id="reviews-section">
+<div class="max-w-7xl mx-auto px-margin md:px-margin-desktop">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Reviews Feed (7 cols) -->
+<div class="lg:col-span-7 flex flex-col gap-6">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<span class="text-primary font-label-sm text-label-sm uppercase tracking-wider">Unbiased Ledger</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Community Taste Ledger</h2>
+</div>
+<!-- Role Filter Tabs -->
+<div class="flex items-center p-1 bg-surface-container rounded-lg">
+<button class="review-tab-btn px-3 py-1.5 rounded-md bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm transition-all" data-review-filter="all">
+                All (<span id="count-all-reviews">0</span>)
+              </button>
+<button class="review-tab-btn px-3 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-all" data-review-filter="Local resident">
+                Locals' Picks (<span id="count-local-reviews">0</span>)
+              </button>
+<button class="review-tab-btn px-3 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface font-label-sm text-label-sm transition-all" data-review-filter="Visitor">
+                Visitors (<span id="count-visitor-reviews">0</span>)
+              </button>
+</div>
+</div>
+<!-- Reviews Cards List -->
+<div class="flex flex-col gap-4" id="reviews-stream">
+<!-- Reviews populated by JavaScript -->
+</div>
+</div>
+<!-- Review Submission Form (5 cols) -->
+<div class="lg:col-span-5 bg-surface-container-lowest p-6 sm:p-8 rounded-2xl shadow-md sticky top-36">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Submit Unverified Taste Note</h3>
+<span class="material-symbols-outlined text-primary-container text-[24px]">rate_review</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6">
+            Help protect culinary heritage. Rate authentically based on broth balance, temperature, and value.
+          </p>
+<form class="flex flex-col gap-4" id="add-review-form">
+<!-- Select Target Spot -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface" for="review-place-select">Target Restaurant</label>
+<select class="h-12 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container" id="review-place-select" required="">
+<!-- Injected via JS -->
+</select>
+</div>
+<!-- Self-Declared Role Radio -->
+<div class="flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm text-on-surface">Your Perspective</span>
+<div class="grid grid-cols-2 gap-3">
+<label class="flex items-center gap-2 p-3 rounded-lg bg-surface-container-low cursor-pointer hover:bg-surface-container transition-colors">
+<input checked="" class="accent-primary-container w-4 h-4" name="reviewer-role" type="radio" value="Local resident"/>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface">Local Resident</span>
+<span class="text-[10px] text-on-surface-variant">Lives in Hanoi</span>
+</div>
+</label>
+<label class="flex items-center gap-2 p-3 rounded-lg bg-surface-container-low cursor-pointer hover:bg-surface-container transition-colors">
+<input class="accent-primary-container w-4 h-4" name="reviewer-role" type="radio" value="Visitor"/>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface">Diner / Visitor</span>
+<span class="text-[10px] text-on-surface-variant">Culinary traveler</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Interactive Rating Bubbles (1 to 5) -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface">Rating Score</span>
+<span class="font-label-md text-label-md text-primary" id="form-rating-text">5.0 / 5.0</span>
+</div>
+<div class="flex items-center gap-2 py-1" id="star-bubble-selector">
+<button class="star-btn w-9 h-9 rounded-full bg-primary-container text-white flex items-center justify-center transition-transform hover:scale-110" data-val="1" type="button">●</button>
+<button class="star-btn w-9 h-9 rounded-full bg-primary-container text-white flex items-center justify-center transition-transform hover:scale-110" data-val="2" type="button">●</button>
+<button class="star-btn w-9 h-9 rounded-full bg-primary-container text-white flex items-center justify-center transition-transform hover:scale-110" data-val="3" type="button">●</button>
+<button class="star-btn w-9 h-9 rounded-full bg-primary-container text-white flex items-center justify-center transition-transform hover:scale-110" data-val="4" type="button">●</button>
+<button class="star-btn w-9 h-9 rounded-full bg-primary-container text-white flex items-center justify-center transition-transform hover:scale-110" data-val="5" type="button">●</button>
+</div>
+<input id="form-rating-value" type="hidden" value="5"/>
+</div>
+<!-- Author Name / Alias -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface" for="review-author-name">Your Name or Alias</label>
+<input class="h-12 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container" id="review-author-name" placeholder="e.g. Thu Hằng (Phố Hàng Bông)" required="" type="text" value="Hanoi Food Explorer"/>
+</div>
+<!-- Comment Box -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-sm text-label-sm text-on-surface" for="review-comment">Authenticity Notes &amp; Tasting Observation</label>
+<textarea class="p-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary-container resize-none" id="review-comment" placeholder="Mention broth clarity, herb freshness, service speed, or best hour to visit without long queue..." required="" rows="3"></textarea>
+</div>
+<!-- Submit CTA -->
+<button class="w-full h-12 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg transition-colors flex items-center justify-center gap-2 shadow-sm" type="submit">
+<span class="material-symbols-outlined text-[20px]">send</span>
+<span>Publish Taste Note</span>
+</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 7: HOW IT WORKS / CURATOR PROTOCOL -->
+<section class="w-full bg-surface-container-low py-16">
+<div class="max-w-7xl mx-auto px-margin md:px-margin-desktop">
+<div class="text-center max-w-2xl mx-auto mb-12">
+<span class="text-primary font-label-sm text-label-sm uppercase tracking-wider">Independent Audit</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">How RealLocal Protects True Food</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">
+          We maintain a zero-commercial relationship policy with all vendors across the Hoàn Kiếm district.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-3">
+<div class="w-12 h-12 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center font-headline-sm text-headline-sm">
+            01
+          </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Filter Craving &amp; Guild Zone</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Explore by specialized Hanoi craftsmanship (Phở, Bún chả, Bánh cuốn) segmented by the exact historic street quarters.
+          </p>
+</div>
+<div class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-3">
+<div class="w-12 h-12 rounded-xl bg-primary-container/20 text-primary flex items-center justify-center font-headline-sm text-headline-sm">
+            02
+          </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Local vs. Visitor Split</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            See dual-verified ratings. If a spot only attracts tourists, locals' score drops, warning you of modified sweetness or tourist pricing.
+          </p>
+</div>
+<div class="p-6 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-3">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container/20 text-tertiary flex items-center justify-center font-headline-sm text-headline-sm">
+            03
+          </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Unsponsored Contributions</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Every dining score is committed to our public ledger. No vendor can purchase badge endorsements or pay to remove critical reviews.
+          </p>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- CLIENT-SIDE INTERACTIVE JAVASCRIPT LOGIC -->
+<script>
+(function() {
+  // 1. Initial State & Datastore Model
+  const initialPlaces = [
+    {
+      id: "place-1",
+      name: "Café Giảng",
+      vietnameseDish: "Cà phê trứng (Original Egg Coffee)",
+      address: "39 Nguyễn Hữu Huân, Hàng Bạc",
+      zone: "Old Quarter",
+      rating: 4.8,
+      reviewsCount: 382,
+      meals: ["Breakfast"],
+      cuisines: ["Cafe", "Vietnamese"],
+      dietary: ["Vegetarian Friendly"],
+      badges: ["Travelers' Choice", "Heritage 1946"],
+      coordinates: { x: 420, y: 190 },
+      topQuote: "Silky, custardy whipped egg yolk balanced perfectly over robust dark robusta.",
+      imagePrompt: "Traditional Hanoi egg coffee in a small glass cup nestled inside a warm water bowl, golden foam on top with vintage ceramic floor and wooden stool ambiance."
+    },
+    {
+      id: "place-2",
+      name: "Phở Bát Đàn",
+      vietnameseDish: "Phở bò gia truyền (Heritage Beef Phở)",
+      address: "49 Bát Đàn, Cửa Đông",
+      zone: "Old Quarter",
+      rating: 4.7,
+      reviewsCount: 512,
+      meals: ["Breakfast", "Dinner"],
+      cuisines: ["Vietnamese", "Soups", "Street Food"],
+      dietary: ["Halal"],
+      badges: ["Travelers' Choice", "Michelin Bib Gourmand"],
+      coordinates: { x: 250, y: 160 },
+      topQuote: "Deep aromatic bone marrow broth without excessive rock sugar; queue with patience.",
+      imagePrompt: "Steaming bowl of northern Hanoi beef pho with scallions, clear amber broth, tender rare flank slices, set on a low sidewalk table in Hanoi Old Quarter."
+    },
+    {
+      id: "place-3",
+      name: "Chả cá Lã Vọng",
+      vietnameseDish: "Chả cá Lã Vọng (Turmeric Fish with Dill)",
+      address: "14 Chả Cá, Hàng Đào",
+      zone: "Old Quarter",
+      rating: 4.4,
+      reviewsCount: 294,
+      meals: ["Lunch", "Dinner"],
+      cuisines: ["Vietnamese", "Street Food"],
+      dietary: ["Gluten Free Options"],
+      badges: ["Centennial Stall"],
+      coordinates: { x: 340, y: 130 },
+      topQuote: "Sizzling catfish chunks cooked with mountainous piles of fresh dill, shrimp paste, and roasted peanuts.",
+      imagePrompt: "Sizzling cast iron skillet filled with turmeric yellow marinated fish fillets, fresh spring onions, and green dill leaves, surrounded by rice vermicelli bowls."
+    },
+    {
+      id: "place-4",
+      name: "Bún chả Hàng Mành (Đắc Kim)",
+      vietnameseDish: "Bún chả & Nem cua bể (Grilled Pork & Crab Rolls)",
+      address: "1 Hàng Mành, Hàng Gai",
+      zone: "Old Quarter",
+      rating: 4.3,
+      reviewsCount: 420,
+      meals: ["Lunch", "Dinner"],
+      cuisines: ["Vietnamese", "Street Food"],
+      dietary: [],
+      badges: ["Travelers' Choice"],
+      coordinates: { x: 300, y: 240 },
+      topQuote: "Smoky charcoal charred pork patties bathed in sweet vinegar fish sauce with crispy square spring rolls.",
+      imagePrompt: "A generous Hanoi Bun Cha spread with grilled pork patties in amber nuoc cham broth, fresh aromatic mint and perilla herbs, vermicelli, and sliced papaya."
+    },
+    {
+      id: "place-5",
+      name: "Bánh mì 25",
+      vietnameseDish: "Bánh mì kẹp pate & thịt nướng (Crisp Baguette)",
+      address: "25 Hàng Cá, Hàng Đào",
+      zone: "Old Quarter",
+      rating: 4.6,
+      reviewsCount: 680,
+      meals: ["Breakfast", "Lunch"],
+      cuisines: ["Street Food", "Healthy"],
+      dietary: ["Vegetarian Friendly", "Vegan Options"],
+      badges: ["Travelers' Choice"],
+      coordinates: { x: 330, y: 80 },
+      topQuote: "Featherlight airy crust stuffed with rich house liver pate, cucumber crunch, and spicy chili sauce.",
+      imagePrompt: "Freshly toasted Vietnamese banh mi sandwich overflowing with seasoned pork, pickled carrots, cilantro sprigs, and pate on rustic kraft paper wrapper."
+    },
+    {
+      id: "place-6",
+      name: "Nộm Bò Khô Hồ Hoàn Kiếm (Long Vi Dung)",
+      vietnameseDish: "Nộm bò khô & Chim quay (Dried Beef Green Papaya Salad)",
+      address: "23 Hồ Hoàn Kiếm, Hàng Bạc",
+      zone: "Lake Area",
+      rating: 4.5,
+      reviewsCount: 190,
+      meals: ["Lunch", "Dinner"],
+      cuisines: ["Street Food", "Healthy"],
+      dietary: ["Gluten Free Options"],
+      badges: ["Lake Legend"],
+      coordinates: { x: 410, y: 260 },
+      topQuote: "Tangled green papaya shreds dressed in tangy sweet fish sauce topped with savory dried beef and toasted peanuts.",
+      imagePrompt: "Vibrant Vietnamese green papaya salad plate with dark cured dried beef jerky, roasted crushed peanuts, fresh Vietnamese herbs on small outdoor stools."
+    }
+  ];
+
+  const initialReviews = [
+    {
+      id: "rev-1",
+      placeId: "place-2",
+      placeName: "Phở Bát Đàn",
+      author: "Nguyễn Minh Tuấn",
+      role: "Local resident",
+      rating: 5.0,
+      comment: "Đúng vị nước dùng thanh của người Hà Nội xưa. Không bao giờ cho bột ngọt hay tương đen lộn xộn. Đi từ 6h30 sáng là nước ngọt nhất!",
+      time: "2 hours ago",
+      isCurrentUser: false
+    },
+    {
+      id: "rev-2",
+      placeId: "place-1",
+      placeName: "Café Giảng",
+      author: "Elena Rostova",
+      role: "Visitor",
+      rating: 5.0,
+      comment: "Incredible richness. Tastes like a tiramisu cloud floating on top of potent Vietnamese espresso. Worth walking through the narrow alley to find the courtyard.",
+      time: "5 hours ago",
+      isCurrentUser: false
+    },
+    {
+      id: "rev-3",
+      placeId: "place-5",
+      placeName: "Bánh mì 25",
+      author: "Trần Mai Lan",
+      role: "Local resident",
+      rating: 4.5,
+      comment: "Bánh mì giòn rụm vừa phải, pate thơm ngậy. Đắt hơn vỉa hè bình dân một chút nhưng rau dưa rửa rất sạch và đóng gói chỉn chu.",
+      time: "Yesterday",
+      isCurrentUser: false
+    },
+    {
+      id: "rev-4",
+      placeId: "place-4",
+      placeName: "Bún chả Hàng Mành (Đắc Kim)",
+      author: "Marcus Chen",
+      role: "Visitor",
+      rating: 4.0,
+      comment: "Huge portions! The nem cua be (crab spring rolls) are massive and super crunchy. Pork is slightly fatty but very flavorful sauce.",
+      time: "2 days ago",
+      isCurrentUser: false
+    }
+  ];
+
+  // State
+  let places = [...initialPlaces];
+  let reviews = [...initialReviews];
+  let activeZone = "all";
+  let activeMeal = null;
+  let activeMinRating = 0;
+  let activeDish = null;
+  let activeBadge = null;
+  let searchQuery = "";
+  let currentReviewFilter = "all";
+  let isGoogleAuth = false;
+  let selectedPlaceId = "place-1";
+
+  // Elements
+  const placesContainer = document.getElementById("places-container");
+  const noResultsState = document.getElementById("no-results-state");
+  const visibleCountEl = document.getElementById("visible-count");
+  const activeFilterBadge = document.getElementById("active-filter-badge");
+  const searchInput = document.getElementById("search-input");
+  const clearSearchBtn = document.getElementById("clear-search-btn");
+  const clearAllFiltersBtn = document.getElementById("clear-all-filters-btn");
+  const resetFilterAction = document.getElementById("reset-filter-action");
+  const mapPinsLayer = document.getElementById("map-pins-layer");
+  const mapDetailPanel = document.getElementById("panel-content");
+  const reviewsStream = document.getElementById("reviews-stream");
+  const reviewPlaceSelect = document.getElementById("review-place-select");
+  const addReviewForm = document.getElementById("add-review-form");
+  const authStateBadge = document.getElementById("auth-state-badge");
+  const currentUserDisplay = document.getElementById("current-user-display");
+  const toggleAuthBtn = document.getElementById("toggle-auth-btn");
+  const userRoleIcon = document.getElementById("user-role-icon");
+  const seedDbBtn = document.getElementById("seed-db-btn");
+  const starBubbleSelector = document.getElementById("star-bubble-selector");
+  const formRatingValue = document.getElementById("form-rating-value");
+  const formRatingText = document.getElementById("form-rating-text");
+  const toastContainer = document.getElementById("toast-container");
+  const mapModeToggle = document.getElementById("map-mode-toggle");
+  const mapToggleKnob = document.getElementById("map-toggle-knob");
+
+  // Helper Toast
+  function showToast(message, type = "success") {
+    const toast = document.createElement("div");
+    toast.className = `px-4 py-3 rounded-lg shadow-lg text-white font-label-md text-label-md flex items-center gap-2 transform transition-all duration-300 translate-y-2 opacity-0 ${
+      type === "success" ? "bg-primary" : "bg-inverse-surface"
+    }`;
+    toast.innerHTML = `
+      <span class="material-symbols-outlined text-[18px]">${type === "success" ? "check_circle" : "info"}</span>
+      <span>${message}</span>
+    `;
+    toastContainer.appendChild(toast);
+    setTimeout(() => {
+      toast.classList.remove("translate-y-2", "opacity-0");
+    }, 10);
+    setTimeout(() => {
+      toast.classList.add("opacity-0", "translate-y-2");
+      setTimeout(() => toast.remove(), 300);
+    }, 3500);
+  }
+
+  // Generate 5 rating bubbles HTML
+  function renderBubbles(rating) {
+    let bubblesHtml = "";
+    for (let i = 1; i <= 5; i++) {
+      if (rating >= i) {
+        bubblesHtml += `<span class="w-3 h-3 rounded-full bg-primary-container inline-block"></span>`;
+      } else if (rating >= i - 0.5) {
+        bubblesHtml += `
+          <span class="w-3 h-3 rounded-full bg-surface-container-highest inline-block overflow-hidden relative">
+            <span class="absolute left-0 top-0 w-1/2 h-full bg-primary-container"></span>
+          </span>`;
+      } else {
+        bubblesHtml += `<span class="w-3 h-3 rounded-full bg-surface-container-highest inline-block"></span>`;
+      }
+    }
+    return bubblesHtml;
+  }
+
+  // Filter & Search Logic
+  function getFilteredPlaces() {
+    return places.filter(place => {
+      // Zone match
+      if (activeZone !== "all" && place.zone !== activeZone) return false;
+      // Meal match
+      if (activeMeal && !place.meals.includes(activeMeal)) return false;
+      // Min rating
+      if (activeMinRating > 0 && place.rating < activeMinRating) return false;
+      // Dish match
+      if (activeDish && !place.vietnameseDish.toLowerCase().includes(activeDish.toLowerCase())) return false;
+      // Badge match
+      if (activeBadge && !place.badges.includes(activeBadge)) return false;
+      // Search Query
+      if (searchQuery.trim() !== "") {
+        const q = searchQuery.toLowerCase();
+        const matchName = place.name.toLowerCase().includes(q);
+        const matchDish = place.vietnameseDish.toLowerCase().includes(q);
+        const matchAddr = place.address.toLowerCase().includes(q);
+        if (!matchName && !matchDish && !matchAddr) return false;
+      }
+      return true;
+    });
+  }
+
+  // Update Active Filter Count
+  function updateFilterCounts() {
+    let count = 0;
+    if (activeZone !== "all") count++;
+    if (activeMeal) count++;
+    if (activeMinRating > 0) count++;
+    if (activeDish) count++;
+    if (activeBadge) count++;
+    if (searchQuery.trim() !== "") count++;
+
+    activeFilterBadge.textContent = `${count} filter${count === 1 ? "" : "s"} active`;
+  }
+
+  // Render Restaurant Cards
+  function renderPlaces() {
+    const filtered = getFilteredPlaces();
+    placesContainer.innerHTML = "";
+    visibleCountEl.textContent = filtered.length;
+
+    if (filtered.length === 0) {
+      placesContainer.classList.add("hidden");
+      noResultsState.classList.remove("hidden");
+    } else {
+      placesContainer.classList.remove("hidden");
+      noResultsState.classList.add("hidden");
+
+      filtered.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col cursor-pointer";
+        card.dataset.id = p.id;
+
+        // Accolade badges
+        const badgesHtml = p.badges.map(b => `
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+            <span class="material-symbols-outlined text-[13px]">verified</span> ${b}
+          </span>
+        `).join("");
+
+        // Image with prompt attribute as per guidelines
+        card.innerHTML = `
+          <div class="relative w-full aspect-[16/10] overflow-hidden bg-surface-container">
+            <img 
+              src="placeholder" 
+              data-alt="${p.imagePrompt}" 
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            <div class="absolute top-3 left-3 flex flex-wrap gap-1">
+              ${badgesHtml}
+            </div>
+            <div class="absolute bottom-3 right-3 bg-inverse-surface/80 backdrop-blur-sm text-inverse-on-surface px-2.5 py-1 rounded-full font-label-sm text-label-sm">
+              ${p.zone}
+            </div>
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="text-primary font-label-sm text-label-sm uppercase tracking-wider mb-1">${p.vietnameseDish}</div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface mb-1 group-hover:text-primary transition-colors">${p.name}</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mb-3">
+                <span class="material-symbols-outlined text-[16px] text-outline">location_on</span>
+                ${p.address}
+              </p>
+              
+              <!-- Rating Cluster -->
+              <div class="flex items-center gap-2 mb-3">
+                <div class="flex items-center gap-1">${renderBubbles(p.rating)}</div>
+                <span class="font-label-md text-label-md text-on-surface">${p.rating.toFixed(1)}</span>
+                <span class="font-body-sm text-body-sm text-outline">(${p.reviewsCount} verified reviews)</span>
+              </div>
+
+              <!-- Top Quote -->
+              <div class="p-3 rounded-lg bg-surface-container-low mb-4 text-on-surface-variant italic font-body-sm text-body-sm">
+                "${p.topQuote}"
+              </div>
+            </div>
+
+            <!-- Card Bottom Bar -->
+            <div class="pt-3 flex items-center justify-between gap-2">
+              <button class="locate-btn px-3 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-label-sm text-label-sm flex items-center gap-1.5 transition-colors">
+                <span class="material-symbols-outlined text-[16px] text-primary">pin_drop</span> Map
+              </button>
+              <button class="write-rev-btn px-3 py-2 rounded-lg bg-primary-container/15 hover:bg-primary-container text-primary hover:text-on-primary font-label-sm text-label-sm flex items-center gap-1 transition-all">
+                <span class="material-symbols-outlined text-[16px]">edit_note</span> Write review
+              </button>
+            </div>
+          </div>
+        `;
+
+        // Card events
+        card.querySelector(".locate-btn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          selectPlace(p.id, true);
+        });
+
+        card.querySelector(".write-rev-btn").addEventListener("click", (e) => {
+          e.stopPropagation();
+          document.getElementById("review-place-select").value = p.id;
+          document.getElementById("reviews-section").scrollIntoView({ behavior: "smooth" });
+          document.getElementById("review-comment").focus();
+          showToast(`Selected "${p.name}" for your review.`);
+        });
+
+        card.addEventListener("click", () => {
+          selectPlace(p.id, false);
+        });
+
+        placesContainer.appendChild(card);
+      });
+    }
+
+    renderMapPins();
+    updateFilterCounts();
+  }
+
+  // Render SVG Map Pins
+  function renderMapPins() {
+    mapPinsLayer.innerHTML = "";
+    const filtered = getFilteredPlaces();
+
+    filtered.forEach((p, idx) => {
+      const isSelected = p.id === selectedPlaceId;
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      g.setAttribute("class", "cursor-pointer group");
+      g.setAttribute("transform", `translate(${p.coordinates.x}, ${p.coordinates.y})`);
+
+      // Outer pin circle
+      const circleOuter = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      circleOuter.setAttribute("r", isSelected ? "18" : "14");
+      circleOuter.setAttribute("fill", isSelected ? "#006d43" : "#00aa6c");
+      circleOuter.setAttribute("stroke", "#ffffff");
+      circleOuter.setAttribute("stroke-width", "2.5");
+      circleOuter.setAttribute("filter", "drop-shadow(0 2px 4px rgba(0,0,0,0.2))");
+
+      // Pin number or icon
+      const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      text.setAttribute("y", "4");
+      text.setAttribute("text-anchor", "middle");
+      text.setAttribute("fill", "#ffffff");
+      text.setAttribute("font-size", "11");
+      text.setAttribute("font-weight", "700");
+      text.textContent = (idx + 1).toString();
+
+      // Tooltip label on pin
+      const title = document.createElementNS("http://www.w3.org/2000/svg", "title");
+      title.textContent = `${p.name} - ${p.vietnameseDish}`;
+      g.appendChild(title);
+
+      g.appendChild(circleOuter);
+      g.appendChild(text);
+
+      g.addEventListener("click", () => {
+        selectPlace(p.id, false);
+      });
+
+      mapPinsLayer.appendChild(g);
+    });
+  }
+
+  // Select Place and Update Panel
+  function selectPlace(placeId, shouldScrollToMap = false) {
+    selectedPlaceId = placeId;
+    const place = places.find(p => p.id === placeId);
+    if (!place) return;
+
+    mapDetailPanel.innerHTML = `
+      <div class="flex flex-col gap-3">
+        <div class="aspect-[16/9] w-full rounded-xl overflow-hidden bg-surface-container">
+          <img src="placeholder" data-alt="${place.imagePrompt}" class="w-full h-full object-cover" />
+        </div>
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm w-fit">
+          ${place.zone}
+        </div>
+        <h4 class="font-headline-sm text-headline-sm text-on-surface">${place.name}</h4>
+        <p class="font-body-sm text-body-sm text-primary font-semibold">${place.vietnameseDish}</p>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">${place.address}</p>
+        
+        <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1">${renderBubbles(place.rating)}</div>
+          <span class="font-label-md text-label-md text-on-surface">${place.rating.toFixed(1)}</span>
+        </div>
+
+        <button id="quick-review-panel-cta" class="w-full py-2.5 rounded-lg bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md transition-colors flex items-center justify-center gap-1.5 mt-2">
+          <span class="material-symbols-outlined text-[16px]">edit</span> Add Review for this spot
+        </button>
+      </div>
+    `;
+
+    document.getElementById("quick-review-panel-cta")?.addEventListener("click", () => {
+      document.getElementById("review-place-select").value = place.id;
+      document.getElementById("reviews-section").scrollIntoView({ behavior: "smooth" });
+      document.getElementById("review-comment").focus();
+    });
+
+    renderMapPins();
+
+    if (shouldScrollToMap) {
+      document.getElementById("interactive-map-section").scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
+  // Populate Dropdown for Form
+  function populateSelect() {
+    reviewPlaceSelect.innerHTML = places.map(p => `
+      <option value="${p.id}">${p.name} (${p.vietnameseDish})</option>
+    `).join("");
+  }
+
+  // Render Reviews Feed
+  function renderReviews() {
+    let filteredReviews = reviews;
+    if (currentReviewFilter !== "all") {
+      filteredReviews = reviews.filter(r => r.role === currentReviewFilter);
+    }
+
+    // Counts
+    document.getElementById("count-all-reviews").textContent = reviews.length;
+    document.getElementById("count-local-reviews").textContent = reviews.filter(r => r.role === "Local resident").length;
+    document.getElementById("count-visitor-reviews").textContent = reviews.filter(r => r.role === "Visitor").length;
+
+    reviewsStream.innerHTML = "";
+
+    if (filteredReviews.length === 0) {
+      reviewsStream.innerHTML = `
+        <div class="p-8 rounded-xl bg-surface-container-low text-center text-on-surface-variant font-body-md text-body-md">
+          No reviews in this category yet. Be the first to post!
+        </div>
+      `;
+      return;
+    }
+
+    filteredReviews.forEach(rev => {
+      const isLocal = rev.role === "Local resident";
+      const card = document.createElement("div");
+      card.className = "p-5 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-3 transition-all";
+      card.innerHTML = `
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center font-label-md text-label-md ${
+              isLocal ? "bg-primary-container text-on-primary" : "bg-secondary text-on-secondary"
+            }">
+              ${rev.author.charAt(0).toUpperCase()}
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-headline-sm text-headline-sm text-on-surface">${rev.author}</span>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm ${
+                  isLocal 
+                    ? "bg-primary-container/15 text-primary" 
+                    : "bg-surface-container-highest text-on-surface-variant"
+                }">
+                  ${rev.role}
+                </span>
+              </div>
+              <span class="font-body-sm text-body-sm text-outline">For: <strong class="text-on-surface">${rev.placeName}</strong> &bull; ${rev.time}</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <div class="flex items-center gap-1">${renderBubbles(rev.rating)}</div>
+            <span class="font-label-md text-label-md text-on-surface">${rev.rating.toFixed(1)}</span>
+          </div>
+        </div>
+
+        <p class="font-body-md text-body-md text-on-surface-variant">
+          "${rev.comment}"
+        </p>
+
+        ${rev.isCurrentUser ? `
+          <div class="flex items-center justify-end gap-2 pt-2 text-xs">
+            <button class="delete-rev-btn text-error hover:underline flex items-center gap-1">
+              <span class="material-symbols-outlined text-[14px]">delete</span> Remove my review
+            </button>
+          </div>
+        ` : ''}
+      `;
+
+      if (rev.isCurrentUser) {
+        card.querySelector(".delete-rev-btn").addEventListener("click", () => {
+          reviews = reviews.filter(r => r.id !== rev.id);
+          renderReviews();
+          showToast("Your review has been removed.");
+        });
+      }
+
+      reviewsStream.appendChild(card);
+    });
+  }
+
+  // Recalculate Place Rating when review added
+  function recalculatePlaceRating(placeId) {
+    const placeReviews = reviews.filter(r => r.placeId === placeId);
+    const place = places.find(p => p.id === placeId);
+    if (!place) return;
+
+    if (placeReviews.length > 0) {
+      const sum = placeReviews.reduce((acc, curr) => acc + curr.rating, 0);
+      place.rating = parseFloat((sum / placeReviews.length).toFixed(1));
+      place.reviewsCount += 1;
+    }
+  }
+
+  // Event Listeners for Filters
+  document.querySelectorAll(".zone-pill").forEach(pill => {
+    pill.addEventListener("click", () => {
+      document.querySelectorAll(".zone-pill").forEach(p => {
+        p.classList.remove("bg-primary", "text-on-primary");
+        p.classList.add("bg-surface-container", "text-on-surface-variant");
+      });
+      pill.classList.remove("bg-surface-container", "text-on-surface-variant");
+      pill.classList.add("bg-primary", "text-on-primary");
+      activeZone = pill.dataset.zone;
+      renderPlaces();
+    });
+  });
+
+  document.querySelectorAll(".chip-toggle").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const type = btn.dataset.filterType;
+      const val = btn.dataset.val;
+
+      const isActive = btn.classList.contains("bg-primary-container");
+
+      if (type === "meal") {
+        activeMeal = isActive ? null : val;
+      } else if (type === "rating") {
+        activeMinRating = isActive ? 0 : parseFloat(val);
+      } else if (type === "dish") {
+        activeDish = isActive ? null : val;
+      } else if (type === "badge") {
+        activeBadge = isActive ? null : val;
+      }
+
+      // Update appearance
+      document.querySelectorAll(`[data-filter-type="${type}"]`).forEach(b => {
+        b.classList.remove("bg-primary-container", "text-white");
+        b.classList.add("bg-surface-container", "text-on-surface-variant");
+      });
+
+      if (!isActive) {
+        btn.classList.add("bg-primary-container", "text-white");
+        btn.classList.remove("bg-surface-container", "text-on-surface-variant");
+      }
+
+      renderPlaces();
+    });
+  });
+
+  // Search input live behavior
+  searchInput.addEventListener("input", (e) => {
+    searchQuery = e.target.value;
+    clearSearchBtn.classList.toggle("hidden", searchQuery.length === 0);
+    renderPlaces();
+  });
+
+  clearSearchBtn.addEventListener("click", () => {
+    searchInput.value = "";
+    searchQuery = "";
+    clearSearchBtn.classList.add("hidden");
+    renderPlaces();
+  });
+
+  // Clear all filters
+  function resetAllFilters() {
+    activeZone = "all";
+    activeMeal = null;
+    activeMinRating = 0;
+    activeDish = null;
+    activeBadge = null;
+    searchQuery = "";
+    searchInput.value = "";
+    clearSearchBtn.classList.add("hidden");
+
+    // Reset buttons
+    document.querySelectorAll(".zone-pill").forEach(p => {
+      p.classList.remove("bg-primary", "text-on-primary");
+      p.classList.add("bg-surface-container", "text-on-surface-variant");
+    });
+    document.querySelector('.zone-pill[data-zone="all"]').classList.add("bg-primary", "text-on-primary");
+    document.querySelector('.zone-pill[data-zone="all"]').classList.remove("bg-surface-container", "text-on-surface-variant");
+
+    document.querySelectorAll(".chip-toggle").forEach(b => {
+      b.classList.remove("bg-primary-container", "text-white");
+      b.classList.add("bg-surface-container", "text-on-surface-variant");
+    });
+
+    renderPlaces();
+    showToast("All filters reset.");
+  }
+
+  clearAllFiltersBtn.addEventListener("click", resetAllFilters);
+  resetFilterAction.addEventListener("click", resetAllFilters);
+
+  // Review Tab switching
+  document.querySelectorAll(".review-tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".review-tab-btn").forEach(b => {
+        b.classList.remove("bg-surface-container-lowest", "text-on-surface", "shadow-sm");
+        b.classList.add("text-on-surface-variant");
+      });
+      btn.classList.add("bg-surface-container-lowest", "text-on-surface", "shadow-sm");
+      btn.classList.remove("text-on-surface-variant");
+      currentReviewFilter = btn.dataset.reviewFilter;
+      renderReviews();
+    });
+  });
+
+  // Rating star bubbles selector
+  starBubbleSelector.querySelectorAll(".star-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const val = parseInt(btn.dataset.val);
+      formRatingValue.value = val;
+      formRatingText.textContent = `${val}.0 / 5.0`;
+
+      starBubbleSelector.querySelectorAll(".star-btn").forEach(b => {
+        const bVal = parseInt(b.dataset.val);
+        if (bVal <= val) {
+          b.classList.remove("bg-surface-container-highest", "text-on-surface-variant");
+          b.classList.add("bg-primary-container", "text-white");
+        } else {
+          b.classList.remove("bg-primary-container", "text-white");
+          b.classList.add("bg-surface-container-highest", "text-on-surface-variant");
+        }
+      });
+    });
+  });
+
+  // Add review form submission
+  addReviewForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const placeId = reviewPlaceSelect.value;
+    const place = places.find(p => p.id === placeId);
+    const roleRadio = document.querySelector('input[name="reviewer-role"]:checked');
+    const role = roleRadio ? roleRadio.value : "Local resident";
+    const author = document.getElementById("review-author-name").value.trim() || "Anonymous Diner";
+    const comment = document.getElementById("review-comment").value.trim();
+    const rating = parseFloat(formRatingValue.value) || 5.0;
+
+    const newRev = {
+      id: "rev-" + Date.now(),
+      placeId,
+      placeName: place ? place.name : "Hoàn Kiếm Stall",
+      author,
+      role,
+      rating,
+      comment,
+      time: "Just now",
+      isCurrentUser: true
+    };
+
+    reviews.unshift(newRev);
+    recalculatePlaceRating(placeId);
+    renderPlaces();
+    renderReviews();
+
+    // Reset comment field
+    document.getElementById("review-comment").value = "";
+    showToast(`Your review for ${newRev.placeName} has been recorded!`);
+  });
+
+  // Auth toggle simulation
+  toggleAuthBtn.addEventListener("click", () => {
+    isGoogleAuth = !isGoogleAuth;
+    if (isGoogleAuth) {
+      currentUserDisplay.textContent = "Google: hung.hanoi@gmail.com";
+      document.getElementById("review-author-name").value = "Hùng Nguyễn (Hàng Bạc)";
+      userRoleIcon.textContent = "verified_user";
+      toggleAuthBtn.textContent = "Sign out";
+      showToast("Signed in as verified Hanoi Resident.");
+    } else {
+      currentUserDisplay.textContent = "Anonymous Diner";
+      document.getElementById("review-author-name").value = "Hanoi Food Explorer";
+      userRoleIcon.textContent = "account_circle";
+      toggleAuthBtn.textContent = "Switch to Google Local";
+      showToast("Signed out. Using anonymous session.");
+    }
+  });
+
+  // Dev seed reset utility
+  seedDbBtn.addEventListener("click", () => {
+    places = JSON.parse(JSON.stringify(initialPlaces));
+    reviews = JSON.parse(JSON.stringify(initialReviews));
+    resetAllFilters();
+    renderPlaces();
+    renderReviews();
+    showToast("Places and Ledger reset to default archival records.");
+  });
+
+  // Map Mode Toggle visual switch
+  mapModeToggle.addEventListener("click", () => {
+    const isChecked = mapModeToggle.getAttribute("aria-checked") === "true";
+    if (isChecked) {
+      mapModeToggle.setAttribute("aria-checked", "false");
+      mapModeToggle.classList.remove("bg-primary-container");
+      mapModeToggle.classList.add("bg-outline");
+      mapToggleKnob.classList.remove("translate-x-6");
+      mapToggleKnob.classList.add("translate-x-1");
+      showToast("Switched to Schematic Guild Grid.");
+    } else {
+      mapModeToggle.setAttribute("aria-checked", "true");
+      mapModeToggle.classList.remove("bg-outline");
+      mapModeToggle.classList.add("bg-primary-container");
+      mapToggleKnob.classList.remove("translate-x-1");
+      mapToggleKnob.classList.add("translate-x-6");
+      showToast("Switched to Cartographic Vector Mode.");
+    }
+  });
+
+  // Initialize
+  populateSelect();
+  renderPlaces();
+  renderReviews();
+  selectPlace("place-1", false);
+})();
+</script></main><footer class="w-full bg-surface-container-low shadow-[0_1px_8px_rgba(0,0,0,0.02)] mt-auto"><div class="max-w-7xl mx-auto px-margin md:px-margin-desktop py-space-xl"><div class="grid grid-cols-1 md:grid-cols-4 gap-space-lg mb-space-xl"><div class="md:col-span-2 flex flex-col gap-space-sm"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm text-on-surface">Real<span class="text-primary-container">Local</span></span><span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary-container text-on-primary font-label-sm text-label-sm">Hoan Kiem</span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-md">An authoritative, unsponsored culinary registry documenting Hanoi Old Quarter street vendors, heritage pho parlors, and alleyway secrets.</p><div class="flex items-center gap-space-sm mt-space-xs"><span class="inline-flex items-center px-2 py-1 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Spark Plan Edition</span><span class="font-body-sm text-body-sm text-on-surface-variant">Community-supported public guide</span></div></div><div class="flex flex-col gap-space-xs"><span class="font-label-lg text-label-lg text-on-surface mb-space-xs">District Navigation</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="explore-directory" href="#">Verified Vendors</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="neighborhood-curations" href="#">Walking Trails</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="street-food-gems" href="#">Morning Markets</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="curators-choice" href="#">Editorial Top 20</a></div><div class="flex flex-col gap-space-xs"><span class="font-label-lg text-label-lg text-on-surface mb-space-xs">Ethics &amp; Standards</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="community-guide" href="#">Community Guidelines</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="community-guide" href="#">No-Sponsored Policy</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="community-guide" href="#">Submit a Stall</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="community-guide" href="#">Attribution &amp; Licensing</a></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-center justify-between gap-space-md"><p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 RealLocal Hoan Kiem. Hand-curated by independent culinary observers. Powered by Spark Plan.</p><div class="flex items-center gap-space-md"><span class="font-label-sm text-label-sm text-on-surface-variant">Hanoi • Vietnam</span></div></div></div></footer></body></html>
