@@ -1,40 +1,341 @@
 @import "tailwindcss";
 
-@theme {
-  --color-primary: #006d43;
-  --color-primary-container: #00aa6c;
-  --color-secondary: #276a4b;
-  --color-secondary-container: #aaefc7;
-  --color-on-secondary-container: #2c6e4f;
-  --color-surface: #fff8f5;
-  --color-surface-dim: #e0d8d5;
-  --color-surface-container: #f4ece8;
-  --color-surface-container-low: #faf2ee;
-  --color-surface-container-lowest: #ffffff;
-  --color-surface-container-high: #eee7e3;
-  --color-surface-container-highest: #e9e1dd;
-  --color-on-surface: #1e1b19;
-  --color-on-surface-variant: #3d4a41;
-  --color-outline: #6d7a70;
-  --color-outline-variant: #bccabe;
-  --color-tertiary: #855300;
-  --color-tertiary-container: #cf8400;
-  --color-tertiary-fixed: #ffddb8;
-  --color-tertiary-fixed-dim: #ffb95f;
-  --color-on-tertiary-fixed: #2a1700;
-  --color-on-primary: #ffffff;
-  --color-on-secondary: #ffffff;
-  --color-error: #ba1a1a;
-  --color-error-container: #ffdad6;
-  --color-inverse-surface: #33302d;
-  --color-inverse-on-surface: #f7efeb;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+:root {
+  --ivory: #fff8f5;
+  --pine: #1e1b19;
+  --moss: #00aa6c;
+  --moss-deep: #006d43;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-ui: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-@layer base {
-  html, body {
-    margin: 0;
-    padding: 0;
-    font-family: var(--font-sans);
+/* Keyframes (Compositor-only transform, opacity, stroke-dashoffset) */
+@keyframes heroRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes accentBrushDraw {
+  0% {
+    stroke-dashoffset: 340;
+    opacity: 0.15;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes modalBackdropIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes modalPanelIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.975);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes drawerSlideIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes toastSlideIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes indeterminateBar {
+  0% {
+    transform: translateX(-60%) scaleX(0.35);
+  }
+  50% {
+    transform: translateX(40%) scaleX(0.55);
+  }
+  100% {
+    transform: translateX(130%) scaleX(0.35);
+  }
+}
+
+@keyframes ctaSheen {
+  0% {
+    transform: translateX(-130%) skewX(-20deg);
+  }
+  45%,
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+/* Base Body Setup */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--ivory);
+  color: var(--pine);
+  font-family: var(--font-body);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+/* Tactile Micro-interactions (<= 180ms settle) */
+.btn-tactile {
+  transition:
+    transform 170ms var(--ease-out-expo),
+    background-color 170ms var(--ease-out-expo),
+    border-color 170ms var(--ease-out-expo),
+    box-shadow 170ms var(--ease-out-expo),
+    color 170ms var(--ease-out-expo);
+}
+
+.btn-tactile:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: translateY(0) scale(0.975);
+}
+
+/* Clean Typography Nav Link Underline */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--moss);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms var(--ease-out-expo);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Interactive Card Elevation */
+.card-interactive {
+  transition:
+    transform 220ms var(--ease-out-expo),
+    box-shadow 220ms var(--ease-out-expo),
+    border-color 200ms var(--ease-out-expo);
+}
+
+.card-interactive:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px -10px rgba(30, 27, 25, 0.14);
+}
+
+.card-interactive:active {
+  transform: translateY(-1px) scale(0.994);
+}
+
+/* Hero Staggered Entrance (Triggered non-real-time sequence) */
+.hero-stagger-1 {
+  animation: heroRise 440ms var(--ease-out-expo) both;
+}
+
+.hero-stagger-2 {
+  animation: heroRise 460ms var(--ease-out-expo) 60ms both;
+}
+
+.hero-stagger-3 {
+  animation: heroRise 480ms var(--ease-out-expo) 120ms both;
+}
+
+.hero-stagger-4 {
+  animation: heroRise 480ms var(--ease-out-expo) 180ms both;
+}
+
+.hero-accent-path {
+  stroke-dasharray: 340;
+  stroke-dashoffset: 340;
+  animation: accentBrushDraw 700ms var(--ease-out-quint) 220ms forwards;
+}
+
+/* Primary CTA Subtle Sheen on Hover & Focus */
+.cta-primary-accent {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-primary-accent::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: translateX(-130%) skewX(-20deg);
+  pointer-events: none;
+}
+
+.cta-primary-accent:hover::after {
+  animation: ctaSheen 850ms var(--ease-out-quint) forwards;
+}
+
+/* Modal & Drawer Transitions */
+.modal-backdrop-enter {
+  animation: modalBackdropIn 180ms ease-out both;
+}
+
+.modal-panel-enter {
+  animation: modalPanelIn 240ms var(--ease-out-expo) both;
+}
+
+.drawer-enter {
+  animation: drawerSlideIn 220ms var(--ease-out-expo) both;
+}
+
+.toast-enter {
+  animation: toastSlideIn 240ms var(--ease-out-expo) both;
+}
+
+/* Scroll-Triggered Section Reveal (Triggered non-real-time transition) */
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 460ms var(--ease-out-expo),
+    transform 460ms var(--ease-out-expo);
+}
+
+.scroll-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Directional Warm Shimmer Skeleton */
+.shimmer-surface {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.58) 50%,
+    transparent 100%
+  );
+  animation: shimmerSweep 1.35s var(--ease-out-quint) infinite;
+  pointer-events: none;
+}
+
+.progress-indeterminate {
+  animation: indeterminateBar 1.2s var(--ease-out-quint) infinite;
+  transform-origin: left center;
+}
+
+/* No Scrollbar Utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Accessibility: Respect user reduced motion settings */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-stagger-1,
+  .hero-stagger-2,
+  .hero-stagger-3,
+  .hero-stagger-4,
+  .hero-accent-path,
+  .modal-backdrop-enter,
+  .modal-panel-enter,
+  .drawer-enter,
+  .toast-enter,
+  .shimmer-surface::after,
+  .progress-indeterminate,
+  .cta-primary-accent::after {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .btn-tactile,
+  .card-interactive,
+  .nav-link-underline::after {
+    transition: none;
   }
 }

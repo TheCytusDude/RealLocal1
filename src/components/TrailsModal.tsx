@@ -1,21 +1,24 @@
-import { ActiveModal } from '../types';
+import { ActiveModal, Language } from '../types';
+import { getTranslations } from '../utils/i18n';
 
 interface TrailsModalProps {
+  lang: Language;
   modal: ActiveModal;
   onClose: () => void;
   onSelectSpot: (spotId: string) => void;
 }
 
-export function TrailsModal({ modal, onClose, onSelectSpot }: TrailsModalProps) {
+export function TrailsModal({ lang, modal, onClose, onSelectSpot }: TrailsModalProps) {
   if (!modal) return null;
+  const t = getTranslations(lang).trailsModal;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in"
+      className="modal-backdrop-enter fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto border border-[#e9e1dd] p-6 sm:p-8 flex flex-col gap-6"
+        className="modal-panel-enter bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto border border-[#e9e1dd] p-6 sm:p-8 flex flex-col gap-6"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
@@ -31,17 +34,17 @@ export function TrailsModal({ modal, onClose, onSelectSpot }: TrailsModalProps) 
                 : 'policy'}
             </span>
             <h3 className="font-extrabold text-xl text-[#1e1b19]">
-              {modal === 'trails' && 'Old Quarter Self-Guided Trails'}
-              {modal === 'street-food' && 'Hanoi Street Food Etiquette & Condiments'}
-              {modal === 'curator-picks' && 'Editorial Curator Picks 2024'}
-              {modal === 'guidelines' && 'RealLocal Ethics & No-Sponsored Manifesto'}
+              {modal === 'trails' && t.trailsTitle}
+              {modal === 'street-food' && t.streetFoodTitle}
+              {modal === 'curator-picks' && t.curatorTitle}
+              {modal === 'guidelines' && t.guidelinesTitle}
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 rounded-full bg-[#f4ece8] hover:bg-[#eee7e3] text-[#3d4a41] flex items-center justify-center transition-colors cursor-pointer"
-            aria-label="Close modal"
+            className="btn-tactile w-9 h-9 rounded-full bg-[#f4ece8] hover:bg-[#eee7e3] text-[#3d4a41] flex items-center justify-center cursor-pointer"
+            aria-label={t.closeGuide}
           >
             <span className="material-symbols-outlined text-[20px]">close</span>
           </button>
@@ -50,24 +53,20 @@ export function TrailsModal({ modal, onClose, onSelectSpot }: TrailsModalProps) 
         {/* Modal Body */}
         {modal === 'trails' && (
           <div className="flex flex-col gap-6 text-sm text-[#3d4a41]">
-            <p>
-              Take these authentic, hand-curated walking itineraries through Hanoi's ancient 36 guild streets. Every spot is timed to when the broth and charcoal burners are at their peak freshness.
-            </p>
+            <p>{t.trailsIntro}</p>
 
             {/* Trail 1 */}
             <div className="p-4 rounded-2xl bg-[#faf2ee] border border-[#e9e1dd] flex flex-col gap-3">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-[#006d43] text-xs uppercase tracking-wider">
-                  Morning Trail • 6:30 AM - 9:00 AM
+                  {t.morningTag}
                 </span>
                 <span className="px-2 py-0.5 rounded-full bg-[#aaefc7] text-[#2c6e4f] text-xs font-bold">
-                  1.4 km • 3 Stops
+                  {t.morningStats}
                 </span>
               </div>
-              <h4 className="font-bold text-base text-[#1e1b19]">The Dawn Broth &amp; Roast Walk</h4>
-              <p className="text-xs">
-                Start at <strong>Phở Bát Đàn</strong> when the marrow stock is golden and clear. Stroll down Hàng Bút to <strong>Bánh mì 25</strong> for fresh warm pate baguette, then conclude hidden in the sunlit alley courtyard of <strong>Café Giảng</strong> with whipped egg coffee.
-              </p>
+              <h4 className="font-bold text-base text-[#1e1b19]">{t.morningName}</h4>
+              <p className="text-xs">{t.morningDesc}</p>
               <div className="flex gap-2 pt-2">
                 <button
                   type="button"
@@ -75,9 +74,9 @@ export function TrailsModal({ modal, onClose, onSelectSpot }: TrailsModalProps) 
                     onSelectSpot('place-2');
                     onClose();
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-[#00aa6c] text-white font-bold text-xs hover:bg-[#006d43] transition-colors"
+                  className="px-3 py-1.5 rounded-lg bg-[#00aa6c] text-white font-bold text-xs hover:bg-[#006d43] transition-colors cursor-pointer"
                 >
-                  Locate Phở Bát Đàn
+                  {t.locatePho}
                 </button>
                 <button
                   type="button"
@@ -85,9 +84,9 @@ export function TrailsModal({ modal, onClose, onSelectSpot }: TrailsModalProps) 
                     onSelectSpot('place-1');
                     onClose();
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-white border border-[#e9e1dd] text-[#1e1b19] font-bold text-xs hover:bg-[#f4ece8] transition-colors"
+                  className="px-3 py-1.5 rounded-lg bg-white border border-[#e9e1dd] text-[#1e1b19] font-bold text-xs hover:bg-[#f4ece8] transition-colors cursor-pointer"
                 >
-                  Locate Café Giảng
+                  {t.locateCafe}
                 </button>
               </div>
             </div>
@@ -96,16 +95,14 @@ export function TrailsModal({ modal, onClose, onSelectSpot }: TrailsModalProps) 
             <div className="p-4 rounded-2xl bg-[#faf2ee] border border-[#e9e1dd] flex flex-col gap-3">
               <div className="flex items-center justify-between">
                 <span className="font-bold text-[#cf8400] text-xs uppercase tracking-wider">
-                  Afternoon &amp; Dusk • 11:30 AM - 14:00 PM
+                  {t.afternoonTag}
                 </span>
                 <span className="px-2 py-0.5 rounded-full bg-[#ffddb8] text-[#855300] text-xs font-bold">
-                  950 m • 2 Stops
+                  {t.afternoonStats}
                 </span>
               </div>
-              <h4 className="font-bold text-base text-[#1e1b19]">Charcoal &amp; Sizzling Dill Route</h4>
-              <p className="text-xs">
-                Lunch at <strong>Bún chả Hàng Mành</strong> for smoky charcoal grilled pork patties and crispy square crab rolls. Walk around the lake perimeter for afternoon dessert at <strong>Nộm Long Vi Dung</strong>.
-              </p>
+              <h4 className="font-bold text-base text-[#1e1b19]">{t.afternoonName}</h4>
+              <p className="text-xs">{t.afternoonDesc}</p>
               <div className="flex gap-2 pt-2">
                 <button
                   type="button"
@@ -113,9 +110,9 @@ export function TrailsModal({ modal, onClose, onSelectSpot }: TrailsModalProps) 
                     onSelectSpot('place-4');
                     onClose();
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-[#00aa6c] text-white font-bold text-xs hover:bg-[#006d43] transition-colors"
+                  className="px-3 py-1.5 rounded-lg bg-[#00aa6c] text-white font-bold text-xs hover:bg-[#006d43] transition-colors cursor-pointer"
                 >
-                  Locate Bún Chả
+                  {t.locateBunCha}
                 </button>
                 <button
                   type="button"
@@ -123,9 +120,9 @@ export function TrailsModal({ modal, onClose, onSelectSpot }: TrailsModalProps) 
                     onSelectSpot('place-6');
                     onClose();
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-white border border-[#e9e1dd] text-[#1e1b19] font-bold text-xs hover:bg-[#f4ece8] transition-colors"
+                  className="px-3 py-1.5 rounded-lg bg-white border border-[#e9e1dd] text-[#1e1b19] font-bold text-xs hover:bg-[#f4ece8] transition-colors cursor-pointer"
                 >
-                  Locate Nộm Hồ Gươm
+                  {t.locateNom}
                 </button>
               </div>
             </div>
@@ -137,37 +134,27 @@ export function TrailsModal({ modal, onClose, onSelectSpot }: TrailsModalProps) 
             <div className="p-4 rounded-2xl bg-[#faf2ee] border border-[#e9e1dd] flex flex-col gap-2">
               <h4 className="font-bold text-base text-[#1e1b19] flex items-center gap-2">
                 <span className="material-symbols-outlined text-[#006d43]">chair</span>
-                The Ghế Nhựa (Low Plastic Stool) Philosophy
+                {t.stoolTitle}
               </h4>
-              <p className="text-xs leading-relaxed">
-                Hanoi's most authentic kitchens operate on sidewalk corners and in narrow tubular house alleys (nhà ống). Do not wait to be seated by a host; nod to the cooking matriarch, find an open plastic stool, and place your order directly.
-              </p>
+              <p className="text-xs leading-relaxed">{t.stoolDesc}</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="p-3.5 rounded-xl bg-white border border-[#e9e1dd] flex flex-col gap-1.5">
-                <span className="font-bold text-xs text-[#006d43]">Giấm Tỏi (Garlic Vinegar)</span>
-                <p className="text-xs">
-                  Crucial for Northern Beef Pho. Add 1-2 spoons of pickled garlic vinegar rather than lime to preserve broth clarity without cloudiness.
-                </p>
+                <span className="font-bold text-xs text-[#006d43]">{t.garlicTitle}</span>
+                <p className="text-xs">{t.garlicDesc}</p>
               </div>
               <div className="p-3.5 rounded-xl bg-white border border-[#e9e1dd] flex flex-col gap-1.5">
-                <span className="font-bold text-xs text-[#006d43]">Quẩy (Crispy Fried Crullers)</span>
-                <p className="text-xs">
-                  Always order a side plate of <em>quẩy</em> to dip into the boiling pho broth. Let it absorb the bone marrow flavors for 10 seconds.
-                </p>
+                <span className="font-bold text-xs text-[#006d43]">{t.quayTitle}</span>
+                <p className="text-xs">{t.quayDesc}</p>
               </div>
               <div className="p-3.5 rounded-xl bg-white border border-[#e9e1dd] flex flex-col gap-1.5">
-                <span className="font-bold text-xs text-[#006d43]">Chanh Quất (Kumquats)</span>
-                <p className="text-xs">
-                  In Bun Cha and Nom stalls, squeeze small fresh kumquats instead of regular limes for an aromatic floral citrus tang.
-                </p>
+                <span className="font-bold text-xs text-[#006d43]">{t.kumquatTitle}</span>
+                <p className="text-xs">{t.kumquatDesc}</p>
               </div>
               <div className="p-3.5 rounded-xl bg-white border border-[#e9e1dd] flex flex-col gap-1.5">
-                <span className="font-bold text-xs text-[#006d43]">Tiền Lẻ (Small Cash)</span>
-                <p className="text-xs">
-                  Carry small denominations (20k, 50k VND). Most heritage stalls are cash-only or accept VietQR instant transfers.
-                </p>
+                <span className="font-bold text-xs text-[#006d43]">{t.cashTitle}</span>
+                <p className="text-xs">{t.cashDesc}</p>
               </div>
             </div>
           </div>
@@ -175,14 +162,12 @@ export function TrailsModal({ modal, onClose, onSelectSpot }: TrailsModalProps) 
 
         {modal === 'curator-picks' && (
           <div className="flex flex-col gap-4 text-sm text-[#3d4a41]">
-            <p>
-              Hand-selected highlights from our independent culinary panel based on generational consistency over 40+ years of uninterrupted operation.
-            </p>
+            <p>{t.curatorIntro}</p>
             <div className="space-y-3">
               <div className="p-3.5 rounded-xl bg-[#faf2ee] border border-[#e9e1dd] flex items-center justify-between">
                 <div>
-                  <h5 className="font-bold text-sm text-[#1e1b19]">#1 Phở Bát Đàn (Heritage Beef Phở)</h5>
-                  <p className="text-xs text-[#6d7a70]">Pure simmered beef leg bones, zero MSG, hand-sliced rare flank.</p>
+                  <h5 className="font-bold text-sm text-[#1e1b19]">#1 Phở Bát Đàn</h5>
+                  <p className="text-xs text-[#6d7a70]">49 P. Bát Đàn</p>
                 </div>
                 <button
                   type="button"
@@ -190,16 +175,16 @@ export function TrailsModal({ modal, onClose, onSelectSpot }: TrailsModalProps) 
                     onSelectSpot('place-2');
                     onClose();
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-[#00aa6c] text-white font-bold text-xs hover:bg-[#006d43]"
+                  className="px-3 py-1.5 rounded-lg bg-[#00aa6c] text-white font-bold text-xs hover:bg-[#006d43] cursor-pointer"
                 >
-                  View
+                  {t.viewBtn}
                 </button>
               </div>
 
               <div className="p-3.5 rounded-xl bg-[#faf2ee] border border-[#e9e1dd] flex items-center justify-between">
                 <div>
-                  <h5 className="font-bold text-sm text-[#1e1b19]">#2 Café Giảng (Original 1946 Egg Coffee)</h5>
-                  <p className="text-xs text-[#6d7a70]">Invented by Mr. Nguyen Van Giang when fresh milk was scarce.</p>
+                  <h5 className="font-bold text-sm text-[#1e1b19]">#2 Café Giảng</h5>
+                  <p className="text-xs text-[#6d7a70]">39 Nguyễn Hữu Huân</p>
                 </div>
                 <button
                   type="button"
@@ -207,16 +192,16 @@ export function TrailsModal({ modal, onClose, onSelectSpot }: TrailsModalProps) 
                     onSelectSpot('place-1');
                     onClose();
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-[#00aa6c] text-white font-bold text-xs hover:bg-[#006d43]"
+                  className="px-3 py-1.5 rounded-lg bg-[#00aa6c] text-white font-bold text-xs hover:bg-[#006d43] cursor-pointer"
                 >
-                  View
+                  {t.viewBtn}
                 </button>
               </div>
 
               <div className="p-3.5 rounded-xl bg-[#faf2ee] border border-[#e9e1dd] flex items-center justify-between">
                 <div>
-                  <h5 className="font-bold text-sm text-[#1e1b19]">#3 Bánh mì 25 (Hàng Cá Crust)</h5>
-                  <p className="text-xs text-[#6d7a70]">Signature liver pate recipe passed down across 3 generations.</p>
+                  <h5 className="font-bold text-sm text-[#1e1b19]">#3 Bánh mì 25</h5>
+                  <p className="text-xs text-[#6d7a70]">25 P. Hàng Cá</p>
                 </div>
                 <button
                   type="button"
@@ -224,9 +209,9 @@ export function TrailsModal({ modal, onClose, onSelectSpot }: TrailsModalProps) 
                     onSelectSpot('place-5');
                     onClose();
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-[#00aa6c] text-white font-bold text-xs hover:bg-[#006d43]"
+                  className="px-3 py-1.5 rounded-lg bg-[#00aa6c] text-white font-bold text-xs hover:bg-[#006d43] cursor-pointer"
                 >
-                  View
+                  {t.viewBtn}
                 </button>
               </div>
             </div>
@@ -236,22 +221,18 @@ export function TrailsModal({ modal, onClose, onSelectSpot }: TrailsModalProps) 
         {modal === 'guidelines' && (
           <div className="flex flex-col gap-4 text-sm text-[#3d4a41]">
             <div className="p-4 rounded-2xl bg-[#faf2ee] border border-[#e9e1dd] flex flex-col gap-2">
-              <h4 className="font-bold text-base text-[#1e1b19]">
-                Zero-Commercial Independence Pledge
-              </h4>
-              <p className="text-xs leading-relaxed">
-                RealLocal Hoàn Kiếm operates under a strict anti-sponsored charter. No restaurant owner can buy preferred rankings, pay to remove legitimate reviews, or sponsor editorial badges.
-              </p>
+              <h4 className="font-bold text-base text-[#1e1b19]">{t.pledgeTitle}</h4>
+              <p className="text-xs leading-relaxed">{t.pledgeDesc}</p>
             </div>
             <ul className="list-disc pl-5 space-y-2 text-xs">
               <li>
-                <strong>Local Weighting:</strong> Reviews from verified Hanoi residents carry algorithmic weight to counterbalance tourist traps that alter traditional seasoning to cater to foreign palates.
+                <strong>{t.pledgeBullet1Title}</strong> {t.pledgeBullet1Desc}
               </li>
               <li>
-                <strong>Proof of Dining:</strong> We audit time-of-day, itemized observations (broth clarity, crunch of quẩy, temperature of skillet) to deter automated review farming.
+                <strong>{t.pledgeBullet2Title}</strong> {t.pledgeBullet2Desc}
               </li>
               <li>
-                <strong>Community Maintained:</strong> Data is open and freely accessible to preserve Hanoi's UNESCO intangible culinary heritage.
+                <strong>{t.pledgeBullet3Title}</strong> {t.pledgeBullet3Desc}
               </li>
             </ul>
           </div>
@@ -262,9 +243,9 @@ export function TrailsModal({ modal, onClose, onSelectSpot }: TrailsModalProps) 
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2.5 rounded-xl bg-[#1e1b19] text-white font-bold text-xs hover:bg-[#3d4a41] transition-colors cursor-pointer"
+            className="btn-tactile px-5 py-2.5 rounded-xl bg-[#1e1b19] text-white font-bold text-xs hover:bg-[#3d4a41] cursor-pointer"
           >
-            Close Guide
+            {t.closeGuide}
           </button>
         </div>
       </div>

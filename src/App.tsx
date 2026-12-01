@@ -7,112 +7,107 @@ import { useState, useMemo, useEffect } from 'react';
 import {
   Place,
   Review,
-  Contributor,
   FilterState,
   ReviewerRole,
   ActiveModal,
   Zone,
   MealType,
-  ContributorRole,
-  MacroLogEntry,
-  PortionMultiplier
+  SimpleFoodMacros,
+  Language
 } from './types';
 import {
   INITIAL_PLACES,
-  INITIAL_REVIEWS,
-  INITIAL_CONTRIBUTORS
+  INITIAL_REVIEWS
 } from './data/initialData';
 import {
+  VALID_ZONE_VALUES,
   filterPlaces,
   recalculatePlaceRating,
   latLngToSvgCoords,
   getPlaceEmbedMapUrl,
   buildGoogleMapsPlaceUrl,
   clampRating,
-  getPlaceMacroProfile
+  formatRelativeTime
 } from './utils/directory';
+import {
+  getInitialLanguage,
+  saveLanguagePreference,
+  getTranslations
+} from './utils/i18n';
+import { useScrollReveal } from './utils/motion';
 import {
   auth,
   db,
   googleProvider,
   signInWithPopup,
-  signInAnonymously,
   signOut,
   onAuthStateChanged,
   collection,
   doc,
   query,
+  orderBy,
   limit,
   onSnapshot,
   setDoc,
   deleteDoc,
-  writeBatch,
   serverTimestamp,
   REVIEW_CONSTRAINTS,
+  OperationType,
+  handleFirestoreError,
   User
 } from './firebase';
 import { Header } from './components/Header';
-import { TopStatusBar } from './components/TopStatusBar';
 import { HeroSection } from './components/HeroSection';
 import { FilterBar } from './components/FilterBar';
 import { DirectoryGrid } from './components/DirectoryGrid';
-import { MacroTrackerSection } from './components/MacroTrackerSection';
 import { TasteLedger } from './components/TasteLedger';
 import { TasteNoteForm } from './components/TasteNoteForm';
-import { ContributorsSection } from './components/ContributorsSection';
-import { ProtocolSection } from './components/ProtocolSection';
 import { Footer } from './components/Footer';
 import { TrailsModal } from './components/TrailsModal';
 import { PlaceModal, PlaceFormPayload } from './components/PlaceModal';
 import { PlaceDetailModal } from './components/PlaceDetailModal';
 import { ReviewModal, ReviewFormPayload } from './components/ReviewModal';
-import { ContributorModal, ContributorFormPayload } from './components/ContributorModal';
 import { ToastContainer, ToastMessage } from './components/Toast';
 import defaultSpotImg from './assets/images/regenerated_image_1793059706528.jpg';
 
-const DEFAULT_MACRO_ENTRIES: MacroLogEntry[] = [
-  {
-    id: 'init-macro-1',
-    placeId: 'place-2',
-    profileId: 'place-2',
-    placeName: 'Phở Gia Truyền Bát Đàn',
-    dishName: 'Phở bò tái (Noodle soup with eye round steak and meat balls)',
-    portion: 1,
-    selectedModifierIds: [],
-    mealSlot: 'Breakfast'
-  },
-  {
-    id: 'init-macro-2',
-    placeId: 'place-1',
-    profileId: 'place-1',
-    placeName: 'Café Giảng',
-    dishName: 'Cà phê trứng (Egg coffee)',
-    portion: 1,
-    selectedModifierIds: [],
-    mealSlot: 'Breakfast'
+function extractTimestampMs(val: unknown): number | undefined {
+  if (val && typeof val === 'object' && 'toMillis' in val && typeof (val as { toMillis: () => number }).toMillis === 'function') {
+    return (val as { toMillis: () => number }).toMillis();
   }
-];
+  if (typeof val === 'number' && Number.isFinite(val)) {
+    return val;
+  }
+  return undefined;
+}
+
+function parseSimpleMacros(raw: unknown): SimpleFoodMacros | undefined {
+  if (!raw || typeof raw !== 'object') return undefined;
+  const obj = raw as Record<string, unknown>;
+  const toNumOrNull = (v: unknown): number | null =>
+    typeof v === 'number' && Number.isFinite(v) ? v : null;
+  return {
+    dishName: typeof obj.dishName === 'string' ? obj.dishName : undefined,
+    calories: toNumOrNull(obj.calories),
+    protein: toNumOrNull(obj.protein),
+    carbs: toNumOrNull(obj.carbs),
+    fat: toNumOrNull(obj.fat)
+  };
+}
 
 export default function App() {
   const [firestorePlaces, setFirestorePlaces] = useState<Place[]>([]);
   const [localPlaces, setLocalPlaces] = useState<Place[]>([]);
   const [firestoreReviews, setFirestoreReviews] = useState<Review[]>([]);
-  const [sessionReviews, setSessionReviews] = useState<Review[]>([]);
-  const [firestoreContributors, setFirestoreContributors] = useState<Contributor[]>([]);
-  const [localContributors, setLocalContributors] = useState<Contributor[]>([]);
 
   const [placesLoading, setPlacesLoading] = useState<boolean>(true);
   const [reviewsLoading, setReviewsLoading] = useState<boolean>(true);
-  const [contributorsLoading, setContributorsLoading] = useState<boolean>(true);
-  const [isSeeding, setIsSeeding] = useState<boolean>(false);
+  const [relativeTimeTick, setRelativeTimeTick] = useState<number>(0);
 
   const [selectedPlaceId, setSelectedPlaceId] = useState<string>('place-1');
-  const [selectedProfileId, setSelectedProfileId] = useState<string | undefined>('place-1');
   const [detailModalPlaceId, setDetailModalPlaceId] = useState<string | null>(null);
   const [reviewFilter, setReviewFilter] = useState<'all' | ReviewerRole>('all');
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [activeModal, setActiveModal] = useState<ActiveModal>(null);
-  const [macroEntries, setMacroEntries] = useState<MacroLogEntry[]>(DEFAULT_MACRO_ENTRIES);
 
   // Community CRUD Modal States
   const [placeModalOpen, setPlaceModalOpen] = useState<boolean>(false);
@@ -120,13 +115,21 @@ export default function App() {
   const [reviewModalOpen, setReviewModalOpen] = useState<boolean>(false);
   const [reviewModalPlaceId, setReviewModalPlaceId] = useState<string>('place-1');
   const [editingReview, setEditingReview] = useState<Review | null>(null);
-  const [contributorModalOpen, setContributorModalOpen] = useState<boolean>(false);
-  const [editingContributor, setEditingContributor] = useState<Contributor | null>(null);
 
+  const [lang, setLang] = useState<Language>(() => getInitialLanguage());
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
+  const reviewsReveal = useScrollReveal(0.06);
+
+  const handleChangeLang = (nextLang: Language) => {
+    setLang(nextLang);
+    saveLanguagePreference(nextLang);
+  };
+
+  const tToasts = getTranslations(lang).toasts;
 
   const [filters, setFilters] = useState<FilterState>({
     zone: 'all',
+    status: 'all',
     meal: null,
     cuisine: null,
     dietary: null,
@@ -137,16 +140,24 @@ export default function App() {
     sortBy: 'default'
   });
 
-  // Track Firebase Authentication state & ensure anonymous session if unauthenticated
+  // Periodic tick to keep real-time relative review timestamps fresh
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setRelativeTimeTick((prev) => prev + 1);
+    }, 30000);
+    return () => clearInterval(timer);
+  }, []);
+
+  // Track Firebase Authentication state (Google accounts only; sign out any legacy anonymous sessions)
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (user) {
+      if (user && !user.isAnonymous) {
         setCurrentUser(user);
       } else {
+        if (user?.isAnonymous) {
+          signOut(auth).catch(() => {});
+        }
         setCurrentUser(null);
-        signInAnonymously(auth).catch(() => {
-          // Fallback to local session if anonymous auth is unavailable
-        });
       }
     });
     return () => unsubscribe();
@@ -154,12 +165,13 @@ export default function App() {
 
   // Real-time public subscription to places/{placeId}
   useEffect(() => {
-    const placesQuery = query(collection(db, 'places'), limit(50));
+    const placesQuery = query(collection(db, 'places'), limit(100));
     const unsubscribe = onSnapshot(
       placesQuery,
       (snapshot) => {
         const loaded: Place[] = snapshot.docs.map((docSnap, idx) => {
           const data = docSnap.data();
+          const isPlaceholder = Boolean(data.isPlaceholder);
           const lat = Number(data.coordinates?.lat ?? 21.0338);
           const lng = Number(data.coordinates?.lng ?? 105.8512);
           const svgCoords =
@@ -169,27 +181,36 @@ export default function App() {
           const rawFilters = data.filters || {};
           const mealTypes: MealType[] = Array.isArray(rawFilters.mealTypes)
             ? rawFilters.mealTypes
+            : isPlaceholder
+            ? []
             : ['Breakfast', 'Lunch'];
           const cuisines: string[] = Array.isArray(rawFilters.cuisines)
             ? rawFilters.cuisines
+            : isPlaceholder
+            ? []
             : ['Vietnamese'];
           const dietary: string[] = Array.isArray(rawFilters.dietary) ? rawFilters.dietary : [];
           const dishes: string[] = Array.isArray(rawFilters.dishes) ? rawFilters.dishes : [];
           const badges: string[] = Array.isArray(rawFilters.badges) ? rawFilters.badges : [];
-          const avgRating = Number(data.avgRating ?? 4.6);
-          const reviewCount = Number(data.reviewCount ?? 1);
-          const featuredDish = String(data.featuredDish || 'Hoàn Kiếm Specialty');
+          const avgRating = Number(data.avgRating ?? (isPlaceholder ? 0 : 4.6));
+          const reviewCount = Number(data.reviewCount ?? (isPlaceholder ? 0 : 1));
+          const featuredDish = isPlaceholder
+            ? String(data.featuredDish ?? '')
+            : String(data.featuredDish || 'Hoàn Kiếm Specialty');
+          const zoneVal = VALID_ZONE_VALUES.includes(data.zone as Zone)
+            ? (data.zone as Zone)
+            : 'Old Quarter';
 
           return {
             id: docSnap.id,
             pinNumber: Number(data.pinNumber || idx + 1),
-            name: String(data.name || 'Hoàn Kiếm Spot'),
+            name: isPlaceholder ? String(data.name ?? '') : String(data.name || 'Hoàn Kiếm Spot'),
             featuredDish,
             vietnameseDish: featuredDish,
-            address: String(data.address || 'Hoàn Kiếm District'),
-            zone: (['Old Quarter', 'Lake Area', 'French Quarter'].includes(data.zone)
-              ? data.zone
-              : 'Old Quarter') as Zone,
+            address: isPlaceholder
+              ? String(data.address ?? '')
+              : String(data.address || 'Hoàn Kiếm District'),
+            zone: zoneVal,
             avgRating,
             rating: avgRating,
             reviewCount,
@@ -209,38 +230,45 @@ export default function App() {
             },
             coordinates: svgCoords,
             geoCoordinates: { lat, lng },
-            topQuote: String(
-              data.topQuote ||
-                `Verified ${featuredDish} at ${data.address || 'Hoàn Kiếm'}.`
-            ),
-            imageUrl: String(data.imageUrl || defaultSpotImg),
-            imagePrompt: String(data.name || 'Hoàn Kiếm culinary spot'),
+            topQuote: isPlaceholder
+              ? String(data.topQuote ?? '')
+              : String(
+                  data.topQuote ||
+                    `Verified ${featuredDish} at ${data.address || 'Hoàn Kiếm'}.`
+                ),
+            imageUrl: isPlaceholder
+              ? String(data.imageUrl ?? '')
+              : String(data.imageUrl || defaultSpotImg),
+            imagePrompt: isPlaceholder ? '' : String(data.name || 'Hoàn Kiếm culinary spot'),
             priceLevel: (Number(data.priceLevel) >= 1 && Number(data.priceLevel) <= 3
               ? Number(data.priceLevel)
-              : 1) as 1 | 2 | 3
+              : 1) as 1 | 2 | 3,
+            isPlaceholder,
+            simpleMacros: parseSimpleMacros(data.simpleMacros)
           };
         });
         setFirestorePlaces(loaded);
         setPlacesLoading(false);
       },
       (error) => {
-        console.warn('Firestore places listener fallback:', error);
+        console.warn('Firestore places listener error:', error);
         setPlacesLoading(false);
       }
     );
     return () => unsubscribe();
   }, []);
 
-  // Real-time public subscription to reviews/{reviewId} (limited to 50 docs)
+  // Real-time public subscription to reviews/{reviewId} ordered newest-first
   useEffect(() => {
-    const reviewsQuery = query(collection(db, 'reviews'), limit(50));
+    const reviewsQuery = query(collection(db, 'reviews'), orderBy('createdAt', 'desc'), limit(50));
     const unsubscribe = onSnapshot(
       reviewsQuery,
       (snapshot) => {
         const loaded: Review[] = snapshot.docs.map((docSnap) => {
           const data = docSnap.data();
-          const authorName = String(data.authorName || data.author || 'Anonymous');
+          const authorName = String(data.authorName || data.author || 'Verified Diner');
           const uid = String(data.uid || data.authorUid || '');
+          const createdAtMs = extractTimestampMs(data.createdAt) ?? Date.now();
           return {
             id: docSnap.id,
             placeId: String(data.placeId || 'place-1'),
@@ -248,106 +276,97 @@ export default function App() {
             uid,
             authorName,
             author: authorName,
-            isAnonymous: Boolean(data.isAnonymous),
+            isAnonymous: false,
             role: data.role === 'Local resident' ? 'Local resident' : 'Visitor',
             rating: Number(data.rating || 5),
             comment: String(data.comment || ''),
-            time: 'Verified Firestore Ledger',
-            isCurrentUser: Boolean(currentUser && uid === currentUser.uid)
+            time: formatRelativeTime(createdAtMs, 'Just now'),
+            createdAtMs
           };
         });
         setFirestoreReviews(loaded);
         setReviewsLoading(false);
       },
       (error) => {
-        console.warn('Firestore reviews listener fallback:', error);
+        console.warn('Firestore reviews listener error:', error);
         setReviewsLoading(false);
-      }
-    );
-    return () => unsubscribe();
-  }, [currentUser]);
-
-  // Real-time public subscription to contributors/{contributorId}
-  useEffect(() => {
-    const contributorsQuery = query(collection(db, 'contributors'), limit(50));
-    const unsubscribe = onSnapshot(
-      contributorsQuery,
-      (snapshot) => {
-        const loaded: Contributor[] = snapshot.docs.map((docSnap) => {
-          const data = docSnap.data();
-          return {
-            id: docSnap.id,
-            uid: String(data.uid || ''),
-            displayName: String(data.displayName || 'Hanoi Curator'),
-            role: (['Local Guide', 'Food Reviewer', 'Community Admin'].includes(data.role)
-              ? data.role
-              : 'Local Guide') as ContributorRole,
-            badges: Array.isArray(data.badges) ? data.badges.map(String) : ['Hoàn Kiếm Native'],
-            verifiedReviewsCount: Number(data.verifiedReviewsCount ?? 1),
-            neighborhood: data.neighborhood ? String(data.neighborhood) : undefined
-          };
-        });
-        setFirestoreContributors(loaded);
-        setContributorsLoading(false);
-      },
-      (error) => {
-        console.warn('Firestore contributors listener fallback:', error);
-        setContributorsLoading(false);
       }
     );
     return () => unsubscribe();
   }, []);
 
-  // Combined review ledger: Firestore reviews + session reviews + initial archival reviews
+  // Real-time combined review ledger: live Firestore reviews (newest-first) + initial archival reviews
   const reviews = useMemo(() => {
-    const activeUid = currentUser?.uid || 'local-session-user';
+    void relativeTimeTick;
+    const activeUid =
+      currentUser && !currentUser.isAnonymous ? currentUser.uid : null;
     const seenIds = new Set<string>();
     const combined: Review[] = [];
-    for (const r of [...firestoreReviews, ...sessionReviews, ...INITIAL_REVIEWS]) {
+
+    const sortedFirestore = [...firestoreReviews].sort(
+      (a, b) => (b.createdAtMs ?? 0) - (a.createdAtMs ?? 0)
+    );
+
+    for (const r of [...sortedFirestore, ...INITIAL_REVIEWS]) {
       if (!seenIds.has(r.id)) {
         seenIds.add(r.id);
         combined.push({
           ...r,
-          isCurrentUser: Boolean(r.uid && r.uid === activeUid)
+          time: r.createdAtMs ? formatRelativeTime(r.createdAtMs, r.time) : r.time,
+          isCurrentUser: Boolean(activeUid && r.uid && r.uid === activeUid)
         });
       }
     }
     return combined;
-  }, [firestoreReviews, sessionReviews, currentUser]);
+  }, [firestoreReviews, currentUser, relativeTimeTick]);
 
-  // Combined places with dynamically recalculated ratings & pin numbers
+  // Combined places: seed INITIAL_PLACES, allow Firestore updates to overwrite by ID, and recalculate ratings
   const places = useMemo(() => {
-    const initialIds = new Set(INITIAL_PLACES.map((p) => p.id));
     const baseMap = new Map<string, Place>();
 
-    // Canonical 6 places from uploaded files always stay synced first
     for (const p of INITIAL_PLACES) {
       baseMap.set(p.id, {
         ...p,
-        embedMapUrl: getPlaceEmbedMapUrl(p),
-        googleMapsUrl: buildGoogleMapsPlaceUrl(p)
-      });
-    }
-    for (const p of firestorePlaces) {
-      if (!initialIds.has(p.id)) {
-        baseMap.set(p.id, {
-          ...p,
-          embedMapUrl: getPlaceEmbedMapUrl(p),
-          googleMapsUrl: buildGoogleMapsPlaceUrl(p)
-        });
-      }
-    }
-    for (const p of localPlaces) {
-      baseMap.set(p.id, {
-        ...p,
-        embedMapUrl: getPlaceEmbedMapUrl(p),
-        googleMapsUrl: buildGoogleMapsPlaceUrl(p)
+        embedMapUrl: p.isPlaceholder ? undefined : getPlaceEmbedMapUrl(p),
+        googleMapsUrl: p.isPlaceholder ? undefined : buildGoogleMapsPlaceUrl(p)
       });
     }
 
-    const userReviews = [...firestoreReviews, ...sessionReviews];
+    for (const p of firestorePlaces) {
+      const existingCanonical = baseMap.get(p.id);
+      const merged: Place = existingCanonical
+        ? {
+            ...existingCanonical,
+            ...p,
+            googleReviewsText: p.googleReviewsText ?? existingCanonical.googleReviewsText,
+            googleCategory: p.googleCategory ?? existingCanonical.googleCategory,
+            openHours: p.openHours ?? existingCanonical.openHours,
+            phone: p.phone ?? existingCanonical.phone,
+            website: p.website ?? existingCanonical.website,
+            priceRange: p.priceRange ?? existingCanonical.priceRange
+          }
+        : p;
+
+      baseMap.set(p.id, {
+        ...merged,
+        embedMapUrl: merged.isPlaceholder ? undefined : getPlaceEmbedMapUrl(merged),
+        googleMapsUrl: merged.isPlaceholder ? undefined : buildGoogleMapsPlaceUrl(merged)
+      });
+    }
+
+    for (const p of localPlaces) {
+      baseMap.set(p.id, {
+        ...p,
+        embedMapUrl: p.isPlaceholder ? undefined : getPlaceEmbedMapUrl(p),
+        googleMapsUrl: p.isPlaceholder ? undefined : buildGoogleMapsPlaceUrl(p)
+      });
+    }
+
     return Array.from(baseMap.values()).map((p, index) => {
-      const placeUserRevs = userReviews.filter((r) => r.placeId === p.id);
+      if (p.isPlaceholder) {
+        return { ...p, pinNumber: index + 1 };
+      }
+      const placeUserRevs = firestoreReviews.filter((r) => r.placeId === p.id);
       if (placeUserRevs.length === 0) {
         return { ...p, pinNumber: index + 1 };
       }
@@ -365,27 +384,21 @@ export default function App() {
         reviewsCount
       };
     });
-  }, [firestorePlaces, localPlaces, firestoreReviews, sessionReviews]);
-
-  // Combined contributors list
-  const contributors = useMemo(() => {
-    const map = new Map<string, Contributor>();
-    for (const c of INITIAL_CONTRIBUTORS) {
-      map.set(c.id, c);
-    }
-    for (const c of firestoreContributors) {
-      map.set(c.id, c);
-    }
-    for (const c of localContributors) {
-      map.set(c.id, c);
-    }
-    return Array.from(map.values());
-  }, [firestoreContributors, localContributors]);
+  }, [firestorePlaces, localPlaces, firestoreReviews]);
 
   // Filtered & sorted places
   const filteredPlaces = useMemo(() => {
     return filterPlaces(places, filters);
   }, [places, filters]);
+
+  const filledStallCount = useMemo(
+    () => places.filter((p) => !p.isPlaceholder).length,
+    [places]
+  );
+  const openSlotCount = useMemo(
+    () => places.filter((p) => Boolean(p.isPlaceholder)).length,
+    [places]
+  );
 
   // Toast Helper
   const showToast = (text: string, type: 'success' | 'info' = 'success') => {
@@ -400,39 +413,19 @@ export default function App() {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   };
 
-  // Ensure an authenticated user (or attempt Anonymous Auth if not signed in) before Firestore writes
-  const ensureAuthUser = async (): Promise<User | null> => {
-    if (auth.currentUser) return auth.currentUser;
-    try {
-      const cred = await signInAnonymously(auth);
-      return cred.user;
-    } catch {
-      return null;
-    }
-  };
-
   // Google Sign-In
   const handleGoogleSignIn = async () => {
     try {
       const result = await signInWithPopup(auth, googleProvider);
+      const displayIdentity =
+        result.user.email || result.user.displayName || 'verified diner';
       showToast(
-        `Signed in with Google as ${result.user.email || result.user.displayName || 'verified diner'}.`
+        lang === 'vn'
+          ? `Đã đăng nhập Google với tài khoản ${displayIdentity}.`
+          : `Signed in with Google as ${displayIdentity}.`
       );
     } catch {
-      showToast('Google Sign-In popup was closed or blocked.', 'info');
-    }
-  };
-
-  // Anonymous Sign-In
-  const handleAnonymousSignIn = async () => {
-    try {
-      await signInAnonymously(auth);
-      showToast('Signed in anonymously as Guest Diner.');
-    } catch {
-      showToast(
-        'Anonymous Auth is not enabled in Firebase Console yet; using local session mode.',
-        'info'
-      );
+      showToast(tToasts.popupClosed, 'info');
     }
   };
 
@@ -440,64 +433,34 @@ export default function App() {
   const handleLogout = async () => {
     try {
       await signOut(auth);
-      showToast('Signed out successfully.', 'info');
+      showToast(tToasts.signedOut, 'info');
     } catch {
-      showToast('Unable to sign out right now.', 'info');
+      showToast(tToasts.signOutErr, 'info');
     }
   };
 
-  // Seed Initial Places, Reviews, and Contributors to Firestore
-  const handleSeedPlaces = async () => {
-    setIsSeeding(true);
-    try {
-      const user = await ensureAuthUser();
-      if (user) {
-        const batch = writeBatch(db);
-        for (const p of INITIAL_PLACES) {
-          batch.set(doc(db, 'places', p.id), {
-            name: p.name,
-            featuredDish: p.featuredDish,
-            address: p.address,
-            zone: p.zone,
-            coordinates: p.geoCoordinates,
-            svgCoordinates: p.coordinates,
-            filters: p.filters || {
-              establishmentType: 'Restaurants',
-              mealTypes: p.meals,
-              cuisines: p.cuisines,
-              dietary: p.dietary,
-              dishes: p.dishes || [],
-              badges: p.badges
-            },
-            avgRating: p.avgRating,
-            reviewCount: p.reviewCount,
-            imageUrl: p.imageUrl,
-            topQuote: p.topQuote,
-            priceLevel: p.priceLevel,
-            pinNumber: p.pinNumber,
-            createdAt: serverTimestamp()
-          });
-        }
-        await batch.commit();
-        showToast('Seeded 6 Hoàn Kiếm heritage places to Firestore!');
-      } else {
-        setLocalPlaces([]);
-        showToast('Restored 6 Hoàn Kiếm heritage places in directory!');
-      }
-    } catch {
-      showToast('Restored initial Hoàn Kiếm places and community ledger!');
-    } finally {
-      setIsSeeding(false);
+  // Require signed-in Google user before Firestore writes
+  const getVerifiedGoogleUser = (): User | null => {
+    const user = auth.currentUser;
+    if (!user || user.isAnonymous) {
+      return null;
     }
+    return user;
   };
 
-  // Save Place (Add or Edit via PlaceModal)
+  // Save Place (Add, Edit, or Fill Blank Slot via PlaceModal)
   const handleSavePlace = async (payload: PlaceFormPayload, editingId?: string) => {
+    const user = getVerifiedGoogleUser();
+    if (!user) {
+      showToast(tToasts.signInRequiredPlace, 'info');
+      throw new Error(tToasts.signInRequiredPlace);
+    }
+
     const placeId = editingId || `place-${Date.now()}`;
     const svgCoords = latLngToSvgCoords(payload.lat, payload.lng);
     const existing = places.find((p) => p.id === placeId);
     const avgRating = clampRating(payload.rating ?? (existing ? existing.avgRating : 4.5));
-    const reviewCount = existing ? existing.reviewCount : 1;
+    const reviewCount = existing && !existing.isPlaceholder ? existing.reviewCount : 1;
 
     const newPlaceObj: Place = {
       id: placeId,
@@ -511,7 +474,10 @@ export default function App() {
       rating: avgRating,
       reviewCount,
       reviewsCount: reviewCount,
-      googleReviewsText: existing?.googleReviewsText || `${reviewCount} bài viết`,
+      googleReviewsText:
+        existing && !existing.isPlaceholder
+          ? existing.googleReviewsText || `${reviewCount} bài viết`
+          : `${reviewCount} review`,
       googleCategory: existing?.googleCategory || payload.cuisines[0] || 'Nhà hàng Việt Nam',
       openHours: existing?.openHours || '07:00 – 21:30',
       phone: existing?.phone,
@@ -534,102 +500,86 @@ export default function App() {
       topQuote: payload.topQuote,
       imageUrl: payload.imageUrl,
       imagePrompt: `${payload.name} - ${payload.featuredDish}`,
-      priceLevel: payload.priceLevel
+      priceLevel: payload.priceLevel,
+      isPlaceholder: false,
+      simpleMacros: payload.simpleMacros
     };
 
-    // Optimistic state update
-    setLocalPlaces((prev) => {
-      const filtered = prev.filter((p) => p.id !== placeId);
-      return [...filtered, newPlaceObj];
-    });
-    setSelectedPlaceId(placeId);
-
-    const user = await ensureAuthUser();
-    if (user) {
-      try {
-        await setDoc(doc(db, 'places', placeId), {
-          name: payload.name,
-          featuredDish: payload.featuredDish,
-          address: payload.address,
-          zone: payload.zone,
-          coordinates: { lat: payload.lat, lng: payload.lng },
-          svgCoordinates: svgCoords,
-          filters: newPlaceObj.filters,
-          avgRating,
-          reviewCount,
-          imageUrl: payload.imageUrl,
-          topQuote: payload.topQuote,
-          priceLevel: payload.priceLevel,
-          pinNumber: newPlaceObj.pinNumber,
-          createdAt: serverTimestamp()
-        });
-      } catch {
-        // Optimistic update already applied
-      }
+    try {
+      await setDoc(doc(db, 'places', placeId), {
+        name: payload.name,
+        featuredDish: payload.featuredDish,
+        address: payload.address,
+        zone: payload.zone,
+        coordinates: { lat: payload.lat, lng: payload.lng },
+        svgCoordinates: svgCoords,
+        filters: newPlaceObj.filters,
+        avgRating,
+        reviewCount,
+        imageUrl: payload.imageUrl,
+        topQuote: payload.topQuote,
+        priceLevel: payload.priceLevel,
+        pinNumber: newPlaceObj.pinNumber,
+        isPlaceholder: false,
+        ...(payload.simpleMacros ? { simpleMacros: payload.simpleMacros } : {}),
+        createdAt: serverTimestamp()
+      });
+    } catch (error) {
+      handleFirestoreError(error, OperationType.WRITE, `places/${placeId}`);
     }
+
+    setLocalPlaces((prev) => prev.filter((p) => p.id !== placeId));
+    setSelectedPlaceId(placeId);
 
     showToast(
       editingId
-        ? `Updated "${payload.name}" in Hoàn Kiếm directory!`
-        : `Added "${payload.name}" to Hoàn Kiếm directory & radar map!`
+        ? lang === 'vn'
+          ? `Đã lưu "${payload.name}" vào danh bạ Hoàn Kiếm!`
+          : `Saved "${payload.name}" in Hoàn Kiếm directory!`
+        : lang === 'vn'
+        ? `Đã thêm "${payload.name}" vào danh bạ Hoàn Kiếm!`
+        : `Added "${payload.name}" to Hoàn Kiếm directory!`
     );
   };
 
-  // Save Review (Create or Update via ReviewModal or inline TasteNoteForm)
+  // Save Review (Real-Time Firestore Create or Update)
   const handleSaveReview = async (payload: ReviewFormPayload, editingReviewId?: string) => {
-    const reviewId = editingReviewId || `rev-${Date.now()}`;
-    const user = await ensureAuthUser();
-    const uid = user?.uid || 'local-session-user';
-    const isAnon = user ? user.isAnonymous : true;
+    const user = getVerifiedGoogleUser();
+    if (!user) {
+      showToast(tToasts.signInRequiredReview, 'info');
+      throw new Error(tToasts.signInRequiredReview);
+    }
 
+    const reviewId = editingReviewId || `rev-${Date.now()}`;
     const sanitizedPlaceId = payload.placeId.slice(0, REVIEW_CONSTRAINTS.PLACE_ID_MAX_LEN);
     const sanitizedPlaceName = payload.placeName.slice(0, REVIEW_CONSTRAINTS.PLACE_NAME_MAX_LEN);
     const sanitizedAuthor = payload.authorName.slice(0, REVIEW_CONSTRAINTS.AUTHOR_MAX_LEN);
     const sanitizedComment = payload.comment.slice(0, REVIEW_CONSTRAINTS.COMMENT_MAX_LEN);
 
-    const reviewRecord: Review = {
-      id: reviewId,
-      placeId: sanitizedPlaceId,
-      placeName: sanitizedPlaceName,
-      uid,
-      authorName: sanitizedAuthor,
-      author: sanitizedAuthor,
-      isAnonymous: isAnon,
-      role: payload.role,
-      rating: payload.rating,
-      comment: sanitizedComment,
-      time: editingReviewId ? 'Edited just now' : 'Just now',
-      isCurrentUser: true
-    };
-
-    // Optimistic state update
-    setSessionReviews((prev) => {
-      const rest = prev.filter((r) => r.id !== reviewId);
-      return [reviewRecord, ...rest];
-    });
-
-    if (user) {
-      try {
-        await setDoc(doc(db, 'reviews', reviewId), {
-          placeId: sanitizedPlaceId,
-          placeName: sanitizedPlaceName,
-          uid: user.uid,
-          authorName: sanitizedAuthor,
-          isAnonymous: user.isAnonymous,
-          role: payload.role,
-          rating: payload.rating,
-          comment: sanitizedComment,
-          createdAt: serverTimestamp()
-        });
-      } catch {
-        // Optimistic update already applied
-      }
+    try {
+      await setDoc(doc(db, 'reviews', reviewId), {
+        placeId: sanitizedPlaceId,
+        placeName: sanitizedPlaceName,
+        uid: user.uid,
+        authorName: sanitizedAuthor,
+        isAnonymous: false,
+        role: payload.role,
+        rating: payload.rating,
+        comment: sanitizedComment,
+        createdAt: serverTimestamp()
+      });
+    } catch (error) {
+      handleFirestoreError(error, OperationType.WRITE, `reviews/${reviewId}`);
     }
 
     showToast(
       editingReviewId
-        ? `Updated your review for ${sanitizedPlaceName}!`
-        : `Review for ${sanitizedPlaceName} published to the ledger!`
+        ? lang === 'vn'
+          ? `Đã cập nhật đánh giá cho ${sanitizedPlaceName}!`
+          : `Updated your review for ${sanitizedPlaceName}!`
+        : lang === 'vn'
+        ? `Đánh giá cho ${sanitizedPlaceName} đã được đăng trực tiếp!`
+        : `Review for ${sanitizedPlaceName} published in real time!`
     );
   };
 
@@ -649,186 +599,30 @@ export default function App() {
 
   // Delete Review
   const handleDeleteReview = async (reviewId: string) => {
-    setSessionReviews((prev) => prev.filter((r) => r.id !== reviewId));
-    setFirestoreReviews((prev) => prev.filter((r) => r.id !== reviewId));
-
-    if (auth.currentUser) {
-      try {
-        await deleteDoc(doc(db, 'reviews', reviewId));
-      } catch {
-        // Ignore if local-only review
-      }
-    }
-    showToast('Your review has been removed.');
-  };
-
-  // Save Contributor (Create or Update via ContributorModal)
-  const handleSaveContributor = async (
-    payload: ContributorFormPayload,
-    editingId?: string
-  ) => {
-    const contributorId = editingId || `contrib-${Date.now()}`;
-    const user = await ensureAuthUser();
-    const uid = user?.uid || 'local-session-user';
-    const userReviewCount =
-      reviews.filter((r) => r.uid === uid || r.isCurrentUser).length || 1;
-
-    const contributorObj: Contributor = {
-      id: contributorId,
-      uid,
-      displayName: payload.displayName,
-      role: payload.role,
-      badges: payload.badges,
-      verifiedReviewsCount: userReviewCount,
-      neighborhood: payload.neighborhood
-    };
-
-    setLocalContributors((prev) => {
-      const rest = prev.filter((c) => c.id !== contributorId);
-      return [contributorObj, ...rest];
-    });
-
-    if (user) {
-      try {
-        await setDoc(doc(db, 'contributors', contributorId), {
-          uid: user.uid,
-          displayName: payload.displayName,
-          role: payload.role,
-          badges: payload.badges,
-          verifiedReviewsCount: userReviewCount,
-          neighborhood: payload.neighborhood,
-          createdAt: serverTimestamp()
-        });
-      } catch {
-        // Optimistic update already applied
-      }
+    const user = getVerifiedGoogleUser();
+    if (!user) {
+      showToast(tToasts.signInRequiredDelete, 'info');
+      return;
     }
 
-    showToast(
-      editingId
-        ? `Updated curator profile for ${payload.displayName}!`
-        : `${payload.displayName} registered as ${payload.role}!`
-    );
-  };
-
-  // Delete Contributor
-  const handleDeleteContributor = async (contributorId: string) => {
-    setLocalContributors((prev) => prev.filter((c) => c.id !== contributorId));
-    setFirestoreContributors((prev) => prev.filter((c) => c.id !== contributorId));
-
-    if (auth.currentUser) {
-      try {
-        await deleteDoc(doc(db, 'contributors', contributorId));
-      } catch {
-        // Ignore if local-only
-      }
+    try {
+      await deleteDoc(doc(db, 'reviews', reviewId));
+      showToast(tToasts.reviewDeleted);
+    } catch (error) {
+      showToast(tToasts.reviewDeleteErr, 'info');
+      handleFirestoreError(error, OperationType.DELETE, `reviews/${reviewId}`);
     }
-    showToast('Curator profile removed.');
   };
 
   // Select Place handler
-  const handleSelectPlace = (
-    placeId: string,
-    shouldScrollToMacro: boolean = false,
-    profileId?: string
-  ) => {
+  const handleSelectPlace = (placeId: string) => {
     setSelectedPlaceId(placeId);
-    setSelectedProfileId(profileId || placeId);
-    if (shouldScrollToMacro) {
-      document.getElementById('macro-tracker-section')?.scrollIntoView({ behavior: 'smooth' });
-    }
   };
 
-  // Macro Tracker Handlers
-  const handleAddMacroEntry = (entry: Omit<MacroLogEntry, 'id'>) => {
-    const newEntry: MacroLogEntry = {
-      ...entry,
-      id: `macro-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`
-    };
-    setMacroEntries((prev) => [...prev, newEntry]);
-    showToast(`Added ${entry.portion}x ${entry.placeName} to your Daily Crawl Tray!`);
-  };
-
-  const handleQuickLogMacro = (place: Place, preferredProfileId?: string) => {
-    const profile = getPlaceMacroProfile(place, preferredProfileId);
-    setSelectedPlaceId(place.id);
-    setSelectedProfileId(profile.id);
-    handleAddMacroEntry({
-      placeId: place.id,
-      profileId: profile.id,
-      placeName: place.name,
-      dishName: profile.dishName,
-      portion: 1,
-      selectedModifierIds: [],
-      mealSlot: place.meals[0] || 'Lunch'
-    });
-  };
-
-  const handleUpdateMacroEntryPortion = (entryId: string, portion: PortionMultiplier) => {
-    setMacroEntries((prev) =>
-      prev.map((item) => (item.id === entryId ? { ...item, portion } : item))
-    );
-  };
-
-  const handleRemoveMacroEntry = (entryId: string) => {
-    setMacroEntries((prev) => prev.filter((item) => item.id !== entryId));
-    showToast('Removed dish from your Crawl Tray.', 'info');
-  };
-
-  const handleClearMacroEntries = () => {
-    setMacroEntries([]);
-    showToast('Cleared your Daily Crawl Tray.', 'info');
-  };
-
-  const handleLoadSampleCrawl = () => {
-    setMacroEntries([
-      {
-        id: `sample-1-${Date.now()}`,
-        placeId: 'place-2',
-        profileId: 'place-2',
-        placeName: 'Phở Gia Truyền Bát Đàn',
-        dishName: 'Phở bò tái (Noodle soup with eye round steak and meat balls)',
-        portion: 1,
-        selectedModifierIds: ['mod-half-broth'],
-        mealSlot: 'Breakfast'
-      },
-      {
-        id: `sample-2-${Date.now()}`,
-        placeId: 'place-1',
-        profileId: 'place-1',
-        placeName: 'Café Giảng',
-        dishName: 'Cà phê trứng (Egg coffee)',
-        portion: 1,
-        selectedModifierIds: ['mod-less-condensed'],
-        mealSlot: 'Breakfast'
-      },
-      {
-        id: `sample-3-${Date.now()}`,
-        placeId: 'place-3',
-        profileId: 'place-3',
-        placeName: 'Vua Chả Cá - 09 Lý Thường Kiệt',
-        dishName: 'Chả cá lã vọng (Rice vermicelli with fried fish-paste)',
-        portion: 1,
-        selectedModifierIds: ['mod-extra-dill-herbs'],
-        mealSlot: 'Lunch'
-      },
-      {
-        id: `sample-4-${Date.now()}`,
-        placeId: 'place-6',
-        profileId: 'place-6',
-        placeName: 'Long Vi Dung Nộm Thịt Bò Khô',
-        dishName: 'Nộm bò khô (Dried beef salad)',
-        portion: 1,
-        selectedModifierIds: [],
-        mealSlot: 'Dinner'
-      }
-    ]);
-    showToast('Loaded balanced 4-stop Hoàn Kiếm VDD Tasting Crawl into your macro tray!');
-  };
-
-  // Open Write Review Modal (auto-links place when clicked from a place card or map)
+  // Open Write Review Modal
   const handleOpenWriteReviewModal = (placeId?: string) => {
-    const targetId = placeId || selectedPlaceId || places[0]?.id || 'place-1';
+    const firstActivePlace = places.find((p) => !p.isPlaceholder);
+    const targetId = placeId || selectedPlaceId || firstActivePlace?.id || 'place-1';
     setSelectedPlaceId(targetId);
     setReviewModalPlaceId(targetId);
     setEditingReview(null);
@@ -843,6 +637,7 @@ export default function App() {
   const handleResetFilters = () => {
     setFilters({
       zone: 'all',
+      status: 'all',
       meal: null,
       cuisine: null,
       dietary: null,
@@ -852,7 +647,7 @@ export default function App() {
       searchQuery: '',
       sortBy: 'default'
     });
-    showToast('All filters have been reset.');
+    showToast(tToasts.filtersReset);
   };
 
   const handleSearchChange = (searchQuery: string) => {
@@ -863,11 +658,12 @@ export default function App() {
     setFilters((prev) => ({ ...prev, searchQuery: '' }));
   };
 
-  const isAuthenticated = Boolean(currentUser);
-  const isAnonymous = Boolean(currentUser?.isAnonymous);
+  const isAuthenticated = Boolean(currentUser && !currentUser.isAnonymous);
   const defaultAuthorName =
-    currentUser?.displayName ||
-    (currentUser?.email ? currentUser.email.split('@')[0] : 'Hanoi Food Explorer');
+    isAuthenticated
+      ? currentUser?.displayName ||
+        (currentUser?.email ? currentUser.email.split('@')[0] : 'Verified Diner')
+      : '';
 
   return (
     <div className="min-h-screen flex flex-col bg-[#fff8f5] text-[#1e1b19]">
@@ -876,11 +672,12 @@ export default function App() {
 
       {/* Main Global Header */}
       <Header
+        lang={lang}
+        isBusy={placesLoading || reviewsLoading}
+        onChangeLang={handleChangeLang}
         isAuthenticated={isAuthenticated}
-        isAnonymous={isAnonymous}
         userEmail={currentUser?.email}
         onGoogleSignIn={handleGoogleSignIn}
-        onAnonymousSignIn={handleAnonymousSignIn}
         onLogout={handleLogout}
         onOpenModal={(modal) => setActiveModal(modal)}
         onOpenAddPlace={() => {
@@ -890,38 +687,33 @@ export default function App() {
       />
 
       <main className="w-full pt-16 flex-1 flex flex-col">
-        {/* Top Status & Auth Bar */}
-        <TopStatusBar
-          isAuthenticated={isAuthenticated}
-          isAnonymous={isAnonymous}
-          userEmail={currentUser?.email}
-          isSeeding={isSeeding}
-          onGoogleSignIn={handleGoogleSignIn}
-          onAnonymousSignIn={handleAnonymousSignIn}
-          onLogout={handleLogout}
-          onSeedPlaces={handleSeedPlaces}
-        />
-
         {/* Hero Section */}
         <HeroSection
+          lang={lang}
           searchQuery={filters.searchQuery}
           onSearchChange={handleSearchChange}
           onClearSearch={handleClearSearch}
-          stallCount={places.length}
+          stallCount={filledStallCount}
+          openSlotCount={openSlotCount}
         />
 
-        {/* Sticky Filter Bar */}
+        {/* Filter Bar */}
         <FilterBar
+          lang={lang}
           filters={filters}
+          totalCount={places.length}
+          filledCount={filledStallCount}
+          openSlotCount={openSlotCount}
+          matchingCount={filteredPlaces.length}
           onFilterChange={handleFilterChange}
           onResetFilters={handleResetFilters}
         />
 
-        {/* Section 1: Famous Places (Hoàn Kiếm Food Spots) */}
+        {/* Swipeable Places & 20 Open Slots */}
         <DirectoryGrid
+          lang={lang}
           places={filteredPlaces}
           isLoading={placesLoading && places.length === 0}
-          isSeeding={isSeeding}
           selectedPlaceId={selectedPlaceId}
           onSelectPlace={handleSelectPlace}
           onOpenPlaceDetail={(place) => {
@@ -929,7 +721,6 @@ export default function App() {
             setDetailModalPlaceId(place.id);
           }}
           onWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
-          onQuickLogMacro={handleQuickLogMacro}
           onOpenAddPlace={() => {
             setEditingPlace(null);
             setPlaceModalOpen(true);
@@ -938,38 +729,24 @@ export default function App() {
             setEditingPlace(place);
             setPlaceModalOpen(true);
           }}
-          onSeedPlaces={handleSeedPlaces}
           onResetFilters={handleResetFilters}
         />
 
-        {/* Interactive Hoàn Kiếm Street Food Macro & Nutrition Tracker */}
-        <MacroTrackerSection
-          places={places}
-          selectedPlaceId={selectedPlaceId}
-          selectedProfileId={selectedProfileId}
-          macroEntries={macroEntries}
-          onSelectPlace={(id, profId) => handleSelectPlace(id, false, profId)}
-          onOpenPlaceDetail={(place) => {
-            setSelectedPlaceId(place.id);
-            setDetailModalPlaceId(place.id);
-          }}
-          onAddMacroEntry={handleAddMacroEntry}
-          onUpdateMacroEntryPortion={handleUpdateMacroEntryPortion}
-          onRemoveMacroEntry={handleRemoveMacroEntry}
-          onClearMacroEntries={handleClearMacroEntries}
-          onLoadSampleCrawl={handleLoadSampleCrawl}
-        />
-
-        {/* Section 2: Community Reviews (Local Residents vs. Diners) */}
-        <section className="w-full py-12 md:py-20" id="reviews-section">
-          <div className="max-w-7xl mx-auto px-4 md:px-6">
+        {/* Real-Time Community Reviews */}
+        <section className="w-full py-12 md:py-16" id="reviews-section">
+          <div
+            ref={reviewsReveal.ref}
+            data-visible={reviewsReveal.isVisible ? 'true' : 'false'}
+            className="max-w-7xl mx-auto px-4 md:px-6 scroll-reveal"
+          >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Ledger Feed (7 cols) */}
               <div className="lg:col-span-7">
                 <TasteLedger
+                  lang={lang}
                   reviews={reviews}
                   isLoading={reviewsLoading && reviews.length === 0}
-                  currentUserUid={currentUser?.uid || 'local-session-user'}
+                  currentUserUid={isAuthenticated ? currentUser?.uid : null}
                   activeFilter={reviewFilter}
                   onChangeFilter={(filter) => setReviewFilter(filter)}
                   onOpenWriteReview={() => handleOpenWriteReviewModal()}
@@ -985,51 +762,37 @@ export default function App() {
               {/* Quick Inline Submission Form (5 cols) */}
               <div className="lg:col-span-5">
                 <TasteNoteForm
+                  lang={lang}
                   places={places}
                   selectedPlaceId={selectedPlaceId}
-                  isGoogleAuth={isAuthenticated && !isAnonymous}
+                  isGoogleAuth={isAuthenticated}
                   userDisplayName={currentUser?.displayName || currentUser?.email}
+                  onGoogleSignIn={handleGoogleSignIn}
                   onSubmitReview={handleInlineSubmitReview}
                 />
               </div>
             </div>
           </div>
         </section>
-
-        {/* Section 3: Curators & Contributors */}
-        <ContributorsSection
-          contributors={contributors}
-          isLoading={contributorsLoading && contributors.length === 0}
-          currentUserUid={currentUser?.uid || 'local-session-user'}
-          onOpenAddContributor={() => {
-            setEditingContributor(null);
-            setContributorModalOpen(true);
-          }}
-          onEditContributor={(contributor) => {
-            setEditingContributor(contributor);
-            setContributorModalOpen(true);
-          }}
-          onDeleteContributor={handleDeleteContributor}
-        />
-
-        {/* Independent Audit & Protocol */}
-        <ProtocolSection />
       </main>
 
       {/* Global Footer */}
-      <Footer onOpenModal={(modal) => setActiveModal(modal)} />
+      <Footer lang={lang} />
 
       {/* Interactive Exploration Modals */}
       <TrailsModal
+        lang={lang}
         modal={activeModal}
         onClose={() => setActiveModal(null)}
         onSelectSpot={(spotId) => {
-          handleSelectPlace(spotId, true);
+          handleSelectPlace(spotId);
+          setDetailModalPlaceId(spotId);
         }}
       />
 
-      {/* Pop-Out Place Specific Information & Embedded Google Map Modal */}
+      {/* Pop-Out Place Specific Information, Food Macros & Map Modal */}
       <PlaceDetailModal
+        lang={lang}
         place={places.find((p) => p.id === detailModalPlaceId) || null}
         reviews={reviews}
         onClose={() => setDetailModalPlaceId(null)}
@@ -1038,13 +801,11 @@ export default function App() {
           setEditingPlace(place);
           setPlaceModalOpen(true);
         }}
-        onFocusOnMapSection={(placeId, profId) => {
-          handleSelectPlace(placeId, true, profId);
-        }}
       />
 
-      {/* Add / Edit Place Modal */}
+      {/* Add / Edit / Fill Place Modal */}
       <PlaceModal
+        lang={lang}
         isOpen={placeModalOpen}
         editingPlace={editingPlace}
         onClose={() => {
@@ -1056,28 +817,19 @@ export default function App() {
 
       {/* Write / Edit Review Modal */}
       <ReviewModal
+        lang={lang}
         isOpen={reviewModalOpen}
         places={places}
         preselectedPlaceId={reviewModalPlaceId}
         editingReview={editingReview}
         defaultAuthorName={defaultAuthorName}
+        isAuthenticated={isAuthenticated}
+        onGoogleSignIn={handleGoogleSignIn}
         onClose={() => {
           setReviewModalOpen(false);
           setEditingReview(null);
         }}
         onSave={handleSaveReview}
-      />
-
-      {/* Register / Edit Contributor Modal */}
-      <ContributorModal
-        isOpen={contributorModalOpen}
-        editingContributor={editingContributor}
-        defaultDisplayName={defaultAuthorName}
-        onClose={() => {
-          setContributorModalOpen(false);
-          setEditingContributor(null);
-        }}
-        onSave={handleSaveContributor}
       />
     </div>
   );

@@ -1,445 +1,745 @@
-import { Place } from '../types';
+import { useEffect, useRef, useState } from 'react';
+import { Language, Place } from '../types';
 import {
   getRatingBubbles,
   formatRating,
   formatPriceLevel,
   isMustTryPlace,
-  getPlaceEmbedMapUrl,
-  buildGoogleMapsPlaceUrl,
-  getPlaceMacroProfile,
-  getPlaceMacroProfiles
+  buildGoogleMapsPlaceUrl
 } from '../utils/directory';
+import { getTranslations } from '../utils/i18n';
+import { computeCarouselProgress } from '../utils/motion';
 
 interface DirectoryGridProps {
+  lang: Language;
   places: Place[];
   isLoading?: boolean;
-  isSeeding?: boolean;
   selectedPlaceId: string;
   onSelectPlace: (placeId: string, shouldScrollToMacro?: boolean) => void;
   onOpenPlaceDetail: (place: Place) => void;
   onWriteReview: (placeId: string) => void;
-  onQuickLogMacro?: (place: Place, profileId?: string) => void;
   onOpenAddPlace: () => void;
   onEditPlace: (place: Place) => void;
-  onSeedPlaces: () => void;
   onResetFilters: () => void;
 }
 
 export function DirectoryGrid({
+  lang,
   places,
   isLoading = false,
-  isSeeding = false,
   selectedPlaceId,
   onSelectPlace,
   onOpenPlaceDetail,
   onWriteReview,
-  onQuickLogMacro,
   onOpenAddPlace,
   onEditPlace,
-  onSeedPlaces,
   onResetFilters
 }: DirectoryGridProps) {
-  return (
-    <section className="w-full py-10 md:py-16" id="directory-grid">
-      <div className="max-w-7xl mx-auto px-4 md:px-6">
-        {/* Section Heading & Community Actions */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-          <div>
-            <div className="flex items-center gap-2 text-[#006d43] font-bold text-xs uppercase tracking-wider mb-1">
-              <span className="material-symbols-outlined text-[16px]">menu_book</span>
-              Documented Heritage Counters &amp; Official VDD Nutrition
+  const t = getTranslations(lang).directory;
+  const [viewMode, setViewMode] = useState<'swipe' | 'grid'>('swipe');
+  const [activeIndex, setActiveIndex] = useState<number>(0);
+  const [isDragging, setIsDragging] = useState<boolean>(false);
+
+  const trackRef = useRef<HTMLDivElement | null>(null);
+  const pillStripRef = useRef<HTMLDivElement | null>(null);
+  const carouselProgressRef = useRef<HTMLDivElement | null>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const pillRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const programmaticScrollUntilRef = useRef<number>(0);
+  const targetIndexRef = useRef<number>(0);
+  const wheelAccumRef = useRef<number>(0);
+  const dragStateRef = useRef<{
+    pointerDown: boolean;
+    dragging: boolean;
+    startX: number;
+    startScrollLeft: number;
+  }>({
+    pointerDown: false,
+    dragging: false,
+    startX: 0,
+    startScrollLeft: 0
+  });
+  const suppressCardClickRef = useRef<boolean>(false);
+
+  const syncCarouselProgress = () => {
+    const track = trackRef.current;
+    const bar = carouselProgressRef.current;
+    if (!track || !bar) return;
+    const progress = computeCarouselProgress(
+      track.scrollLeft,
+      track.scrollWidth,
+      track.clientWidth
+    );
+    const minSlice = places.length > 0 ? Math.max(0.04, 1 / Math.max(places.length, 1)) : 0;
+    const scale = Math.min(1, Math.max(minSlice, progress));
+    bar.style.transform = `scaleX(${scale})`;
+  };
+
+  // Keep activeIndex in bounds when filter results change
+  useEffect(() => {
+    setActiveIndex(0);
+    targetIndexRef.current = 0;
+    wheelAccumRef.current = 0;
+    if (trackRef.current) {
+      trackRef.current.scrollTo({ left: 0, behavior: 'auto' });
+    }
+    if (pillStripRef.current) {
+      pillStripRef.current.scrollTo({ left: 0, behavior: 'auto' });
+    }
+    requestAnimationFrame(syncCarouselProgress);
+  }, [places.length, places[0]?.id, viewMode]);
+
+  // Keep the active slot pill visible in the horizontal pill strip
+  useEffect(() => {
+    const strip = pillStripRef.current;
+    const activePill = pillRefs.current[activeIndex];
+    if (!strip || !activePill) return;
+    const targetLeft = Math.max(
+      0,
+      activePill.offsetLeft - strip.clientWidth / 2 + activePill.offsetWidth / 2
+    );
+    strip.scrollTo({ left: targetLeft, behavior: 'smooth' });
+  }, [activeIndex]);
+
+  const scrollToIndex = (index: number) => {
+    const bounded = Math.max(0, Math.min(places.length - 1, index));
+    targetIndexRef.current = bounded;
+    setActiveIndex(bounded);
+    const track = trackRef.current;
+    const targetCard = cardRefs.current[bounded];
+    if (track && targetCard) {
+      programmaticScrollUntilRef.current = Date.now() + 550;
+      const isMobile = window.innerWidth < 640;
+      const targetLeft = isMobile
+        ? Math.max(0, targetCard.offsetLeft - (track.clientWidth - targetCard.offsetWidth) / 2)
+        : Math.max(0, targetCard.offsetLeft);
+      track.scrollTo({
+        left: targetLeft,
+        behavior: 'smooth'
+      });
+    }
+  };
+
+  // Sync activeIndex & real-time 1:1 carousel progress when user swipes or scrolls horizontally
+  const handleTrackScroll = () => {
+    syncCarouselProgress();
+    if (Date.now() < programmaticScrollUntilRef.current || dragStateRef.current.dragging) return;
+    const track = trackRef.current;
+    if (!track || places.length === 0) return;
+
+    const isMobile = window.innerWidth < 640;
+    const anchorX = isMobile ? track.scrollLeft + track.clientWidth / 2 : track.scrollLeft + 24;
+    let closestIdx = 0;
+    let minDistance = Number.POSITIVE_INFINITY;
+
+    cardRefs.current.forEach((cardEl, idx) => {
+      if (!cardEl || idx >= places.length) return;
+      const cardPoint = isMobile
+        ? cardEl.offsetLeft + cardEl.offsetWidth / 2
+        : cardEl.offsetLeft;
+      const dist = Math.abs(cardPoint - anchorX);
+      if (dist < minDistance) {
+        minDistance = dist;
+        closestIdx = idx;
+      }
+    });
+
+    if (closestIdx !== activeIndex) {
+      setActiveIndex(closestIdx);
+      targetIndexRef.current = closestIdx;
+    }
+  };
+
+  // Mouse wheel horizontal scrolling over the carousel (vertical wheel -> horizontal slot swipe)
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track || viewMode !== 'swipe' || places.length <= 1) return;
+
+    const handleWheel = (e: WheelEvent) => {
+      // Allow touchpad native horizontal swiping untouched
+      if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+      if (e.deltaY === 0) return;
+
+      const atStart = targetIndexRef.current <= 0 && track.scrollLeft <= 2;
+      const atEnd =
+        targetIndexRef.current >= places.length - 1 ||
+        track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+
+      // Let page scroll vertically once user reaches the carousel edges
+      if ((e.deltaY < 0 && atStart) || (e.deltaY > 0 && atEnd)) {
+        wheelAccumRef.current = 0;
+        return;
+      }
+
+      e.preventDefault();
+
+      if (Math.abs(e.deltaY) >= 40) {
+        wheelAccumRef.current = 0;
+        const step = e.deltaY > 0 ? 1 : -1;
+        scrollToIndex(targetIndexRef.current + step);
+      } else {
+        wheelAccumRef.current += e.deltaY;
+        if (Math.abs(wheelAccumRef.current) >= 40) {
+          const step = wheelAccumRef.current > 0 ? 1 : -1;
+          wheelAccumRef.current = 0;
+          scrollToIndex(targetIndexRef.current + step);
+        }
+      }
+    };
+
+    track.addEventListener('wheel', handleWheel, { passive: false });
+    return () => track.removeEventListener('wheel', handleWheel);
+  }, [viewMode, places.length]);
+
+  // Mouse click-and-drag horizontal swipe support
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      const state = dragStateRef.current;
+      const track = trackRef.current;
+      if (!state.pointerDown || !track) return;
+
+      const dx = e.clientX - state.startX;
+      if (!state.dragging && Math.abs(dx) > 6) {
+        state.dragging = true;
+        suppressCardClickRef.current = true;
+        setIsDragging(true);
+      }
+
+      if (state.dragging) {
+        e.preventDefault();
+        track.scrollLeft = state.startScrollLeft - dx;
+        syncCarouselProgress();
+      }
+    };
+
+    const handleMouseUp = () => {
+      const state = dragStateRef.current;
+      const track = trackRef.current;
+      if (!state.pointerDown) return;
+
+      const wasDragging = state.dragging;
+      state.pointerDown = false;
+      state.dragging = false;
+      setIsDragging(false);
+
+      if (wasDragging && track && places.length > 0) {
+        // Snap cleanly to the nearest slot after mouse release
+        const isMobile = window.innerWidth < 640;
+        const anchorX = isMobile ? track.scrollLeft + track.clientWidth / 2 : track.scrollLeft + 24;
+        let closestIdx = 0;
+        let minDistance = Number.POSITIVE_INFINITY;
+
+        cardRefs.current.forEach((cardEl, idx) => {
+          if (!cardEl || idx >= places.length) return;
+          const cardPoint = isMobile
+            ? cardEl.offsetLeft + cardEl.offsetWidth / 2
+            : cardEl.offsetLeft;
+          const dist = Math.abs(cardPoint - anchorX);
+          if (dist < minDistance) {
+            minDistance = dist;
+            closestIdx = idx;
+          }
+        });
+
+        scrollToIndex(closestIdx);
+        setTimeout(() => {
+          suppressCardClickRef.current = false;
+        }, 80);
+      } else {
+        suppressCardClickRef.current = false;
+      }
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mouseup', handleMouseUp);
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mouseup', handleMouseUp);
+    };
+  }, [places.length]);
+
+  const handleTrackMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.button !== 0 || viewMode !== 'swipe' || !trackRef.current) return;
+    dragStateRef.current = {
+      pointerDown: true,
+      dragging: false,
+      startX: e.clientX,
+      startScrollLeft: trackRef.current.scrollLeft
+    };
+  };
+
+  const firstOpenSlotIndex = places.findIndex((p) => Boolean(p.isPlaceholder));
+
+  const renderPlaceCard = (place: Place, index: number, isCarouselCard: boolean) => {
+    const cardWidthClass = isCarouselCard
+      ? 'w-[84vw] max-w-[360px] sm:w-[345px] md:w-[370px] shrink-0 snap-center sm:snap-start'
+      : 'w-full';
+
+    if (place.isPlaceholder) {
+      return (
+        <div
+          key={place.id}
+          ref={(el) => {
+            if (isCarouselCard) cardRefs.current[index] = el;
+          }}
+          data-testid={`place-card-${place.id}`}
+          onClick={() => {
+            if (suppressCardClickRef.current) return;
+            onEditPlace(place);
+          }}
+          className={`${cardWidthClass} group card-interactive bg-[#faf2ee]/80 hover:bg-white rounded-2xl border-2 border-dashed border-[#bccabe] hover:border-[#00aa6c] p-6 flex flex-col justify-between gap-5 cursor-pointer min-h-[340px]`}
+        >
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-[#e9e1dd] text-[#006d43] font-bold text-xs">
+                <span className="material-symbols-outlined text-[15px]">location_on</span>
+                <span>{place.zone}</span>
+              </span>
+              <span className="text-xs font-extrabold text-[#6d7a70] tabular-nums">
+                {t.slotLabel} #{place.pinNumber}
+              </span>
             </div>
+
+            <div className="py-4 flex flex-col items-center text-center gap-2.5">
+              <div className="w-14 h-14 rounded-2xl bg-white border border-[#e9e1dd] flex items-center justify-center text-[#00aa6c] group-hover:scale-105 transition-transform shadow-xs">
+                <span className="material-symbols-outlined text-[28px]">add_business</span>
+              </div>
+              <h3 className="font-bold text-xl text-[#1e1b19] group-hover:text-[#006d43] transition-colors">
+                {t.openSlotTitle} #{place.pinNumber}
+              </h3>
+              <p className="text-xs text-[#6d7a70] max-w-[240px]">
+                {t.openSlotHint.replace('{zone}', place.zone)}
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            data-testid={`fill-placeholder-btn-${place.id}`}
+            onClick={(e) => {
+              e.stopPropagation();
+              onEditPlace(place);
+            }}
+            className="btn-tactile w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-white group-hover:bg-[#00aa6c] text-[#006d43] group-hover:text-white border border-[#e9e1dd] group-hover:border-[#00aa6c] font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-[18px]">add_circle</span>
+            <span>{t.addPlaceAndFood}</span>
+          </button>
+        </div>
+      );
+    }
+
+    const isSelected = place.id === selectedPlaceId;
+    const bubbles = getRatingBubbles(place.rating);
+    const priceInfo = formatPriceLevel(place.priceLevel);
+    const isMustTry = isMustTryPlace(place.rating);
+    const googleMapsUrl = buildGoogleMapsPlaceUrl(place);
+
+    return (
+      <div
+        key={place.id}
+        ref={(el) => {
+          if (isCarouselCard) cardRefs.current[index] = el;
+        }}
+        data-testid={`place-card-${place.id}`}
+        onClick={() => {
+          if (suppressCardClickRef.current) return;
+          onSelectPlace(place.id, false);
+          onOpenPlaceDetail(place);
+        }}
+        className={`${cardWidthClass} group card-interactive bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col cursor-pointer border ${
+          isSelected ? 'ring-2 ring-[#00aa6c] border-[#00aa6c]' : 'border-[#eee7e3]'
+        }`}
+      >
+        {/* Photo Header */}
+        <div className="relative w-full aspect-[16/10] min-h-[180px] overflow-hidden bg-[#f4ece8] flex flex-col justify-between p-3">
+          <img
+            src={place.imageUrl}
+            alt={place.imagePrompt || place.name}
+            draggable={false}
+            className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            onError={(e) => {
+              (e.target as HTMLElement).style.display = 'none';
+            }}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1e1b19]/55 via-transparent to-[#1e1b19]/20 pointer-events-none" />
+
+          {/* Top Row: Badge + Edit */}
+          <div className="relative z-10 flex items-start justify-between gap-2">
+            <div className="flex flex-wrap gap-1.5">
+              {isMustTry ? (
+                <span
+                  data-testid={`must-try-badge-${place.id}`}
+                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-[#006d43] text-white font-bold text-[11px] shadow-xs"
+                >
+                  <span className="material-symbols-outlined text-[13px] text-[#77fbb5]">
+                    local_fire_department
+                  </span>
+                  <span>{t.mustTry}</span>
+                </span>
+              ) : (
+                place.badges.slice(0, 1).map((b) => (
+                  <span
+                    key={b}
+                    className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-[#ffddb8] text-[#2a1700] font-bold text-[11px] shadow-xs"
+                  >
+                    <span>{b}</span>
+                  </span>
+                ))
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onEditPlace(place);
+              }}
+              aria-label={`${t.editAria} ${place.name}`}
+              className="btn-tactile group/edit w-9 h-9 rounded-full bg-white/95 hover:bg-white text-[#1e1b19] shadow-xs flex items-center justify-center cursor-pointer shrink-0"
+            >
+              <span className="material-symbols-outlined text-[16px] transition-transform duration-200 group-hover/edit:-rotate-12">edit</span>
+            </button>
+          </div>
+
+          {/* Bottom Row: Zone & Price */}
+          <div className="relative z-10 flex items-center justify-between gap-2 pt-2">
+            <span className="bg-[#1e1b19]/80 backdrop-blur-sm text-white px-2.5 py-1 rounded-lg font-bold text-xs">
+              {place.zone}
+            </span>
+            <span
+              data-testid={`price-level-${place.id}`}
+              title={
+                place.priceRange
+                  ? `${priceInfo.label}: ${place.priceRange}`
+                  : priceInfo.label
+              }
+              className="bg-white/95 text-[#1e1b19] px-2 py-0.5 rounded-lg text-xs font-extrabold tracking-wider"
+            >
+              <span className="text-[#006d43]">{priceInfo.symbols}</span>
+              {priceInfo.inactiveSymbols && (
+                <span className="text-[#bccabe]">{priceInfo.inactiveSymbols}</span>
+              )}
+            </span>
+          </div>
+        </div>
+
+        {/* Card Body */}
+        <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
+          <div>
+            <div className="text-[#006d43] font-bold text-xs uppercase tracking-wider line-clamp-1 mb-1">
+              {place.featuredDish || place.vietnameseDish}
+            </div>
+
+            <h3 className="font-bold text-lg text-[#1e1b19] group-hover:text-[#006d43] transition-colors line-clamp-1">
+              {place.name}
+            </h3>
+
+            <p className="text-xs text-[#3d4a41] flex items-center gap-1 mt-1">
+              <span className="material-symbols-outlined text-[15px] text-[#6d7a70] shrink-0">
+                location_on
+              </span>
+              <span className="truncate">{place.address}</span>
+            </p>
+
+            {/* Rating + Google Maps Link */}
+            <div className="flex items-center justify-between gap-2 mt-3 flex-wrap">
+              <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-0.5">
+                  {bubbles.map((b, idx) => (
+                    <span
+                      key={idx}
+                      className={`w-2.5 h-2.5 rounded-full inline-block ${
+                        b === 'full'
+                          ? 'bg-[#00aa6c]'
+                          : b === 'half'
+                          ? 'bg-[#58de9b]'
+                          : 'bg-[#e9e1dd]'
+                      }`}
+                    />
+                  ))}
+                </div>
+                <span className="font-extrabold text-sm text-[#1e1b19] tabular-nums">
+                  {formatRating(place.rating)}
+                </span>
+                <span className="text-xs font-medium text-[#6d7a70] tabular-nums">
+                  ({place.reviewsCount.toLocaleString()})
+                </span>
+              </div>
+
+              <a
+                href={googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid={`card-ggmap-link-${place.id}`}
+                onClick={(e) => e.stopPropagation()}
+                className="group/map text-xs font-bold text-[#006d43] hover:underline flex items-center gap-0.5 shrink-0"
+              >
+                <span>{t.mapLink}</span>
+                <span className="material-symbols-outlined text-[14px] transition-transform duration-200 group-hover/map:translate-x-0.5 group-hover/map:-translate-y-0.5">open_in_new</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Card Actions */}
+          <div className="pt-3 border-t border-[#f4ece8] flex items-center gap-2">
+            <button
+              type="button"
+              data-testid={`popout-info-btn-${place.id}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                onSelectPlace(place.id, false);
+                onOpenPlaceDetail(place);
+              }}
+              className="btn-tactile flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-[#f4ece8] hover:bg-[#eee7e3] text-[#1e1b19] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+            >
+              <span className="material-symbols-outlined text-[16px] text-[#006d43]">
+                open_in_full
+              </span>
+              <span>{t.detailsAndMacros}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onWriteReview(place.id);
+              }}
+              className="btn-tactile flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-[#00aa6c]/15 hover:bg-[#00aa6c] text-[#006d43] hover:text-white font-bold text-xs flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap"
+            >
+              <span className="material-symbols-outlined text-[16px]">edit_note</span>
+              <span>{t.reviewBtn}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <section className="w-full py-8 md:py-12" id="directory-grid">
+      <div className="max-w-7xl mx-auto px-4 md:px-6">
+        {/* Section Heading & Controls */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+          <div>
             <h2 className="font-extrabold text-2xl md:text-3xl text-[#1e1b19] tracking-tight">
-              Famous Places (Hoàn Kiếm Food Spots)
+              {t.heading}
             </h2>
             <p className="text-sm text-[#3d4a41] mt-1">
-              Showing <span className="font-bold text-[#1e1b19]">{places.length}</span> authentic establishments with embedded Google Maps &amp; official Bộ Y Tế — Viện Dinh Dưỡng (VDD) nutritional profiles. Click any item to pop out specific information.
+              <span className="font-bold text-[#1e1b19] tabular-nums">{places.length}</span>{' '}
+              {t.subtitleSuffix}
             </p>
           </div>
 
-          <div className="flex items-center gap-3 flex-wrap">
-            <button
-              type="button"
-              onClick={onSeedPlaces}
-              disabled={isSeeding}
-              className="min-h-[44px] px-4 py-2.5 rounded-xl bg-[#f4ece8] hover:bg-[#e9e1dd] disabled:opacity-60 text-[#1e1b19] font-bold text-xs transition-colors flex items-center gap-1.5 border border-[#e9e1dd] cursor-pointer"
+          <div className="flex items-center gap-2.5 flex-wrap">
+            {/* Swipe vs Grid Toggle with Sliding Spring Indicator */}
+            <div
+              role="group"
+              aria-label="Browse layout mode"
+              className="relative grid grid-cols-2 p-1 rounded-xl bg-[#f4ece8] border border-[#e9e1dd]"
             >
-              <span className="material-symbols-outlined text-[17px] text-[#855300]">database</span>
-              <span>{isSeeding ? 'Seeding...' : 'Seed Initial Places'}</span>
-            </button>
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-lg bg-white shadow-xs transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+                  viewMode === 'grid' ? 'translate-x-full' : 'translate-x-0'
+                }`}
+              />
+              <button
+                type="button"
+                data-testid="view-mode-swipe"
+                onClick={() => setViewMode('swipe')}
+                className={`relative z-10 min-h-[36px] px-3 py-1 rounded-lg text-xs font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer whitespace-nowrap ${
+                  viewMode === 'swipe'
+                    ? 'text-[#1e1b19]'
+                    : 'text-[#6d7a70] hover:text-[#1e1b19]'
+                }`}
+              >
+                <span className="material-symbols-outlined text-[16px]">view_carousel</span>
+                <span>{t.swipeMode}</span>
+              </button>
+              <button
+                type="button"
+                data-testid="view-mode-grid"
+                onClick={() => setViewMode('grid')}
+                className={`relative z-10 min-h-[36px] px-3 py-1 rounded-lg text-xs font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer whitespace-nowrap ${
+                  viewMode === 'grid'
+                    ? 'text-[#1e1b19]'
+                    : 'text-[#6d7a70] hover:text-[#1e1b19]'
+                }`}
+              >
+                <span className="material-symbols-outlined text-[16px]">grid_view</span>
+                <span>{t.gridMode}</span>
+              </button>
+            </div>
+
+            {viewMode === 'swipe' && firstOpenSlotIndex >= 0 && (
+              <button
+                type="button"
+                data-testid="jump-open-slot-btn"
+                onClick={() => scrollToIndex(firstOpenSlotIndex)}
+                className="btn-tactile min-h-[44px] px-3.5 py-2 rounded-xl bg-[#faf2ee] hover:bg-[#eee7e3] border border-[#e9e1dd] text-[#006d43] font-bold text-xs flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              >
+                <span className="material-symbols-outlined text-[16px]">fast_forward</span>
+                <span>{t.nextOpenSlot}</span>
+              </button>
+            )}
 
             <button
               type="button"
               onClick={onOpenAddPlace}
               data-testid="add-spot-btn"
-              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#00aa6c] hover:bg-[#006d43] text-white font-bold text-xs md:text-sm transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer"
+              className="btn-tactile min-h-[44px] px-4 py-2 rounded-xl bg-[#00aa6c] hover:bg-[#006d43] text-white font-bold text-xs md:text-sm flex items-center gap-1.5 shadow-sm cursor-pointer whitespace-nowrap"
             >
               <span className="material-symbols-outlined text-[18px]">add_location_alt</span>
-              <span>Add Spot</span>
+              <span>{t.addSpot}</span>
             </button>
           </div>
         </div>
 
-        {/* Loading Skeleton */}
+        {/* Loading Skeleton (Directional Shimmer) */}
         {isLoading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[1, 2, 3, 4, 5, 6].map((idx) => (
+          <div className="flex gap-4 overflow-hidden">
+            {[1, 2, 3].map((idx) => (
               <div
                 key={idx}
-                className="bg-white rounded-2xl overflow-hidden shadow-xs border border-[#eee7e3] animate-pulse"
+                className="w-[84vw] max-w-[360px] shrink-0 bg-white rounded-2xl overflow-hidden shadow-xs border border-[#eee7e3]"
               >
-                <div className="w-full aspect-[16/10] bg-[#e9e1dd]" />
+                <div className="w-full aspect-[16/10] bg-[#e9e1dd] shimmer-surface" />
                 <div className="p-5 space-y-3">
-                  <div className="h-3 w-28 bg-[#e9e1dd] rounded" />
-                  <div className="h-5 w-48 bg-[#e9e1dd] rounded" />
-                  <div className="h-3 w-40 bg-[#e9e1dd] rounded" />
-                  <div className="h-12 w-full bg-[#f4ece8] rounded-xl" />
+                  <div className="h-3 w-28 bg-[#e9e1dd] rounded shimmer-surface" />
+                  <div className="h-5 w-48 bg-[#e9e1dd] rounded shimmer-surface" />
+                  <div className="h-3 w-40 bg-[#f4ece8] rounded shimmer-surface" />
                 </div>
               </div>
             ))}
           </div>
         ) : places.length === 0 ? (
-          <div className="flex flex-col items-center justify-center p-12 text-center bg-white rounded-2xl shadow-sm border border-[#e9e1dd]">
-            <span className="material-symbols-outlined text-[#6d7a70] text-[52px] mb-3">
+          <div className="flex flex-col items-center justify-center p-10 text-center bg-white rounded-2xl shadow-sm border border-[#e9e1dd]">
+            <span className="material-symbols-outlined text-[#6d7a70] text-[48px] mb-2">
               soup_kitchen
             </span>
             <h3 className="font-bold text-xl text-[#1e1b19] mb-1">
-              No Hoàn Kiếm food spots match these filters
+              {t.emptyTitle}
             </h3>
             <p className="text-sm text-[#3d4a41] mb-5 max-w-sm">
-              Reset active filters, seed initial heritage spots, or add a new neighborhood stall to the directory.
+              {t.emptyBody}
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              <button
-                type="button"
-                onClick={onResetFilters}
-                className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#006d43] hover:bg-[#00aa6c] text-white font-bold text-sm transition-colors cursor-pointer shadow-sm"
-              >
-                Reset all filters
-              </button>
-              <button
-                type="button"
-                onClick={onSeedPlaces}
-                className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#f4ece8] hover:bg-[#e9e1dd] text-[#1e1b19] font-bold text-sm transition-colors cursor-pointer border border-[#e9e1dd]"
-              >
-                Seed Initial Places
-              </button>
+            <button
+              type="button"
+              onClick={onResetFilters}
+              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#006d43] hover:bg-[#00aa6c] text-white font-bold text-sm transition-colors cursor-pointer shadow-sm"
+            >
+              {t.resetAll}
+            </button>
+          </div>
+        ) : viewMode === 'swipe' ? (
+          <div className="flex flex-col gap-3.5">
+            {/* Swipe Controls Bar */}
+            <div className="flex items-center justify-between gap-2 sm:gap-3">
+              <div className="relative flex-1 min-w-0">
+                <div
+                  ref={pillStripRef}
+                  className="relative flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1 pr-6"
+                >
+                  {places.map((p, idx) => {
+                    const isActive = idx === activeIndex;
+                    const label = p.isPlaceholder
+                      ? `${t.slotLabel} #${p.pinNumber}`
+                      : `#${p.pinNumber} ${p.name.split(' ')[0]}`;
+                    return (
+                      <button
+                        key={p.id}
+                        ref={(el) => {
+                          pillRefs.current[idx] = el;
+                        }}
+                        type="button"
+                        data-testid={`slot-pill-${p.id}`}
+                        onClick={() => scrollToIndex(idx)}
+                        className={`btn-tactile min-h-[36px] px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
+                          isActive
+                            ? 'bg-[#1e1b19] text-white shadow-xs'
+                            : p.isPlaceholder
+                            ? 'bg-[#faf2ee] border border-dashed border-[#bccabe] text-[#6d7a70] hover:text-[#1e1b19]'
+                            : 'bg-[#f4ece8] text-[#3d4a41] hover:bg-[#eee7e3]'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l from-[#fff8f5] to-transparent" />
+              </div>
+
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <span
+                  data-testid="swipe-counter"
+                  className="text-xs font-bold text-[#6d7a70] tabular-nums px-1 whitespace-nowrap"
+                >
+                  {activeIndex + 1} / {places.length}
+                </span>
+                <button
+                  type="button"
+                  data-testid="swipe-prev-btn"
+                  aria-label={t.prevAria}
+                  disabled={activeIndex <= 0}
+                  onClick={() => scrollToIndex(activeIndex - 1)}
+                  className="btn-tactile w-11 h-11 rounded-full bg-white border border-[#e9e1dd] hover:border-[#00aa6c] disabled:opacity-35 text-[#1e1b19] flex items-center justify-center shadow-xs cursor-pointer disabled:cursor-not-allowed"
+                >
+                  <span className="material-symbols-outlined text-[20px]">chevron_left</span>
+                </button>
+                <button
+                  type="button"
+                  data-testid="swipe-next-btn"
+                  aria-label={t.nextAria}
+                  disabled={activeIndex >= places.length - 1}
+                  onClick={() => scrollToIndex(activeIndex + 1)}
+                  className="btn-tactile w-11 h-11 rounded-full bg-white border border-[#e9e1dd] hover:border-[#00aa6c] disabled:opacity-35 text-[#1e1b19] flex items-center justify-center shadow-xs cursor-pointer disabled:cursor-not-allowed"
+                >
+                  <span className="material-symbols-outlined text-[20px]">chevron_right</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Real-time 1:1 Carousel Browse Progress Track */}
+            <div
+              className="w-full h-1 rounded-full bg-[#eee7e3] overflow-hidden"
+              aria-hidden="true"
+            >
+              <div
+                ref={carouselProgressRef}
+                data-testid="carousel-progress-bar"
+                className="h-full w-full bg-[#00aa6c] rounded-full origin-left will-change-transform"
+                style={{ transform: 'scaleX(0.04)' }}
+              />
+            </div>
+
+            {/* Horizontal Swipe Carousel (supports touch, touchpad, mouse wheel, & mouse drag) */}
+            <div
+              ref={trackRef}
+              data-testid="swipe-carousel-track"
+              onScroll={handleTrackScroll}
+              onMouseDown={handleTrackMouseDown}
+              className={`relative flex gap-4 md:gap-5 overflow-x-auto no-scrollbar pb-2 -mx-4 px-4 md:mx-0 md:px-0 select-none ${
+                isDragging
+                  ? 'snap-none scroll-auto cursor-grabbing'
+                  : 'snap-x snap-mandatory scroll-smooth cursor-grab'
+              }`}
+            >
+              {places.map((place, idx) => renderPlaceCard(place, idx, true))}
+            </div>
+
+            <div className="hidden md:flex items-center justify-end gap-1.5 text-[11px] font-semibold text-[#6d7a70]">
+              <span className="material-symbols-outlined text-[14px]">mouse</span>
+              <span>{t.swipeHint}</span>
             </div>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {places.map((place) => {
-              const isSelected = place.id === selectedPlaceId;
-              const bubbles = getRatingBubbles(place.rating);
-              const priceInfo = formatPriceLevel(place.priceLevel);
-              const isMustTry = isMustTryPlace(place.rating);
-              const embedMapUrl = getPlaceEmbedMapUrl(place);
-              const googleMapsUrl = buildGoogleMapsPlaceUrl(place);
-              const macroProfile = getPlaceMacroProfile(place);
-              const placeMacroProfiles = getPlaceMacroProfiles(place);
-
-              return (
-                <div
-                  key={place.id}
-                  data-testid={`place-card-${place.id}`}
-                  onClick={() => {
-                    onSelectPlace(place.id, false);
-                    onOpenPlaceDetail(place);
-                  }}
-                  className={`group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col cursor-pointer border ${
-                    isSelected ? 'ring-2 ring-[#00aa6c] border-[#00aa6c]' : 'border-[#eee7e3]'
-                  }`}
-                >
-                  {/* Image container */}
-                  <div className="relative w-full aspect-[16/10] min-h-[190px] overflow-hidden bg-[#f4ece8] flex flex-col justify-between p-3">
-                    <img
-                      src={place.imageUrl}
-                      alt={place.imagePrompt || place.name}
-                      className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      onError={(e) => {
-                        (e.target as HTMLElement).style.display = 'none';
-                      }}
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-tr from-[#276a4b]/20 to-[#cf8400]/20 pointer-events-none" />
-
-                    {/* Top Row: Accolade Badges + Edit Button */}
-                    <div className="relative z-10 flex items-start justify-between gap-2">
-                      <div className="flex flex-wrap gap-1.5">
-                        {isMustTry && (
-                          <span
-                            data-testid={`must-try-badge-${place.id}`}
-                            aria-label="Must Try Elite Stall (4.8+ rating)"
-                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#006d43] text-white font-extrabold text-[11px] shadow-sm border border-[#58de9b]/40"
-                          >
-                            <span className="material-symbols-outlined text-[13px] text-[#77fbb5]">
-                              local_fire_department
-                            </span>
-                            Must Try
-                          </span>
-                        )}
-                        {place.badges.map((b) => (
-                          <span
-                            key={b}
-                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#ffddb8] text-[#2a1700] font-bold text-[11px] shadow-xs"
-                          >
-                            <span className="material-symbols-outlined text-[13px] text-[#855300]">
-                              verified
-                            </span>
-                            {b}
-                          </span>
-                        ))}
-                      </div>
-
-                      {/* Edit button on top right */}
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onEditPlace(place);
-                        }}
-                        aria-label={`Edit ${place.name}`}
-                        className="w-9 h-9 rounded-full bg-white/90 hover:bg-white text-[#1e1b19] shadow-xs flex items-center justify-center transition-colors cursor-pointer shrink-0"
-                      >
-                        <span className="material-symbols-outlined text-[16px]">edit</span>
-                      </button>
-                    </div>
-
-                    {/* Bottom Row: VDD Code Badge + Zone Tag */}
-                    <div className="relative z-10 flex items-center justify-between gap-2 pt-2">
-                      {macroProfile.vddCode && (
-                        <div className="bg-[#006d43]/90 backdrop-blur-sm text-white px-2.5 py-1 rounded-full font-extrabold text-[11px] shadow-xs flex items-center gap-1">
-                          <span className="material-symbols-outlined text-[13px] text-[#77fbb5]">
-                            science
-                          </span>
-                          <span>
-                            VDD {placeMacroProfiles.map((p) => p.vddCode).join(' + ')}
-                          </span>
-                        </div>
-                      )}
-                      <div className="bg-[#1e1b19]/80 backdrop-blur-sm text-white px-2.5 py-1 rounded-full font-bold text-xs shadow-xs ml-auto">
-                        {place.zone}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Card Content */}
-                  <div className="p-5 flex-1 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between gap-2 mb-1">
-                        <div className="text-[#006d43] font-bold text-xs uppercase tracking-wider line-clamp-1">
-                          {place.featuredDish || place.vietnameseDish}
-                        </div>
-                        {place.googleCategory && (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#faf2ee] border border-[#e9e1dd] text-[10px] font-bold text-[#3d4a41] shrink-0">
-                            {place.googleCategory}
-                          </span>
-                        )}
-                      </div>
-                      <div className="flex items-start justify-between gap-2 mb-1">
-                        <h3 className="font-bold text-lg text-[#1e1b19] group-hover:text-[#006d43] transition-colors">
-                          {place.name}
-                        </h3>
-                        <span
-                          data-testid={`price-level-${place.id}`}
-                          title={
-                            place.priceRange
-                              ? `${priceInfo.label}: ${place.priceRange}`
-                              : priceInfo.label
-                          }
-                          aria-label={`Price range ${priceInfo.symbols} (${priceInfo.label})`}
-                          className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#f4ece8] border border-[#e9e1dd] text-xs font-extrabold tracking-wider shrink-0"
-                        >
-                          <span className="text-[#006d43]">{priceInfo.symbols}</span>
-                          {priceInfo.inactiveSymbols && (
-                            <span className="text-[#bccabe]">{priceInfo.inactiveSymbols}</span>
-                          )}
-                        </span>
-                      </div>
-                      <p className="text-xs text-[#3d4a41] flex items-center gap-1 mb-2">
-                        <span className="material-symbols-outlined text-[16px] text-[#6d7a70] shrink-0">
-                          location_on
-                        </span>
-                        <span className="truncate">{place.address}</span>
-                      </p>
-
-                      {(place.openHours || place.phone) && (
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#6d7a70] mb-2.5">
-                          {place.openHours && (
-                            <span className="flex items-center gap-1">
-                              <span className="material-symbols-outlined text-[13px] text-[#cf8400]">
-                                schedule
-                              </span>
-                              <span>{place.openHours}</span>
-                            </span>
-                          )}
-                          {place.phone && (
-                            <span className="flex items-center gap-1">
-                              <span className="material-symbols-outlined text-[13px] text-[#00aa6c]">
-                                call
-                              </span>
-                              <span>{place.phone}</span>
-                            </span>
-                          )}
-                        </div>
-                      )}
-
-                      {/* Rating Cluster (0.0 to 5.0 scale) */}
-                      <div className="flex items-center gap-2 mb-2.5 flex-wrap">
-                        <div className="flex items-center gap-1">
-                          {bubbles.map((b, idx) => (
-                            <span
-                              key={idx}
-                              className={`w-3 h-3 rounded-full inline-block ${
-                                b === 'full'
-                                  ? 'bg-[#00aa6c]'
-                                  : b === 'half'
-                                  ? 'bg-[#58de9b]'
-                                  : 'bg-[#e9e1dd]'
-                              }`}
-                            />
-                          ))}
-                        </div>
-                        <span className="font-extrabold text-sm text-[#1e1b19]">
-                          {formatRating(place.rating)} / 5.0
-                        </span>
-                        <span className="text-xs font-semibold text-[#6d7a70]">
-                          ({place.googleReviewsText || `${place.reviewsCount.toLocaleString()} reviews`})
-                        </span>
-                      </div>
-
-                      {/* Official VDD Dish Macro Summary Block (shows both dishes for Bún Chả Đắc Kim) */}
-                      <div className="mb-3 space-y-1.5">
-                        {placeMacroProfiles.map((prof) => (
-                          <div
-                            key={prof.id || prof.dishName}
-                            data-testid={`card-vdd-macro-${prof.id || place.id}`}
-                            className="px-3 py-2 rounded-xl bg-[#f4ece8]/85 border border-[#e9e1dd] flex flex-col gap-0.5 text-xs tabular-nums"
-                          >
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="font-extrabold text-[#1e1b19] truncate">
-                                {prof.vietnameseTitle || prof.dishName}{' '}
-                                {prof.vddCode && (
-                                  <span className="text-[10px] font-bold text-[#006d43]">
-                                    ({prof.vddCode})
-                                  </span>
-                                )}
-                              </span>
-                              <span className="font-extrabold text-[#1e1b19] shrink-0">
-                                {prof.calories} kcal
-                              </span>
-                            </div>
-                            <div className="flex items-center justify-between gap-2 text-[11px]">
-                              <span className="text-[#006d43] font-semibold">
-                                {prof.protein}g P · {prof.carbs}g C · {prof.fat}g F
-                              </span>
-                              <span className="text-[#6d7a70]">
-                                Na: {prof.sodium}mg
-                                {prof.totalWeightG ? ` · ${prof.totalWeightG}g` : ''}
-                              </span>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* Top Quote / Google Maps Feedback */}
-                      <div className="p-3 rounded-xl bg-[#faf2ee] mb-3 text-[#3d4a41] italic text-xs leading-relaxed border border-[#e9e1dd]">
-                        &ldquo;{place.topQuote}&rdquo;
-                      </div>
-
-                      {/* Embedded Google Map matching this place's name */}
-                      <div
-                        className="mb-4 rounded-xl overflow-hidden border border-[#e9e1dd] bg-[#faf2ee]"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <div className="px-3 py-1.5 bg-[#f4ece8] border-b border-[#e9e1dd] flex items-center justify-between gap-2">
-                          <span className="text-[11px] font-bold text-[#1e1b19] truncate flex items-center gap-1">
-                            <span className="material-symbols-outlined text-[14px] text-[#006d43]">
-                              map
-                            </span>
-                            {place.name}
-                          </span>
-                          <a
-                            href={googleMapsUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            data-testid={`card-ggmap-link-${place.id}`}
-                            className="text-[11px] font-extrabold text-[#006d43] hover:text-[#00aa6c] flex items-center gap-0.5 shrink-0 underline"
-                          >
-                            <span>Open in Google Maps</span>
-                            <span className="material-symbols-outlined text-[13px]">
-                              open_in_new
-                            </span>
-                          </a>
-                        </div>
-                        <div className="w-full h-[170px] relative">
-                          <iframe
-                            src={embedMapUrl}
-                            title={`Embedded Google Map for ${place.name}`}
-                            data-testid={`card-embed-map-${place.id}`}
-                            width="100%"
-                            height="100%"
-                            style={{ border: 0 }}
-                            allowFullScreen
-                            loading="lazy"
-                            referrerPolicy="strict-origin-when-cross-origin"
-                          />
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Card Actions */}
-                    <div className="pt-3 border-t border-[#f4ece8] flex flex-wrap items-center justify-between gap-2">
-                      <button
-                        type="button"
-                        data-testid={`popout-info-btn-${place.id}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onSelectPlace(place.id, false);
-                          onOpenPlaceDetail(place);
-                        }}
-                        className="min-h-[44px] px-3 py-2 rounded-xl bg-[#f4ece8] hover:bg-[#eee7e3] text-[#1e1b19] font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer"
-                      >
-                        <span className="material-symbols-outlined text-[16px] text-[#006d43]">
-                          open_in_full
-                        </span>
-                        Info &amp; Map
-                      </button>
-
-                      {onQuickLogMacro && (
-                        <button
-                          type="button"
-                          data-testid={`card-log-macro-btn-${place.id}`}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onQuickLogMacro(place);
-                          }}
-                          className="min-h-[44px] px-3 py-2 rounded-xl bg-[#faf2ee] hover:bg-[#aaefc7]/50 text-[#006d43] border border-[#e9e1dd] font-bold text-xs flex items-center gap-1 transition-colors cursor-pointer"
-                        >
-                          <span className="material-symbols-outlined text-[15px]">add_circle</span>
-                          <span>+ Macro Tray</span>
-                        </button>
-                      )}
-
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onWriteReview(place.id);
-                        }}
-                        className="min-h-[44px] px-3 py-2 rounded-xl bg-[#00aa6c]/15 hover:bg-[#00aa6c] text-[#006d43] hover:text-white font-bold text-xs flex items-center gap-1 transition-all cursor-pointer"
-                      >
-                        <span className="material-symbols-outlined text-[16px]">edit_note</span>
-                        Write Review
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+            {places.map((place, idx) => renderPlaceCard(place, idx, false))}
           </div>
         )}
       </div>
     </section>
   );
 }
-

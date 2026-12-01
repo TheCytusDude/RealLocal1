@@ -10,7 +10,8 @@ import {
   MacroLogEntry,
   MacroGoalPreset,
   MacroTotals,
-  PortionMultiplier
+  PortionMultiplier,
+  Zone
 } from '../types';
 
 export const HOAN_KIEM_BOUNDS = {
@@ -25,14 +26,49 @@ export const HOAN_KIEM_MAP_CENTER: GeoCoordinates = {
   lng: 105.8518
 };
 
+export interface ZoneConfig {
+  value: Zone;
+  label: string;
+  shortLabel: string;
+  defaultCoords: GeoCoordinates;
+}
+
+export const ALL_ZONES: ZoneConfig[] = [
+  { value: 'Old Quarter', label: 'Phố Cổ (Old Quarter)', shortLabel: 'Old Quarter', defaultCoords: { lat: 21.0342, lng: 105.8505 } },
+  { value: 'Lake Area', label: 'Lake Area (Bờ Hồ)', shortLabel: 'Lake Area', defaultCoords: { lat: 21.0288, lng: 105.8525 } },
+  { value: 'French Quarter', label: 'French Quarter', shortLabel: 'French Quarter', defaultCoords: { lat: 21.0235, lng: 105.8555 } },
+  { value: 'Đồng Xuân', label: 'Đồng Xuân & Hàng Khoai', shortLabel: 'Đồng Xuân', defaultCoords: { lat: 21.0382, lng: 105.8495 } },
+  { value: 'Cửa Nam', label: 'Cửa Nam & Hàng Bông', shortLabel: 'Cửa Nam', defaultCoords: { lat: 21.0289, lng: 105.8438 } },
+  { value: 'Tràng Tiền', label: 'Tràng Tiền & Opera', shortLabel: 'Tràng Tiền', defaultCoords: { lat: 21.0246, lng: 105.8568 } },
+  { value: 'Phùng Hưng', label: 'Phùng Hưng & Train St', shortLabel: 'Phùng Hưng', defaultCoords: { lat: 21.0332, lng: 105.8442 } },
+  { value: 'Tạ Hiện', label: 'Tạ Hiện & Lương Ngọc Quyến', shortLabel: 'Tạ Hiện', defaultCoords: { lat: 21.0347, lng: 105.8521 } },
+  { value: 'Hàng Buồm', label: 'Hàng Buồm & Mã Mây', shortLabel: 'Hàng Buồm', defaultCoords: { lat: 21.0355, lng: 105.8531 } },
+  { value: 'Chương Dương', label: 'Chương Dương & Hàm Tử Quan', shortLabel: 'Chương Dương', defaultCoords: { lat: 21.0324, lng: 105.8588 } },
+  { value: 'Lý Thường Kiệt', label: 'Lý Thường Kiệt & Trần Hưng Đạo', shortLabel: 'Lý Thường Kiệt', defaultCoords: { lat: 21.0226, lng: 105.8524 } },
+  { value: 'Cửa Đông', label: 'Cửa Đông & Lý Nam Đế', shortLabel: 'Cửa Đông', defaultCoords: { lat: 21.0345, lng: 105.8454 } },
+  { value: 'Nhà Thờ', label: 'Nhà Thờ & Hàng Trống', shortLabel: 'Nhà Thờ', defaultCoords: { lat: 21.0289, lng: 105.8493 } }
+];
+
+export const VALID_ZONE_VALUES: Zone[] = ALL_ZONES.map((z) => z.value);
+
 export const ZONE_CAMERA_PRESETS: Record<
-  'all' | 'Old Quarter' | 'Lake Area' | 'French Quarter',
+  'all' | Zone,
   { center: GeoCoordinates; zoom: number }
 > = {
   all: { center: { lat: 21.0315, lng: 105.8518 }, zoom: 15 },
   'Old Quarter': { center: { lat: 21.0342, lng: 105.8505 }, zoom: 16 },
   'Lake Area': { center: { lat: 21.0288, lng: 105.8525 }, zoom: 16 },
-  'French Quarter': { center: { lat: 21.0235, lng: 105.8555 }, zoom: 16 }
+  'French Quarter': { center: { lat: 21.0235, lng: 105.8555 }, zoom: 16 },
+  'Đồng Xuân': { center: { lat: 21.0382, lng: 105.8495 }, zoom: 16 },
+  'Cửa Nam': { center: { lat: 21.0289, lng: 105.8438 }, zoom: 16 },
+  'Tràng Tiền': { center: { lat: 21.0246, lng: 105.8568 }, zoom: 16 },
+  'Phùng Hưng': { center: { lat: 21.0332, lng: 105.8442 }, zoom: 16 },
+  'Tạ Hiện': { center: { lat: 21.0347, lng: 105.8521 }, zoom: 16 },
+  'Hàng Buồm': { center: { lat: 21.0355, lng: 105.8531 }, zoom: 16 },
+  'Chương Dương': { center: { lat: 21.0324, lng: 105.8588 }, zoom: 16 },
+  'Lý Thường Kiệt': { center: { lat: 21.0226, lng: 105.8524 }, zoom: 16 },
+  'Cửa Đông': { center: { lat: 21.0345, lng: 105.8454 }, zoom: 16 },
+  'Nhà Thờ': { center: { lat: 21.0289, lng: 105.8493 }, zoom: 16 }
 };
 
 export function isValidHoanKiemCoords(lat: number, lng: number): boolean {
@@ -317,6 +353,14 @@ export function sortPlaces(places: Place[], sortBy: SortOption = 'default'): Pla
 
 export function filterPlaces(places: Place[], filters: FilterState): Place[] {
   const filtered = places.filter((place) => {
+    // Filled vs Open Slot status filter
+    if (filters.status === 'filled' && place.isPlaceholder) {
+      return false;
+    }
+    if (filters.status === 'open' && !place.isPlaceholder) {
+      return false;
+    }
+
     // Zone filter
     if (filters.zone !== 'all' && place.zone !== filters.zone) {
       return false;
@@ -375,8 +419,13 @@ export function filterPlaces(places: Place[], filters: FilterState): Place[] {
       const matchAddr = place.address.toLowerCase().includes(q);
       const matchZone = place.zone.toLowerCase().includes(q);
       const matchCuisines = place.cuisines.some((c) => c.toLowerCase().includes(q));
+      const matchSlot =
+        Boolean(place.isPlaceholder) &&
+        (`slot #${place.pinNumber}`.includes(q) ||
+          `slot ${place.pinNumber}`.includes(q) ||
+          'open slot'.includes(q));
 
-      if (!matchName && !matchDish && !matchAddr && !matchZone && !matchCuisines) {
+      if (!matchName && !matchDish && !matchAddr && !matchZone && !matchCuisines && !matchSlot) {
         return false;
       }
     }
@@ -389,6 +438,7 @@ export function filterPlaces(places: Place[], filters: FilterState): Place[] {
 
 export function countActiveFilters(filters: FilterState): number {
   let count = 0;
+  if (filters.status && filters.status !== 'all') count++;
   if (filters.zone !== 'all') count++;
   if (filters.meal !== null) count++;
   if (filters.cuisine) count++;
@@ -1244,6 +1294,18 @@ export const ALL_VDD_DISH_PROFILES: DishMacroProfile[] = [
 ];
 
 export function getPlaceMacroProfiles(place: Place): DishMacroProfile[] {
+  if (
+    place.simpleMacros &&
+    typeof place.simpleMacros.calories === 'number' &&
+    place.simpleMacros.calories > 0
+  ) {
+    return [getPlaceMacroProfile(place)];
+  }
+
+  if (place.isPlaceholder) {
+    return [];
+  }
+
   const matchedEmbed = matchUploadedPlaceEmbed(place);
   const canonicalPlaceId = CANONICAL_DISH_MACROS[place.id]
     ? place.id
@@ -1286,6 +1348,40 @@ export function getPlaceMacroProfile(
       ...CANONICAL_DISH_MACROS[preferredProfileId],
       placeId: place.id,
       placeName: place.name
+    };
+  }
+
+  if (
+    place.simpleMacros &&
+    typeof place.simpleMacros.calories === 'number' &&
+    place.simpleMacros.calories > 0
+  ) {
+    const calories = Number(place.simpleMacros.calories) || 0;
+    const protein = Number(place.simpleMacros.protein) || 0;
+    const carbs = Number(place.simpleMacros.carbs) || 0;
+    const fat = Number(place.simpleMacros.fat) || 0;
+    const dishTitle =
+      place.simpleMacros.dishName?.trim() ||
+      place.featuredDish ||
+      place.vietnameseDish ||
+      'House Dish';
+
+    return {
+      id: place.id,
+      placeId: place.id,
+      placeName: place.name,
+      dishName: dishTitle,
+      vietnameseTitle: dishTitle,
+      servingSizeLabel: '1 standard serving',
+      calories,
+      protein,
+      carbs,
+      fat,
+      fiber: 0,
+      sodium: 0,
+      satietyTag: 'Simple Macro Entry',
+      nutritionNote: '',
+      modifiers: []
     };
   }
 
@@ -1556,5 +1652,86 @@ export function buildCrawlTrayChartData(
     };
   });
 }
+
+export interface SimpleDishMacroSummary {
+  id: string;
+  placeId: string;
+  placeName: string;
+  dishName: string;
+  calories: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+}
+
+export function getSimpleDishMacrosForPlace(place: Place): SimpleDishMacroSummary[] {
+  if (place.isPlaceholder) {
+    if (
+      place.simpleMacros &&
+      typeof place.simpleMacros.calories === 'number' &&
+      place.simpleMacros.calories > 0
+    ) {
+      return [
+        {
+          id: place.id,
+          placeId: place.id,
+          placeName: place.name || `Slot #${place.pinNumber}`,
+          dishName: place.simpleMacros.dishName || place.featuredDish || 'Dish',
+          calories: Math.round(place.simpleMacros.calories),
+          protein: Number((place.simpleMacros.protein ?? 0).toFixed(1)),
+          carbs: Number((place.simpleMacros.carbs ?? 0).toFixed(1)),
+          fat: Number((place.simpleMacros.fat ?? 0).toFixed(1))
+        }
+      ];
+    }
+    return [];
+  }
+
+  if (
+    place.simpleMacros &&
+    typeof place.simpleMacros.calories === 'number' &&
+    place.simpleMacros.calories > 0
+  ) {
+    return [
+      {
+        id: place.id,
+        placeId: place.id,
+        placeName: place.name,
+        dishName: place.simpleMacros.dishName || place.featuredDish || place.vietnameseDish,
+        calories: Math.round(place.simpleMacros.calories),
+        protein: Number((place.simpleMacros.protein ?? 0).toFixed(1)),
+        carbs: Number((place.simpleMacros.carbs ?? 0).toFixed(1)),
+        fat: Number((place.simpleMacros.fat ?? 0).toFixed(1))
+      }
+    ];
+  }
+
+  return getPlaceMacroProfiles(place).map((prof) => ({
+    id: prof.id || place.id,
+    placeId: place.id,
+    placeName: place.name,
+    dishName: prof.vietnameseTitle || prof.dishName,
+    calories: Math.round(prof.calories),
+    protein: Number(prof.protein.toFixed(1)),
+    carbs: Number(prof.carbs.toFixed(1)),
+    fat: Number(prof.fat.toFixed(1))
+  }));
+}
+
+export function formatRelativeTime(timestampMs?: number, fallback: string = 'Just now'): string {
+  if (!timestampMs || !Number.isFinite(timestampMs)) {
+    return fallback;
+  }
+  const diffSec = Math.max(0, Math.floor((Date.now() - timestampMs) / 1000));
+  if (diffSec < 45) return 'Just now';
+  const diffMin = Math.floor(diffSec / 60);
+  if (diffMin < 60) return `${diffMin}m ago`;
+  const diffHr = Math.floor(diffMin / 60);
+  if (diffHr < 24) return `${diffHr}h ago`;
+  const diffDay = Math.floor(diffHr / 24);
+  if (diffDay < 30) return `${diffDay}d ago`;
+  return new Date(timestampMs).toLocaleDateString();
+}
+
 
 

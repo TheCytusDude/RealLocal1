@@ -1,8 +1,8 @@
 {
-  "name": "Remix RealLocal Hoàn Kiếm",
-  "description": "Authentic Hoàn Kiếm food verified by Hanoi locals \u0026 seasoned diners. Street-tested heritage directory, interactive spatial radar, and community taste ledger.",
-  "requestFramePermissions": [],
-  "majorCapabilities": [
+  "name": "RealLocal Hoàn Kiếm",
+  "description": "A community-verified food guide for the Hoàn Kiếm area, Hanoi. Bypass tourist traps with ratings from local residents versus worldwide travelers.",
+  "permissions": [],
+  "capabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
   ]
 }

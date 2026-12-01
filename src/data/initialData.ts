@@ -1,4 +1,5 @@
-import { Place, Review, Contributor } from '../types';
+import { Place, Review, Contributor, Zone } from '../types';
+import { latLngToSvgCoords } from '../utils/directory';
 import cafeGiangImg from '../assets/images/regenerated_image_1793059695441.webp';
 import phoBatDanImg from '../assets/images/regenerated_image_1793059706528.jpg';
 import vuaChaCaImg from '../assets/images/vua_cha_ca_ltk.jpg';
@@ -268,7 +269,71 @@ export const INITIAL_PLACES: Place[] = [
     openHours: '08:30–23:30',
     priceRange: '35,000 - 60,000 VND',
     priceLevel: 1
-  }
+  },
+  ...[
+    { zone: 'Đồng Xuân' as Zone, lat: 21.0382, lng: 105.8495 },
+    { zone: 'Đồng Xuân' as Zone, lat: 21.0375, lng: 105.8508 },
+    { zone: 'Cửa Nam' as Zone, lat: 21.0289, lng: 105.8438 },
+    { zone: 'Cửa Nam' as Zone, lat: 21.0281, lng: 105.8446 },
+    { zone: 'Tràng Tiền' as Zone, lat: 21.0246, lng: 105.8568 },
+    { zone: 'Tràng Tiền' as Zone, lat: 21.0252, lng: 105.8554 },
+    { zone: 'Phùng Hưng' as Zone, lat: 21.0332, lng: 105.8442 },
+    { zone: 'Phùng Hưng' as Zone, lat: 21.0318, lng: 105.8445 },
+    { zone: 'Tạ Hiện' as Zone, lat: 21.0347, lng: 105.8521 },
+    { zone: 'Tạ Hiện' as Zone, lat: 21.0342, lng: 105.8529 },
+    { zone: 'Hàng Buồm' as Zone, lat: 21.0355, lng: 105.8531 },
+    { zone: 'Hàng Buồm' as Zone, lat: 21.0351, lng: 105.8542 },
+    { zone: 'Chương Dương' as Zone, lat: 21.0324, lng: 105.8588 },
+    { zone: 'Chương Dương' as Zone, lat: 21.0312, lng: 105.8594 },
+    { zone: 'Lý Thường Kiệt' as Zone, lat: 21.0226, lng: 105.8524 },
+    { zone: 'Lý Thường Kiệt' as Zone, lat: 21.0229, lng: 105.8496 },
+    { zone: 'Cửa Đông' as Zone, lat: 21.0345, lng: 105.8454 },
+    { zone: 'Cửa Đông' as Zone, lat: 21.0352, lng: 105.8468 },
+    { zone: 'Nhà Thờ' as Zone, lat: 21.0289, lng: 105.8493 },
+    { zone: 'Nhà Thờ' as Zone, lat: 21.0296, lng: 105.8484 }
+  ].map((slot, idx): Place => {
+    const pinNumber = 7 + idx;
+    return {
+      id: `place-${pinNumber}`,
+      pinNumber,
+      name: '',
+      featuredDish: '',
+      vietnameseDish: '',
+      address: '',
+      zone: slot.zone,
+      avgRating: 0,
+      rating: 0,
+      reviewCount: 0,
+      reviewsCount: 0,
+      meals: [],
+      cuisines: [],
+      dietary: [],
+      dishes: [],
+      badges: [],
+      filters: {
+        establishmentType: 'Restaurants',
+        mealTypes: [],
+        cuisines: [],
+        dietary: [],
+        dishes: [],
+        badges: []
+      },
+      coordinates: latLngToSvgCoords(slot.lat, slot.lng),
+      geoCoordinates: { lat: slot.lat, lng: slot.lng },
+      topQuote: '',
+      imageUrl: '',
+      imagePrompt: '',
+      priceLevel: 1,
+      isPlaceholder: true,
+      simpleMacros: {
+        dishName: '',
+        calories: null,
+        protein: null,
+        carbs: null,
+        fat: null
+      }
+    };
+  })
 ];
 
 export const INITIAL_REVIEWS: Review[] = [

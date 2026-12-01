@@ -12,7 +12,9 @@ service cloud.firestore {
     }
 
     function isSignedIn() {
-      return request.auth != null;
+      return request.auth != null &&
+        request.auth.token.firebase.sign_in_provider != 'anonymous' &&
+        request.auth.token.email_verified == true;
     }
 
     function incoming() {
@@ -23,18 +25,40 @@ service cloud.firestore {
       return resource.data;
     }
 
+    function isValidZone(zone) {
+      return zone in [
+        'Old Quarter',
+        'Lake Area',
+        'French Quarter',
+        'Đồng Xuân',
+        'Cửa Nam',
+        'Tràng Tiền',
+        'Phùng Hưng',
+        'Tạ Hiện',
+        'Hàng Buồm',
+        'Chương Dương',
+        'Lý Thường Kiệt',
+        'Cửa Đông',
+        'Nhà Thờ'
+      ];
+    }
+
     function isValidPlace(data) {
-      return data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
-        data.featuredDish is string && data.featuredDish.size() >= 1 && data.featuredDish.size() <= 160 &&
-        data.address is string && data.address.size() >= 1 && data.address.size() <= 200 &&
-        data.zone in ['Old Quarter', 'Lake Area', 'French Quarter'] &&
+      let isBlankSlot = ('isPlaceholder' in data) && data.isPlaceholder == true;
+      let minTextLen = isBlankSlot ? 0 : 1;
+      return data.name is string && data.name.size() >= minTextLen && data.name.size() <= 120 &&
+        data.featuredDish is string && data.featuredDish.size() >= minTextLen && data.featuredDish.size() <= 160 &&
+        data.address is string && data.address.size() >= minTextLen && data.address.size() <= 200 &&
+        isValidZone(data.zone) &&
         data.coordinates is map &&
         data.coordinates.lat is number && data.coordinates.lat >= 21.0200 && data.coordinates.lat <= 21.0420 &&
         data.coordinates.lng is number && data.coordinates.lng >= 105.8400 && data.coordinates.lng <= 105.8620 &&
         data.filters is map &&
         data.avgRating is number && data.avgRating >= 0 && data.avgRating <= 5 &&
         data.reviewCount is number && data.reviewCount >= 0 &&
-        data.imageUrl is string && data.imageUrl.size() >= 1 && data.imageUrl.size() <= 100000;
+        data.imageUrl is string && data.imageUrl.size() >= minTextLen && data.imageUrl.size() <= 100000 &&
+        (!('isPlaceholder' in data) || data.isPlaceholder is bool) &&
+        (!('simpleMacros' in data) || data.simpleMacros is map);
     }
 
     function isValidReview(data) {
@@ -42,7 +66,7 @@ service cloud.firestore {
         data.placeName is string && data.placeName.size() >= 1 && data.placeName.size() <= 120 &&
         data.uid is string && data.uid == request.auth.uid &&
         data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80 &&
-        data.isAnonymous is bool &&
+        data.isAnonymous is bool && data.isAnonymous == false &&
         data.role in ['Local resident', 'Visitor'] &&
         data.rating is number && data.rating >= 0 && data.rating <= 5 &&
         data.comment is string && data.comment.size() >= 1 && data.comment.size() <= 1000;

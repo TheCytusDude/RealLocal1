@@ -7,26 +7,40 @@
       "properties": {
         "name": {
           "type": "string",
-          "description": "Establishment name (e.g., Café Giảng, Phở Bát Đàn).",
-          "minLength": 1,
+          "description": "Establishment name (e.g., Café Giảng, Phở Bát Đàn). Empty when isPlaceholder is true.",
+          "minLength": 0,
           "maxLength": 120
         },
         "featuredDish": {
           "type": "string",
-          "description": "Signature Vietnamese dish served at the spot.",
-          "minLength": 1,
+          "description": "Signature Vietnamese dish served at the spot. Empty when isPlaceholder is true.",
+          "minLength": 0,
           "maxLength": 160
         },
         "address": {
           "type": "string",
-          "description": "Street address in Hoàn Kiếm.",
-          "minLength": 1,
+          "description": "Street address in Hoàn Kiếm. Empty when isPlaceholder is true.",
+          "minLength": 0,
           "maxLength": 200
         },
         "zone": {
           "type": "string",
-          "description": "Hoàn Kiếm sub-district zone.",
-          "enum": ["Old Quarter", "Lake Area", "French Quarter"],
+          "description": "Hoàn Kiếm sub-district culinary zone.",
+          "enum": [
+            "Old Quarter",
+            "Lake Area",
+            "French Quarter",
+            "Đồng Xuân",
+            "Cửa Nam",
+            "Tràng Tiền",
+            "Phùng Hưng",
+            "Tạ Hiện",
+            "Hàng Buồm",
+            "Chương Dương",
+            "Lý Thường Kiệt",
+            "Cửa Đông",
+            "Nhà Thờ"
+          ],
           "minLength": 1,
           "maxLength": 40
         },
@@ -49,8 +63,16 @@
         "imageUrl": {
           "type": "string",
           "description": "URL or asset path for the spot photo.",
-          "minLength": 1,
+          "minLength": 0,
           "maxLength": 2048
+        },
+        "isPlaceholder": {
+          "type": "boolean",
+          "description": "Whether this place is a blank slot waiting for user entry."
+        },
+        "simpleMacros": {
+          "type": "object",
+          "description": "Simple per-dish macro summary (dishName, calories, protein, carbs, fat)."
         },
         "createdAt": {
           "type": "string",
@@ -73,7 +95,7 @@
     },
     "Review": {
       "title": "Review",
-      "description": "A community review submitted by a local resident or visitor for a Hoàn Kiếm establishment.",
+      "description": "A community review submitted by a signed-in local resident or visitor for a Hoàn Kiếm establishment.",
       "type": "object",
       "properties": {
         "placeId": {
@@ -97,13 +119,13 @@
         },
         "authorName": {
           "type": "string",
-          "description": "Display name of the reviewer or Anonymous.",
+          "description": "Display name of the verified reviewer.",
           "minLength": 1,
           "maxLength": 80
         },
         "isAnonymous": {
           "type": "boolean",
-          "description": "Whether the author signed in anonymously."
+          "description": "Must be false (guest/anonymous auth is disabled)."
         },
         "role": {
           "type": "string",
@@ -114,7 +136,7 @@
         },
         "rating": {
           "type": "number",
-          "description": "Bubble rating from 1 to 5."
+          "description": "Bubble rating from 0 to 5."
         },
         "comment": {
           "type": "string",
@@ -193,13 +215,13 @@
       "schema": {
         "$ref": "#/entities/Place"
       },
-      "description": "Publicly readable directory of Hoàn Kiếm food spots."
+      "description": "Publicly readable directory of Hoàn Kiếm food spots across 13 zones."
     },
     "/reviews/{reviewId}": {
       "schema": {
         "$ref": "#/entities/Review"
       },
-      "description": "Publicly readable community reviews with strict author ownership for edits and deletes."
+      "description": "Publicly readable real-time community reviews with verified non-guest author ownership."
     },
     "/contributors/{contributorId}": {
       "schema": {

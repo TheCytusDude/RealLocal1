@@ -35,7 +35,11 @@ import {
   computeEntryMacros,
   calculateDailyMacroTotals,
   calculateGoalProgress,
-  buildCrawlTrayChartData
+  buildCrawlTrayChartData,
+  ALL_ZONES,
+  VALID_ZONE_VALUES,
+  getSimpleDishMacrosForPlace,
+  formatRelativeTime
 } from './directory';
 import { Place, Review, FilterState, MacroLogEntry } from '../types';
 
@@ -604,6 +608,113 @@ test('buildCrawlTrayChartData: transforms crawl tray entries into per-dish calor
   assert.equal(chartData[1].carbs, 0.3);
   assert.equal(chartData[1].fat, 8.2);
 });
+
+test('ALL_ZONES & VALID_ZONE_VALUES: defines 13 Hoàn Kiếm zones with valid coordinates inside bounds', () => {
+  assert.equal(ALL_ZONES.length, 13);
+  assert.equal(VALID_ZONE_VALUES.length, 13);
+  for (const z of ALL_ZONES) {
+    assert.equal(isValidHoanKiemCoords(z.defaultCoords.lat, z.defaultCoords.lng), true);
+  }
+});
+
+test('getSimpleDishMacrosForPlace & getPlaceMacroProfiles: handles blank placeholders and custom simpleMacros', () => {
+  const blankSlot: Place = {
+    id: 'place-7',
+    pinNumber: 7,
+    name: '',
+    featuredDish: '',
+    vietnameseDish: '',
+    address: '',
+    zone: 'Đồng Xuân',
+    avgRating: 0,
+    rating: 0,
+    reviewCount: 0,
+    reviewsCount: 0,
+    meals: [],
+    cuisines: [],
+    dietary: [],
+    badges: [],
+    coordinates: { x: 400, y: 200 },
+    geoCoordinates: { lat: 21.0382, lng: 105.8495 },
+    topQuote: '',
+    imageUrl: '',
+    imagePrompt: '',
+    priceLevel: 1,
+    isPlaceholder: true,
+    simpleMacros: { dishName: '', calories: null, protein: null, carbs: null, fat: null }
+  };
+
+  assert.deepEqual(getSimpleDishMacrosForPlace(blankSlot), []);
+  assert.deepEqual(getPlaceMacroProfiles(blankSlot), []);
+
+  const filledSlot: Place = {
+    ...blankSlot,
+    name: 'Bún Mọc Hàng Lược',
+    featuredDish: 'Bún mọc sườn',
+    isPlaceholder: false,
+    simpleMacros: {
+      dishName: 'Bún mọc sườn',
+      calories: 480,
+      protein: 26,
+      carbs: 58,
+      fat: 14
+    }
+  };
+
+  const simple = getSimpleDishMacrosForPlace(filledSlot);
+  assert.equal(simple.length, 1);
+  assert.equal(simple[0].dishName, 'Bún mọc sườn');
+  assert.equal(simple[0].calories, 480);
+  assert.equal(simple[0].protein, 26);
+  assert.equal(simple[0].carbs, 58);
+  assert.equal(simple[0].fat, 14);
+
+  const profiles = getPlaceMacroProfiles(filledSlot);
+  assert.equal(profiles.length, 1);
+  assert.equal(profiles[0].calories, 480);
+
+  // Filter blank slots by zone cleanly
+  const dongXuanFiltered = filterPlaces([blankSlot, mockPlaces[0]], {
+    ...defaultFilters,
+    zone: 'Đồng Xuân'
+  });
+  assert.equal(dongXuanFiltered.length, 1);
+  assert.equal(dongXuanFiltered[0].id, 'place-7');
+
+  // Filter by status: filled vs open slots
+  const filledOnly = filterPlaces([blankSlot, mockPlaces[0]], {
+    ...defaultFilters,
+    status: 'filled'
+  });
+  assert.equal(filledOnly.length, 1);
+  assert.equal(filledOnly[0].id, 'place-1');
+
+  const openOnly = filterPlaces([blankSlot, mockPlaces[0]], {
+    ...defaultFilters,
+    status: 'open'
+  });
+  assert.equal(openOnly.length, 1);
+  assert.equal(openOnly[0].id, 'place-7');
+  assert.equal(countActiveFilters({ ...defaultFilters, status: 'open' }), 1);
+
+  // Search by slot number
+  const bySlotSearch = filterPlaces([blankSlot, mockPlaces[0]], {
+    ...defaultFilters,
+    searchQuery: 'slot #7'
+  });
+  assert.equal(bySlotSearch.length, 1);
+  assert.equal(bySlotSearch[0].id, 'place-7');
+});
+
+test('formatRelativeTime: formats real-time timestamps cleanly', () => {
+  const now = Date.now();
+  assert.equal(formatRelativeTime(undefined, 'Fallback'), 'Fallback');
+  assert.equal(formatRelativeTime(now - 10_000), 'Just now');
+  assert.equal(formatRelativeTime(now - 5 * 60_000), '5m ago');
+  assert.equal(formatRelativeTime(now - 3 * 3600_000), '3h ago');
+  assert.equal(formatRelativeTime(now - 2 * 86400_000), '2d ago');
+});
+
 
 
 

@@ -17,7 +17,7 @@ export function ToastContainer({ toasts, onDismiss }: ToastProps) {
       {toasts.map((toast) => (
         <div
           key={toast.id}
-          className={`pointer-events-auto px-4 py-3 rounded-lg shadow-lg text-white font-medium text-sm flex items-center gap-2 transform transition-all duration-300 animate-in fade-in slide-in-from-bottom-2 ${
+          className={`toast-enter pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-white font-medium text-sm flex items-center gap-2 ${
             toast.type === 'info' ? 'bg-[#33302d]' : 'bg-[#006d43]'
           }`}
           role="status"
@@ -27,8 +27,9 @@ export function ToastContainer({ toasts, onDismiss }: ToastProps) {
           </span>
           <span>{toast.text}</span>
           <button
+            type="button"
             onClick={() => onDismiss(toast.id)}
-            className="ml-2 text-white/70 hover:text-white"
+            className="btn-tactile ml-2 text-white/75 hover:text-white cursor-pointer"
             aria-label="Dismiss toast"
           >
             <span className="material-symbols-outlined text-[16px]">close</span>

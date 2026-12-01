@@ -1,12 +1,19 @@
 import { useState, useEffect } from 'react';
-import { Place, Zone, MealType, PriceLevel } from '../types';
+import { Language, Place, Zone, MealType, PriceLevel, SimpleFoodMacros } from '../types';
 import {
-  HOAN_KIEM_BOUNDS,
+  ALL_ZONES,
   isValidHoanKiemCoords,
   latLngToSvgCoords,
   clampRating,
   formatRating
 } from '../utils/directory';
+import {
+  formatZoneOptionLabel,
+  getTranslations,
+  translateCuisineLabel,
+  translateDietaryLabel,
+  translateMealLabel
+} from '../utils/i18n';
 import { GoogleMapsCoordinatePicker, GOOGLE_MAPS_API_KEY } from './GoogleMapsView';
 import defaultSpotImg from '../assets/images/regenerated_image_1793059706528.jpg';
 
@@ -26,9 +33,12 @@ export interface PlaceFormPayload {
   topQuote: string;
   imageUrl: string;
   priceLevel: PriceLevel;
+  isPlaceholder?: boolean;
+  simpleMacros?: SimpleFoodMacros;
 }
 
 interface PlaceModalProps {
+  lang: Language;
   isOpen: boolean;
   editingPlace?: Place | null;
   onClose: () => void;
@@ -52,13 +62,13 @@ const AVAILABLE_BADGES = [
   'Lake Legend'
 ];
 
-const ZONE_COORD_PRESETS: Record<Zone, { lat: number; lng: number }> = {
-  'Old Quarter': { lat: 21.0342, lng: 105.8505 },
-  'Lake Area': { lat: 21.0288, lng: 105.8525 },
-  'French Quarter': { lat: 21.0235, lng: 105.8555 }
-};
+function getZoneDefaultCoords(zone: Zone): { lat: number; lng: number } {
+  const found = ALL_ZONES.find((z) => z.value === zone);
+  return found ? found.defaultCoords : { lat: 21.0342, lng: 105.8505 };
+}
 
-export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModalProps) {
+export function PlaceModal({ lang, isOpen, editingPlace, onClose, onSave }: PlaceModalProps) {
+  const t = getTranslations(lang).placeModal;
   const [name, setName] = useState('');
   const [featuredDish, setFeaturedDish] = useState('');
   const [address, setAddress] = useState('');
@@ -74,6 +84,13 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
   const [topQuote, setTopQuote] = useState('');
   const [imageUrl, setImageUrl] = useState('');
   const [priceLevel, setPriceLevel] = useState<PriceLevel>(1);
+
+  // Simple Food Macros inputs
+  const [caloriesInput, setCaloriesInput] = useState('');
+  const [proteinInput, setProteinInput] = useState('');
+  const [carbsInput, setCarbsInput] = useState('');
+  const [fatInput, setFatInput] = useState('');
+
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -81,13 +98,17 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
     if (!isOpen) return;
     setErrorMessage(null);
     if (editingPlace) {
-      setName(editingPlace.name);
-      setFeaturedDish(editingPlace.featuredDish || editingPlace.vietnameseDish);
-      setAddress(editingPlace.address);
+      const isBlankSlot = Boolean(editingPlace.isPlaceholder);
+      setName(isBlankSlot ? '' : editingPlace.name);
+      setFeaturedDish(
+        isBlankSlot ? '' : editingPlace.featuredDish || editingPlace.vietnameseDish
+      );
+      setAddress(isBlankSlot ? '' : editingPlace.address);
       setZone(editingPlace.zone);
-      setLatInput(String(editingPlace.geoCoordinates?.lat ?? 21.0342));
-      setLngInput(String(editingPlace.geoCoordinates?.lng ?? 105.8505));
-      setRatingInput(clampRating(editingPlace.rating));
+      const fallbackCoords = getZoneDefaultCoords(editingPlace.zone);
+      setLatInput(String(editingPlace.geoCoordinates?.lat ?? fallbackCoords.lat));
+      setLngInput(String(editingPlace.geoCoordinates?.lng ?? fallbackCoords.lng));
+      setRatingInput(isBlankSlot ? 4.5 : clampRating(editingPlace.rating));
       setMealTypes(
         editingPlace.meals.length > 0 ? editingPlace.meals : ['Breakfast', 'Lunch']
       );
@@ -97,9 +118,15 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
       setDietary(editingPlace.dietary || []);
       setDishes(editingPlace.dishes || editingPlace.filters?.dishes || []);
       setBadges(editingPlace.badges || []);
-      setTopQuote(editingPlace.topQuote || '');
-      setImageUrl(editingPlace.imageUrl || '');
+      setTopQuote(isBlankSlot ? '' : editingPlace.topQuote || '');
+      setImageUrl(isBlankSlot ? '' : editingPlace.imageUrl || '');
       setPriceLevel(editingPlace.priceLevel || 1);
+
+      const sm = editingPlace.simpleMacros;
+      setCaloriesInput(sm?.calories != null ? String(sm.calories) : '');
+      setProteinInput(sm?.protein != null ? String(sm.protein) : '');
+      setCarbsInput(sm?.carbs != null ? String(sm.carbs) : '');
+      setFatInput(sm?.fat != null ? String(sm.fat) : '');
     } else {
       setName('');
       setFeaturedDish('');
@@ -111,11 +138,15 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
       setMealTypes(['Breakfast', 'Lunch']);
       setCuisines(['Vietnamese', 'Street Food']);
       setDietary([]);
-      setDishes(['Phở']);
-      setBadges(["Travelers' Choice"]);
+      setDishes([]);
+      setBadges([]);
       setTopQuote('');
       setImageUrl('');
       setPriceLevel(1);
+      setCaloriesInput('');
+      setProteinInput('');
+      setCarbsInput('');
+      setFatInput('');
     }
   }, [isOpen, editingPlace]);
 
@@ -131,11 +162,18 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
 
   const handleZoneChange = (nextZone: Zone) => {
     setZone(nextZone);
-    if (!editingPlace) {
-      const preset = ZONE_COORD_PRESETS[nextZone];
+    if (!editingPlace || editingPlace.isPlaceholder) {
+      const preset = getZoneDefaultCoords(nextZone);
       setLatInput(String(preset.lat));
       setLngInput(String(preset.lng));
     }
+  };
+
+  const parseMacroNum = (val: string): number | null => {
+    const trimmed = val.trim();
+    if (!trimmed) return null;
+    const parsed = Number(trimmed);
+    return Number.isFinite(parsed) && parsed >= 0 ? Number(parsed.toFixed(1)) : null;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -149,31 +187,38 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
     const parsedLng = Number(lngInput);
 
     if (!trimmedName) {
-      setErrorMessage('Please enter the establishment name.');
+      setErrorMessage(t.errName);
       return;
     }
     if (!trimmedDish) {
-      setErrorMessage('Please enter the featured signature dish.');
+      setErrorMessage(t.errDish);
       return;
     }
     if (!trimmedAddress) {
-      setErrorMessage('Please enter a street address in Hoàn Kiếm.');
+      setErrorMessage(t.errAddress);
       return;
     }
     if (!isValidHoanKiemCoords(parsedLat, parsedLng)) {
-      setErrorMessage(
-        `Coordinates must be within Hoàn Kiếm bounds (Lat ${HOAN_KIEM_BOUNDS.minLat.toFixed(
-          4
-        )}–${HOAN_KIEM_BOUNDS.maxLat.toFixed(4)}, Lng ${HOAN_KIEM_BOUNDS.minLng.toFixed(
-          4
-        )}–${HOAN_KIEM_BOUNDS.maxLng.toFixed(4)}).`
-      );
+      setErrorMessage(t.errCoords);
       return;
     }
     if (mealTypes.length === 0) {
-      setErrorMessage('Please select at least one meal service period.');
+      setErrorMessage(t.errMeals);
       return;
     }
+
+    const calories = parseMacroNum(caloriesInput);
+    const protein = parseMacroNum(proteinInput);
+    const carbs = parseMacroNum(carbsInput);
+    const fat = parseMacroNum(fatInput);
+
+    const simpleMacros: SimpleFoodMacros = {
+      dishName: trimmedDish,
+      calories,
+      protein: protein ?? (calories != null ? 0 : null),
+      carbs: carbs ?? (calories != null ? 0 : null),
+      fat: fat ?? (calories != null ? 0 : null)
+    };
 
     setIsSaving(true);
     try {
@@ -193,17 +238,17 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
           badges,
           topQuote:
             topQuote.trim() ||
-            `Authentic ${trimmedDish} prepared with traditional Hoàn Kiếm culinary craft at ${trimmedAddress}.`,
+            `Authentic ${trimmedDish} prepared in ${zone} at ${trimmedAddress}.`,
           imageUrl: imageUrl.trim() || defaultSpotImg,
-          priceLevel
+          priceLevel,
+          isPlaceholder: false,
+          simpleMacros
         },
         editingPlace?.id
       );
       onClose();
     } catch (err) {
-      setErrorMessage(
-        err instanceof Error ? err.message : 'Unable to save spot right now. Please try again.'
-      );
+      setErrorMessage(err instanceof Error ? err.message : t.errSave);
     } finally {
       setIsSaving(false);
     }
@@ -213,7 +258,7 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#1e1b19]/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+      className="modal-backdrop-enter fixed inset-0 z-50 bg-[#1e1b19]/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -221,25 +266,37 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
       data-testid="place-modal"
     >
       <div
-        className="bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-[#e9e1dd] my-8 max-h-[90vh] overflow-y-auto"
+        className="modal-panel-enter relative overflow-hidden bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-[#e9e1dd] my-8 max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
+        {isSaving && (
+          <div
+            className="absolute top-0 left-0 right-0 h-1 bg-[#e9e1dd] overflow-hidden"
+            aria-hidden="true"
+          >
+            <div className="h-full w-full bg-[#00aa6c] progress-indeterminate" />
+          </div>
+        )}
         {/* Modal Header */}
         <div className="flex items-start justify-between gap-4 mb-5 pb-4 border-b border-[#f4ece8]">
           <div>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#00aa6c]/15 text-[#006d43] font-bold text-xs mb-1">
               <span className="material-symbols-outlined text-[14px]">add_location_alt</span>
-              Hoàn Kiếm Culinary Registry
+              {t.registryBadge}
             </span>
             <h3 id="place-modal-title" className="font-extrabold text-xl sm:text-2xl text-[#1e1b19]">
-              {editingPlace ? `Edit ${editingPlace.name}` : 'Add Hoàn Kiếm Food Spot'}
+              {editingPlace
+                ? editingPlace.isPlaceholder
+                  ? `${t.fillSlotTitle} #${editingPlace.pinNumber}`
+                  : `${t.editSpotTitle} ${editingPlace.name}`
+                : t.addSpotTitle}
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="min-w-[44px] min-h-[44px] rounded-xl bg-[#f4ece8] hover:bg-[#e9e1dd] flex items-center justify-center text-[#1e1b19] transition-colors cursor-pointer"
+            className="btn-tactile min-w-[44px] min-h-[44px] rounded-xl bg-[#f4ece8] hover:bg-[#e9e1dd] flex items-center justify-center text-[#1e1b19] cursor-pointer"
           >
             <span className="material-symbols-outlined text-[20px]">close</span>
           </button>
@@ -260,14 +317,14 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
             {/* Name */}
             <div className="flex flex-col gap-1.5">
               <label htmlFor="place-name-input" className="text-xs font-bold text-[#1e1b19]">
-                Spot Name *
+                {t.spotName}
               </label>
               <input
                 id="place-name-input"
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. Phở Gia Truyền Bát Đàn"
+                placeholder={t.spotNamePlaceholder}
                 maxLength={120}
                 className="min-h-[44px] px-3.5 rounded-xl bg-[#faf2ee] text-[#1e1b19] text-sm border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
                 required
@@ -277,14 +334,14 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
             {/* Featured Dish */}
             <div className="flex flex-col gap-1.5">
               <label htmlFor="place-dish-input" className="text-xs font-bold text-[#1e1b19]">
-                Featured Signature Dish *
+                {t.featuredDish}
               </label>
               <input
                 id="place-dish-input"
                 type="text"
                 value={featuredDish}
                 onChange={(e) => setFeaturedDish(e.target.value)}
-                placeholder="e.g. Phở bò tái chín (Rare Flank Phở)"
+                placeholder={t.featuredDishPlaceholder}
                 maxLength={160}
                 className="min-h-[44px] px-3.5 rounded-xl bg-[#faf2ee] text-[#1e1b19] text-sm border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
                 required
@@ -296,24 +353,24 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
             {/* Street Address */}
             <div className="sm:col-span-2 flex flex-col gap-1.5">
               <label htmlFor="place-address-input" className="text-xs font-bold text-[#1e1b19]">
-                Street Address in Hoàn Kiếm *
+                {t.streetAddress}
               </label>
               <input
                 id="place-address-input"
                 type="text"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                placeholder="e.g. 39 Nguyễn Hữu Huân, Hàng Bạc"
+                placeholder={t.streetAddressPlaceholder}
                 maxLength={200}
                 className="min-h-[44px] px-3.5 rounded-xl bg-[#faf2ee] text-[#1e1b19] text-sm border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
                 required
               />
             </div>
 
-            {/* Zone Selection */}
+            {/* Zone Selection (All 13 Zones) */}
             <div className="flex flex-col gap-1.5">
               <label htmlFor="place-zone-select" className="text-xs font-bold text-[#1e1b19]">
-                District Zone *
+                {t.districtZone}
               </label>
               <select
                 id="place-zone-select"
@@ -321,10 +378,87 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
                 onChange={(e) => handleZoneChange(e.target.value as Zone)}
                 className="min-h-[44px] px-3 rounded-xl bg-[#faf2ee] text-[#1e1b19] text-sm border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] cursor-pointer"
               >
-                <option value="Old Quarter">Old Quarter (Phố Cổ)</option>
-                <option value="Lake Area">Lake Area (Bờ Hồ)</option>
-                <option value="French Quarter">French Quarter</option>
+                {ALL_ZONES.map((z) => (
+                  <option key={z.value} value={z.value}>
+                    {formatZoneOptionLabel(z, lang)}
+                  </option>
+                ))}
               </select>
+            </div>
+          </div>
+
+          {/* Simple Food Macros (Optional) */}
+          <div className="p-3.5 rounded-xl bg-[#faf2ee] border border-[#e9e1dd] flex flex-col gap-2.5">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold text-[#1e1b19] flex items-center gap-1.5">
+                <span className="material-symbols-outlined text-[16px] text-[#006d43]">
+                  nutrition
+                </span>
+                {t.simpleMacrosTitle}
+              </span>
+              <span className="text-[11px] text-[#6d7a70]">{t.perServing}</span>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div className="flex flex-col gap-1">
+                <label htmlFor="place-calories-input" className="text-[11px] font-bold text-[#3d4a41]">
+                  {t.caloriesLabel}
+                </label>
+                <input
+                  id="place-calories-input"
+                  type="number"
+                  min="0"
+                  step="1"
+                  value={caloriesInput}
+                  onChange={(e) => setCaloriesInput(e.target.value)}
+                  placeholder="450"
+                  className="min-h-[40px] px-3 rounded-xl bg-white text-[#1e1b19] text-sm border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+                />
+              </div>
+              <div className="flex flex-col gap-1">
+                <label htmlFor="place-protein-input" className="text-[11px] font-bold text-[#006d43]">
+                  {t.proteinLabel}
+                </label>
+                <input
+                  id="place-protein-input"
+                  type="number"
+                  min="0"
+                  step="0.1"
+                  value={proteinInput}
+                  onChange={(e) => setProteinInput(e.target.value)}
+                  placeholder="24"
+                  className="min-h-[40px] px-3 rounded-xl bg-white text-[#1e1b19] text-sm border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+                />
+              </div>
+              <div className="flex flex-col gap-1">
+                <label htmlFor="place-carbs-input" className="text-[11px] font-bold text-[#855300]">
+                  {t.carbsLabel}
+                </label>
+                <input
+                  id="place-carbs-input"
+                  type="number"
+                  min="0"
+                  step="0.1"
+                  value={carbsInput}
+                  onChange={(e) => setCarbsInput(e.target.value)}
+                  placeholder="55"
+                  className="min-h-[40px] px-3 rounded-xl bg-white text-[#1e1b19] text-sm border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+                />
+              </div>
+              <div className="flex flex-col gap-1">
+                <label htmlFor="place-fat-input" className="text-[11px] font-bold text-[#3d4a41]">
+                  {t.fatLabel}
+                </label>
+                <input
+                  id="place-fat-input"
+                  type="number"
+                  min="0"
+                  step="0.1"
+                  value={fatInput}
+                  onChange={(e) => setFatInput(e.target.value)}
+                  placeholder="12"
+                  className="min-h-[40px] px-3 rounded-xl bg-white text-[#1e1b19] text-sm border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+                />
+              </div>
             </div>
           </div>
 
@@ -332,17 +466,19 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
           <div className="p-3.5 rounded-xl bg-[#faf2ee] border border-[#e9e1dd] flex flex-col gap-3">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <span className="text-xs font-bold text-[#1e1b19] flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[16px] text-[#006d43]">my_location</span>
-                Hoàn Kiếm Coordinates (Lat 21.0200–21.0420, Lng 105.8400–105.8620)
+                <span className="material-symbols-outlined text-[16px] text-[#006d43]">
+                  my_location
+                </span>
+                {t.coordsTitle}
               </span>
               <span className="text-[11px] font-bold text-[#006d43]">
-                Radar Pin Preview: ({previewSvg.x}, {previewSvg.y})
+                {t.radarPreview} ({previewSvg.x}, {previewSvg.y})
               </span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="flex flex-col gap-1">
                 <label htmlFor="place-lat-input" className="text-[11px] font-bold text-[#3d4a41]">
-                  Latitude (21.0200 – 21.0420)
+                  {t.latitude}
                 </label>
                 <input
                   id="place-lat-input"
@@ -358,7 +494,7 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
               </div>
               <div className="flex flex-col gap-1">
                 <label htmlFor="place-lng-input" className="text-[11px] font-bold text-[#3d4a41]">
-                  Longitude (105.8400 – 105.8620)
+                  {t.longitude}
                 </label>
                 <input
                   id="place-lng-input"
@@ -389,7 +525,7 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
           <div className="flex flex-col gap-1.5">
             <div className="flex items-center justify-between">
               <label htmlFor="place-rating-input" className="text-xs font-bold text-[#1e1b19]">
-                Google Maps / Initial Rating (0.0 to 5.0)
+                {t.ratingLabel}
               </label>
               <span className="text-xs font-extrabold text-[#006d43]">
                 {formatRating(ratingInput)} / 5.0
@@ -422,7 +558,7 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
           {/* Meal Types & Price Tier */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="flex flex-col gap-1.5">
-              <span className="text-xs font-bold text-[#1e1b19]">Meal Periods</span>
+              <span className="text-xs font-bold text-[#1e1b19]">{t.mealPeriods}</span>
               <div className="flex flex-wrap gap-2">
                 {AVAILABLE_MEALS.map((meal) => {
                   const active = mealTypes.includes(meal);
@@ -437,7 +573,7 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
                           : 'bg-[#f4ece8] text-[#3d4a41] hover:bg-[#e9e1dd]'
                       }`}
                     >
-                      {meal}
+                      {translateMealLabel(meal, lang)}
                     </button>
                   );
                 })}
@@ -445,7 +581,7 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <span className="text-xs font-bold text-[#1e1b19]">Price Level</span>
+              <span className="text-xs font-bold text-[#1e1b19]">{t.priceLevel}</span>
               <div className="flex gap-2">
                 {([1, 2, 3] as PriceLevel[]).map((lvl) => (
                   <button
@@ -467,7 +603,7 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
 
           {/* Cuisines Multi-select */}
           <div className="flex flex-col gap-1.5">
-            <span className="text-xs font-bold text-[#1e1b19]">Cuisines</span>
+            <span className="text-xs font-bold text-[#1e1b19]">{t.cuisines}</span>
             <div className="flex flex-wrap gap-2">
               {AVAILABLE_CUISINES.map((c) => {
                 const active = cuisines.includes(c);
@@ -482,7 +618,7 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
                         : 'bg-[#f4ece8] text-[#3d4a41] hover:bg-[#e9e1dd]'
                     }`}
                   >
-                    {c}
+                    {translateCuisineLabel(c, lang)}
                   </button>
                 );
               })}
@@ -492,7 +628,7 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
           {/* Dishes & Dietary Multi-select */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="flex flex-col gap-1.5">
-              <span className="text-xs font-bold text-[#1e1b19]">Dish Tags</span>
+              <span className="text-xs font-bold text-[#1e1b19]">{t.dishTags}</span>
               <div className="flex flex-wrap gap-1.5">
                 {AVAILABLE_DISHES.map((d) => {
                   const active = dishes.includes(d);
@@ -515,7 +651,7 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <span className="text-xs font-bold text-[#1e1b19]">Dietary Options</span>
+              <span className="text-xs font-bold text-[#1e1b19]">{t.dietaryOptions}</span>
               <div className="flex flex-wrap gap-1.5">
                 {AVAILABLE_DIETARY.map((dt) => {
                   const active = dietary.includes(dt);
@@ -530,7 +666,7 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
                           : 'bg-[#f4ece8] text-[#3d4a41] hover:bg-[#e9e1dd]'
                       }`}
                     >
-                      {dt}
+                      {translateDietaryLabel(dt, lang)}
                     </button>
                   );
                 })}
@@ -540,7 +676,7 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
 
           {/* Badges Multi-select */}
           <div className="flex flex-col gap-1.5">
-            <span className="text-xs font-bold text-[#1e1b19]">Community Recognition Badges</span>
+            <span className="text-xs font-bold text-[#1e1b19]">{t.badges}</span>
             <div className="flex flex-wrap gap-2">
               {AVAILABLE_BADGES.map((b) => {
                 const active = badges.includes(b);
@@ -565,14 +701,14 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
           {/* Tasting Note / Quote */}
           <div className="flex flex-col gap-1.5">
             <label htmlFor="place-quote-input" className="text-xs font-bold text-[#1e1b19]">
-              Curator Tasting Summary (Optional)
+              {t.summaryLabel}
             </label>
             <input
               id="place-quote-input"
               type="text"
               value={topQuote}
               onChange={(e) => setTopQuote(e.target.value)}
-              placeholder="e.g. Clear bone broth simmered 14 hours, served with crisp quẩy..."
+              placeholder={t.summaryPlaceholder}
               maxLength={220}
               className="min-h-[44px] px-3.5 rounded-xl bg-[#faf2ee] text-[#1e1b19] text-sm border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
             />
@@ -583,24 +719,30 @@ export function PlaceModal({ isOpen, editingPlace, onClose, onSave }: PlaceModal
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#f4ece8] hover:bg-[#e9e1dd] text-[#1e1b19] font-bold text-sm transition-colors cursor-pointer"
+              className="btn-tactile min-h-[44px] px-5 py-2.5 rounded-xl bg-[#f4ece8] hover:bg-[#e9e1dd] text-[#1e1b19] font-bold text-sm cursor-pointer"
             >
-              Cancel
+              {t.cancel}
             </button>
             <button
               type="submit"
               disabled={isSaving}
-              className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#00aa6c] hover:bg-[#006d43] disabled:opacity-60 text-white font-bold text-sm transition-colors flex items-center gap-2 shadow-sm cursor-pointer"
+              className="btn-tactile cta-primary-accent min-h-[44px] px-6 py-2.5 rounded-xl bg-[#00aa6c] hover:bg-[#006d43] disabled:opacity-60 text-white font-bold text-sm flex items-center gap-2 shadow-sm cursor-pointer"
             >
               {isSaving ? (
                 <>
                   <span className="w-4 h-4 rounded-full border-2 border-white border-t-transparent animate-spin" />
-                  <span>Saving Spot...</span>
+                  <span>{t.saving}</span>
                 </>
               ) : (
                 <>
                   <span className="material-symbols-outlined text-[18px]">check_circle</span>
-                  <span>{editingPlace ? 'Update Spot' : 'Save Spot to Directory'}</span>
+                  <span>
+                    {editingPlace
+                      ? editingPlace.isPlaceholder
+                        ? t.saveSlot
+                        : t.updateSpot
+                      : t.saveSpot}
+                  </span>
                 </>
               )}
             </button>

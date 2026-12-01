@@ -1,17 +1,72 @@
-import { FilterState, Zone, MealType, SortOption } from '../types';
-import { countActiveFilters } from '../utils/directory';
+import { useState } from 'react';
+import { FilterState, Zone, MealType, SortOption, SlotStatusFilter, Language } from '../types';
+import { ALL_ZONES, countActiveFilters } from '../utils/directory';
+import {
+  getTranslations,
+  translateMealLabel,
+  translateCuisineLabel,
+  translateDietaryLabel,
+  formatZoneOptionLabel
+} from '../utils/i18n';
 
 interface FilterBarProps {
+  lang: Language;
   filters: FilterState;
+  totalCount: number;
+  filledCount: number;
+  openSlotCount: number;
+  matchingCount: number;
   onFilterChange: (filters: FilterState) => void;
   onResetFilters: () => void;
 }
 
-export function FilterBar({ filters, onFilterChange, onResetFilters }: FilterBarProps) {
-  const activeCount = countActiveFilters(filters);
+const DISH_OPTIONS = [
+  { label: 'Phở', val: 'Phở' },
+  { label: 'Bún chả', val: 'Bún chả' },
+  { label: 'Nem cua bể', val: 'Nem cua bể' },
+  { label: 'Bánh mì', val: 'Bánh mì' },
+  { label: 'Cà phê trứng', val: 'Cà phê trứng' },
+  { label: 'Chả cá', val: 'Chả cá' },
+  { label: 'Nộm', val: 'Nộm' }
+];
 
-  const handleZoneSelect = (zone: 'all' | Zone) => {
+const MEAL_OPTIONS: MealType[] = ['Breakfast', 'Lunch', 'Dinner'];
+const CUISINE_OPTIONS = ['Vietnamese', 'Street Food', 'Cafe', 'Soups'];
+const DIETARY_OPTIONS = ['Vegetarian Friendly', 'Halal', 'Gluten Free Options'];
+
+export function FilterBar({
+  lang,
+  filters,
+  totalCount,
+  filledCount,
+  openSlotCount,
+  matchingCount,
+  onFilterChange,
+  onResetFilters
+}: FilterBarProps) {
+  const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
+  const t = getTranslations(lang).filters;
+  const activeCount = countActiveFilters(filters);
+  const currentStatus: SlotStatusFilter = filters.status ?? 'all';
+
+  const advancedActiveCount =
+    (filters.meal ? 1 : 0) +
+    (filters.cuisine ? 1 : 0) +
+    (filters.dietary ? 1 : 0) +
+    (filters.minRating > 0 ? 1 : 0) +
+    (filters.dish ? 1 : 0) +
+    (filters.badge ? 1 : 0);
+
+  const handleStatusChange = (status: SlotStatusFilter) => {
+    onFilterChange({ ...filters, status });
+  };
+
+  const handleZoneChange = (zone: 'all' | Zone) => {
     onFilterChange({ ...filters, zone });
+  };
+
+  const handleSortChange = (sortBy: SortOption) => {
+    onFilterChange({ ...filters, sortBy });
   };
 
   const handleMealToggle = (meal: MealType) => {
@@ -49,260 +104,374 @@ export function FilterBar({ filters, onFilterChange, onResetFilters }: FilterBar
     });
   };
 
-  const handleSortChange = (sortBy: SortOption) => {
-    onFilterChange({
-      ...filters,
-      sortBy
+  const ratingOptions = [
+    { label: t.anyRating, val: 0 },
+    { label: '3.9+ ★', val: 3.9 },
+    { label: '4.3+ ★', val: 4.3 },
+    { label: '4.5+ ★', val: 4.5 }
+  ];
+
+  // Build removable active filter pills for quick clearing
+  const activePills: { key: string; label: string; onClear: () => void }[] = [];
+  if (currentStatus !== 'all') {
+    activePills.push({
+      key: 'status',
+      label: currentStatus === 'filled' ? t.placesOnlyChip : t.openSlotsOnlyChip,
+      onClear: () => handleStatusChange('all')
     });
-  };
+  }
+  if (filters.zone !== 'all') {
+    activePills.push({
+      key: 'zone',
+      label: `${t.zoneChipPrefix}: ${filters.zone}`,
+      onClear: () => handleZoneChange('all')
+    });
+  }
+  if (filters.meal) {
+    activePills.push({
+      key: 'meal',
+      label: translateMealLabel(filters.meal, lang),
+      onClear: () => onFilterChange({ ...filters, meal: null })
+    });
+  }
+  if (filters.cuisine) {
+    activePills.push({
+      key: 'cuisine',
+      label: translateCuisineLabel(filters.cuisine, lang),
+      onClear: () => onFilterChange({ ...filters, cuisine: null })
+    });
+  }
+  if (filters.dish) {
+    activePills.push({
+      key: 'dish',
+      label: filters.dish,
+      onClear: () => onFilterChange({ ...filters, dish: null })
+    });
+  }
+  if (filters.minRating > 0) {
+    activePills.push({
+      key: 'rating',
+      label: `${filters.minRating}+ ★`,
+      onClear: () => onFilterChange({ ...filters, minRating: 0 })
+    });
+  }
+  if (filters.dietary) {
+    activePills.push({
+      key: 'dietary',
+      label: translateDietaryLabel(filters.dietary, lang),
+      onClear: () => onFilterChange({ ...filters, dietary: null })
+    });
+  }
+  if (filters.badge) {
+    activePills.push({
+      key: 'badge',
+      label: filters.badge,
+      onClear: () => onFilterChange({ ...filters, badge: null })
+    });
+  }
+  if (filters.searchQuery.trim() !== '') {
+    activePills.push({
+      key: 'search',
+      label: `"${filters.searchQuery.trim()}"`,
+      onClear: () => onFilterChange({ ...filters, searchQuery: '' })
+    });
+  }
 
   return (
     <section
       id="filter-section"
-      className="md:sticky md:top-16 z-30 w-full bg-white/95 backdrop-blur-md shadow-xs border-b border-[#eee7e3]"
+      className="w-full bg-white border-y border-[#e9e1dd] shadow-[0_1px_6px_rgba(30,27,25,0.03)]"
     >
-      <div className="max-w-7xl mx-auto px-4 md:px-6 py-2.5 flex flex-col gap-2">
-        {/* Top Filter Meta Stripe */}
-        <div className="flex items-center justify-between gap-2.5 md:gap-4 flex-wrap">
-          <div className="flex items-center gap-2 overflow-x-auto scrollbar-none py-1 w-full lg:w-auto">
-            {/* Establishment Type Pill */}
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#00aa6c]/15 text-[#006d43] font-bold text-xs shrink-0 border border-[#00aa6c]/30">
-              <span className="material-symbols-outlined text-[14px]">restaurant</span>
-              Restaurants
-            </span>
-
-            {/* Food Zone Selectors */}
-            <button
-              type="button"
-              onClick={() => handleZoneSelect('all')}
-              className={`inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 transition-colors cursor-pointer ${
-                filters.zone === 'all'
-                  ? 'bg-[#006d43] text-white shadow-xs'
-                  : 'bg-[#f4ece8] text-[#3d4a41] hover:text-[#1e1b19]'
-              }`}
-            >
-              All Zones
-            </button>
-            <button
-              type="button"
-              onClick={() => handleZoneSelect('Old Quarter')}
-              className={`inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 transition-colors cursor-pointer ${
-                filters.zone === 'Old Quarter'
-                  ? 'bg-[#006d43] text-white shadow-xs'
-                  : 'bg-[#f4ece8] text-[#3d4a41] hover:text-[#1e1b19]'
-              }`}
-            >
-              Phố Cổ (Old Quarter)
-            </button>
-            <button
-              type="button"
-              onClick={() => handleZoneSelect('Lake Area')}
-              className={`inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 transition-colors cursor-pointer ${
-                filters.zone === 'Lake Area'
-                  ? 'bg-[#006d43] text-white shadow-xs'
-                  : 'bg-[#f4ece8] text-[#3d4a41] hover:text-[#1e1b19]'
-              }`}
-            >
-              Lake Area (Bờ Hồ)
-            </button>
-            <button
-              type="button"
-              onClick={() => handleZoneSelect('French Quarter')}
-              className={`inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-bold shrink-0 transition-colors cursor-pointer ${
-                filters.zone === 'French Quarter'
-                  ? 'bg-[#006d43] text-white shadow-xs'
-                  : 'bg-[#f4ece8] text-[#3d4a41] hover:text-[#1e1b19]'
-              }`}
-            >
-              French Quarter
-            </button>
+      <div className="max-w-7xl mx-auto px-4 md:px-6 py-3.5 flex flex-col gap-3">
+        {/* Primary Filter Row */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+          {/* Status Segmented Control */}
+          <div
+            role="group"
+            aria-label="Filter by spot status"
+            className="grid grid-cols-3 sm:inline-flex p-1 rounded-xl bg-[#faf2ee] border border-[#e9e1dd] gap-1 shrink-0"
+          >
+            {(
+              [
+                { value: 'all', label: t.all, count: totalCount },
+                { value: 'filled', label: t.places, count: filledCount },
+                { value: 'open', label: t.openSlots, count: openSlotCount }
+              ] as { value: SlotStatusFilter; label: string; count: number }[]
+            ).map((opt) => {
+              const isActive = currentStatus === opt.value;
+              return (
+                <button
+                  key={opt.value}
+                  type="button"
+                  data-testid={`status-filter-${opt.value}`}
+                  onClick={() => handleStatusChange(opt.value)}
+                  className={`btn-tactile min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer tabular-nums ${
+                    isActive
+                      ? 'bg-[#006d43] text-white shadow-xs'
+                      : 'text-[#3d4a41] hover:text-[#1e1b19] hover:bg-white/70'
+                  }`}
+                >
+                  <span>{opt.label}</span>
+                  <span
+                    className={`text-[11px] font-semibold ${
+                      isActive ? 'text-white/85' : 'text-[#6d7a70]'
+                    }`}
+                  >
+                    {opt.count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
-          <div className="flex items-center justify-between sm:justify-end gap-2 sm:gap-3 w-full lg:w-auto lg:ml-auto flex-wrap">
-            {/* Sorting Dropdown */}
-            <div className="flex items-center gap-1.5 bg-[#f4ece8] px-3 py-1 rounded-full border border-[#e9e1dd]">
-              <span className="material-symbols-outlined text-[15px] text-[#006d43]">sort</span>
-              <label
-                htmlFor="directory-sort-select"
-                className="text-xs font-bold text-[#6d7a70] shrink-0"
-              >
-                Sort by:
+          {/* Zone Dropdown + Sort Dropdown + More Filters Button */}
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-nowrap items-center gap-2 flex-1 lg:justify-end">
+            <div className="col-span-2 sm:col-span-1 sm:min-w-[210px] flex items-center gap-2 bg-[#faf2ee] border border-[#e9e1dd] rounded-xl px-3 min-h-[44px] focus-within:border-[#00aa6c]">
+              <span className="material-symbols-outlined text-[18px] text-[#006d43] shrink-0">
+                location_on
+              </span>
+              <label htmlFor="zone-filter-select" className="sr-only">
+                {t.allZones}
               </label>
               <select
-                id="directory-sort-select"
-                aria-label="Sort directory by"
-                data-testid="sort-select"
-                value={filters.sortBy ?? 'default'}
-                onChange={(e) => handleSortChange(e.target.value as SortOption)}
-                className="bg-transparent text-xs font-extrabold text-[#1e1b19] focus:outline-none cursor-pointer pr-1"
+                id="zone-filter-select"
+                data-testid="zone-filter-select"
+                aria-label={t.allZones}
+                value={filters.zone}
+                onChange={(e) => handleZoneChange(e.target.value as 'all' | Zone)}
+                className="w-full bg-transparent text-xs sm:text-sm font-bold text-[#1e1b19] focus:outline-none cursor-pointer py-2"
               >
-                <option value="default">Featured Order</option>
-                <option value="rating-desc">Highest Rating</option>
-                <option value="reviews-desc">Most Reviewed</option>
-                <option value="price-asc">Price: Low to High</option>
+                <option value="all">{t.allZones}</option>
+                {ALL_ZONES.map((z) => (
+                  <option key={z.value} value={z.value}>
+                    {formatZoneOptionLabel(z, lang)}
+                  </option>
+                ))}
               </select>
             </div>
 
-            <div className="flex items-center gap-2">
-              <span className="px-2.5 py-1 rounded-full bg-[#aaefc7] text-[#2c6e4f] font-bold text-xs whitespace-nowrap">
-                {activeCount} {activeCount === 1 ? 'filter active' : 'filters active'}
+            <div className="flex items-center gap-1.5 bg-[#faf2ee] border border-[#e9e1dd] rounded-xl px-3 min-h-[44px] focus-within:border-[#00aa6c]">
+              <span className="material-symbols-outlined text-[18px] text-[#006d43] shrink-0">
+                swap_vert
               </span>
+              <label htmlFor="directory-sort-select" className="sr-only">
+                {t.sortFeatured}
+              </label>
+              <select
+                id="directory-sort-select"
+                aria-label={t.sortFeatured}
+                data-testid="sort-select"
+                value={filters.sortBy ?? 'default'}
+                onChange={(e) => handleSortChange(e.target.value as SortOption)}
+                className="w-full bg-transparent text-xs sm:text-sm font-bold text-[#1e1b19] focus:outline-none cursor-pointer py-2"
+              >
+                <option value="default">{t.sortFeatured}</option>
+                <option value="rating-desc">{t.sortRating}</option>
+                <option value="reviews-desc">{t.sortReviews}</option>
+                <option value="price-asc">{t.sortPrice}</option>
+              </select>
+            </div>
+
+            <button
+              type="button"
+              data-testid="more-filters-btn"
+              aria-expanded={drawerOpen}
+              onClick={() => setDrawerOpen((prev) => !prev)}
+              className={`btn-tactile min-h-[44px] px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                drawerOpen || advancedActiveCount > 0
+                  ? 'bg-[#00aa6c]/10 border-[#00aa6c] text-[#006d43]'
+                  : 'bg-white border-[#e9e1dd] text-[#1e1b19] hover:bg-[#faf2ee]'
+              }`}
+            >
+              <span className="material-symbols-outlined text-[18px]">tune</span>
+              <span>{t.moreFilters}</span>
+              {advancedActiveCount > 0 && (
+                <span className="px-1.5 py-0.5 rounded-full bg-[#006d43] text-white text-[11px] font-extrabold tabular-nums">
+                  {advancedActiveCount}
+                </span>
+              )}
+              <span
+                className={`material-symbols-outlined text-[18px] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  drawerOpen ? 'rotate-180' : ''
+                }`}
+              >
+                expand_more
+              </span>
+            </button>
+
+            {activeCount > 0 && (
               <button
                 type="button"
+                data-testid="clear-filters-btn"
                 onClick={onResetFilters}
-                className="font-bold text-xs text-[#006d43] hover:underline flex items-center gap-1 cursor-pointer whitespace-nowrap"
+                className="btn-tactile col-span-2 sm:col-span-1 min-h-[44px] px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#006d43] hover:bg-[#faf2ee] flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[14px]">restart_alt</span>
-                Clear all
+                <span className="material-symbols-outlined text-[16px]">restart_alt</span>
+                <span>
+                  {t.clear} ({activeCount})
+                </span>
               </button>
-            </div>
+            )}
           </div>
         </div>
 
-        {/* Second Filter Stripe: Meal Types, Cuisines, Dietary, Dishes & Badges */}
-        <div className="flex items-center gap-2 overflow-x-auto scrollbar-none py-1">
-          {/* Meal Type Chips */}
-          <span className="text-xs font-bold text-[#6d7a70] uppercase tracking-wider shrink-0 mr-1">
-            Meal:
-          </span>
-          {(['Breakfast', 'Lunch', 'Dinner'] as MealType[]).map((meal) => (
-            <button
-              key={meal}
-              type="button"
-              onClick={() => handleMealToggle(meal)}
-              className={`px-3 py-1 rounded-full text-xs font-bold shrink-0 transition-colors cursor-pointer ${
-                filters.meal === meal
-                  ? 'bg-[#00aa6c] text-white shadow-xs'
-                  : 'bg-[#f4ece8] text-[#3d4a41] hover:bg-[#eee7e3]'
-              }`}
-            >
-              {meal}
-            </button>
-          ))}
+        {/* Active Filter Summary Strip */}
+        {activePills.length > 0 && (
+          <div className="drawer-enter flex items-center justify-between gap-3 flex-wrap pt-1 border-t border-[#f4ece8]">
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#6d7a70] mr-1 tabular-nums">
+                {matchingCount} {matchingCount === 1 ? t.resultSingular : t.resultPlural}:
+              </span>
+              {activePills.map((pill) => (
+                <button
+                  key={pill.key}
+                  type="button"
+                  onClick={pill.onClear}
+                  className="btn-tactile inline-flex items-center gap-1 min-h-[32px] px-2.5 py-1 rounded-lg bg-[#e8f6ef] text-[#006d43] hover:bg-[#d5efe2] text-xs font-bold whitespace-nowrap cursor-pointer"
+                >
+                  <span>{pill.label}</span>
+                  <span className="material-symbols-outlined text-[14px]">close</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
 
-          <span className="text-[#bccabe] mx-1">|</span>
-
-          {/* Cuisines Chips */}
-          <span className="text-xs font-bold text-[#6d7a70] uppercase tracking-wider shrink-0 mr-1">
-            Cuisine:
-          </span>
-          {['Vietnamese', 'Street Food', 'Cafe', 'Soups'].map((cuisine) => (
-            <button
-              key={cuisine}
-              type="button"
-              onClick={() => handleCuisineToggle(cuisine)}
-              className={`px-3 py-1 rounded-full text-xs font-bold shrink-0 transition-colors cursor-pointer ${
-                filters.cuisine === cuisine
-                  ? 'bg-[#00aa6c] text-white shadow-xs'
-                  : 'bg-[#f4ece8] text-[#3d4a41] hover:bg-[#eee7e3]'
-              }`}
-            >
-              {cuisine}
-            </button>
-          ))}
-
-          <span className="text-[#bccabe] mx-1">|</span>
-
-          {/* Dietary Chips */}
-          <span className="text-xs font-bold text-[#6d7a70] uppercase tracking-wider shrink-0 mr-1">
-            Dietary:
-          </span>
-          {['Vegetarian Friendly', 'Halal', 'Gluten Free Options'].map((dietary) => (
-            <button
-              key={dietary}
-              type="button"
-              onClick={() => handleDietaryToggle(dietary)}
-              className={`px-3 py-1 rounded-full text-xs font-bold shrink-0 transition-colors cursor-pointer ${
-                filters.dietary === dietary
-                  ? 'bg-[#00aa6c] text-white shadow-xs'
-                  : 'bg-[#f4ece8] text-[#3d4a41] hover:bg-[#eee7e3]'
-              }`}
-            >
-              {dietary}
-            </button>
-          ))}
-
-          <span className="text-[#bccabe] mx-1">|</span>
-
-          {/* Rating Filter (0.0 to 5.0) */}
-          <span className="text-xs font-bold text-[#6d7a70] uppercase tracking-wider shrink-0 mr-1">
-            Rating (0.0–5.0):
-          </span>
-          {[
-            { label: 'All (0.0–5.0)', val: 0 },
-            { label: '3.9+ ★', val: 3.9 },
-            { label: '4.3+ ★', val: 4.3 },
-            { label: '4.5+ ★', val: 4.5 }
-          ].map((rOpt) => (
-            <button
-              key={rOpt.label}
-              type="button"
-              onClick={() =>
-                onFilterChange({
-                  ...filters,
-                  minRating:
-                    rOpt.val === 0
-                      ? 0
-                      : filters.minRating === rOpt.val
-                      ? 0
-                      : rOpt.val
-                })
-              }
-              className={`px-3 py-1 rounded-full text-xs font-bold shrink-0 transition-colors cursor-pointer ${
-                filters.minRating === rOpt.val
-                  ? 'bg-[#00aa6c] text-white shadow-xs'
-                  : 'bg-[#f4ece8] text-[#3d4a41] hover:bg-[#eee7e3]'
-              }`}
-            >
-              {rOpt.label}
-            </button>
-          ))}
-
-          <span className="text-[#bccabe] mx-1">|</span>
-
-          {/* Specific Iconic Dishes */}
-          <span className="text-xs font-bold text-[#6d7a70] uppercase tracking-wider shrink-0 mr-1">
-            Dishes:
-          </span>
-          {[
-            { label: 'Phở', val: 'Phở' },
-            { label: 'Bún chả', val: 'Bún chả' },
-            { label: 'Nem cua bể', val: 'Nem cua bể' },
-            { label: 'Bánh mì', val: 'Bánh mì' },
-            { label: 'Cà phê trứng', val: 'Cà phê trứng' },
-            { label: 'Chả cá', val: 'Chả cá' },
-            { label: 'Nộm', val: 'Nộm' }
-          ].map((d) => (
-            <button
-              key={d.val}
-              type="button"
-              onClick={() => handleDishToggle(d.val)}
-              className={`px-3 py-1 rounded-full text-xs font-bold shrink-0 transition-colors cursor-pointer ${
-                filters.dish === d.val
-                  ? 'bg-[#00aa6c] text-white shadow-xs'
-                  : 'bg-[#f4ece8] text-[#3d4a41] hover:bg-[#eee7e3]'
-              }`}
-            >
-              {d.label}
-            </button>
-          ))}
-
-          <span className="text-[#bccabe] mx-1">|</span>
-
-          {/* Travelers' Choice Badge Filter */}
-          <button
-            type="button"
-            onClick={() => handleBadgeToggle("Travelers' Choice")}
-            className={`px-3 py-1 rounded-full text-xs font-bold shrink-0 flex items-center gap-1 transition-colors cursor-pointer ${
-              filters.badge === "Travelers' Choice"
-                ? 'bg-[#cf8400] text-white shadow-xs'
-                : 'bg-[#ffddb8] text-[#2a1700] hover:bg-[#ffb95f]'
-            }`}
+        {/* Expandable Secondary Filter Drawer */}
+        {drawerOpen && (
+          <div
+            data-testid="filter-drawer"
+            className="drawer-enter pt-3 border-t border-[#eee7e3] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"
           >
-            <span className="material-symbols-outlined text-[14px]">stars</span>
-            Travelers&apos; Choice
-          </button>
-        </div>
+            {/* Dish Filter Group */}
+            <div className="flex flex-col gap-2">
+              <span className="text-[11px] font-extrabold text-[#6d7a70] uppercase tracking-wider">
+                {t.signatureDish}
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {DISH_OPTIONS.map((d) => (
+                  <button
+                    key={d.val}
+                    type="button"
+                    onClick={() => handleDishToggle(d.val)}
+                    className={`btn-tactile min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
+                      filters.dish === d.val
+                        ? 'bg-[#006d43] text-white shadow-xs'
+                        : 'bg-[#faf2ee] text-[#3d4a41] hover:bg-[#eee7e3]'
+                    }`}
+                  >
+                    {d.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Meal & Cuisine Group */}
+            <div className="flex flex-col gap-2">
+              <span className="text-[11px] font-extrabold text-[#6d7a70] uppercase tracking-wider">
+                {t.mealAndCuisine}
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {MEAL_OPTIONS.map((meal) => (
+                  <button
+                    key={meal}
+                    type="button"
+                    onClick={() => handleMealToggle(meal)}
+                    className={`btn-tactile min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
+                      filters.meal === meal
+                        ? 'bg-[#006d43] text-white shadow-xs'
+                        : 'bg-[#faf2ee] text-[#3d4a41] hover:bg-[#eee7e3]'
+                    }`}
+                  >
+                    {translateMealLabel(meal, lang)}
+                  </button>
+                ))}
+                {CUISINE_OPTIONS.map((cuisine) => (
+                  <button
+                    key={cuisine}
+                    type="button"
+                    onClick={() => handleCuisineToggle(cuisine)}
+                    className={`btn-tactile min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
+                      filters.cuisine === cuisine
+                        ? 'bg-[#006d43] text-white shadow-xs'
+                        : 'bg-[#faf2ee] text-[#3d4a41] hover:bg-[#eee7e3]'
+                    }`}
+                  >
+                    {translateCuisineLabel(cuisine, lang)}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Rating & Highlights Group */}
+            <div className="flex flex-col gap-2">
+              <span className="text-[11px] font-extrabold text-[#6d7a70] uppercase tracking-wider">
+                {t.ratingAndPick}
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {ratingOptions.map((rOpt) => (
+                  <button
+                    key={rOpt.label}
+                    type="button"
+                    onClick={() =>
+                      onFilterChange({
+                        ...filters,
+                        minRating:
+                          rOpt.val === 0
+                            ? 0
+                            : filters.minRating === rOpt.val
+                            ? 0
+                            : rOpt.val
+                      })
+                    }
+                    className={`btn-tactile min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer tabular-nums ${
+                      filters.minRating === rOpt.val
+                        ? 'bg-[#006d43] text-white shadow-xs'
+                        : 'bg-[#faf2ee] text-[#3d4a41] hover:bg-[#eee7e3]'
+                    }`}
+                  >
+                    {rOpt.label}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onClick={() => handleBadgeToggle("Travelers' Choice")}
+                  className={`btn-tactile min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center gap-1 cursor-pointer ${
+                    filters.badge === "Travelers' Choice"
+                      ? 'bg-[#cf8400] text-white shadow-xs'
+                      : 'bg-[#ffddb8] text-[#2a1700] hover:bg-[#ffb95f]'
+                  }`}
+                >
+                  <span className="material-symbols-outlined text-[15px]">stars</span>
+                  <span>{t.travelersChoice}</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Dietary Group */}
+            <div className="flex flex-col gap-2">
+              <span className="text-[11px] font-extrabold text-[#6d7a70] uppercase tracking-wider">
+                {t.dietary}
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {DIETARY_OPTIONS.map((dietary) => (
+                  <button
+                    key={dietary}
+                    type="button"
+                    onClick={() => handleDietaryToggle(dietary)}
+                    className={`btn-tactile min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
+                      filters.dietary === dietary
+                        ? 'bg-[#006d43] text-white shadow-xs'
+                        : 'bg-[#faf2ee] text-[#3d4a41] hover:bg-[#eee7e3]'
+                    }`}
+                  >
+                    {translateDietaryLabel(dietary, lang)}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

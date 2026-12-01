@@ -1,10 +1,25 @@
-export type Zone = 'Old Quarter' | 'Lake Area' | 'French Quarter';
+export type Zone =
+  | 'Old Quarter'
+  | 'Lake Area'
+  | 'French Quarter'
+  | 'Đồng Xuân'
+  | 'Cửa Nam'
+  | 'Tràng Tiền'
+  | 'Phùng Hưng'
+  | 'Tạ Hiện'
+  | 'Hàng Buồm'
+  | 'Chương Dương'
+  | 'Lý Thường Kiệt'
+  | 'Cửa Đông'
+  | 'Nhà Thờ';
 
 export type MealType = 'Breakfast' | 'Lunch' | 'Dinner';
 
 export type ReviewerRole = 'Local resident' | 'Visitor';
 
 export type ContributorRole = 'Local Guide' | 'Food Reviewer' | 'Community Admin';
+
+export type Language = 'en' | 'vn';
 
 export type PriceLevel = 1 | 2 | 3;
 
@@ -25,6 +40,14 @@ export interface PlaceFilters {
   dietary: string[];
   dishes: string[];
   badges: string[];
+}
+
+export interface SimpleFoodMacros {
+  dishName?: string;
+  calories?: number | null;
+  protein?: number | null;
+  carbs?: number | null;
+  fat?: number | null;
 }
 
 export interface Place {
@@ -61,6 +84,8 @@ export interface Place {
   googleMapsUrl?: string;
   createdByUid?: string;
   createdAt?: string;
+  isPlaceholder?: boolean;
+  simpleMacros?: SimpleFoodMacros;
 }
 
 export interface Review {
@@ -75,6 +100,7 @@ export interface Review {
   rating: number;
   comment: string;
   time: string;
+  createdAtMs?: number;
   isCurrentUser?: boolean;
 }
 
@@ -91,8 +117,11 @@ export interface Contributor {
 
 export type SortOption = 'default' | 'rating-desc' | 'reviews-desc' | 'price-asc';
 
+export type SlotStatusFilter = 'all' | 'filled' | 'open';
+
 export interface FilterState {
   zone: 'all' | Zone;
+  status?: SlotStatusFilter;
   meal: MealType | null;
   cuisine?: string | null;
   dietary?: string | null;
