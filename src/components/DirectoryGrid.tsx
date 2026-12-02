@@ -282,32 +282,41 @@ export function DirectoryGrid({
           ref={(el) => {
             if (isCarouselCard) cardRefs.current[index] = el;
           }}
+          tabIndex={0}
+          role="button"
+          aria-label={`${t.openSlotTitle} #${place.pinNumber} · ${place.zone}`}
           data-testid={`place-card-${place.id}`}
           onClick={() => {
             if (suppressCardClickRef.current) return;
             onEditPlace(place);
           }}
-          className={`${cardWidthClass} group card-interactive bg-[#faf2ee]/80 hover:bg-white rounded-2xl border-2 border-dashed border-[#bccabe] hover:border-[#00aa6c] p-6 flex flex-col justify-between gap-5 cursor-pointer min-h-[340px]`}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              onEditPlace(place);
+            }
+          }}
+          className={`${cardWidthClass} group card-interactive bg-[#faf2ee]/80 hover:bg-white rounded-2xl border-2 border-dashed border-[#bccabe] hover:border-[#007a4b] p-6 flex flex-col justify-between gap-5 cursor-pointer min-h-[340px]`}
         >
           <div className="flex flex-col gap-4">
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white border border-[#e9e1dd] text-[#006d43] font-bold text-xs">
-                <span className="material-symbols-outlined text-[15px]">location_on</span>
+            <div className="flex items-center justify-between gap-2 text-xs font-bold text-[#525e55]">
+              <span className="inline-flex items-center gap-1 text-[#006d43]">
+                <span aria-hidden="true" className="material-symbols-outlined text-[15px]">location_on</span>
                 <span>{place.zone}</span>
               </span>
-              <span className="text-xs font-extrabold text-[#6d7a70] tabular-nums">
+              <span className="tabular-nums">
                 {t.slotLabel} #{place.pinNumber}
               </span>
             </div>
 
             <div className="py-4 flex flex-col items-center text-center gap-2.5">
-              <div className="w-14 h-14 rounded-2xl bg-white border border-[#e9e1dd] flex items-center justify-center text-[#00aa6c] group-hover:scale-105 transition-transform shadow-xs">
-                <span className="material-symbols-outlined text-[28px]">add_business</span>
+              <div className="w-14 h-14 rounded-2xl bg-white border border-[#e9e1dd] flex items-center justify-center text-[#007a4b] group-hover:scale-105 transition-transform duration-150 shadow-xs">
+                <span aria-hidden="true" className="material-symbols-outlined text-[28px]">add_business</span>
               </div>
               <h3 className="font-bold text-xl text-[#1e1b19] group-hover:text-[#006d43] transition-colors">
                 {t.openSlotTitle} #{place.pinNumber}
               </h3>
-              <p className="text-xs text-[#6d7a70] max-w-[240px]">
+              <p className="text-xs text-[#525e55] max-w-[240px]">
                 {t.openSlotHint.replace('{zone}', place.zone)}
               </p>
             </div>
@@ -320,9 +329,9 @@ export function DirectoryGrid({
               e.stopPropagation();
               onEditPlace(place);
             }}
-            className="btn-tactile w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-white group-hover:bg-[#00aa6c] text-[#006d43] group-hover:text-white border border-[#e9e1dd] group-hover:border-[#00aa6c] font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer"
+            className="btn-tactile w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-white group-hover:bg-[#007a4b] text-[#006d43] group-hover:text-white border border-[#e9e1dd] group-hover:border-[#007a4b] font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[18px]">add_circle</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-[18px]">add_circle</span>
             <span>{t.addPlaceAndFood}</span>
           </button>
         </div>
@@ -341,51 +350,58 @@ export function DirectoryGrid({
         ref={(el) => {
           if (isCarouselCard) cardRefs.current[index] = el;
         }}
+        tabIndex={0}
         data-testid={`place-card-${place.id}`}
         onClick={() => {
           if (suppressCardClickRef.current) return;
           onSelectPlace(place.id, false);
           onOpenPlaceDetail(place);
         }}
+        onKeyDown={(e) => {
+          if (e.target !== e.currentTarget) return;
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onSelectPlace(place.id, false);
+            onOpenPlaceDetail(place);
+          }
+        }}
         className={`${cardWidthClass} group card-interactive bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col cursor-pointer border ${
-          isSelected ? 'ring-2 ring-[#00aa6c] border-[#00aa6c]' : 'border-[#eee7e3]'
+          isSelected ? 'ring-2 ring-[#007a4b] border-[#007a4b]' : 'border-[#eee7e3]'
         }`}
       >
-        {/* Photo Header */}
+        {/* Photo Header (Clean media with measured scrim & single top-left recognition) */}
         <div className="relative w-full aspect-[16/10] min-h-[180px] overflow-hidden bg-[#f4ece8] flex flex-col justify-between p-3">
           <img
             src={place.imageUrl}
             alt={place.imagePrompt || place.name}
+            referrerPolicy="no-referrer"
             draggable={false}
-            className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]"
             onError={(e) => {
               (e.target as HTMLElement).style.display = 'none';
             }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1e1b19]/55 via-transparent to-[#1e1b19]/20 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1e1b19]/50 via-transparent to-[#1e1b19]/25 pointer-events-none" />
 
-          {/* Top Row: Badge + Edit */}
+          {/* Top Row: Single Recognition Marker + Edit */}
           <div className="relative z-10 flex items-start justify-between gap-2">
-            <div className="flex flex-wrap gap-1.5">
+            <div>
               {isMustTry ? (
                 <span
                   data-testid={`must-try-badge-${place.id}`}
-                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-[#006d43] text-white font-bold text-[11px] shadow-xs"
+                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-[#006d43] text-white font-bold text-[11px] shadow-xs"
                 >
-                  <span className="material-symbols-outlined text-[13px] text-[#77fbb5]">
+                  <span aria-hidden="true" className="material-symbols-outlined text-[13px] text-[#77fbb5]">
                     local_fire_department
                   </span>
                   <span>{t.mustTry}</span>
                 </span>
               ) : (
-                place.badges.slice(0, 1).map((b) => (
-                  <span
-                    key={b}
-                    className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-[#ffddb8] text-[#2a1700] font-bold text-[11px] shadow-xs"
-                  >
-                    <span>{b}</span>
+                place.badges[0] && (
+                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#ffddb8] text-[#2a1700] font-bold text-[11px] shadow-xs">
+                    {place.badges[0]}
                   </span>
-                ))
+                )
               )}
             </div>
 
@@ -398,45 +414,44 @@ export function DirectoryGrid({
               aria-label={`${t.editAria} ${place.name}`}
               className="btn-tactile group/edit w-9 h-9 rounded-full bg-white/95 hover:bg-white text-[#1e1b19] shadow-xs flex items-center justify-center cursor-pointer shrink-0"
             >
-              <span className="material-symbols-outlined text-[16px] transition-transform duration-200 group-hover/edit:-rotate-12">edit</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[16px] transition-transform duration-150 group-hover/edit:-rotate-12">edit</span>
             </button>
-          </div>
-
-          {/* Bottom Row: Zone & Price */}
-          <div className="relative z-10 flex items-center justify-between gap-2 pt-2">
-            <span className="bg-[#1e1b19]/80 backdrop-blur-sm text-white px-2.5 py-1 rounded-lg font-bold text-xs">
-              {place.zone}
-            </span>
-            <span
-              data-testid={`price-level-${place.id}`}
-              title={
-                place.priceRange
-                  ? `${priceInfo.label}: ${place.priceRange}`
-                  : priceInfo.label
-              }
-              className="bg-white/95 text-[#1e1b19] px-2 py-0.5 rounded-lg text-xs font-extrabold tracking-wider"
-            >
-              <span className="text-[#006d43]">{priceInfo.symbols}</span>
-              {priceInfo.inactiveSymbols && (
-                <span className="text-[#bccabe]">{priceInfo.inactiveSymbols}</span>
-              )}
-            </span>
           </div>
         </div>
 
         {/* Card Body */}
         <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
           <div>
-            <div className="text-[#006d43] font-bold text-xs uppercase tracking-wider line-clamp-1 mb-1">
-              {place.featuredDish || place.vietnameseDish}
+            {/* Clean Unboxed Metadata Line: Zone · Price Tier */}
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-[#525e55] mb-1">
+              <span>{place.zone}</span>
+              <span aria-hidden="true">·</span>
+              <span
+                data-testid={`price-level-${place.id}`}
+                title={
+                  place.priceRange
+                    ? `${priceInfo.label}: ${place.priceRange}`
+                    : priceInfo.label
+                }
+                className="font-bold tracking-wider tabular-nums"
+              >
+                <span className="text-[#006d43]">{priceInfo.symbols}</span>
+                {priceInfo.inactiveSymbols && (
+                  <span className="text-[#9aa69d]">{priceInfo.inactiveSymbols}</span>
+                )}
+              </span>
             </div>
 
             <h3 className="font-bold text-lg text-[#1e1b19] group-hover:text-[#006d43] transition-colors line-clamp-1">
               {place.name}
             </h3>
 
-            <p className="text-xs text-[#3d4a41] flex items-center gap-1 mt-1">
-              <span className="material-symbols-outlined text-[15px] text-[#6d7a70] shrink-0">
+            <div className="text-[#006d43] font-semibold text-xs line-clamp-1 mt-0.5">
+              {place.featuredDish || place.vietnameseDish}
+            </div>
+
+            <p className="text-xs text-[#525e55] flex items-center gap-1 mt-1.5">
+              <span aria-hidden="true" className="material-symbols-outlined text-[15px] text-[#525e55] shrink-0">
                 location_on
               </span>
               <span className="truncate">{place.address}</span>
@@ -445,13 +460,13 @@ export function DirectoryGrid({
             {/* Rating + Google Maps Link */}
             <div className="flex items-center justify-between gap-2 mt-3 flex-wrap">
               <div className="flex items-center gap-1.5">
-                <div className="flex items-center gap-0.5">
+                <div className="flex items-center gap-0.5" aria-hidden="true">
                   {bubbles.map((b, idx) => (
                     <span
                       key={idx}
                       className={`w-2.5 h-2.5 rounded-full inline-block ${
                         b === 'full'
-                          ? 'bg-[#00aa6c]'
+                          ? 'bg-[#007a4b]'
                           : b === 'half'
                           ? 'bg-[#58de9b]'
                           : 'bg-[#e9e1dd]'
@@ -462,7 +477,7 @@ export function DirectoryGrid({
                 <span className="font-extrabold text-sm text-[#1e1b19] tabular-nums">
                   {formatRating(place.rating)}
                 </span>
-                <span className="text-xs font-medium text-[#6d7a70] tabular-nums">
+                <span className="text-xs font-medium text-[#525e55] tabular-nums">
                   ({place.reviewsCount.toLocaleString()})
                 </span>
               </div>
@@ -476,7 +491,7 @@ export function DirectoryGrid({
                 className="group/map text-xs font-bold text-[#006d43] hover:underline flex items-center gap-0.5 shrink-0"
               >
                 <span>{t.mapLink}</span>
-                <span className="material-symbols-outlined text-[14px] transition-transform duration-200 group-hover/map:translate-x-0.5 group-hover/map:-translate-y-0.5">open_in_new</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-[14px] transition-transform duration-150 group-hover/map:translate-x-0.5 group-hover/map:-translate-y-0.5">open_in_new</span>
               </a>
             </div>
           </div>
@@ -493,7 +508,7 @@ export function DirectoryGrid({
               }}
               className="btn-tactile flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-[#f4ece8] hover:bg-[#eee7e3] text-[#1e1b19] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
-              <span className="material-symbols-outlined text-[16px] text-[#006d43]">
+              <span aria-hidden="true" className="material-symbols-outlined text-[16px] text-[#006d43]">
                 open_in_full
               </span>
               <span>{t.detailsAndMacros}</span>
@@ -505,9 +520,9 @@ export function DirectoryGrid({
                 e.stopPropagation();
                 onWriteReview(place.id);
               }}
-              className="btn-tactile flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-[#00aa6c]/15 hover:bg-[#00aa6c] text-[#006d43] hover:text-white font-bold text-xs flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap"
+              className="btn-tactile flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-[#007a4b]/12 hover:bg-[#007a4b] text-[#006d43] hover:text-white font-bold text-xs flex items-center justify-center gap-1 cursor-pointer whitespace-nowrap"
             >
-              <span className="material-symbols-outlined text-[16px]">edit_note</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[16px]">edit_note</span>
               <span>{t.reviewBtn}</span>
             </button>
           </div>
@@ -540,34 +555,36 @@ export function DirectoryGrid({
             >
               <span
                 aria-hidden="true"
-                className={`pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-lg bg-white shadow-xs transition-transform duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+                className={`pointer-events-none absolute top-1 bottom-1 left-1 w-[calc(50%-4px)] rounded-lg bg-white shadow-xs transition-transform duration-200 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
                   viewMode === 'grid' ? 'translate-x-full' : 'translate-x-0'
                 }`}
               />
               <button
                 type="button"
                 data-testid="view-mode-swipe"
+                aria-pressed={viewMode === 'swipe'}
                 onClick={() => setViewMode('swipe')}
                 className={`relative z-10 min-h-[36px] px-3 py-1 rounded-lg text-xs font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer whitespace-nowrap ${
                   viewMode === 'swipe'
                     ? 'text-[#1e1b19]'
-                    : 'text-[#6d7a70] hover:text-[#1e1b19]'
+                    : 'text-[#525e55] hover:text-[#1e1b19]'
                 }`}
               >
-                <span className="material-symbols-outlined text-[16px]">view_carousel</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-[16px]">view_carousel</span>
                 <span>{t.swipeMode}</span>
               </button>
               <button
                 type="button"
                 data-testid="view-mode-grid"
+                aria-pressed={viewMode === 'grid'}
                 onClick={() => setViewMode('grid')}
                 className={`relative z-10 min-h-[36px] px-3 py-1 rounded-lg text-xs font-bold flex items-center justify-center gap-1 transition-colors cursor-pointer whitespace-nowrap ${
                   viewMode === 'grid'
                     ? 'text-[#1e1b19]'
-                    : 'text-[#6d7a70] hover:text-[#1e1b19]'
+                    : 'text-[#525e55] hover:text-[#1e1b19]'
                 }`}
               >
-                <span className="material-symbols-outlined text-[16px]">grid_view</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-[16px]">grid_view</span>
                 <span>{t.gridMode}</span>
               </button>
             </div>
@@ -579,7 +596,7 @@ export function DirectoryGrid({
                 onClick={() => scrollToIndex(firstOpenSlotIndex)}
                 className="btn-tactile min-h-[44px] px-3.5 py-2 rounded-xl bg-[#faf2ee] hover:bg-[#eee7e3] border border-[#e9e1dd] text-[#006d43] font-bold text-xs flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
               >
-                <span className="material-symbols-outlined text-[16px]">fast_forward</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-[16px]">fast_forward</span>
                 <span>{t.nextOpenSlot}</span>
               </button>
             )}
@@ -588,9 +605,9 @@ export function DirectoryGrid({
               type="button"
               onClick={onOpenAddPlace}
               data-testid="add-spot-btn"
-              className="btn-tactile min-h-[44px] px-4 py-2 rounded-xl bg-[#00aa6c] hover:bg-[#006d43] text-white font-bold text-xs md:text-sm flex items-center gap-1.5 shadow-sm cursor-pointer whitespace-nowrap"
+              className="btn-tactile min-h-[44px] px-4 py-2 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-xs md:text-sm flex items-center gap-1.5 shadow-sm cursor-pointer whitespace-nowrap"
             >
-              <span className="material-symbols-outlined text-[18px]">add_location_alt</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[18px]">add_location_alt</span>
               <span>{t.addSpot}</span>
             </button>
           </div>
@@ -615,7 +632,7 @@ export function DirectoryGrid({
           </div>
         ) : places.length === 0 ? (
           <div className="flex flex-col items-center justify-center p-10 text-center bg-white rounded-2xl shadow-sm border border-[#e9e1dd]">
-            <span className="material-symbols-outlined text-[#6d7a70] text-[48px] mb-2">
+            <span aria-hidden="true" className="material-symbols-outlined text-[#525e55] text-[48px] mb-2">
               soup_kitchen
             </span>
             <h3 className="font-bold text-xl text-[#1e1b19] mb-1">
@@ -627,7 +644,7 @@ export function DirectoryGrid({
             <button
               type="button"
               onClick={onResetFilters}
-              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#006d43] hover:bg-[#00aa6c] text-white font-bold text-sm transition-colors cursor-pointer shadow-sm"
+              className="btn-tactile min-h-[44px] px-5 py-2.5 rounded-xl bg-[#006d43] hover:bg-[#005a37] text-white font-bold text-sm transition-colors cursor-pointer shadow-sm"
             >
               {t.resetAll}
             </button>
@@ -653,13 +670,14 @@ export function DirectoryGrid({
                           pillRefs.current[idx] = el;
                         }}
                         type="button"
+                        aria-current={isActive ? 'true' : undefined}
                         data-testid={`slot-pill-${p.id}`}
                         onClick={() => scrollToIndex(idx)}
                         className={`btn-tactile min-h-[36px] px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
                           isActive
                             ? 'bg-[#1e1b19] text-white shadow-xs'
                             : p.isPlaceholder
-                            ? 'bg-[#faf2ee] border border-dashed border-[#bccabe] text-[#6d7a70] hover:text-[#1e1b19]'
+                            ? 'bg-[#faf2ee] border border-dashed border-[#bccabe] text-[#525e55] hover:text-[#1e1b19]'
                             : 'bg-[#f4ece8] text-[#3d4a41] hover:bg-[#eee7e3]'
                         }`}
                       >
@@ -674,7 +692,7 @@ export function DirectoryGrid({
               <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <span
                   data-testid="swipe-counter"
-                  className="text-xs font-bold text-[#6d7a70] tabular-nums px-1 whitespace-nowrap"
+                  className="text-xs font-bold text-[#525e55] tabular-nums px-1 whitespace-nowrap"
                 >
                   {activeIndex + 1} / {places.length}
                 </span>
@@ -684,9 +702,9 @@ export function DirectoryGrid({
                   aria-label={t.prevAria}
                   disabled={activeIndex <= 0}
                   onClick={() => scrollToIndex(activeIndex - 1)}
-                  className="btn-tactile w-11 h-11 rounded-full bg-white border border-[#e9e1dd] hover:border-[#00aa6c] disabled:opacity-35 text-[#1e1b19] flex items-center justify-center shadow-xs cursor-pointer disabled:cursor-not-allowed"
+                  className="btn-tactile w-11 h-11 rounded-full bg-white border border-[#e9e1dd] hover:border-[#007a4b] disabled:opacity-35 text-[#1e1b19] flex items-center justify-center shadow-xs cursor-pointer disabled:cursor-not-allowed"
                 >
-                  <span className="material-symbols-outlined text-[20px]">chevron_left</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-[20px]">chevron_left</span>
                 </button>
                 <button
                   type="button"
@@ -694,9 +712,9 @@ export function DirectoryGrid({
                   aria-label={t.nextAria}
                   disabled={activeIndex >= places.length - 1}
                   onClick={() => scrollToIndex(activeIndex + 1)}
-                  className="btn-tactile w-11 h-11 rounded-full bg-white border border-[#e9e1dd] hover:border-[#00aa6c] disabled:opacity-35 text-[#1e1b19] flex items-center justify-center shadow-xs cursor-pointer disabled:cursor-not-allowed"
+                  className="btn-tactile w-11 h-11 rounded-full bg-white border border-[#e9e1dd] hover:border-[#007a4b] disabled:opacity-35 text-[#1e1b19] flex items-center justify-center shadow-xs cursor-pointer disabled:cursor-not-allowed"
                 >
-                  <span className="material-symbols-outlined text-[20px]">chevron_right</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-[20px]">chevron_right</span>
                 </button>
               </div>
             </div>
@@ -709,17 +727,26 @@ export function DirectoryGrid({
               <div
                 ref={carouselProgressRef}
                 data-testid="carousel-progress-bar"
-                className="h-full w-full bg-[#00aa6c] rounded-full origin-left will-change-transform"
+                className="h-full w-full bg-[#007a4b] rounded-full origin-left will-change-transform"
                 style={{ transform: 'scaleX(0.04)' }}
               />
             </div>
 
-            {/* Horizontal Swipe Carousel (supports touch, touchpad, mouse wheel, & mouse drag) */}
+            {/* Horizontal Swipe Carousel (supports touch, touchpad, mouse wheel, mouse drag, & arrow keys) */}
             <div
               ref={trackRef}
               data-testid="swipe-carousel-track"
               onScroll={handleTrackScroll}
               onMouseDown={handleTrackMouseDown}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowRight') {
+                  e.preventDefault();
+                  scrollToIndex(activeIndex + 1);
+                } else if (e.key === 'ArrowLeft') {
+                  e.preventDefault();
+                  scrollToIndex(activeIndex - 1);
+                }
+              }}
               className={`relative flex gap-4 md:gap-5 overflow-x-auto no-scrollbar pb-2 -mx-4 px-4 md:mx-0 md:px-0 select-none ${
                 isDragging
                   ? 'snap-none scroll-auto cursor-grabbing'
@@ -729,8 +756,8 @@ export function DirectoryGrid({
               {places.map((place, idx) => renderPlaceCard(place, idx, true))}
             </div>
 
-            <div className="hidden md:flex items-center justify-end gap-1.5 text-[11px] font-semibold text-[#6d7a70]">
-              <span className="material-symbols-outlined text-[14px]">mouse</span>
+            <div className="hidden md:flex items-center justify-end gap-1.5 text-xs font-medium text-[#525e55]">
+              <span aria-hidden="true" className="material-symbols-outlined text-[14px]">mouse</span>
               <span>{t.swipeHint}</span>
             </div>
           </div>

@@ -165,39 +165,26 @@ export function PlaceDetailModal({
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#1e1b19]/90 via-[#1e1b19]/50 to-[#1e1b19]/30" />
 
-          {/* Top Bar: Pin Badge & Close Button */}
+          {/* Top Bar: Clean Single Location Kicker & Close Button */}
           <div className="relative z-10 flex items-start justify-between gap-2.5">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1 rounded-full bg-[#00aa6c] text-white font-extrabold text-[11px] sm:text-xs shadow-sm">
-                <span className="material-symbols-outlined text-[13px] sm:text-[14px]">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-black/55 backdrop-blur-sm text-white font-semibold text-xs">
+                <span aria-hidden="true" className="material-symbols-outlined text-[14px] text-[#77fbb5]">
                   location_on
                 </span>
-                {t.spotPrefix} #{place.pinNumber} • {place.zone}
-              </span>
-              {place.googleCategory && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/95 text-[#1e1b19] font-extrabold text-[11px] sm:text-xs shadow-xs">
-                  {place.googleCategory}
+                <span>
+                  {t.spotPrefix} #{place.pinNumber} · {place.zone}
+                  {place.googleCategory ? ` · ${place.googleCategory}` : ''}
                 </span>
-              )}
+              </span>
               {isMustTry && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#006d43] text-white font-extrabold text-[11px] sm:text-xs shadow-sm border border-[#58de9b]/40">
-                  <span className="material-symbols-outlined text-[13px] sm:text-[14px] text-[#77fbb5]">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#006d43] text-white font-bold text-xs shadow-sm">
+                  <span aria-hidden="true" className="material-symbols-outlined text-[13px] text-[#77fbb5]">
                     local_fire_department
                   </span>
                   {t.mustTry}
                 </span>
               )}
-              {place.badges.map((badge) => (
-                <span
-                  key={badge}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#ffddb8] text-[#2a1700] font-bold text-[11px] sm:text-xs shadow-xs"
-                >
-                  <span className="material-symbols-outlined text-[12px] sm:text-[13px] text-[#855300]">
-                    verified
-                  </span>
-                  {badge}
-                </span>
-              ))}
             </div>
 
             <button
@@ -207,7 +194,7 @@ export function PlaceDetailModal({
               data-testid="close-place-detail-modal"
               className="btn-tactile min-w-[44px] min-h-[44px] rounded-full bg-white/95 hover:bg-white text-[#1e1b19] shadow-md flex items-center justify-center cursor-pointer shrink-0"
             >
-              <span className="material-symbols-outlined text-[22px]">close</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[22px]">close</span>
             </button>
           </div>
 
@@ -272,11 +259,11 @@ export function PlaceDetailModal({
               </button>
             </div>
 
-            {/* Key Facts Cards */}
+            {/* Key Facts Grid (Clean flat surface, no double-nested borders) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="p-3.5 rounded-2xl bg-[#faf2ee] border border-[#e9e1dd] flex flex-col gap-1">
-                <span className="text-[11px] font-bold text-[#6d7a70] uppercase flex items-center gap-1">
-                  <span className="material-symbols-outlined text-[14px] text-[#006d43]">
+              <div className="p-3.5 rounded-xl bg-[#faf2ee] flex flex-col gap-1">
+                <span className="text-xs font-bold text-[#525e55] flex items-center gap-1">
+                  <span aria-hidden="true" className="material-symbols-outlined text-[14px] text-[#006d43]">
                     location_on
                   </span>
                   {t.address}
@@ -286,9 +273,9 @@ export function PlaceDetailModal({
                 </span>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-[#faf2ee] border border-[#e9e1dd] flex flex-col gap-1">
-                <span className="text-[11px] font-bold text-[#6d7a70] uppercase flex items-center gap-1">
-                  <span className="material-symbols-outlined text-[14px] text-[#cf8400]">
+              <div className="p-3.5 rounded-xl bg-[#faf2ee] flex flex-col gap-1">
+                <span className="text-xs font-bold text-[#525e55] flex items-center gap-1">
+                  <span aria-hidden="true" className="material-symbols-outlined text-[14px] text-[#855300]">
                     schedule
                   </span>
                   {t.hours}
@@ -298,9 +285,9 @@ export function PlaceDetailModal({
                 </span>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-[#faf2ee] border border-[#e9e1dd] flex flex-col gap-1">
-                <span className="text-[11px] font-bold text-[#6d7a70] uppercase flex items-center gap-1">
-                  <span className="material-symbols-outlined text-[14px] text-[#006d43]">
+              <div className="p-3.5 rounded-xl bg-[#faf2ee] flex flex-col gap-1">
+                <span className="text-xs font-bold text-[#525e55] flex items-center gap-1">
+                  <span aria-hidden="true" className="material-symbols-outlined text-[14px] text-[#006d43]">
                     payments
                   </span>
                   {t.price} ({priceInfo.symbols})
@@ -310,29 +297,29 @@ export function PlaceDetailModal({
                 </span>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-[#faf2ee] border border-[#e9e1dd] flex flex-col gap-1">
-                <span className="text-[11px] font-bold text-[#6d7a70] uppercase flex items-center gap-1">
-                  <span className="material-symbols-outlined text-[14px] text-[#00aa6c]">
+              <div className="p-3.5 rounded-xl bg-[#faf2ee] flex flex-col gap-1">
+                <span className="text-xs font-bold text-[#525e55] flex items-center gap-1">
+                  <span aria-hidden="true" className="material-symbols-outlined text-[14px] text-[#006d43]">
                     {place.phone ? 'call' : 'my_location'}
                   </span>
                   {place.phone ? t.contact : t.coordinates}
                 </span>
-                <span className="text-xs font-bold text-[#1e1b19]">
+                <span className="text-xs font-bold text-[#1e1b19] tabular-nums">
                   {place.phone
-                    ? `${place.phone}${place.website ? ` • ${place.website}` : ''}`
+                    ? `${place.phone}${place.website ? ` · ${place.website}` : ''}`
                     : `${place.geoCoordinates.lat.toFixed(4)}° N, ${place.geoCoordinates.lng.toFixed(4)}° E`}
                 </span>
               </div>
             </div>
 
-            {/* Simple Food Macros Card */}
+            {/* Simple Food Macros Section (Divider-separated rather than nested bordered cards) */}
             {activeDish && (
               <div
                 data-testid="modal-vdd-nutrition-card"
-                className="p-4 rounded-2xl bg-[#faf2ee] border border-[#00aa6c]/40 flex flex-col gap-3 tabular-nums"
+                className="p-4 rounded-2xl bg-[#faf2ee] border border-[#e9e1dd] flex flex-col gap-3 tabular-nums"
               >
                 <div>
-                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#006d43]">
+                  <div className="text-xs font-bold text-[#006d43]">
                     {t.foodMacros}
                   </div>
                   <div className="font-extrabold text-sm text-[#1e1b19]">{activeDish.dishName}</div>
@@ -346,6 +333,7 @@ export function PlaceDetailModal({
                         <button
                           key={dish.id || idx}
                           type="button"
+                          aria-pressed={isActive}
                           data-testid={`modal-vdd-switch-${dish.id}`}
                           onClick={() => setSelectedDishIdx(idx)}
                           className={`btn-tactile min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold text-left cursor-pointer border ${
@@ -356,8 +344,8 @@ export function PlaceDetailModal({
                         >
                           <div className="truncate">{dish.dishName}</div>
                           <div
-                            className={`text-[10px] ${
-                              isActive ? 'text-[#aaefc7]' : 'text-[#6d7a70]'
+                            className={`text-[11px] ${
+                              isActive ? 'text-[#aaefc7]' : 'text-[#525e55]'
                             }`}
                           >
                             {dish.calories} kcal
@@ -368,27 +356,27 @@ export function PlaceDetailModal({
                   </div>
                 )}
 
-                <div className="grid grid-cols-4 gap-2 text-center">
-                  <div className="p-2 rounded-xl bg-white border border-[#e9e1dd]">
-                    <div className="text-[10px] font-bold text-[#6d7a70]">{t.calories}</div>
+                <div className="grid grid-cols-4 divide-x divide-[#e9e1dd] bg-white rounded-xl py-2.5 text-center">
+                  <div className="px-2">
+                    <div className="text-[11px] font-bold text-[#525e55]">{t.calories}</div>
                     <div className="font-extrabold text-sm text-[#1e1b19]">
                       {activeDish.calories} <span className="text-[10px] font-normal">kcal</span>
                     </div>
                   </div>
-                  <div className="p-2 rounded-xl bg-white border border-[#e9e1dd]">
-                    <div className="text-[10px] font-bold text-[#006d43]">{t.protein}</div>
+                  <div className="px-2">
+                    <div className="text-[11px] font-bold text-[#006d43]">{t.protein}</div>
                     <div className="font-extrabold text-sm text-[#006d43]">
                       {activeDish.protein}g
                     </div>
                   </div>
-                  <div className="p-2 rounded-xl bg-white border border-[#e9e1dd]">
-                    <div className="text-[10px] font-bold text-[#855300]">{t.carbs}</div>
+                  <div className="px-2">
+                    <div className="text-[11px] font-bold text-[#855300]">{t.carbs}</div>
                     <div className="font-extrabold text-sm text-[#855300]">
                       {activeDish.carbs}g
                     </div>
                   </div>
-                  <div className="p-2 rounded-xl bg-white border border-[#e9e1dd]">
-                    <div className="text-[10px] font-bold text-[#3d4a41]">{t.fat}</div>
+                  <div className="px-2">
+                    <div className="text-[11px] font-bold text-[#3d4a41]">{t.fat}</div>
                     <div className="font-extrabold text-sm text-[#1e1b19]">
                       {activeDish.fat}g
                     </div>
@@ -397,33 +385,14 @@ export function PlaceDetailModal({
               </div>
             )}
 
-            {/* Meals, Cuisines & Dietary Chips */}
-            <div className="flex flex-wrap items-center gap-1.5">
-              {place.meals.map((meal) => (
-                <span
-                  key={meal}
-                  className="px-2.5 py-1 rounded-full bg-[#aaefc7]/60 text-[#006d43] font-bold text-[11px]"
-                >
-                  {translateMealLabel(meal, lang)}
-                </span>
-              ))}
-              {place.cuisines.map((c) => (
-                <span
-                  key={c}
-                  className="px-2.5 py-1 rounded-full bg-[#faf2ee] border border-[#e9e1dd] text-[#3d4a41] font-semibold text-[11px]"
-                >
-                  {translateCuisineLabel(c, lang)}
-                </span>
-              ))}
-              {place.dietary.map((d) => (
-                <span
-                  key={d}
-                  className="px-2.5 py-1 rounded-full bg-[#ffddb8]/60 text-[#855300] font-semibold text-[11px]"
-                >
-                  {translateDietaryLabel(d, lang)}
-                </span>
-              ))}
-            </div>
+            {/* Unboxed Meals, Cuisines & Dietary Metadata Line */}
+            <p className="text-xs text-[#525e55] leading-relaxed">
+              {[
+                ...place.meals.map((meal) => translateMealLabel(meal, lang)),
+                ...place.cuisines.map((c) => translateCuisineLabel(c, lang)),
+                ...place.dietary.map((d) => translateDietaryLabel(d, lang))
+              ].join(' · ')}
+            </p>
 
             {/* Recent Spot Reviews */}
             {spotReviews.length > 0 && (
@@ -443,7 +412,7 @@ export function PlaceDetailModal({
                           • {translateRoleLabel(rev.role, lang)}
                         </span>
                       </span>
-                      <span className="font-extrabold text-[#00aa6c]">
+                      <span className="font-extrabold text-[#007a4b]">
                         {formatRating(rev.rating)} / 5.0 ★
                       </span>
                     </div>
@@ -494,9 +463,9 @@ export function PlaceDetailModal({
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="modal-open-google-maps-btn"
-                className="btn-tactile min-h-[44px] px-4 py-2.5 rounded-xl bg-[#006d43] hover:bg-[#00aa6c] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                className="btn-tactile min-h-[44px] px-4 py-2.5 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[17px]">open_in_new</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-[17px]">open_in_new</span>
                 <span>{t.popoutGoogleMaps}</span>
               </a>
 
@@ -507,7 +476,7 @@ export function PlaceDetailModal({
                 data-testid="modal-directions-google-maps-btn"
                 className="btn-tactile min-h-[44px] px-4 py-2.5 rounded-xl bg-[#faf2ee] hover:bg-[#f4ece8] text-[#1e1b19] border border-[#e9e1dd] font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[17px] text-[#006d43]">
+                <span aria-hidden="true" className="material-symbols-outlined text-[17px] text-[#006d43]">
                   directions
                 </span>
                 <span>{t.directions}</span>
@@ -520,9 +489,9 @@ export function PlaceDetailModal({
                 onClose();
                 onWriteReview(place.id);
               }}
-              className="btn-tactile w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#00aa6c]/15 hover:bg-[#00aa6c] text-[#006d43] hover:text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+              className="btn-tactile w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#007a4b]/12 hover:bg-[#007a4b] text-[#006d43] hover:text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[17px]">rate_review</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[17px]">rate_review</span>
               <span>{t.writeReview}</span>
             </button>
           </div>

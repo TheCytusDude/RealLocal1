@@ -96,6 +96,15 @@ export function PlaceModal({ lang, isOpen, editingPlace, onClose, onSave }: Plac
 
   useEffect(() => {
     if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
+  useEffect(() => {
+    if (!isOpen) return;
     setErrorMessage(null);
     if (editingPlace) {
       const isBlankSlot = Boolean(editingPlace.isPlaceholder);
@@ -396,7 +405,7 @@ export function PlaceModal({ lang, isOpen, editingPlace, onClose, onSave }: Plac
                 </span>
                 {t.simpleMacrosTitle}
               </span>
-              <span className="text-[11px] text-[#6d7a70]">{t.perServing}</span>
+              <span className="text-[11px] text-[#525e55]">{t.perServing}</span>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               <div className="flex flex-col gap-1">
@@ -566,10 +575,11 @@ export function PlaceModal({ lang, isOpen, editingPlace, onClose, onSave }: Plac
                     <button
                       key={meal}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => toggleItem(mealTypes, meal, setMealTypes)}
-                      className={`min-h-[44px] px-3.5 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                      className={`min-h-[44px] px-3.5 py-2 rounded-full text-xs font-bold transition-colors duration-150 cursor-pointer ${
                         active
-                          ? 'bg-[#00aa6c] text-white shadow-xs'
+                          ? 'bg-[#007a4b] text-white shadow-xs'
                           : 'bg-[#f4ece8] text-[#3d4a41] hover:bg-[#e9e1dd]'
                       }`}
                     >
@@ -587,8 +597,9 @@ export function PlaceModal({ lang, isOpen, editingPlace, onClose, onSave }: Plac
                   <button
                     key={lvl}
                     type="button"
+                    aria-pressed={priceLevel === lvl}
                     onClick={() => setPriceLevel(lvl)}
-                    className={`min-h-[44px] flex-1 rounded-xl text-xs font-extrabold transition-colors cursor-pointer border ${
+                    className={`min-h-[44px] flex-1 rounded-xl text-xs font-extrabold transition-colors duration-150 cursor-pointer border ${
                       priceLevel === lvl
                         ? 'bg-[#006d43] text-white border-[#006d43]'
                         : 'bg-[#faf2ee] text-[#1e1b19] border-[#e9e1dd]'
@@ -611,10 +622,11 @@ export function PlaceModal({ lang, isOpen, editingPlace, onClose, onSave }: Plac
                   <button
                     key={c}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => toggleItem(cuisines, c, setCuisines)}
-                    className={`min-h-[44px] px-3.5 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                    className={`min-h-[44px] px-3.5 py-2 rounded-full text-xs font-bold transition-colors duration-150 cursor-pointer ${
                       active
-                        ? 'bg-[#00aa6c] text-white shadow-xs'
+                        ? 'bg-[#007a4b] text-white shadow-xs'
                         : 'bg-[#f4ece8] text-[#3d4a41] hover:bg-[#e9e1dd]'
                     }`}
                   >
@@ -636,8 +648,9 @@ export function PlaceModal({ lang, isOpen, editingPlace, onClose, onSave }: Plac
                     <button
                       key={d}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => toggleItem(dishes, d, setDishes)}
-                      className={`min-h-[44px] px-3 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                      className={`min-h-[44px] px-3 py-1.5 rounded-full text-xs font-bold transition-colors duration-150 cursor-pointer ${
                         active
                           ? 'bg-[#006d43] text-white'
                           : 'bg-[#f4ece8] text-[#3d4a41] hover:bg-[#e9e1dd]'
@@ -659,8 +672,9 @@ export function PlaceModal({ lang, isOpen, editingPlace, onClose, onSave }: Plac
                     <button
                       key={dt}
                       type="button"
+                      aria-pressed={active}
                       onClick={() => toggleItem(dietary, dt, setDietary)}
-                      className={`min-h-[44px] px-3 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                      className={`min-h-[44px] px-3 py-1.5 rounded-full text-xs font-bold transition-colors duration-150 cursor-pointer ${
                         active
                           ? 'bg-[#006d43] text-white'
                           : 'bg-[#f4ece8] text-[#3d4a41] hover:bg-[#e9e1dd]'
@@ -684,10 +698,11 @@ export function PlaceModal({ lang, isOpen, editingPlace, onClose, onSave }: Plac
                   <button
                     key={b}
                     type="button"
+                    aria-pressed={active}
                     onClick={() => toggleItem(badges, b, setBadges)}
-                    className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                    className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors duration-150 cursor-pointer ${
                       active
-                        ? 'bg-[#cf8400] text-white shadow-xs'
+                        ? 'bg-[#855300] text-white shadow-xs'
                         : 'bg-[#ffddb8]/60 text-[#2a1700] hover:bg-[#ffddb8]'
                     }`}
                   >
@@ -726,7 +741,7 @@ export function PlaceModal({ lang, isOpen, editingPlace, onClose, onSave }: Plac
             <button
               type="submit"
               disabled={isSaving}
-              className="btn-tactile cta-primary-accent min-h-[44px] px-6 py-2.5 rounded-xl bg-[#00aa6c] hover:bg-[#006d43] disabled:opacity-60 text-white font-bold text-sm flex items-center gap-2 shadow-sm cursor-pointer"
+              className="btn-tactile cta-primary-accent min-h-[44px] px-6 py-2.5 rounded-xl bg-[#007a4b] hover:bg-[#006d43] disabled:opacity-60 text-white font-bold text-sm flex items-center gap-2 shadow-sm cursor-pointer"
             >
               {isSaving ? (
                 <>

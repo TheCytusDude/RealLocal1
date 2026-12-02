@@ -120,6 +120,10 @@ export default function App() {
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const reviewsReveal = useScrollReveal(0.06);
 
+  useEffect(() => {
+    document.documentElement.lang = lang === 'vn' ? 'vi' : 'en';
+  }, [lang]);
+
   const handleChangeLang = (nextLang: Language) => {
     setLang(nextLang);
     saveLanguagePreference(nextLang);
@@ -666,7 +670,7 @@ export default function App() {
       : '';
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fff8f5] text-[#1e1b19]">
+    <div className="min-h-dvh flex flex-col bg-[#fff8f5] text-[#1e1b19]">
       {/* Dynamic Toast Container */}
       <ToastContainer toasts={toasts} onDismiss={handleDismissToast} />
 

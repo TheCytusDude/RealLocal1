@@ -61,51 +61,47 @@ export function Header({
   return (
     <header className="fixed top-0 left-0 right-0 w-full z-40 bg-[#fff8f5]/95 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-b border-[#e9e1dd]">
       <div className="h-16 max-w-7xl mx-auto px-3 sm:px-4 md:px-6 flex items-center justify-between gap-2 sm:gap-3">
-        {/* Logo and Edition Badge */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        {/* Logo Wordmark (Clean 3-Zone Top Bar Contract) */}
+        <div className="flex items-center shrink-0">
           <a
             href="#"
-            className="flex items-center gap-2 group cursor-pointer btn-tactile"
+            className="flex items-center group cursor-pointer btn-tactile whitespace-nowrap shrink-0"
             onClick={(e) => {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
           >
             <span className="font-bold text-xl md:text-2xl tracking-tight text-[#1e1b19]">
-              Real<span className="text-[#00aa6c] transition-colors group-hover:text-[#006d43]">Local</span>
-            </span>
-            <span className="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#00aa6c] text-white text-xs font-bold tracking-wide whitespace-nowrap">
-              {t.edition}
+              Real<span className="text-[#007a4b] transition-colors group-hover:text-[#006d43]">Local</span>
             </span>
           </a>
         </div>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-6" aria-label="Main Navigation">
+        <nav className="hidden lg:flex items-center gap-7" aria-label="Main Navigation">
           <a
             href="#directory-grid"
-            data-active="true"
-            className="nav-link-underline transition-colors text-[#00aa6c] font-bold text-sm whitespace-nowrap"
+            className="nav-link-underline transition-colors text-[#006d43] font-bold text-sm whitespace-nowrap shrink-0"
           >
             {t.places}
           </a>
           <a
             href="#reviews-section"
-            className="nav-link-underline text-[#3d4a41] hover:text-[#1e1b19] transition-colors font-semibold text-sm whitespace-nowrap"
+            className="nav-link-underline text-[#3d4a41] hover:text-[#1e1b19] transition-colors font-semibold text-sm whitespace-nowrap shrink-0"
           >
             {t.reviews}
           </a>
           <button
             type="button"
             onClick={() => onOpenModal('trails')}
-            className="nav-link-underline text-[#3d4a41] hover:text-[#1e1b19] transition-colors font-semibold text-sm cursor-pointer whitespace-nowrap"
+            className="nav-link-underline text-[#3d4a41] hover:text-[#1e1b19] transition-colors font-semibold text-sm cursor-pointer whitespace-nowrap shrink-0"
           >
             {t.trails}
           </button>
           <button
             type="button"
             onClick={() => onOpenModal('guidelines')}
-            className="nav-link-underline text-[#3d4a41] hover:text-[#1e1b19] transition-colors font-semibold text-sm cursor-pointer whitespace-nowrap"
+            className="nav-link-underline text-[#3d4a41] hover:text-[#1e1b19] transition-colors font-semibold text-sm cursor-pointer whitespace-nowrap shrink-0"
           >
             {t.guidelines}
           </button>
@@ -153,9 +149,9 @@ export function Header({
           <button
             type="button"
             onClick={onOpenAddPlace}
-            className="btn-tactile hidden sm:inline-flex min-h-[44px] items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#00aa6c] hover:bg-[#006d43] text-white text-xs font-bold shadow-xs cursor-pointer whitespace-nowrap"
+            className="btn-tactile hidden sm:inline-flex min-h-[44px] items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white text-xs font-bold shadow-xs cursor-pointer whitespace-nowrap shrink-0"
           >
-            <span className="material-symbols-outlined text-[16px]">add_location_alt</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-[16px]">add_location_alt</span>
             <span>{t.addSpot}</span>
           </button>
 
@@ -170,10 +166,10 @@ export function Header({
               <button
                 type="button"
                 onClick={onLogout}
-                className="btn-tactile min-h-[44px] flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-white hover:bg-[#f4ece8] text-[#1e1b19] shadow-[0_1px_4px_rgba(0,0,0,0.05)] border border-[#e9e1dd] text-xs font-bold cursor-pointer whitespace-nowrap"
+                className="btn-tactile min-h-[44px] flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-white hover:bg-[#f4ece8] text-[#1e1b19] shadow-[0_1px_4px_rgba(0,0,0,0.05)] border border-[#e9e1dd] text-xs font-bold cursor-pointer whitespace-nowrap shrink-0"
                 aria-label={t.logout}
               >
-                <span className="material-symbols-outlined text-[16px] text-[#006d43]">logout</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-[16px] text-[#006d43]">logout</span>
                 <span className="hidden sm:inline">{t.logout}</span>
               </button>
             </div>
@@ -215,7 +211,7 @@ export function Header({
             aria-label={t.menuLabel}
             aria-expanded={mobileMenuOpen}
           >
-            <span className="material-symbols-outlined text-[24px] transition-transform duration-200">
+            <span aria-hidden="true" className="material-symbols-outlined text-[24px] transition-transform duration-150">
               {mobileMenuOpen ? 'close' : 'menu'}
             </span>
           </button>
@@ -248,7 +244,7 @@ export function Header({
           <a
             href="#directory-grid"
             onClick={() => setMobileMenuOpen(false)}
-            className="py-2 text-[#00aa6c] font-bold text-sm"
+            className="py-2 text-[#007a4b] font-bold text-sm"
           >
             {t.places}
           </a>

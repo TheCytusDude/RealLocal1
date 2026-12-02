@@ -3,7 +3,9 @@
 :root {
   --ivory: #fff8f5;
   --pine: #1e1b19;
-  --moss: #00aa6c;
+  --muted: #525e55;
+  --moss: #007a4b;
+  --moss-bright: #00aa6c;
   --moss-deep: #006d43;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
@@ -129,14 +131,20 @@ h1, h2, h3 {
   text-wrap: balance;
 }
 
+/* Keyboard-visible focus rings across all interactive controls */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--moss);
+  outline-offset: 2px;
+}
+
 /* Tactile Micro-interactions (<= 180ms settle) */
 .btn-tactile {
   transition:
-    transform 170ms var(--ease-out-expo),
-    background-color 170ms var(--ease-out-expo),
-    border-color 170ms var(--ease-out-expo),
-    box-shadow 170ms var(--ease-out-expo),
-    color 170ms var(--ease-out-expo);
+    transform 160ms var(--ease-out-expo),
+    background-color 160ms var(--ease-out-expo),
+    border-color 160ms var(--ease-out-expo),
+    box-shadow 160ms var(--ease-out-expo),
+    color 160ms var(--ease-out-expo);
 }
 
 .btn-tactile:hover:not(:disabled) {
@@ -163,20 +171,21 @@ h1, h2, h3 {
   background-color: var(--moss);
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 200ms var(--ease-out-expo);
+  transition: transform 180ms var(--ease-out-expo);
 }
 
 .nav-link-underline:hover::after,
+.nav-link-underline:focus-visible::after,
 .nav-link-underline[data-active="true"]::after {
   transform: scaleX(1);
 }
 
-/* Interactive Card Elevation */
+/* Interactive Card Elevation (<= 200ms budget) */
 .card-interactive {
   transition:
-    transform 220ms var(--ease-out-expo),
-    box-shadow 220ms var(--ease-out-expo),
-    border-color 200ms var(--ease-out-expo);
+    transform 190ms var(--ease-out-expo),
+    box-shadow 190ms var(--ease-out-expo),
+    border-color 180ms var(--ease-out-expo);
 }
 
 .card-interactive:hover {
@@ -236,6 +245,130 @@ h1, h2, h3 {
 
 .cta-primary-accent:hover::after {
   animation: ctaSheen 850ms var(--ease-out-quint) forwards;
+}
+
+/* Bedimcode-Adapted Animated Pill Search Bar */
+.bedim-search {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  background-color: #ffffff;
+  border: 1px solid #e9e1dd;
+  box-shadow: 0 6px 24px -6px rgba(30, 27, 25, 0.12);
+  border-radius: 9999px;
+  padding: 8px;
+  overflow: hidden;
+  transition:
+    width 500ms cubic-bezier(0.9, 0, 0.3, 0.9),
+    box-shadow 220ms var(--ease-out-expo),
+    border-color 220ms var(--ease-out-expo),
+    transform 200ms var(--ease-out-expo);
+}
+
+.bedim-search:hover {
+  border-color: #c8d3ca;
+  box-shadow: 0 12px 28px -10px rgba(0, 109, 67, 0.22);
+  transform: translate3d(0, -1px, 0);
+}
+
+.bedim-search:focus-within {
+  border-color: var(--moss);
+  box-shadow:
+    0 16px 34px -12px rgba(0, 109, 67, 0.26),
+    0 0 0 3px rgba(0, 122, 75, 0.12);
+}
+
+.bedim-search__input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: calc(100% - 56px);
+  height: 100%;
+  border-radius: 9999px;
+  padding-left: 18px;
+  padding-right: 8px;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--pine);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 450ms ease;
+}
+
+.bedim-search__input::placeholder {
+  color: var(--muted);
+}
+
+.bedim-search__input:focus-visible {
+  outline: none;
+}
+
+.bedim-search__input:-webkit-autofill {
+  box-shadow: 0 0 0 100px #ffffff inset;
+}
+
+.bedim-search__button {
+  width: 48px;
+  height: 48px;
+  background-color: var(--moss);
+  border-radius: 50%;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 7px;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    transform 600ms cubic-bezier(0.9, 0, 0.3, 0.9),
+    background-color 180ms var(--ease-out-expo);
+}
+
+.bedim-search__button:hover {
+  background-color: var(--moss-deep);
+}
+
+.bedim-search__icon,
+.bedim-search__close {
+  color: #ffffff;
+  font-size: 22px;
+  position: absolute;
+  line-height: 1;
+  transition: opacity 500ms cubic-bezier(0.9, 0, 0.3, 0.9);
+}
+
+.bedim-search__close {
+  opacity: 0;
+}
+
+.bedim-search.show-search {
+  width: 100%;
+}
+
+.bedim-search.show-search .bedim-search__input {
+  opacity: 1;
+  pointer-events: initial;
+  transition-delay: 140ms;
+}
+
+.bedim-search.show-search .bedim-search__button {
+  transform: rotate(90deg);
+}
+
+.bedim-search.show-search .bedim-search__icon {
+  opacity: 0;
+}
+
+.bedim-search.show-search .bedim-search__close {
+  opacity: 1;
+}
+
+@media screen and (min-width: 576px) {
+  .bedim-search.show-search {
+    width: 460px;
+  }
 }
 
 /* Modal & Drawer Transitions */
@@ -335,6 +468,11 @@ h1, h2, h3 {
 
   .btn-tactile,
   .card-interactive,
+  .bedim-search,
+  .bedim-search__input,
+  .bedim-search__button,
+  .bedim-search__icon,
+  .bedim-search__close,
   .nav-link-underline::after {
     transition: none;
   }

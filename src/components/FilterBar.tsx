@@ -204,6 +204,7 @@ export function FilterBar({
                   key={opt.value}
                   type="button"
                   data-testid={`status-filter-${opt.value}`}
+                  aria-pressed={isActive}
                   onClick={() => handleStatusChange(opt.value)}
                   className={`btn-tactile min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer tabular-nums ${
                     isActive
@@ -214,7 +215,7 @@ export function FilterBar({
                   <span>{opt.label}</span>
                   <span
                     className={`text-[11px] font-semibold ${
-                      isActive ? 'text-white/85' : 'text-[#6d7a70]'
+                      isActive ? 'text-white/90' : 'text-[#525e55]'
                     }`}
                   >
                     {opt.count}
@@ -226,8 +227,8 @@ export function FilterBar({
 
           {/* Zone Dropdown + Sort Dropdown + More Filters Button */}
           <div className="grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-nowrap items-center gap-2 flex-1 lg:justify-end">
-            <div className="col-span-2 sm:col-span-1 sm:min-w-[210px] flex items-center gap-2 bg-[#faf2ee] border border-[#e9e1dd] rounded-xl px-3 min-h-[44px] focus-within:border-[#00aa6c]">
-              <span className="material-symbols-outlined text-[18px] text-[#006d43] shrink-0">
+            <div className="col-span-2 sm:col-span-1 sm:min-w-[210px] flex items-center gap-2 bg-[#faf2ee] border border-[#e9e1dd] rounded-xl px-3 min-h-[44px] focus-within:border-[#007a4b]">
+              <span aria-hidden="true" className="material-symbols-outlined text-[18px] text-[#006d43] shrink-0">
                 location_on
               </span>
               <label htmlFor="zone-filter-select" className="sr-only">
@@ -250,8 +251,8 @@ export function FilterBar({
               </select>
             </div>
 
-            <div className="flex items-center gap-1.5 bg-[#faf2ee] border border-[#e9e1dd] rounded-xl px-3 min-h-[44px] focus-within:border-[#00aa6c]">
-              <span className="material-symbols-outlined text-[18px] text-[#006d43] shrink-0">
+            <div className="flex items-center gap-1.5 bg-[#faf2ee] border border-[#e9e1dd] rounded-xl px-3 min-h-[44px] focus-within:border-[#007a4b]">
+              <span aria-hidden="true" className="material-symbols-outlined text-[18px] text-[#006d43] shrink-0">
                 swap_vert
               </span>
               <label htmlFor="directory-sort-select" className="sr-only">
@@ -279,11 +280,11 @@ export function FilterBar({
               onClick={() => setDrawerOpen((prev) => !prev)}
               className={`btn-tactile min-h-[44px] px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
                 drawerOpen || advancedActiveCount > 0
-                  ? 'bg-[#00aa6c]/10 border-[#00aa6c] text-[#006d43]'
+                  ? 'bg-[#007a4b]/10 border-[#007a4b] text-[#006d43]'
                   : 'bg-white border-[#e9e1dd] text-[#1e1b19] hover:bg-[#faf2ee]'
               }`}
             >
-              <span className="material-symbols-outlined text-[18px]">tune</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[18px]">tune</span>
               <span>{t.moreFilters}</span>
               {advancedActiveCount > 0 && (
                 <span className="px-1.5 py-0.5 rounded-full bg-[#006d43] text-white text-[11px] font-extrabold tabular-nums">
@@ -291,6 +292,7 @@ export function FilterBar({
                 </span>
               )}
               <span
+                aria-hidden="true"
                 className={`material-symbols-outlined text-[18px] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   drawerOpen ? 'rotate-180' : ''
                 }`}
@@ -306,7 +308,7 @@ export function FilterBar({
                 onClick={onResetFilters}
                 className="btn-tactile col-span-2 sm:col-span-1 min-h-[44px] px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#006d43] hover:bg-[#faf2ee] flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[16px]">restart_alt</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-[16px]">restart_alt</span>
                 <span>
                   {t.clear} ({activeCount})
                 </span>
@@ -319,7 +321,7 @@ export function FilterBar({
         {activePills.length > 0 && (
           <div className="drawer-enter flex items-center justify-between gap-3 flex-wrap pt-1 border-t border-[#f4ece8]">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#6d7a70] mr-1 tabular-nums">
+              <span className="text-xs font-bold text-[#525e55] mr-1 tabular-nums">
                 {matchingCount} {matchingCount === 1 ? t.resultSingular : t.resultPlural}:
               </span>
               {activePills.map((pill) => (
@@ -330,7 +332,7 @@ export function FilterBar({
                   className="btn-tactile inline-flex items-center gap-1 min-h-[32px] px-2.5 py-1 rounded-lg bg-[#e8f6ef] text-[#006d43] hover:bg-[#d5efe2] text-xs font-bold whitespace-nowrap cursor-pointer"
                 >
                   <span>{pill.label}</span>
-                  <span className="material-symbols-outlined text-[14px]">close</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-[14px]">close</span>
                 </button>
               ))}
             </div>
@@ -345,7 +347,7 @@ export function FilterBar({
           >
             {/* Dish Filter Group */}
             <div className="flex flex-col gap-2">
-              <span className="text-[11px] font-extrabold text-[#6d7a70] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#525e55]">
                 {t.signatureDish}
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -353,6 +355,7 @@ export function FilterBar({
                   <button
                     key={d.val}
                     type="button"
+                    aria-pressed={filters.dish === d.val}
                     onClick={() => handleDishToggle(d.val)}
                     className={`btn-tactile min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
                       filters.dish === d.val
@@ -368,7 +371,7 @@ export function FilterBar({
 
             {/* Meal & Cuisine Group */}
             <div className="flex flex-col gap-2">
-              <span className="text-[11px] font-extrabold text-[#6d7a70] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#525e55]">
                 {t.mealAndCuisine}
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -376,6 +379,7 @@ export function FilterBar({
                   <button
                     key={meal}
                     type="button"
+                    aria-pressed={filters.meal === meal}
                     onClick={() => handleMealToggle(meal)}
                     className={`btn-tactile min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
                       filters.meal === meal
@@ -390,6 +394,7 @@ export function FilterBar({
                   <button
                     key={cuisine}
                     type="button"
+                    aria-pressed={filters.cuisine === cuisine}
                     onClick={() => handleCuisineToggle(cuisine)}
                     className={`btn-tactile min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
                       filters.cuisine === cuisine
@@ -405,7 +410,7 @@ export function FilterBar({
 
             {/* Rating & Highlights Group */}
             <div className="flex flex-col gap-2">
-              <span className="text-[11px] font-extrabold text-[#6d7a70] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#525e55]">
                 {t.ratingAndPick}
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -413,6 +418,7 @@ export function FilterBar({
                   <button
                     key={rOpt.label}
                     type="button"
+                    aria-pressed={filters.minRating === rOpt.val}
                     onClick={() =>
                       onFilterChange({
                         ...filters,
@@ -435,14 +441,15 @@ export function FilterBar({
                 ))}
                 <button
                   type="button"
+                  aria-pressed={filters.badge === "Travelers' Choice"}
                   onClick={() => handleBadgeToggle("Travelers' Choice")}
                   className={`btn-tactile min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center gap-1 cursor-pointer ${
                     filters.badge === "Travelers' Choice"
-                      ? 'bg-[#cf8400] text-white shadow-xs'
+                      ? 'bg-[#855300] text-white shadow-xs'
                       : 'bg-[#ffddb8] text-[#2a1700] hover:bg-[#ffb95f]'
                   }`}
                 >
-                  <span className="material-symbols-outlined text-[15px]">stars</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-[15px]">stars</span>
                   <span>{t.travelersChoice}</span>
                 </button>
               </div>
@@ -450,7 +457,7 @@ export function FilterBar({
 
             {/* Dietary Group */}
             <div className="flex flex-col gap-2">
-              <span className="text-[11px] font-extrabold text-[#6d7a70] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#525e55]">
                 {t.dietary}
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -458,6 +465,7 @@ export function FilterBar({
                   <button
                     key={dietary}
                     type="button"
+                    aria-pressed={filters.dietary === dietary}
                     onClick={() => handleDietaryToggle(dietary)}
                     className={`btn-tactile min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
                       filters.dietary === dietary

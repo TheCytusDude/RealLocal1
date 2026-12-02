@@ -56,6 +56,15 @@ export function ReviewModal({
 
   useEffect(() => {
     if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
+  useEffect(() => {
+    if (!isOpen) return;
     setErrorMessage(null);
     if (editingReview) {
       setPlaceId(editingReview.placeId);
@@ -173,7 +182,7 @@ export function ReviewModal({
             <button
               type="button"
               onClick={onGoogleSignIn}
-              className="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#00aa6c] hover:bg-[#006d43] text-white font-bold text-xs shrink-0 cursor-pointer"
+              className="btn-tactile min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-xs shrink-0 cursor-pointer"
             >
               {t.googleSignIn}
             </button>
@@ -217,33 +226,35 @@ export function ReviewModal({
             <div className="grid grid-cols-2 gap-3">
               <button
                 type="button"
+                aria-pressed={role === 'Local resident'}
                 onClick={() => setRole('Local resident')}
                 className={`min-h-[48px] p-3 rounded-xl text-left transition-colors cursor-pointer border flex items-center gap-2.5 ${
                   role === 'Local resident'
-                    ? 'bg-[#00aa6c]/10 border-[#00aa6c] ring-1 ring-[#00aa6c]'
+                    ? 'bg-[#007a4b]/10 border-[#007a4b] ring-1 ring-[#007a4b]'
                     : 'bg-[#faf2ee] border-[#e9e1dd] hover:bg-[#f4ece8]'
                 }`}
               >
-                <span className="material-symbols-outlined text-[20px] text-[#006d43]">home_pin</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-[20px] text-[#006d43]">home_pin</span>
                 <div>
                   <div className="text-xs font-bold text-[#1e1b19]">{t.localTitle}</div>
-                  <div className="text-[10px] text-[#6d7a70]">{t.localSub}</div>
+                  <div className="text-[10px] text-[#525e55]">{t.localSub}</div>
                 </div>
               </button>
 
               <button
                 type="button"
+                aria-pressed={role === 'Visitor'}
                 onClick={() => setRole('Visitor')}
                 className={`min-h-[48px] p-3 rounded-xl text-left transition-colors cursor-pointer border flex items-center gap-2.5 ${
                   role === 'Visitor'
-                    ? 'bg-[#00aa6c]/10 border-[#00aa6c] ring-1 ring-[#00aa6c]'
+                    ? 'bg-[#007a4b]/10 border-[#007a4b] ring-1 ring-[#007a4b]'
                     : 'bg-[#faf2ee] border-[#e9e1dd] hover:bg-[#f4ece8]'
                 }`}
               >
-                <span className="material-symbols-outlined text-[20px] text-[#006d43]">luggage</span>
+                <span aria-hidden="true" className="material-symbols-outlined text-[20px] text-[#006d43]">luggage</span>
                 <div>
                   <div className="text-xs font-bold text-[#1e1b19]">{t.visitorTitle}</div>
-                  <div className="text-[10px] text-[#6d7a70]">{t.visitorSub}</div>
+                  <div className="text-[10px] text-[#525e55]">{t.visitorSub}</div>
                 </div>
               </button>
             </div>
@@ -283,21 +294,25 @@ export function ReviewModal({
               />
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
-              {[0.0, 1.0, 2.0, 3.0, 4.0, 4.5, 5.0].map((val) => (
-                <button
-                  key={val}
-                  type="button"
-                  onClick={() => setRating(val)}
-                  aria-label={`Rate ${val.toFixed(1)} out of 5.0`}
-                  className={`min-w-[44px] min-h-[38px] px-2.5 rounded-xl flex items-center justify-center font-bold text-xs transition-all cursor-pointer border ${
-                    Math.abs(rating - val) < 0.05
-                      ? 'bg-[#00aa6c] text-white border-[#00aa6c] shadow-xs'
-                      : 'bg-[#faf2ee] text-[#3d4a41] border-[#e9e1dd] hover:bg-[#f4ece8]'
-                  }`}
-                >
-                  ● {val.toFixed(1)}
-                </button>
-              ))}
+              {[0.0, 1.0, 2.0, 3.0, 4.0, 4.5, 5.0].map((val) => {
+                const isSelected = Math.abs(rating - val) < 0.05;
+                return (
+                  <button
+                    key={val}
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setRating(val)}
+                    aria-label={`Rate ${val.toFixed(1)} out of 5.0`}
+                    className={`min-w-[44px] min-h-[38px] px-2.5 rounded-xl flex items-center justify-center font-bold text-xs transition-colors duration-150 cursor-pointer border ${
+                      isSelected
+                        ? 'bg-[#007a4b] text-white border-[#007a4b] shadow-xs'
+                        : 'bg-[#faf2ee] text-[#3d4a41] border-[#e9e1dd] hover:bg-[#f4ece8]'
+                    }`}
+                  >
+                    ● {val.toFixed(1)}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -347,7 +362,7 @@ export function ReviewModal({
             <button
               type="submit"
               disabled={isSaving || !isAuthenticated}
-              className="btn-tactile cta-primary-accent min-h-[44px] px-6 py-2.5 rounded-xl bg-[#00aa6c] hover:bg-[#006d43] disabled:opacity-60 text-white font-bold text-sm flex items-center gap-2 shadow-sm cursor-pointer"
+              className="btn-tactile cta-primary-accent min-h-[44px] px-6 py-2.5 rounded-xl bg-[#007a4b] hover:bg-[#006d43] disabled:opacity-60 text-white font-bold text-sm flex items-center gap-2 shadow-sm cursor-pointer"
             >
               {isSaving ? (
                 <>

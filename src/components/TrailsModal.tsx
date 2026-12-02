@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { ActiveModal, Language } from '../types';
 import { getTranslations } from '../utils/i18n';
 
@@ -9,6 +10,15 @@ interface TrailsModalProps {
 }
 
 export function TrailsModal({ lang, modal, onClose, onSelectSpot }: TrailsModalProps) {
+  useEffect(() => {
+    if (!modal) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [modal, onClose]);
+
   if (!modal) return null;
   const t = getTranslations(lang).trailsModal;
 
@@ -16,6 +26,9 @@ export function TrailsModal({ lang, modal, onClose, onSelectSpot }: TrailsModalP
     <div
       className="modal-backdrop-enter fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
       onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="trails-modal-title"
     >
       <div
         className="modal-panel-enter bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto border border-[#e9e1dd] p-6 sm:p-8 flex flex-col gap-6"
@@ -24,7 +37,7 @@ export function TrailsModal({ lang, modal, onClose, onSelectSpot }: TrailsModalP
         {/* Modal Header */}
         <div className="flex items-center justify-between border-b border-[#f4ece8] pb-4">
           <div className="flex items-center gap-2.5">
-            <span className="material-symbols-outlined text-[#006d43] text-[28px]">
+            <span aria-hidden="true" className="material-symbols-outlined text-[#006d43] text-[28px]">
               {modal === 'trails'
                 ? 'directions_walk'
                 : modal === 'street-food'
@@ -33,7 +46,7 @@ export function TrailsModal({ lang, modal, onClose, onSelectSpot }: TrailsModalP
                 ? 'stars'
                 : 'policy'}
             </span>
-            <h3 className="font-extrabold text-xl text-[#1e1b19]">
+            <h3 id="trails-modal-title" className="font-extrabold text-xl text-[#1e1b19]">
               {modal === 'trails' && t.trailsTitle}
               {modal === 'street-food' && t.streetFoodTitle}
               {modal === 'curator-picks' && t.curatorTitle}
@@ -46,7 +59,7 @@ export function TrailsModal({ lang, modal, onClose, onSelectSpot }: TrailsModalP
             className="btn-tactile w-9 h-9 rounded-full bg-[#f4ece8] hover:bg-[#eee7e3] text-[#3d4a41] flex items-center justify-center cursor-pointer"
             aria-label={t.closeGuide}
           >
-            <span className="material-symbols-outlined text-[20px]">close</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-[20px]">close</span>
           </button>
         </div>
 
@@ -74,7 +87,7 @@ export function TrailsModal({ lang, modal, onClose, onSelectSpot }: TrailsModalP
                     onSelectSpot('place-2');
                     onClose();
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-[#00aa6c] text-white font-bold text-xs hover:bg-[#006d43] transition-colors cursor-pointer"
+                  className="btn-tactile px-3 py-1.5 rounded-lg bg-[#007a4b] text-white font-bold text-xs hover:bg-[#006d43] cursor-pointer"
                 >
                   {t.locatePho}
                 </button>
@@ -84,7 +97,7 @@ export function TrailsModal({ lang, modal, onClose, onSelectSpot }: TrailsModalP
                     onSelectSpot('place-1');
                     onClose();
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-white border border-[#e9e1dd] text-[#1e1b19] font-bold text-xs hover:bg-[#f4ece8] transition-colors cursor-pointer"
+                  className="btn-tactile px-3 py-1.5 rounded-lg bg-white border border-[#e9e1dd] text-[#1e1b19] font-bold text-xs hover:bg-[#f4ece8] cursor-pointer"
                 >
                   {t.locateCafe}
                 </button>
@@ -94,7 +107,7 @@ export function TrailsModal({ lang, modal, onClose, onSelectSpot }: TrailsModalP
             {/* Trail 2 */}
             <div className="p-4 rounded-2xl bg-[#faf2ee] border border-[#e9e1dd] flex flex-col gap-3">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-[#cf8400] text-xs uppercase tracking-wider">
+                <span className="font-bold text-[#855300] text-xs uppercase tracking-wider">
                   {t.afternoonTag}
                 </span>
                 <span className="px-2 py-0.5 rounded-full bg-[#ffddb8] text-[#855300] text-xs font-bold">
@@ -110,7 +123,7 @@ export function TrailsModal({ lang, modal, onClose, onSelectSpot }: TrailsModalP
                     onSelectSpot('place-4');
                     onClose();
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-[#00aa6c] text-white font-bold text-xs hover:bg-[#006d43] transition-colors cursor-pointer"
+                  className="btn-tactile px-3 py-1.5 rounded-lg bg-[#007a4b] text-white font-bold text-xs hover:bg-[#006d43] cursor-pointer"
                 >
                   {t.locateBunCha}
                 </button>

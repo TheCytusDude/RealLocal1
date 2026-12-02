@@ -122,7 +122,7 @@ export function TasteNoteForm({
       )}
       <div className="flex items-center justify-between mb-4">
         <h3 className="font-extrabold text-xl text-[#1e1b19]">{t.heading}</h3>
-        <span className="material-symbols-outlined text-[#00aa6c] text-[24px]">rate_review</span>
+        <span aria-hidden="true" className="material-symbols-outlined text-[#007a4b] text-[24px]">rate_review</span>
       </div>
 
       {!isGoogleAuth && (
@@ -131,7 +131,7 @@ export function TasteNoteForm({
           className="mb-5 p-4 rounded-xl bg-[#faf2ee] border border-[#e9e1dd] flex flex-col gap-3"
         >
           <div className="text-xs font-bold text-[#1e1b19] flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[18px] text-[#006d43]">
+            <span aria-hidden="true" className="material-symbols-outlined text-[18px] text-[#006d43]">
               verified_user
             </span>
             <span>{t.signInPrompt}</span>
@@ -140,7 +140,7 @@ export function TasteNoteForm({
             type="button"
             onClick={onGoogleSignIn}
             data-testid="taste-note-google-signin-btn"
-            className="btn-tactile w-full min-h-[44px] px-4 py-2 rounded-xl bg-[#00aa6c] hover:bg-[#006d43] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-xs cursor-pointer"
+            className="btn-tactile w-full min-h-[44px] px-4 py-2 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-xs cursor-pointer"
           >
             <span>{t.signInBtn}</span>
           </button>
@@ -148,7 +148,7 @@ export function TasteNoteForm({
       )}
 
       {errorMessage && (
-        <div className="mb-4 p-3 rounded-lg bg-[#ffdad6] text-[#ba1a1a] text-xs font-semibold">
+        <div role="alert" className="mb-4 p-3 rounded-lg bg-[#ffdad6] text-[#ba1a1a] text-xs font-semibold">
           {errorMessage}
         </div>
       )}
@@ -197,14 +197,14 @@ export function TasteNoteForm({
               />
               <div className="flex flex-col">
                 <span className="text-xs font-bold text-[#1e1b19]">{t.localTitle}</span>
-                <span className="text-[10px] text-[#6d7a70]">{t.localSub}</span>
+                <span className="text-[11px] text-[#525e55]">{t.localSub}</span>
               </div>
             </label>
 
             <label
               className={`flex items-center gap-2 p-3 rounded-xl cursor-pointer transition-colors border ${
                 role === 'Visitor'
-                  ? 'bg-[#faf2ee] border-[#00aa6c] ring-1 ring-[#00aa6c]'
+                  ? 'bg-[#faf2ee] border-[#007a4b] ring-1 ring-[#007a4b]'
                   : 'bg-[#faf2ee] border-[#e9e1dd] hover:bg-[#f4ece8]'
               }`}
             >
@@ -215,11 +215,11 @@ export function TasteNoteForm({
                 checked={role === 'Visitor'}
                 onChange={() => setRole('Visitor')}
                 disabled={!isGoogleAuth}
-                className="accent-[#00aa6c] w-4 h-4 cursor-pointer"
+                className="accent-[#007a4b] w-4 h-4 cursor-pointer"
               />
               <div className="flex flex-col">
                 <span className="text-xs font-bold text-[#1e1b19]">{t.visitorTitle}</span>
-                <span className="text-[10px] text-[#6d7a70]">{t.visitorSub}</span>
+                <span className="text-[11px] text-[#525e55]">{t.visitorSub}</span>
               </div>
             </label>
           </div>
@@ -244,7 +244,7 @@ export function TasteNoteForm({
             value={rating}
             disabled={!isGoogleAuth}
             onChange={(e) => setRating(clampRating(Number(e.target.value)))}
-            className="w-full accent-[#00aa6c] cursor-pointer h-2 rounded-lg"
+            className="w-full accent-[#007a4b] cursor-pointer h-2 rounded-lg"
             aria-label={t.ratingLabel}
           />
           <div className="flex flex-wrap items-center gap-1.5 py-0.5">
@@ -253,10 +253,11 @@ export function TasteNoteForm({
                 key={val}
                 type="button"
                 disabled={!isGoogleAuth}
+                aria-pressed={Math.abs(rating - val) < 0.05}
                 onClick={() => setRating(val)}
                 className={`btn-tactile min-w-[40px] min-h-[36px] px-2 rounded-xl flex items-center justify-center cursor-pointer text-xs font-bold disabled:opacity-60 tabular-nums ${
                   Math.abs(rating - val) < 0.05
-                    ? 'bg-[#00aa6c] text-white shadow-xs'
+                    ? 'bg-[#007a4b] text-white shadow-xs'
                     : 'bg-[#e9e1dd] text-[#3d4a41]'
                 }`}
                 aria-label={`${val.toFixed(1)} / 5.0`}
@@ -307,12 +308,12 @@ export function TasteNoteForm({
         <button
           type="submit"
           disabled={!isGoogleAuth || isSubmitting}
-          className="btn-tactile cta-primary-accent w-full min-h-[48px] rounded-xl bg-[#00aa6c] hover:bg-[#006d43] disabled:opacity-50 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer mt-1"
+          className="btn-tactile cta-primary-accent w-full min-h-[48px] rounded-xl bg-[#007a4b] hover:bg-[#006d43] disabled:opacity-50 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer mt-1"
         >
           {isSubmitting ? (
-            <span className="w-4 h-4 rounded-full border-2 border-white border-t-transparent animate-spin" />
+            <span aria-hidden="true" className="w-4 h-4 rounded-full border-2 border-white border-t-transparent animate-spin" />
           ) : (
-            <span className="material-symbols-outlined text-[20px]">send</span>
+            <span aria-hidden="true" className="material-symbols-outlined text-[20px]">send</span>
           )}
           <span>{isSubmitting ? t.publishing : t.publish}</span>
         </button>
