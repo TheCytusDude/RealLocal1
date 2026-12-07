@@ -50,6 +50,16 @@ export interface SimpleFoodMacros {
   fat?: number | null;
 }
 
+export interface ScrapedReviewItem {
+  id?: string;
+  authorName: string;
+  authorMeta?: string;
+  role: ReviewerRole;
+  rating: number;
+  relativeTime: string;
+  comment: string;
+}
+
 export interface Place {
   id: string;
   name: string;
@@ -71,6 +81,7 @@ export interface Place {
   geoCoordinates: GeoCoordinates;
   topQuote: string;
   imageUrl: string;
+  images?: string[];
   imagePrompt: string;
   pinNumber: number;
   priceLevel: PriceLevel;
@@ -80,6 +91,7 @@ export interface Place {
   website?: string;
   googleCategory?: string;
   googleReviewsText?: string;
+  recentReviews?: ScrapedReviewItem[];
   embedMapUrl?: string;
   googleMapsUrl?: string;
   createdByUid?: string;

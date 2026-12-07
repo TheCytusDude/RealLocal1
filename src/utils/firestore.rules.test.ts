@@ -43,9 +43,44 @@ function isValidId(id: unknown): boolean {
   return typeof id === 'string' && id.length >= 1 && id.length <= 128 && ID_REGEX.test(id);
 }
 
-function isValidPlace(data: Record<string, any>): boolean {
+const PLACE_REQUIRED_KEYS = [
+  'name',
+  'featuredDish',
+  'address',
+  'zone',
+  'coordinates',
+  'filters',
+  'avgRating',
+  'reviewCount',
+  'imageUrl'
+];
+
+const PLACE_ALLOWED_KEYS = [
+  ...PLACE_REQUIRED_KEYS,
+  'svgCoordinates',
+  'topQuote',
+  'priceLevel',
+  'pinNumber',
+  'isPlaceholder',
+  'simpleMacros',
+  'openHours',
+  'phone',
+  'website',
+  'googleCategory',
+  'priceRange',
+  'googleReviewsText',
+  'googleMapsUrl',
+  'createdAt',
+  'uid'
+];
+
+function isValidPlace(data: Record<string, any>, auth: AuthContext | null): boolean {
   const coords = data.coordinates;
   const isBlankSlot = data.isPlaceholder === true;
+  const keys = Object.keys(data);
+
+  if (!PLACE_REQUIRED_KEYS.every((k) => keys.includes(k))) return false;
+  if (!keys.every((k) => PLACE_ALLOWED_KEYS.includes(k))) return false;
 
   const validText =
     typeof data.name === 'string' &&
@@ -55,7 +90,7 @@ function isValidPlace(data: Record<string, any>): boolean {
     typeof data.address === 'string' &&
     data.address.length <= 200 &&
     typeof data.imageUrl === 'string' &&
-    data.imageUrl.length <= 2048 &&
+    data.imageUrl.length <= 100000 &&
     (isBlankSlot ||
       (data.name.length >= 1 &&
         data.featuredDish.length >= 1 &&
@@ -66,9 +101,44 @@ function isValidPlace(data: Record<string, any>): boolean {
     data.simpleMacros === undefined ||
     (typeof data.simpleMacros === 'object' && data.simpleMacros !== null);
 
+  const validTopQuote =
+    data.topQuote === undefined ||
+    (typeof data.topQuote === 'string' && data.topQuote.length <= 300);
+
+  const validPriceLevel =
+    data.priceLevel === undefined ||
+    (typeof data.priceLevel === 'number' && data.priceLevel >= 1 && data.priceLevel <= 3);
+
+  const validUid =
+    data.uid === undefined || (typeof data.uid === 'string' && auth !== null && data.uid === auth.uid);
+
+  const f = data.filters;
+  const validFilters =
+    typeof f === 'object' &&
+    f !== null &&
+    (f.mealTypes === undefined || (Array.isArray(f.mealTypes) && f.mealTypes.length <= 10)) &&
+    (f.cuisines === undefined || (Array.isArray(f.cuisines) && f.cuisines.length <= 15)) &&
+    (f.dietary === undefined || (Array.isArray(f.dietary) && f.dietary.length <= 10)) &&
+    (f.dishes === undefined || (Array.isArray(f.dishes) && f.dishes.length <= 20)) &&
+    (f.badges === undefined || (Array.isArray(f.badges) && f.badges.length <= 10));
+
+  const validGmapsMeta =
+    (data.openHours === undefined || (typeof data.openHours === 'string' && data.openHours.length <= 140)) &&
+    (data.phone === undefined || (typeof data.phone === 'string' && data.phone.length <= 60)) &&
+    (data.website === undefined || (typeof data.website === 'string' && data.website.length <= 160)) &&
+    (data.googleCategory === undefined || (typeof data.googleCategory === 'string' && data.googleCategory.length <= 100)) &&
+    (data.priceRange === undefined || (typeof data.priceRange === 'string' && data.priceRange.length <= 80)) &&
+    (data.googleReviewsText === undefined || (typeof data.googleReviewsText === 'string' && data.googleReviewsText.length <= 80)) &&
+    (data.googleMapsUrl === undefined || (typeof data.googleMapsUrl === 'string' && data.googleMapsUrl.length <= 600));
+
   return (
     validText &&
     validSimpleMacros &&
+    validTopQuote &&
+    validPriceLevel &&
+    validGmapsMeta &&
+    validUid &&
+    validFilters &&
     VALID_ZONES.includes(data.zone) &&
     coords &&
     typeof coords.lat === 'number' &&
@@ -77,7 +147,6 @@ function isValidPlace(data: Record<string, any>): boolean {
     typeof coords.lng === 'number' &&
     coords.lng >= 105.84 &&
     coords.lng <= 105.862 &&
-    typeof data.filters === 'object' &&
     typeof data.avgRating === 'number' &&
     data.avgRating >= 0 &&
     data.avgRating <= 5 &&
@@ -88,6 +157,9 @@ function isValidPlace(data: Record<string, any>): boolean {
 
 function isValidReview(data: Record<string, any>, auth: AuthContext | null): boolean {
   if (!isSignedIn(auth)) return false;
+  const keys = Object.keys(data);
+  const allowed = ['placeId', 'placeName', 'uid', 'authorName', 'isAnonymous', 'role', 'rating', 'comment', 'createdAt'];
+  if (!keys.every((k) => allowed.includes(k))) return false;
   return (
     typeof data.placeId === 'string' &&
     data.placeId.length >= 1 &&
@@ -113,6 +185,9 @@ function isValidReview(data: Record<string, any>, auth: AuthContext | null): boo
 
 function isValidContributor(data: Record<string, any>, auth: AuthContext | null): boolean {
   if (!isSignedIn(auth)) return false;
+  const keys = Object.keys(data);
+  const allowed = ['uid', 'displayName', 'role', 'badges', 'verifiedReviewsCount', 'neighborhood', 'createdAt'];
+  if (!keys.every((k) => allowed.includes(k))) return false;
   return (
     typeof data.uid === 'string' &&
     data.uid === auth.uid &&
@@ -122,6 +197,7 @@ function isValidContributor(data: Record<string, any>, auth: AuthContext | null)
     ['Local Guide', 'Food Reviewer', 'Community Admin'].includes(data.role) &&
     Array.isArray(data.badges) &&
     data.badges.length <= 10 &&
+    (data.badges.length === 0 || typeof data.badges[0] === 'string') &&
     typeof data.verifiedReviewsCount === 'number' &&
     data.verifiedReviewsCount >= 0
   );
@@ -132,7 +208,7 @@ function evaluateCreatePlace(
   incoming: Record<string, any>,
   auth: AuthContext | null
 ): 'ALLOWED' | 'PERMISSION_DENIED' {
-  if (!isSignedIn(auth) || !isValidId(placeId) || !isValidPlace(incoming)) {
+  if (!isSignedIn(auth) || !isValidId(placeId) || !isValidPlace(incoming, auth)) {
     return 'PERMISSION_DENIED';
   }
   return 'ALLOWED';
@@ -331,3 +407,74 @@ test('Rule #7: All 13 zones and blank placeholder slots with simpleMacros are su
     'PERMISSION_DENIED'
   );
 });
+
+test('Rule #8: Compressed data URIs <= 100k chars are ALLOWED; > 100k or shadow keys are PERMISSION_DENIED', () => {
+  const safeDataUri = 'data:image/webp;base64,' + 'A'.repeat(85000);
+  assert.equal(
+    evaluateCreatePlace(
+      'place-10',
+      {
+        ...validPlace,
+        imageUrl: safeDataUri,
+        svgCoordinates: { x: 400, y: 200 },
+        topQuote: 'Verified neighborhood stall.',
+        priceLevel: 1,
+        pinNumber: 10
+      },
+      validAuth
+    ),
+    'ALLOWED'
+  );
+
+  const oversizedDataUri = 'data:image/jpeg;base64,' + 'A'.repeat(100001);
+  assert.equal(
+    evaluateCreatePlace(
+      'place-11',
+      { ...validPlace, imageUrl: oversizedDataUri },
+      validAuth
+    ),
+    'PERMISSION_DENIED'
+  );
+
+  assert.equal(
+    evaluateCreatePlace(
+      'place-12',
+      { ...validPlace, adminOverride: true },
+      validAuth
+    ),
+    'PERMISSION_DENIED'
+  );
+});
+
+test('Rule #9: Optional Scrapling Google Maps metadata fields validate within length bounds', () => {
+  assert.equal(
+    evaluateCreatePlace(
+      'place-13',
+      {
+        ...validPlace,
+        openHours: '07:00–22:00',
+        phone: '+84 917 002 299',
+        website: 'cafegiang.vn',
+        googleCategory: 'Quán cà phê',
+        priceRange: '50.000–100.000 ₫',
+        googleReviewsText: '17.771 bài viết',
+        googleMapsUrl: 'https://www.google.com/maps/place/Cafe+Giang'
+      },
+      validAuth
+    ),
+    'ALLOWED'
+  );
+
+  assert.equal(
+    evaluateCreatePlace(
+      'place-14',
+      {
+        ...validPlace,
+        openHours: 'x'.repeat(141)
+      },
+      validAuth
+    ),
+    'PERMISSION_DENIED'
+  );
+});
+

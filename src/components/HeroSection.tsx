@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Language } from '../types';
 import { getTranslations } from '../utils/i18n';
 import { computeParallaxOffset } from '../utils/motion';
+import { WebGLFluidBackground } from './WebGLFluidBackground';
 
 interface HeroSectionProps {
   lang: Language;
@@ -21,9 +22,18 @@ export function HeroSection({
   const t = getTranslations(lang).hero;
   const parallaxBgRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const focusTimerRef = useRef<number | null>(null);
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(() => searchQuery.length > 0);
 
   const showSearch = isSearchOpen || searchQuery.length > 0;
+
+  useEffect(() => {
+    return () => {
+      if (focusTimerRef.current !== null) {
+        window.clearTimeout(focusTimerRef.current);
+      }
+    };
+  }, []);
 
   // Real-time 1:1 scroll parallax on ambient hero backdrop (compositor transform only)
   useEffect(() => {
@@ -55,6 +65,11 @@ export function HeroSection({
   };
 
   const handleToggleSearch = () => {
+    if (focusTimerRef.current !== null) {
+      window.clearTimeout(focusTimerRef.current);
+      focusTimerRef.current = null;
+    }
+
     if (showSearch) {
       if (searchQuery) {
         onClearSearch();
@@ -63,9 +78,10 @@ export function HeroSection({
       inputRef.current?.blur();
     } else {
       setIsSearchOpen(true);
-      window.setTimeout(() => {
-        inputRef.current?.focus();
-      }, 160);
+      focusTimerRef.current = window.setTimeout(() => {
+        inputRef.current?.focus({ preventScroll: true });
+        focusTimerRef.current = null;
+      }, 120);
     }
   };
 
@@ -110,12 +126,15 @@ export function HeroSection({
 
   return (
     <section className="relative w-full bg-gradient-to-b from-[#faf2ee] via-[#fff8f5] to-[#fff8f5] overflow-hidden py-8 md:py-12">
+      {/* Interactive WebGL Fluid Background (tkabalin/WebGL-Fluid-Background adapted to ivory/botanical palette) */}
+      <WebGLFluidBackground className="absolute inset-0 w-full h-full z-0" />
+
       {/* Subtle Real-Time Parallax Ambient Depth */}
       <div
         ref={parallaxBgRef}
         data-testid="hero-parallax-layer"
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -top-12 h-72 flex justify-center will-change-transform"
+        className="pointer-events-none absolute inset-x-0 -top-12 h-72 flex justify-center will-change-transform z-0"
       >
         <div className="w-[680px] h-full rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,170,108,0.09)_0%,rgba(250,242,238,0)_70%)]" />
       </div>

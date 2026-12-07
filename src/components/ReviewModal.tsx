@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Language, Place, Review, ReviewerRole } from '../types';
-import { REVIEW_CONSTRAINTS } from '../firebase';
-import { clampRating, formatRating } from '../utils/directory';
+import { REVIEW_CONSTRAINTS, formatFirestoreUserError } from '../firebase';
+import { clampRating, extractCleanFoodName, formatRating } from '../utils/directory';
 import { getTranslations } from '../utils/i18n';
 
 export interface ReviewFormPayload {
@@ -127,7 +127,7 @@ export function ReviewModal({
       );
       onClose();
     } catch (err) {
-      setErrorMessage(err instanceof Error ? err.message : t.errSave);
+      setErrorMessage(formatFirestoreUserError(err, t.errSave, t.errPermission));
     } finally {
       setIsSaving(false);
     }
@@ -214,7 +214,7 @@ export function ReviewModal({
             >
               {reviewablePlaces.map((p) => (
                 <option key={p.id} value={p.id}>
-                  {p.name} ({p.featuredDish || p.vietnameseDish})
+                  {p.name} ({extractCleanFoodName(p.featuredDish || p.vietnameseDish)})
                 </option>
               ))}
             </select>

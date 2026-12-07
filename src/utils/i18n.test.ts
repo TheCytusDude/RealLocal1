@@ -42,6 +42,8 @@ test('i18n option and role translators translate cleanly between EN and VN', () 
   assert.equal(translateCuisineLabel('Street Food', 'en'), 'Street Food');
   assert.equal(translateCuisineLabel('Street Food', 'vn'), 'Đường phố');
   assert.equal(translateCuisineLabel('Cafe', 'vn'), 'Cà phê');
+  assert.equal(translateCuisineLabel('Dessert', 'en'), 'Dessert');
+  assert.equal(translateCuisineLabel('Dessert', 'vn'), 'Tráng miệng');
 
   assert.equal(translateDietaryLabel('Vegetarian Friendly', 'en'), 'Vegetarian Friendly');
   assert.equal(translateDietaryLabel('Vegetarian Friendly', 'vn'), 'Có món chay');

@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import {
   APIProvider,
   Map,
@@ -13,6 +13,8 @@ import {
   formatRating,
   formatPriceLevel,
   clampToHoanKiemBounds,
+  latLngToSvgCoords,
+  svgCoordsToLatLng,
   getPlaceEmbedMapUrl,
   buildGoogleMapsPlaceUrl,
   buildGoogleMapsDirectionsUrl
@@ -266,12 +268,22 @@ export function GoogleMapsExplorer({
                 </span>
               </div>
 
-              <div>
-                <h4 className="font-extrabold text-base text-[#1e1b19] leading-snug">
-                  {selectedPlace.name}
-                </h4>
-                <div className="text-xs font-bold text-[#006d43] leading-snug">
-                  {selectedPlace.vietnameseDish || selectedPlace.featuredDish}
+              <div className="flex items-center gap-2.5">
+                {selectedPlace.imageUrl && (
+                  <img
+                    src={selectedPlace.imageUrl}
+                    alt={selectedPlace.name}
+                    referrerPolicy="no-referrer"
+                    className="w-12 h-12 rounded-xl object-cover shrink-0 border border-[#e9e1dd]"
+                  />
+                )}
+                <div className="min-w-0">
+                  <h4 className="font-extrabold text-base text-[#1e1b19] leading-snug truncate">
+                    {selectedPlace.name}
+                  </h4>
+                  <div className="text-xs font-bold text-[#006d43] leading-snug truncate">
+                    {selectedPlace.vietnameseDish || selectedPlace.featuredDish}
+                  </div>
                 </div>
               </div>
 
@@ -381,19 +393,24 @@ interface GoogleMapsCoordinatePickerProps {
   lat: number;
   lng: number;
   onSelectCoordinates: (coords: { lat: number; lng: number }) => void;
+  hintText?: string;
 }
 
 export function GoogleMapsCoordinatePicker({
   lat,
   lng,
-  onSelectCoordinates
+  onSelectCoordinates,
+  hintText
 }: GoogleMapsCoordinatePickerProps) {
-  const safeCoords = clampToHoanKiemBounds(lat, lng);
+  const safeCoords = useMemo(() => clampToHoanKiemBounds(lat, lng), [lat, lng]);
+  const hasValidCoords =
+    Number.isFinite(safeCoords.lat) && Number.isFinite(safeCoords.lng);
+  const [freeTab, setFreeTab] = useState<'pin' | 'gmap'>('pin');
 
   const handleMapClick = useCallback(
     (event: MapMouseEvent) => {
       const clicked = event.detail.latLng;
-      if (!clicked) return;
+      if (!clicked || !Number.isFinite(clicked.lat) || !Number.isFinite(clicked.lng)) return;
       const clamped = clampToHoanKiemBounds(clicked.lat, clicked.lng);
       onSelectCoordinates(clamped);
     },
@@ -401,7 +418,145 @@ export function GoogleMapsCoordinatePicker({
   );
 
   if (!GOOGLE_MAPS_API_KEY) {
-    return null;
+    const svgPt = latLngToSvgCoords(safeCoords.lat, safeCoords.lng);
+    const leftPct = Number(((svgPt.x / 800) * 100).toFixed(2));
+    const topPct = Number(((svgPt.y / 700) * 100).toFixed(2));
+    const freeEmbedUrl = `https://www.google.com/maps?q=${safeCoords.lat},${safeCoords.lng}&hl=vi&z=17&output=embed`;
+
+    const handleFreePickerClick = (e: React.MouseEvent<HTMLDivElement>) => {
+      const rect = e.currentTarget.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const relX = ((e.clientX - rect.left) / rect.width) * 800;
+      const relY = ((e.clientY - rect.top) / rect.height) * 700;
+      const next = svgCoordsToLatLng(relX, relY);
+      onSelectCoordinates(next);
+    };
+
+    return (
+      <div className="flex flex-col gap-2 mt-1" data-testid="gmap-coord-picker">
+        <div className="flex items-center justify-between gap-2 flex-wrap text-[11px] text-[#3d4a41]">
+          <span className="font-semibold">
+            {hintText || 'Click anywhere on the Hoàn Kiếm map below to pin exact GPS coordinates:'}
+          </span>
+          <div className="flex items-center gap-2">
+            <div className="inline-flex rounded-lg bg-white border border-[#e9e1dd] p-0.5">
+              <button
+                type="button"
+                onClick={() => setFreeTab('pin')}
+                className={`px-2 py-0.5 rounded-md text-[11px] font-bold cursor-pointer transition-colors ${
+                  freeTab === 'pin' ? 'bg-[#006d43] text-white' : 'text-[#3d4a41] hover:text-[#1e1b19]'
+                }`}
+              >
+                Pin Picker
+              </button>
+              <button
+                type="button"
+                onClick={() => setFreeTab('gmap')}
+                className={`px-2 py-0.5 rounded-md text-[11px] font-bold cursor-pointer transition-colors ${
+                  freeTab === 'gmap' ? 'bg-[#006d43] text-white' : 'text-[#3d4a41] hover:text-[#1e1b19]'
+                }`}
+              >
+                Google Maps
+              </button>
+            </div>
+            <span className="font-mono font-bold text-[#006d43] tabular-nums">
+              {safeCoords.lat.toFixed(4)}, {safeCoords.lng.toFixed(4)}
+            </span>
+          </div>
+        </div>
+
+        {freeTab === 'pin' ? (
+          <div
+            role="button"
+            tabIndex={0}
+            aria-label="Interactive Hoàn Kiếm GPS pin picker"
+            onClick={handleFreePickerClick}
+            onKeyDown={(e) => {
+              const step = 0.0005;
+              if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                onSelectCoordinates(clampToHoanKiemBounds(safeCoords.lat + step, safeCoords.lng));
+              } else if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                onSelectCoordinates(clampToHoanKiemBounds(safeCoords.lat - step, safeCoords.lng));
+              } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                onSelectCoordinates(clampToHoanKiemBounds(safeCoords.lat, safeCoords.lng - step));
+              } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                onSelectCoordinates(clampToHoanKiemBounds(safeCoords.lat, safeCoords.lng + step));
+              }
+            }}
+            data-testid="free-coord-picker-canvas"
+            className="relative w-full h-[196px] rounded-xl overflow-hidden border border-[#e9e1dd] bg-[#f5ede7] cursor-crosshair select-none"
+          >
+            {/* Interactive Stylized Hoàn Kiếm District Map (Lake + Old Quarter Streets + French Quarter) */}
+            <svg
+              viewBox="0 0 800 700"
+              preserveAspectRatio="none"
+              className="absolute inset-0 w-full h-full pointer-events-none"
+            >
+              <rect width="800" height="700" fill="#f7f0ea" />
+              {/* Subtle Street Grid */}
+              <g stroke="#e6dcd4" strokeWidth="5">
+                <line x1="180" y1="120" x2="620" y2="120" />
+                <line x1="180" y1="210" x2="620" y2="210" />
+                <line x1="180" y1="300" x2="620" y2="300" />
+                <line x1="180" y1="420" x2="620" y2="420" />
+                <line x1="180" y1="530" x2="620" y2="530" />
+                <line x1="230" y1="70" x2="230" y2="590" />
+                <line x1="330" y1="70" x2="330" y2="590" />
+                <line x1="435" y1="70" x2="435" y2="590" />
+                <line x1="540" y1="70" x2="540" y2="590" />
+              </g>
+              {/* Red River East Fringe */}
+              <path
+                d="M650,0 C680,180 710,360 695,700 L800,700 L800,0 Z"
+                fill="#d6ebe4"
+              />
+              {/* Hoàn Kiếm Lake */}
+              <path
+                d="M398,270 C425,268 450,295 452,350 C454,415 442,455 415,462 C388,468 372,422 375,355 C378,298 384,272 398,270 Z"
+                fill="#b8e0d2"
+                stroke="#85c7b1"
+                strokeWidth="3"
+              />
+              {/* Zone landmarks */}
+              <g fill="#6b786e" fontSize="22" fontWeight="700" textAnchor="middle">
+                <text x="375" y="135">Đồng Xuân</text>
+                <text x="355" y="210">Phố Cổ (Old Quarter)</text>
+                <text x="415" y="370" fill="#006d43" fontSize="20">Hồ Hoàn Kiếm</text>
+                <text x="470" y="535">French Quarter</text>
+              </g>
+            </svg>
+
+            {/* Active Pin Indicator */}
+            <div
+              className="pointer-events-none absolute -translate-x-1/2 -translate-y-full transition-all duration-150"
+              style={{ left: `${leftPct}%`, top: `${topPct}%` }}
+            >
+              <div className="px-2.5 py-1 rounded-full bg-[#006d43] text-white font-extrabold text-[11px] shadow-md border-2 border-white flex items-center gap-1 whitespace-nowrap">
+                <span aria-hidden="true" className="material-symbols-outlined text-[13px]">location_on</span>
+                <span>Pin</span>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="w-full h-[196px] rounded-xl overflow-hidden border border-[#e9e1dd] bg-white">
+            <iframe
+              key={`${safeCoords.lat},${safeCoords.lng}`}
+              src={freeEmbedUrl}
+              title="Google Maps Coordinate Preview"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          </div>
+        )}
+      </div>
+    );
   }
 
   return (
@@ -409,7 +564,7 @@ export function GoogleMapsCoordinatePicker({
       <div className="flex flex-col gap-1.5 mt-1" data-testid="gmap-coord-picker">
         <div className="flex items-center justify-between text-[11px] text-[#3d4a41]">
           <span className="font-semibold">
-            Click anywhere on the Hoàn Kiếm map below to pin exact GPS coordinates:
+            {hintText || 'Click anywhere on the Hoàn Kiếm map below to pin exact GPS coordinates:'}
           </span>
           <span className="font-mono font-bold text-[#006d43]">
             {safeCoords.lat.toFixed(4)}, {safeCoords.lng.toFixed(4)}
@@ -427,13 +582,15 @@ export function GoogleMapsCoordinatePicker({
             internalUsageAttributionIds={ATTRIBUTION_IDS}
             style={{ width: '100%', height: '100%' }}
           >
-            <MapCameraSync targetCenter={safeCoords} targetZoom={null} />
-            <AdvancedMarker position={safeCoords} title="Selected Spot Location">
-              <div className="px-2.5 py-1 rounded-full bg-[#006d43] text-white font-extrabold text-[11px] shadow-md border-2 border-white flex items-center gap-1">
-                <span className="material-symbols-outlined text-[14px]">location_on</span>
-                <span>Selected Spot</span>
-              </div>
-            </AdvancedMarker>
+            <MapCameraSync targetCenter={hasValidCoords ? safeCoords : null} targetZoom={null} />
+            {hasValidCoords && (
+              <AdvancedMarker position={safeCoords} title="Selected Spot Location">
+                <div className="px-2.5 py-1 rounded-full bg-[#006d43] text-white font-extrabold text-[11px] shadow-md border-2 border-white flex items-center gap-1">
+                  <span className="material-symbols-outlined text-[14px]">location_on</span>
+                  <span>Selected Spot</span>
+                </div>
+              </AdvancedMarker>
+            )}
           </Map>
         </div>
       </div>

@@ -43,26 +43,57 @@ service cloud.firestore {
       ];
     }
 
+    function isValidPlaceFilters(f) {
+      return f is map &&
+        (!('establishmentType' in f) || (f.establishmentType is string && f.establishmentType.size() <= 60)) &&
+        (!('mealTypes' in f) || (f.mealTypes is list && f.mealTypes.size() <= 10)) &&
+        (!('cuisines' in f) || (f.cuisines is list && f.cuisines.size() <= 15)) &&
+        (!('dietary' in f) || (f.dietary is list && f.dietary.size() <= 10)) &&
+        (!('dishes' in f) || (f.dishes is list && f.dishes.size() <= 20)) &&
+        (!('badges' in f) || (f.badges is list && f.badges.size() <= 10));
+    }
+
     function isValidPlace(data) {
       let isBlankSlot = ('isPlaceholder' in data) && data.isPlaceholder == true;
       let minTextLen = isBlankSlot ? 0 : 1;
-      return data.name is string && data.name.size() >= minTextLen && data.name.size() <= 120 &&
+      return data.keys().hasAll([
+          'name', 'featuredDish', 'address', 'zone', 'coordinates',
+          'filters', 'avgRating', 'reviewCount', 'imageUrl'
+        ]) &&
+        data.keys().hasOnly([
+          'name', 'featuredDish', 'address', 'zone', 'coordinates',
+          'svgCoordinates', 'filters', 'avgRating', 'reviewCount', 'imageUrl',
+          'topQuote', 'priceLevel', 'pinNumber', 'isPlaceholder', 'simpleMacros',
+          'createdAt', 'uid'
+        ]) &&
+        data.name is string && data.name.size() >= minTextLen && data.name.size() <= 120 &&
         data.featuredDish is string && data.featuredDish.size() >= minTextLen && data.featuredDish.size() <= 160 &&
         data.address is string && data.address.size() >= minTextLen && data.address.size() <= 200 &&
         isValidZone(data.zone) &&
         data.coordinates is map &&
         data.coordinates.lat is number && data.coordinates.lat >= 21.0200 && data.coordinates.lat <= 21.0420 &&
         data.coordinates.lng is number && data.coordinates.lng >= 105.8400 && data.coordinates.lng <= 105.8620 &&
-        data.filters is map &&
+        (!('svgCoordinates' in data) || (data.svgCoordinates is map && data.svgCoordinates.x is number && data.svgCoordinates.y is number)) &&
+        isValidPlaceFilters(data.filters) &&
         data.avgRating is number && data.avgRating >= 0 && data.avgRating <= 5 &&
         data.reviewCount is number && data.reviewCount >= 0 &&
         data.imageUrl is string && data.imageUrl.size() >= minTextLen && data.imageUrl.size() <= 100000 &&
+        (!('topQuote' in data) || (data.topQuote is string && data.topQuote.size() <= 300)) &&
+        (!('priceLevel' in data) || (data.priceLevel is number && data.priceLevel >= 1 && data.priceLevel <= 3)) &&
+        (!('pinNumber' in data) || (data.pinNumber is number && data.pinNumber >= 1 && data.pinNumber <= 500)) &&
         (!('isPlaceholder' in data) || data.isPlaceholder is bool) &&
-        (!('simpleMacros' in data) || data.simpleMacros is map);
+        (!('simpleMacros' in data) || data.simpleMacros is map) &&
+        (!('uid' in data) || (data.uid is string && data.uid == request.auth.uid));
     }
 
     function isValidReview(data) {
-      return data.placeId is string && data.placeId.size() >= 1 && data.placeId.size() <= 128 &&
+      return data.keys().hasAll([
+          'placeId', 'placeName', 'uid', 'authorName', 'isAnonymous', 'role', 'rating', 'comment'
+        ]) &&
+        data.keys().hasOnly([
+          'placeId', 'placeName', 'uid', 'authorName', 'isAnonymous', 'role', 'rating', 'comment', 'createdAt'
+        ]) &&
+        data.placeId is string && data.placeId.size() >= 1 && data.placeId.size() <= 128 &&
         data.placeName is string && data.placeName.size() >= 1 && data.placeName.size() <= 120 &&
         data.uid is string && data.uid == request.auth.uid &&
         data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80 &&
@@ -73,11 +104,19 @@ service cloud.firestore {
     }
 
     function isValidContributor(data) {
-      return data.uid is string && data.uid == request.auth.uid &&
+      return data.keys().hasAll([
+          'uid', 'displayName', 'role', 'badges', 'verifiedReviewsCount'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'displayName', 'role', 'badges', 'verifiedReviewsCount', 'neighborhood', 'createdAt'
+        ]) &&
+        data.uid is string && data.uid == request.auth.uid &&
         data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
         data.role in ['Local Guide', 'Food Reviewer', 'Community Admin'] &&
         data.badges is list && data.badges.size() <= 10 &&
-        data.verifiedReviewsCount is number && data.verifiedReviewsCount >= 0;
+        (data.badges.size() == 0 || data.badges[0] is string) &&
+        data.verifiedReviewsCount is number && data.verifiedReviewsCount >= 0 &&
+        (!('neighborhood' in data) || (data.neighborhood is string && data.neighborhood.size() <= 120));
     }
 
     match /test/{docId} {
@@ -87,7 +126,7 @@ service cloud.firestore {
     match /places/{placeId} {
       allow read: if true;
       allow create, update: if isSignedIn() && isValidId(placeId) && isValidPlace(incoming());
-      allow delete: if isSignedIn() && isValidId(placeId);
+      allow delete: if isSignedIn() && isValidId(placeId) && ('uid' in existing()) && existing().uid == request.auth.uid;
     }
 
     match /reviews/{reviewId} {

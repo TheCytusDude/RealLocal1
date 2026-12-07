@@ -1,0 +1,281 @@
+import express from 'express';
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const PORT = Number(process.env.PORT || 3000);
+const isProduction = process.env.NODE_ENV === 'production';
+
+const SCRAPER_SCRIPT = path.join(__dirname, 'scripts', 'scrape_gmaps_scrapling.py');
+const VENV_PYTHON = '/tmp/scrapling_venv/bin/python';
+
+const HOAN_KIEM_BOUNDS = {
+  minLat: 21.0200,
+  maxLat: 21.0420,
+  minLng: 105.8400,
+  maxLng: 105.8620
+};
+
+interface CachedScrapeEntry {
+  expiresAt: number;
+  payload: Record<string, unknown>;
+}
+
+const scrapeCache = new Map<string, CachedScrapeEntry>();
+const inFlightScrapes = new Map<string, Promise<Record<string, unknown>>>();
+
+function findPythonExecutable(): string {
+  if (fs.existsSync(VENV_PYTHON)) return VENV_PYTHON;
+  return 'python3';
+}
+
+function findChromeExecutable(): string | undefined {
+  if (process.env.SCRAPLING_EXECUTABLE_PATH && fs.existsSync(process.env.SCRAPLING_EXECUTABLE_PATH)) {
+    return process.env.SCRAPLING_EXECUTABLE_PATH;
+  }
+  const direct = '/ms-playwright/chrome-headless-shell-linux64/chrome-headless-shell';
+  if (fs.existsSync(direct)) return direct;
+  const known = '/ms-playwright/chromium_headless_shell-1247/chrome-headless-shell-linux64/chrome-headless-shell';
+  if (fs.existsSync(known)) return known;
+  return undefined;
+}
+
+function clampCoords(lat: number, lng: number) {
+  const inBounds =
+    lat >= HOAN_KIEM_BOUNDS.minLat &&
+    lat <= HOAN_KIEM_BOUNDS.maxLat &&
+    lng >= HOAN_KIEM_BOUNDS.minLng &&
+    lng <= HOAN_KIEM_BOUNDS.maxLng;
+  return {
+    lat: Number(Math.min(HOAN_KIEM_BOUNDS.maxLat, Math.max(HOAN_KIEM_BOUNDS.minLat, lat)).toFixed(4)),
+    lng: Number(Math.min(HOAN_KIEM_BOUNDS.maxLng, Math.max(HOAN_KIEM_BOUNDS.minLng, lng)).toFixed(4)),
+    wasClamped: !inBounds
+  };
+}
+
+function parseCoordsFallback(rawInput: string) {
+  const trimmed = rawInput.trim();
+  let rawLat: number | null = null;
+  let rawLng: number | null = null;
+  let extractedName = '';
+
+  const nameMatch = trimmed.match(/\/maps\/place\/([^/@?]+)/i);
+  if (nameMatch?.[1]) {
+    try {
+      const decoded = decodeURIComponent(nameMatch[1].replace(/\+/g, ' ')).trim();
+      if (decoded && !/^-?\d+(\.\d+)?,\s*-?\d+(\.\d+)?$/.test(decoded)) {
+        extractedName = decoded.slice(0, 120);
+      }
+    } catch {
+      // ignore
+    }
+  }
+
+  const pbMatch = trimmed.match(/!3d(-?\d{1,3}(?:\.\d+)?)!4d(-?\d{1,3}(?:\.\d+)?)/);
+  if (pbMatch) {
+    rawLat = Number(pbMatch[1]);
+    rawLng = Number(pbMatch[2]);
+  }
+  if (rawLat === null || rawLng === null) {
+    const atMatch = trimmed.match(/@(-?\d{1,3}(?:\.\d+)?),\s*(-?\d{1,3}(?:\.\d+)?)/);
+    if (atMatch) {
+      rawLat = Number(atMatch[1]);
+      rawLng = Number(atMatch[2]);
+    }
+  }
+  if (rawLat === null || rawLng === null) {
+    const qMatch = trimmed.match(
+      /[?&](?:q|ll|query|center|destination)=(-?\d{1,3}(?:\.\d+)?)(?:%2C|,)\s*(-?\d{1,3}(?:\.\d+)?)/i
+    );
+    if (qMatch) {
+      rawLat = Number(qMatch[1]);
+      rawLng = Number(qMatch[2]);
+    }
+  }
+  if (rawLat === null || rawLng === null) {
+    const plainMatch = trimmed.match(/(-?\d{1,3}\.\d{3,})[\s,;]+(-?\d{1,3}\.\d{3,})/);
+    if (plainMatch) {
+      rawLat = Number(plainMatch[1]);
+      rawLng = Number(plainMatch[2]);
+    }
+  }
+
+  if (rawLat === null || rawLng === null || !Number.isFinite(rawLat) || !Number.isFinite(rawLng)) {
+    return null;
+  }
+
+  if (rawLat > 90 && rawLng >= -90 && rawLng <= 90) {
+    const tmp = rawLat;
+    rawLat = rawLng;
+    rawLng = tmp;
+  }
+
+  const clamped = clampCoords(rawLat, rawLng);
+  return {
+    scrapedName: extractedName,
+    address: '',
+    zone: 'Old Quarter',
+    lat: clamped.lat,
+    lng: clamped.lng,
+    wasClamped: clamped.wasClamped,
+    googleMapsUrl: /^https?:\/\//i.test(trimmed) ? trimmed : null,
+    scraperEngine: 'URLCoordinateFallback'
+  };
+}
+
+function runScraplingLookup(input: string): Promise<Record<string, unknown>> {
+  const cacheKey = input.trim().toLowerCase();
+  const cached = scrapeCache.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) {
+    return Promise.resolve(cached.payload);
+  }
+
+  const existingFlight = inFlightScrapes.get(cacheKey);
+  if (existingFlight) {
+    return existingFlight;
+  }
+
+  const promise = new Promise<Record<string, unknown>>((resolve, reject) => {
+    const pythonBin = findPythonExecutable();
+    const chromePath = findChromeExecutable();
+    const env = {
+      ...process.env,
+      ...(chromePath ? { SCRAPLING_EXECUTABLE_PATH: chromePath } : {})
+    };
+
+    const child = spawn(pythonBin, [SCRAPER_SCRIPT, '--json', '--input', input], {
+      cwd: __dirname,
+      env
+    });
+
+    let stdout = '';
+    let stderr = '';
+    const timer = setTimeout(() => {
+      child.kill('SIGKILL');
+      reject(new Error('Scrapling lookup timed out'));
+    }, 35000);
+
+    child.stdout.on('data', (chunk) => {
+      stdout += String(chunk);
+    });
+    child.stderr.on('data', (chunk) => {
+      stderr += String(chunk);
+    });
+
+    child.on('error', (err) => {
+      clearTimeout(timer);
+      reject(err);
+    });
+
+    child.on('close', (code) => {
+      clearTimeout(timer);
+      const lines = stdout
+        .split('\n')
+        .map((l) => l.trim())
+        .filter((l) => l.startsWith('{'));
+      const lastJson = lines[lines.length - 1];
+      if (code === 0 && lastJson) {
+        try {
+          const parsed = JSON.parse(lastJson) as Record<string, unknown>;
+          if (parsed && parsed.ok && parsed.place) {
+            scrapeCache.set(cacheKey, {
+              expiresAt: Date.now() + 10 * 60 * 1000,
+              payload: parsed
+            });
+            resolve(parsed);
+            return;
+          }
+        } catch {
+          // fall through
+        }
+      }
+      reject(new Error(stderr.trim() || `Scrapling exited with code ${code}`));
+    });
+  }).finally(() => {
+    inFlightScrapes.delete(cacheKey);
+  });
+
+  inFlightScrapes.set(cacheKey, promise);
+  return promise;
+}
+
+async function startServer() {
+  const app = express();
+  const httpServer = http.createServer(app);
+  app.use(express.json({ limit: '64kb' }));
+
+  app.get('/api/health', (_req, res) => {
+    res.json({
+      ok: true,
+      engine: 'scrapling',
+      pythonAvailable: fs.existsSync(VENV_PYTHON),
+      scriptAvailable: fs.existsSync(SCRAPER_SCRIPT)
+    });
+  });
+
+  app.post('/api/scrape-gmaps', async (req, res) => {
+    const rawInput = typeof req.body?.input === 'string' ? req.body.input.trim() : '';
+    if (!rawInput || rawInput.length > 600) {
+      res.status(400).json({ ok: false, error: 'Please provide a Google Maps URL or place name.' });
+      return;
+    }
+
+    // Pure coordinate pairs ("21.0336, 105.8465") resolve instantaneously without launching a browser
+    const isPlainCoords = /^-?\d{1,3}\.\d+\s*[,;\s]\s*-?\d{1,3}\.\d+$/.test(rawInput);
+    if (isPlainCoords) {
+      const coordPlace = parseCoordsFallback(rawInput);
+      if (coordPlace) {
+        res.json({ ok: true, engine: 'coordinates', place: coordPlace });
+        return;
+      }
+    }
+
+    try {
+      const result = await runScraplingLookup(rawInput);
+      res.json(result);
+    } catch (err) {
+      const fallback = parseCoordsFallback(rawInput);
+      if (fallback) {
+        res.json({ ok: true, engine: 'fallback-coords', place: fallback });
+        return;
+      }
+      res.status(502).json({
+        ok: false,
+        error: err instanceof Error ? err.message : 'Unable to scrape Google Maps right now.'
+      });
+    }
+  });
+
+  if (!isProduction) {
+    const { createServer: createViteServer } = await import('vite');
+    const vite = await createViteServer({
+      server: {
+        middlewareMode: true,
+        ws: { server: httpServer },
+        hmr: process.env.DISABLE_HMR !== 'true'
+      },
+      appType: 'spa'
+    });
+    app.use(vite.middlewares);
+  } else {
+    const distDir = path.join(__dirname, 'dist');
+    app.use(express.static(distDir));
+    app.get(/.*/, (_req, res) => {
+      res.sendFile(path.join(distDir, 'index.html'));
+    });
+  }
+
+  httpServer.listen(PORT, '0.0.0.0', () => {
+    console.log(`Server listening on http://0.0.0.0:${PORT}`);
+  });
+}
+
+startServer().catch((err) => {
+  console.error('Failed to start server:', err);
+  process.exit(1);
+});

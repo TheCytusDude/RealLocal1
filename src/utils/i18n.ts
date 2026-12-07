@@ -96,6 +96,7 @@ export interface TranslationBundle {
     detailsAndMacros: string;
     reviewBtn: string;
     editAria: string;
+    editPhotoAria: string;
     prevAria: string;
     nextAria: string;
   };
@@ -113,6 +114,17 @@ export interface TranslationBundle {
     localResident: string;
     visitor: string;
     verifiedDiner: string;
+    showMore: string;
+    showLess: string;
+    sortLabel: string;
+    sortRecent: string;
+    sortWorstToBest: string;
+    sortBestToWorst: string;
+    tierAll: string;
+    tierLow: string;
+    tierMid: string;
+    tierHigh: string;
+    noTierMatches: string;
   };
   tasteForm: {
     heading: string;
@@ -150,6 +162,7 @@ export interface TranslationBundle {
     mustTry: string;
     reviewsWord: string;
     placeDetails: string;
+    editPhoto: string;
     edit: string;
     address: string;
     hours: string;
@@ -164,6 +177,9 @@ export interface TranslationBundle {
     fat: string;
     communityReviews: string;
     embeddedMap: string;
+    staticMapTab: string;
+    liveEmbedTab: string;
+    staticMapBadge: string;
     openGoogleMaps: string;
     popoutGoogleMaps: string;
     directions: string;
@@ -211,6 +227,39 @@ export interface TranslationBundle {
     errCoords: string;
     errMeals: string;
     errSave: string;
+    placeImageTitle: string;
+    uploadPhoto: string;
+    pasteImageUrl: string;
+    imageUrlPlaceholder: string;
+    dragToReposition: string;
+    zoomLabel: string;
+    rotateLabel: string;
+    brightnessLabel: string;
+    resetImage: string;
+    applyCrop: string;
+    photoApplied: string;
+    errImageProcess: string;
+    customDishPlaceholder: string;
+    addDishBtn: string;
+    gmapImportLabel: string;
+    gmapImportPlaceholder: string;
+    gmapImportApply: string;
+    gmapImportOpen: string;
+    gmapImportApplied: string;
+    gmapScrapedApplied: string;
+    gmapImportInvalid: string;
+    gmapScraping: string;
+    gmapScrapeSpotBtn: string;
+    autoFromMapBtn: string;
+    fetchingCoordImage: string;
+    sourceStreetMap: string;
+    sourceSatellite: string;
+    sourceNearbyPhoto: string;
+    coordAutoNotice: string;
+    interactivePinHint: string;
+    signInPrompt: string;
+    googleSignIn: string;
+    errPermission: string;
   };
   reviewModal: {
     badge: string;
@@ -237,6 +286,7 @@ export interface TranslationBundle {
     errAuthor: string;
     errComment: string;
     errSave: string;
+    errPermission: string;
   };
   trailsModal: {
     trailsTitle: string;
@@ -293,6 +343,7 @@ export interface TranslationBundle {
     reviewDeleted: string;
     reviewDeleteErr: string;
     popupClosed: string;
+    verifyEmailRequired: string;
   };
 }
 
@@ -364,6 +415,7 @@ const EN_BUNDLE: TranslationBundle = {
     detailsAndMacros: 'Details & Macros',
     reviewBtn: 'Review',
     editAria: 'Edit',
+    editPhotoAria: 'Edit photo for',
     prevAria: 'Previous place',
     nextAria: 'Next place'
   },
@@ -380,7 +432,18 @@ const EN_BUNDLE: TranslationBundle = {
     delete: 'Delete',
     localResident: 'Local resident',
     visitor: 'Visitor',
-    verifiedDiner: 'Verified Diner'
+    verifiedDiner: 'Verified Diner',
+    showMore: 'Show more reviews',
+    showLess: 'Show fewer',
+    sortLabel: 'Sort reviews',
+    sortRecent: 'Most Recent',
+    sortWorstToBest: 'Worst → Best (1★–5★)',
+    sortBestToWorst: 'Best → Worst (5★–1★)',
+    tierAll: 'All Ratings',
+    tierLow: '1–2★ Critical',
+    tierMid: '3★ Mixed',
+    tierHigh: '4–5★ Positive',
+    noTierMatches: 'No reviews match this rating range.'
   },
   tasteForm: {
     heading: 'Write a Review',
@@ -418,6 +481,7 @@ const EN_BUNDLE: TranslationBundle = {
     mustTry: 'Must Try',
     reviewsWord: 'reviews',
     placeDetails: 'Place Details',
+    editPhoto: 'Edit Photo',
     edit: 'Edit',
     address: 'Address',
     hours: 'Hours',
@@ -432,6 +496,9 @@ const EN_BUNDLE: TranslationBundle = {
     fat: 'Fat',
     communityReviews: 'Community Reviews',
     embeddedMap: 'Embedded Map',
+    staticMapTab: 'Static Map',
+    liveEmbedTab: 'Live Google Map',
+    staticMapBadge: 'Static map from place link',
     openGoogleMaps: 'Open in Google Maps',
     popoutGoogleMaps: 'Pop-out to Google Maps',
     directions: 'Turn-by-Turn Directions',
@@ -478,7 +545,40 @@ const EN_BUNDLE: TranslationBundle = {
     errAddress: 'Please enter a street address in Hoàn Kiếm.',
     errCoords: 'Coordinates must be within Hoàn Kiếm bounds (Lat 21.0200–21.0420, Lng 105.8400–105.8620).',
     errMeals: 'Please select at least one meal service period.',
-    errSave: 'Unable to save spot right now. Please try again.'
+    errSave: 'Unable to save spot right now. Please try again.',
+    placeImageTitle: 'Place Photo & Image Editor',
+    uploadPhoto: 'Upload Photo',
+    pasteImageUrl: 'Or image URL',
+    imageUrlPlaceholder: 'https://... or upload from device',
+    dragToReposition: 'Drag preview to pan',
+    zoomLabel: 'Zoom',
+    rotateLabel: 'Rotate 90°',
+    brightnessLabel: 'Brightness',
+    resetImage: 'Reset',
+    applyCrop: 'Apply Edits',
+    photoApplied: 'Crop applied',
+    errImageProcess: 'Could not export this remote URL due to browser cross-origin rules. Upload an image file to crop/adjust it.',
+    customDishPlaceholder: 'Add dish (e.g. Chè sen)...',
+    addDishBtn: 'Add',
+    gmapImportLabel: 'Scrape from Google Maps (Link, Name, or Coordinates)',
+    gmapImportPlaceholder: 'Paste Google Maps link, place name (e.g. Phở Bát Đàn), or lat, lng',
+    gmapImportApply: 'Scrape',
+    gmapImportOpen: 'Open Google Maps',
+    gmapImportApplied: 'Coordinates imported & photo updated from map',
+    gmapScrapedApplied: 'Scraped live Google Maps details & photo via Scrapling',
+    gmapImportInvalid: 'Could not find a matching Google Maps place or coordinates for that input.',
+    gmapScraping: 'Scraping Google Maps...',
+    gmapScrapeSpotBtn: 'Scrape Current Spot',
+    autoFromMapBtn: 'Auto from Map',
+    fetchingCoordImage: 'Syncing map image...',
+    sourceStreetMap: 'Street Map',
+    sourceSatellite: 'Satellite',
+    sourceNearbyPhoto: 'Nearby Photo',
+    coordAutoNotice: 'Auto-synced from Google Maps coordinates',
+    interactivePinHint: 'Click anywhere on the Hoàn Kiếm map below to pin exact GPS coordinates:',
+    signInPrompt: 'Sign in with a verified Google account to save or update directory spots.',
+    googleSignIn: 'Google Sign-In',
+    errPermission: 'Permission denied. Please sign in with a verified Google account and ensure coordinates are within Hoàn Kiếm.'
   },
   reviewModal: {
     badge: 'Community Taste Ledger',
@@ -504,7 +604,8 @@ const EN_BUNDLE: TranslationBundle = {
     errAuth: 'Please sign in with Google before publishing a review.',
     errAuthor: 'Please enter your display name.',
     errComment: 'Please enter your review and tasting observation.',
-    errSave: 'Unable to save review right now. Please try again.'
+    errSave: 'Unable to save review right now. Please try again.',
+    errPermission: 'Permission denied. Please sign in with a verified Google account to publish or edit your review.'
   },
   trailsModal: {
     trailsTitle: 'Old Quarter Self-Guided Trails',
@@ -560,7 +661,8 @@ const EN_BUNDLE: TranslationBundle = {
     signInRequiredDelete: 'Please sign in with Google to delete your review.',
     reviewDeleted: 'Your review has been removed.',
     reviewDeleteErr: 'Unable to delete review right now.',
-    popupClosed: 'Google Sign-In popup was closed or blocked.'
+    popupClosed: 'Google Sign-In popup was closed or blocked.',
+    verifyEmailRequired: 'Please verify your email or sign in with Google before saving changes.'
   }
 };
 
@@ -632,6 +734,7 @@ const VN_BUNDLE: TranslationBundle = {
     detailsAndMacros: 'Chi tiết & Macro',
     reviewBtn: 'Đánh giá',
     editAria: 'Chỉnh sửa',
+    editPhotoAria: 'Chỉnh sửa ảnh cho',
     prevAria: 'Địa điểm trước',
     nextAria: 'Địa điểm tiếp theo'
   },
@@ -648,7 +751,18 @@ const VN_BUNDLE: TranslationBundle = {
     delete: 'Xóa',
     localResident: 'Người Hà Nội',
     visitor: 'Thực khách',
-    verifiedDiner: 'Thực khách đã xác thực'
+    verifiedDiner: 'Thực khách đã xác thực',
+    showMore: 'Xem thêm đánh giá',
+    showLess: 'Thu gọn',
+    sortLabel: 'Sắp xếp đánh giá',
+    sortRecent: 'Mới nhất',
+    sortWorstToBest: 'Thấp → Cao (1★–5★)',
+    sortBestToWorst: 'Cao → Thấp (5★–1★)',
+    tierAll: 'Mọi mức sao',
+    tierLow: '1–2★ Thấp',
+    tierMid: '3★ Trung bình',
+    tierHigh: '4–5★ Tốt',
+    noTierMatches: 'Chưa có đánh giá nào ở mức sao này.'
   },
   tasteForm: {
     heading: 'Viết Đánh Giá',
@@ -686,6 +800,7 @@ const VN_BUNDLE: TranslationBundle = {
     mustTry: 'Nên thử',
     reviewsWord: 'đánh giá',
     placeDetails: 'Thông Tin Quán',
+    editPhoto: 'Đổi ảnh',
     edit: 'Chỉnh sửa',
     address: 'Địa chỉ',
     hours: 'Giờ mở cửa',
@@ -700,6 +815,9 @@ const VN_BUNDLE: TranslationBundle = {
     fat: 'Chất béo (Fat)',
     communityReviews: 'Đánh Giá Cộng Đồng',
     embeddedMap: 'Bản Đồ Nhúng',
+    staticMapTab: 'Bản đồ tĩnh',
+    liveEmbedTab: 'Google Maps trực tiếp',
+    staticMapBadge: 'Bản đồ tĩnh từ link quán',
     openGoogleMaps: 'Mở trên Google Maps',
     popoutGoogleMaps: 'Mở Google Maps',
     directions: 'Chỉ đường chi tiết',
@@ -746,7 +864,40 @@ const VN_BUNDLE: TranslationBundle = {
     errAddress: 'Vui lòng nhập địa chỉ tại Hoàn Kiếm.',
     errCoords: 'Tọa độ phải nằm trong phạm vi Hoàn Kiếm (Vĩ độ 21.0200–21.0420, Kinh độ 105.8400–105.8620).',
     errMeals: 'Vui lòng chọn ít nhất một khung giờ ăn.',
-    errSave: 'Chưa thể lưu địa điểm lúc này. Vui lòng thử lại.'
+    errSave: 'Chưa thể lưu địa điểm lúc này. Vui lòng thử lại.',
+    placeImageTitle: 'Ảnh Quán & Trình Chỉnh Sửa',
+    uploadPhoto: 'Tải ảnh lên',
+    pasteImageUrl: 'Hoặc dán URL ảnh',
+    imageUrlPlaceholder: 'https://... hoặc chọn ảnh từ thiết bị',
+    dragToReposition: 'Kéo ảnh để căn khung',
+    zoomLabel: 'Thu phóng',
+    rotateLabel: 'Xoay 90°',
+    brightnessLabel: 'Độ sáng',
+    resetImage: 'Đặt lại',
+    applyCrop: 'Áp dụng',
+    photoApplied: 'Đã cắt ảnh',
+    errImageProcess: 'Không thể chỉnh sửa liên kết ngoài do giới hạn bảo mật trình duyệt. Hãy tải ảnh từ máy để cắt/chỉnh sáng.',
+    customDishPlaceholder: 'Thêm món mới (VD: Chè sen)...',
+    addDishBtn: 'Thêm',
+    gmapImportLabel: 'Quét từ Google Maps (Liên kết, Tên quán hoặc Tọa độ)',
+    gmapImportPlaceholder: 'Dán link Google Maps, tên quán (VD: Phở Bát Đàn) hoặc vĩ độ, kinh độ',
+    gmapImportApply: 'Quét Maps',
+    gmapImportOpen: 'Mở Google Maps',
+    gmapImportApplied: 'Đã lấy tọa độ & cập nhật ảnh từ bản đồ',
+    gmapScrapedApplied: 'Đã quét dữ liệu & ảnh thực tế từ Google Maps bằng Scrapling',
+    gmapImportInvalid: 'Không tìm thấy địa điểm hoặc tọa độ Google Maps hợp lệ từ thông tin đó.',
+    gmapScraping: 'Đang quét Google Maps...',
+    gmapScrapeSpotBtn: 'Quét theo tên quán',
+    autoFromMapBtn: 'Ảnh từ tọa độ',
+    fetchingCoordImage: 'Đang lấy ảnh bản đồ...',
+    sourceStreetMap: 'Bản đồ phố',
+    sourceSatellite: 'Vệ tinh',
+    sourceNearbyPhoto: 'Ảnh gần đây',
+    coordAutoNotice: 'Tự động tạo từ tọa độ Google Maps',
+    interactivePinHint: 'Nhấp lên bản đồ Hoàn Kiếm bên dưới để ghim tọa độ GPS chính xác:',
+    signInPrompt: 'Đăng nhập bằng tài khoản Google đã xác minh để lưu hoặc cập nhật địa điểm.',
+    googleSignIn: 'Đăng nhập Google',
+    errPermission: 'Không có quyền truy cập. Vui lòng đăng nhập tài khoản Google đã xác minh và kiểm tra tọa độ thuộc Hoàn Kiếm.'
   },
   reviewModal: {
     badge: 'Sổ Tay Cộng Đồng',
@@ -772,7 +923,8 @@ const VN_BUNDLE: TranslationBundle = {
     errAuth: 'Vui lòng đăng nhập Google trước khi đăng đánh giá.',
     errAuthor: 'Vui lòng nhập tên hiển thị.',
     errComment: 'Vui lòng nhập nội dung đánh giá.',
-    errSave: 'Chưa thể lưu đánh giá lúc này. Vui lòng thử lại.'
+    errSave: 'Chưa thể lưu đánh giá lúc này. Vui lòng thử lại.',
+    errPermission: 'Không có quyền truy cập. Vui lòng đăng nhập tài khoản Google đã xác minh để đăng hoặc sửa đánh giá.'
   },
   trailsModal: {
     trailsTitle: 'Lộ Trình Tự Khám Phá Phố Cổ',
@@ -828,7 +980,8 @@ const VN_BUNDLE: TranslationBundle = {
     signInRequiredDelete: 'Vui lòng đăng nhập Google để xóa đánh giá.',
     reviewDeleted: 'Đã xóa đánh giá của bạn.',
     reviewDeleteErr: 'Không thể xóa đánh giá lúc này.',
-    popupClosed: 'Cửa sổ đăng nhập Google đã bị đóng hoặc chặn.'
+    popupClosed: 'Cửa sổ đăng nhập Google đã bị đóng hoặc chặn.',
+    verifyEmailRequired: 'Vui lòng xác minh email hoặc đăng nhập Google trước khi lưu thay đổi.'
   }
 };
 
@@ -861,6 +1014,8 @@ export function translateCuisineLabel(cuisine: string, lang: Language): string {
       return 'Cà phê';
     case 'Soups':
       return 'Món nước';
+    case 'Dessert':
+      return 'Tráng miệng';
     case 'Specialty':
       return 'Đặc sản';
     case 'Healthy':

@@ -21,6 +21,9 @@ import {
   matchUploadedPlaceEmbed,
   getPlaceEmbedMapUrl,
   buildGoogleMapsPlaceUrl,
+  extractCoordsFromGoogleMapsLink,
+  extractCidFromGoogleMapsLink,
+  buildGoogleMapsEmbedUrlFromLink,
   ZONE_CAMERA_PRESETS,
   latLngToSvgCoords,
   svgCoordsToLatLng,
@@ -39,7 +42,9 @@ import {
   ALL_ZONES,
   VALID_ZONE_VALUES,
   getSimpleDishMacrosForPlace,
-  formatRelativeTime
+  formatRelativeTime,
+  extractCleanFoodName,
+  deriveSignatureDishOptions
 } from './directory';
 import { Place, Review, FilterState, MacroLogEntry } from '../types';
 
@@ -714,6 +719,117 @@ test('formatRelativeTime: formats real-time timestamps cleanly', () => {
   assert.equal(formatRelativeTime(now - 3 * 3600_000), '3h ago');
   assert.equal(formatRelativeTime(now - 2 * 86400_000), '2d ago');
 });
+
+test('extractCleanFoodName: strips parenthetical translations and VDD codes cleanly', () => {
+  assert.equal(extractCleanFoodName('Cà phê trứng (Egg coffee • VDD SFF-113060)'), 'Cà phê trứng');
+  assert.equal(
+    extractCleanFoodName('Phở bò tái (Noodle soup with eye round steak & meat balls • VDD HAN-113047)'),
+    'Phở bò tái'
+  );
+  assert.equal(
+    extractCleanFoodName('Bún chả (HAN-113016) & Bún nem cua bể (SFF-113017)'),
+    'Bún chả & Bún nem cua bể'
+  );
+  assert.equal(extractCleanFoodName('Chè sen long nhãn'), 'Chè sen long nhãn');
+  assert.equal(extractCleanFoodName(''), '');
+});
+
+test('deriveSignatureDishOptions & Dessert filter: updates dynamically from added places and supports Dessert', () => {
+  const dessertSpot: Place = {
+    ...mockPlaces[0],
+    id: 'place-7',
+    pinNumber: 7,
+    name: 'Chè Bốn Mùa',
+    featuredDish: 'Chè sen long nhãn (Lotus seed sweet soup)',
+    vietnameseDish: 'Chè sen long nhãn (Lotus seed sweet soup)',
+    cuisines: ['Dessert', 'Vietnamese'],
+    dishes: ['Chè sen long nhãn', 'Tàu hũ'],
+    isPlaceholder: false
+  };
+
+  const options = deriveSignatureDishOptions([...mockPlaces, dessertSpot]);
+  assert.ok(options.some((o) => o.val === 'Phở'));
+  assert.ok(options.some((o) => o.val === 'Chè sen long nhãn'));
+  assert.ok(options.some((o) => o.val === 'Tàu hũ'));
+
+  const trangMiengSpot: Place = {
+    ...mockPlaces[0],
+    id: 'place-8',
+    pinNumber: 8,
+    name: 'Sinh tố Hoa Béo',
+    featuredDish: 'Tráng miệng',
+    vietnameseDish: 'Tráng miệng',
+    cuisines: ['Vietnamese'],
+    dishes: ['Tráng miệng'],
+    isPlaceholder: false
+  };
+
+  const dessertOnly = filterPlaces([...mockPlaces, dessertSpot, trangMiengSpot], {
+    ...defaultFilters,
+    cuisine: 'Dessert'
+  });
+  assert.equal(dessertOnly.length, 2);
+  assert.ok(dessertOnly.some((p) => p.id === 'place-7'));
+  assert.ok(dessertOnly.some((p) => p.id === 'place-8'));
+
+  const dishFiltered = filterPlaces([...mockPlaces, dessertSpot], {
+    ...defaultFilters,
+    dish: 'Chè sen long nhãn'
+  });
+  assert.equal(dishFiltered.length, 1);
+  assert.equal(dishFiltered[0].id, 'place-7');
+});
+
+test('getPlaceEmbedMapUrl & buildGoogleMapsEmbedUrlFromLink: builds exact CID-pinned embeds from place Google Maps links', () => {
+  const huyenAnhLink =
+    'https://www.google.com/maps/place/B%C3%BAn+Ch%E1%BA%A3+Que+Tre+Huy%E1%BB%81n+Anh/@21.035012,105.851345,17z/data=!3m1!4b1!4m6!3m5!1s0x3135abc0a1b2c3d4:0x1122334455667788!8m2!3d21.035012!4d105.851345!16s%2Fg%2F11c5abc?hl=vi';
+
+  assert.deepEqual(extractCoordsFromGoogleMapsLink(huyenAnhLink), {
+    lat: 21.035012,
+    lng: 105.851345
+  });
+  assert.equal(
+    extractCidFromGoogleMapsLink(huyenAnhLink),
+    '0x3135abc0a1b2c3d4:0x1122334455667788'
+  );
+
+  const built = buildGoogleMapsEmbedUrlFromLink(huyenAnhLink, 'Bún Chả Que Tre Huyền Anh');
+  assert.ok(built);
+  assert.ok(built.startsWith('https://www.google.com/maps/embed?pb='));
+  assert.ok(built.includes('0x3135abc0a1b2c3d4%3A0x1122334455667788'));
+  assert.ok(built.includes('!2d105.851345!3d21.035012'));
+
+  // getPlaceEmbedMapUrl prioritizes googleMapsUrl CID over fallback query embeds
+  const resolved = getPlaceEmbedMapUrl({
+    id: 'place-20',
+    name: 'Bún Chả Que Tre Huyền Anh',
+    address: '33 Hàng Giầy, Hoàn Kiếm',
+    geoCoordinates: { lat: 21.035, lng: 105.8513 },
+    googleMapsUrl: huyenAnhLink
+  });
+  assert.equal(resolved, built);
+
+  // place-1 Café Giảng uses accurate 39 Nguyễn Hữu Huân coordinates even without googleMapsUrl
+  const cafeGiangEmbed = getPlaceEmbedMapUrl({
+    id: 'place-1',
+    name: 'Café Giảng',
+    address: '39 Nguyễn Hữu Huân, Hoàn Kiếm'
+  });
+  assert.ok(cafeGiangEmbed.includes('!2d105.8545!3d21.0335'));
+  assert.ok(cafeGiangEmbed.includes('0x3135abc06eb9693d%3A0xf4da708044e6fd6c'));
+
+  // Place with coords only (no CID) gets coordinate-centered embed fallback
+  const coordFallback = getPlaceEmbedMapUrl({
+    id: 'place-99',
+    name: 'Custom Spot',
+    address: '12 Hàng Buồm',
+    geoCoordinates: { lat: 21.0355, lng: 105.8531 }
+  });
+  assert.ok(coordFallback.includes('ll=21.0355,105.8531'));
+  assert.ok(coordFallback.includes('output=embed'));
+});
+
+
 
 
 

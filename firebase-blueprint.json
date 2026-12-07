@@ -48,6 +48,10 @@
           "type": "object",
           "description": "Geographic coordinates bounded within Hoàn Kiếm (Lat 21.0200-21.0420, Lng 105.8400-105.8620)."
         },
+        "svgCoordinates": {
+          "type": "object",
+          "description": "Projected map marker coordinates (x, y)."
+        },
         "filters": {
           "type": "object",
           "description": "Structured filter metadata including establishmentType, mealTypes, cuisines, dietary, dishes, and badges."
@@ -62,9 +66,23 @@
         },
         "imageUrl": {
           "type": "string",
-          "description": "URL or asset path for the spot photo.",
+          "description": "URL, asset path, or compressed data URI for the spot photo.",
           "minLength": 0,
-          "maxLength": 2048
+          "maxLength": 100000
+        },
+        "topQuote": {
+          "type": "string",
+          "description": "Community tasting note or culinary summary.",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "priceLevel": {
+          "type": "number",
+          "description": "Price tier from 1 to 3."
+        },
+        "pinNumber": {
+          "type": "number",
+          "description": "Sequential pin index in the directory."
         },
         "isPlaceholder": {
           "type": "boolean",
@@ -73,6 +91,48 @@
         "simpleMacros": {
           "type": "object",
           "description": "Simple per-dish macro summary (dishName, calories, protein, carbs, fat)."
+        },
+        "openHours": {
+          "type": "string",
+          "description": "Scraped or verified opening hours.",
+          "minLength": 0,
+          "maxLength": 140
+        },
+        "phone": {
+          "type": "string",
+          "description": "Establishment phone number.",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "website": {
+          "type": "string",
+          "description": "Establishment website domain or URL.",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "googleCategory": {
+          "type": "string",
+          "description": "Google Maps category label.",
+          "minLength": 0,
+          "maxLength": 100
+        },
+        "priceRange": {
+          "type": "string",
+          "description": "Price range label or VND band.",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "googleReviewsText": {
+          "type": "string",
+          "description": "Google Maps formatted review count string.",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "googleMapsUrl": {
+          "type": "string",
+          "description": "Canonical Google Maps place URL.",
+          "minLength": 0,
+          "maxLength": 600
         },
         "createdAt": {
           "type": "string",

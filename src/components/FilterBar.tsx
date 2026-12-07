@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { FilterState, Zone, MealType, SortOption, SlotStatusFilter, Language } from '../types';
-import { ALL_ZONES, countActiveFilters } from '../utils/directory';
+import { ALL_ZONES, BASE_SIGNATURE_DISHES, countActiveFilters } from '../utils/directory';
 import {
   getTranslations,
   translateMealLabel,
@@ -12,6 +12,7 @@ import {
 interface FilterBarProps {
   lang: Language;
   filters: FilterState;
+  dishOptions?: Array<{ label: string; val: string }>;
   totalCount: number;
   filledCount: number;
   openSlotCount: number;
@@ -20,23 +21,14 @@ interface FilterBarProps {
   onResetFilters: () => void;
 }
 
-const DISH_OPTIONS = [
-  { label: 'Phở', val: 'Phở' },
-  { label: 'Bún chả', val: 'Bún chả' },
-  { label: 'Nem cua bể', val: 'Nem cua bể' },
-  { label: 'Bánh mì', val: 'Bánh mì' },
-  { label: 'Cà phê trứng', val: 'Cà phê trứng' },
-  { label: 'Chả cá', val: 'Chả cá' },
-  { label: 'Nộm', val: 'Nộm' }
-];
-
 const MEAL_OPTIONS: MealType[] = ['Breakfast', 'Lunch', 'Dinner'];
-const CUISINE_OPTIONS = ['Vietnamese', 'Street Food', 'Cafe', 'Soups'];
+const CUISINE_OPTIONS = ['Vietnamese', 'Street Food', 'Cafe', 'Soups', 'Dessert'];
 const DIETARY_OPTIONS = ['Vegetarian Friendly', 'Halal', 'Gluten Free Options'];
 
 export function FilterBar({
   lang,
   filters,
+  dishOptions = BASE_SIGNATURE_DISHES,
   totalCount,
   filledCount,
   openSlotCount,
@@ -351,10 +343,11 @@ export function FilterBar({
                 {t.signatureDish}
               </span>
               <div className="flex flex-wrap gap-1.5">
-                {DISH_OPTIONS.map((d) => (
+                {dishOptions.map((d) => (
                   <button
                     key={d.val}
                     type="button"
+                    data-testid={`dish-filter-${d.val}`}
                     aria-pressed={filters.dish === d.val}
                     onClick={() => handleDishToggle(d.val)}
                     className={`btn-tactile min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
@@ -394,6 +387,7 @@ export function FilterBar({
                   <button
                     key={cuisine}
                     type="button"
+                    data-testid={`cuisine-filter-${cuisine}`}
                     aria-pressed={filters.cuisine === cuisine}
                     onClick={() => handleCuisineToggle(cuisine)}
                     className={`btn-tactile min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${

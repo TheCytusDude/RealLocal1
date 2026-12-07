@@ -122,12 +122,12 @@ export const UPLOADED_PLACE_MAP_EMBEDS: UploadedPlaceEmbedConfig[] = [
     name: 'Café Giảng',
     keywords: ['café giảng', 'cafe giang', 'giảng', 'cà phê trứng'],
     embedUrl:
-      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2658.8497622156974!2d105.85222222483267!3d21.026457839214668!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab003922108f%3A0x52b57410d0dd2bc7!2zQ2Fmw6kgR2nhuqNuZw!5e0!3m2!1svi!2s!4v1793098734501!5m2!1svi!2s',
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1862.0!2d105.8545!3d21.0335!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135abc06eb9693d%3A0xf4da708044e6fd6c!2zQ2Fmw6kgR2nhuqNuZw!5e0!3m2!1svi!2s!4v1793098734501!5m2!1svi!2s',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Caf%C3%A9+Gi%E1%BA%A3ng+39+Nguy%E1%BB%85n+H%E1%BB%AFu+Hu%C3%A2n+Ho%C3%A0n+Ki%E1%BA%BFm+H%C3%A0+N%E1%BB%99i',
-    address: '39 Nguyễn Hữu Huân / 57 Tràng Tiền, Hoàn Kiếm, Hà Nội',
+    address: '39 Nguyễn Hữu Huân, Hoàn Kiếm, Hà Nội',
     zone: 'Old Quarter',
-    geoCoordinates: { lat: 21.0251, lng: 105.8537 },
+    geoCoordinates: { lat: 21.0335, lng: 105.8545 },
     rating: 4.6,
     reviewCount: 207,
     googleReviewsText: '207 bài viết',
@@ -158,7 +158,7 @@ export const UPLOADED_PLACE_MAP_EMBEDS: UploadedPlaceEmbedConfig[] = [
     name: 'Vua Chả Cá - 09 Lý Thường Kiệt',
     keywords: ['vua chả cá', 'vua cha ca', '09 lý thường kiệt', 'chả cá lã vọng', 'chả cá'],
     embedUrl:
-      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14896.450006472234!2d105.83618323833927!3d21.028184073487694!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab59c1a0c6c5%3A0xdfacac4d3c20b9fb!2zVnVhIENo4bqjIEPDoSAtIDA5IEzDvSBUaMaw4budbmcgS2nhu4d0!5e0!3m2!1svi!2s!4v1793098969207!5m2!1svi!2s',
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1862.0!2d105.857!3d21.0211!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab59c1a0c6c5%3A0xdfacac4d3c20b9fb!2zVnVhIENo4bqjIEPDoSAtIDA5IEzDvSBUaMaw4budbmcgS2nhu4d0!5e0!3m2!1svi!2s!4v1793098969207!5m2!1svi!2s',
     googleMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=Vua+Ch%E1%BA%A3+C%C3%A1+-+09+L%C3%BD+Th%C6%B0%E1%BB%9Dng+Ki%E1%BB%87t+Ho%C3%A0n+Ki%E1%BA%BFm+H%C3%A0+N%E1%BB%99i',
     address: '9 Lý Thường Kiệt, Phan Chu Trinh (Cửa Nam), Hoàn Kiếm, Hà Nội',
@@ -217,7 +217,7 @@ export const UPLOADED_PLACE_MAP_EMBEDS: UploadedPlaceEmbedConfig[] = [
     embedUrl:
       'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3724.015970152076!2d105.850440110323!3d21.03204698758584!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135abc0728e68db%3A0x8243816075c118ac!2zTG9uZyBWaSBEdW5nIE7hu5ltIFRo4buLdCBCw7IgS2jDtA!5e0!3m2!1svi!2s!4v1793098536936!5m2!1svi!2s',
     googleMapsUrl:
-      'https://www.google.com/maps/search/?api=1&query=Long+Vi+Dung+N%E1%BB%99m+Th%E1%BB%8Bt+B%C3%B2+Kh%C3%B4+23+H%E1%BB%93+Ho%C3%A0n+Ki%E1%BA%BFm+H%C3%A0+N%E1%BB%99i',
+      'https://www.google.com/maps/search/?api=1&query=Long+Vi+Dung+N%E1%BB%99m+Th%E1%BB%8Ld+B%C3%B2+Kh%C3%B4+23+H%E1%BB%93+Ho%C3%A0n+Ki%E1%BA%BFm+H%C3%A0+N%E1%BB%99i',
     address: 'P. Hồ Hoàn Kiếm / 23 P. Hàng Bạc, Hoàn Kiếm, Hà Nội',
     zone: 'Lake Area',
     geoCoordinates: { lat: 21.032, lng: 105.853 },
@@ -230,6 +230,83 @@ export const UPLOADED_PLACE_MAP_EMBEDS: UploadedPlaceEmbedConfig[] = [
     website: 'foody.vn'
   }
 ];
+
+export function encodeUrlSafeBase64Utf8(text: string): string {
+  const bytes = new TextEncoder().encode(text);
+  let binary = '';
+  for (let i = 0; i < bytes.length; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  const b64 = btoa(binary);
+  return b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+}
+
+export function extractCoordsFromGoogleMapsLink(
+  googleMapsUrl?: string | null
+): GeoCoordinates | null {
+  if (!googleMapsUrl) return null;
+  const trimmed = googleMapsUrl.trim();
+  if (!trimmed) return null;
+
+  const pbMatch = trimmed.match(/!3d(-?\d{1,3}(?:\.\d+)?)!4d(-?\d{1,3}(?:\.\d+)?)/);
+  if (pbMatch) {
+    const lat = Number(pbMatch[1]);
+    const lng = Number(pbMatch[2]);
+    if (Number.isFinite(lat) && Number.isFinite(lng)) {
+      return { lat, lng };
+    }
+  }
+
+  const atMatch = trimmed.match(/@(-?\d{1,3}(?:\.\d+)?),\s*(-?\d{1,3}(?:\.\d+)?)/);
+  if (atMatch) {
+    const lat = Number(atMatch[1]);
+    const lng = Number(atMatch[2]);
+    if (Number.isFinite(lat) && Number.isFinite(lng)) {
+      return { lat, lng };
+    }
+  }
+
+  return null;
+}
+
+export function extractCidFromGoogleMapsLink(googleMapsUrl?: string | null): string | null {
+  if (!googleMapsUrl) return null;
+  const match = googleMapsUrl.match(/!1s(0x[0-9a-f]+:0x[0-9a-f]+)/i);
+  return match ? match[1] : null;
+}
+
+export function extractPlaceNameFromGoogleMapsLink(googleMapsUrl?: string | null): string | null {
+  if (!googleMapsUrl) return null;
+  const match = googleMapsUrl.match(/\/maps\/place\/([^/@?]+)/i);
+  if (!match?.[1]) return null;
+  try {
+    const decoded = decodeURIComponent(match[1].replace(/\+/g, ' ')).trim();
+    return decoded || null;
+  } catch {
+    return null;
+  }
+}
+
+export function buildGoogleMapsEmbedUrlFromLink(
+  googleMapsUrl?: string | null,
+  fallbackName?: string,
+  fallbackCoords?: GeoCoordinates
+): string | null {
+  if (!googleMapsUrl) return null;
+  const cid = extractCidFromGoogleMapsLink(googleMapsUrl);
+  const linkCoords = extractCoordsFromGoogleMapsLink(googleMapsUrl) || fallbackCoords;
+  if (!cid || !linkCoords) {
+    if (linkCoords) {
+      return `https://maps.google.com/maps?ll=${linkCoords.lat},${linkCoords.lng}&q=${linkCoords.lat},${linkCoords.lng}&hl=vi&z=17&output=embed`;
+    }
+    return null;
+  }
+
+  const label = extractPlaceNameFromGoogleMapsLink(googleMapsUrl) || fallbackName || 'Hoàn Kiếm';
+  const encodedLabel = encodeUrlSafeBase64Utf8(label);
+  const encodedCid = encodeURIComponent(cid);
+  return `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1862.0!2d${linkCoords.lng}!3d${linkCoords.lat}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s${encodedCid}!2z${encodedLabel}!5e0!3m2!1svi!2s!4v1775571000000!5m2!1svi!2s`;
+}
 
 export function matchUploadedPlaceEmbed(place: {
   id?: string;
@@ -256,7 +333,17 @@ export function getPlaceEmbedMapUrl(place: {
   address: string;
   geoCoordinates?: GeoCoordinates;
   embedMapUrl?: string;
+  googleMapsUrl?: string;
 }): string {
+  const linkCid = extractCidFromGoogleMapsLink(place.googleMapsUrl);
+  if (linkCid) {
+    const builtFromLink = buildGoogleMapsEmbedUrlFromLink(
+      place.googleMapsUrl,
+      place.name,
+      place.geoCoordinates
+    );
+    if (builtFromLink) return builtFromLink;
+  }
   if (place.embedMapUrl && place.embedMapUrl.trim().startsWith('https://www.google.com/maps/embed')) {
     return place.embedMapUrl.trim();
   }
@@ -264,7 +351,18 @@ export function getPlaceEmbedMapUrl(place: {
   if (matched) {
     return matched.embedUrl;
   }
-  const query = encodeURIComponent(`${place.name}, ${place.address}, Hoàn Kiếm, Hà Nội`);
+  const linkCoords = extractCoordsFromGoogleMapsLink(place.googleMapsUrl) || place.geoCoordinates;
+  if (linkCoords && Number.isFinite(linkCoords.lat) && Number.isFinite(linkCoords.lng)) {
+    return `https://maps.google.com/maps?ll=${linkCoords.lat},${linkCoords.lng}&q=${linkCoords.lat},${linkCoords.lng}&hl=vi&z=17&output=embed`;
+  }
+  const addr = (place.address || '').trim();
+  const hasHoanKiem = addr.toLowerCase().includes('hoàn kiếm');
+  const rawQuery = addr
+    ? hasHoanKiem
+      ? `${place.name}, ${addr}`
+      : `${place.name}, ${addr}, Hoàn Kiếm, Hà Nội`
+    : `${place.name}, Hoàn Kiếm, Hà Nội`;
+  const query = encodeURIComponent(rawQuery);
   return `https://www.google.com/maps?q=${query}&hl=vi&z=16&output=embed`;
 }
 
@@ -282,7 +380,14 @@ export function buildGoogleMapsPlaceUrl(place: {
   if (matched) {
     return matched.googleMapsUrl;
   }
-  const queryText = encodeURIComponent(`${place.name}, ${place.address}, Hoàn Kiếm, Hà Nội`);
+  const addr = (place.address || '').trim();
+  const hasHoanKiem = addr.toLowerCase().includes('hoàn kiếm');
+  const rawQuery = addr
+    ? hasHoanKiem
+      ? `${place.name}, ${addr}`
+      : `${place.name}, ${addr}, Hoàn Kiếm, Hà Nội`
+    : `${place.name}, Hoàn Kiếm, Hà Nội`;
+  const queryText = encodeURIComponent(rawQuery);
   return `https://www.google.com/maps/search/?api=1&query=${queryText}`;
 }
 
@@ -292,7 +397,14 @@ export function buildGoogleMapsDirectionsUrl(place: {
   geoCoordinates: GeoCoordinates;
 }): string {
   const { lat, lng } = place.geoCoordinates;
-  const queryText = encodeURIComponent(`${place.name}, ${place.address}, Hoàn Kiếm, Hà Nội`);
+  const addr = (place.address || '').trim();
+  const hasHoanKiem = addr.toLowerCase().includes('hoàn kiếm');
+  const rawQuery = addr
+    ? hasHoanKiem
+      ? `${place.name}, ${addr}`
+      : `${place.name}, ${addr}, Hoàn Kiếm, Hà Nội`
+    : `${place.name}, Hoàn Kiếm, Hà Nội`;
+  const queryText = encodeURIComponent(rawQuery);
   return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&destination_place_id=&query=${queryText}`;
 }
 
@@ -374,7 +486,20 @@ export function filterPlaces(places: Place[], filters: FilterState): Place[] {
     // Cuisine filter
     if (filters.cuisine) {
       const targetCuisine = filters.cuisine.toLowerCase();
-      const hasCuisine = place.cuisines.some((c) => c.toLowerCase() === targetCuisine);
+      let hasCuisine = place.cuisines.some((c) => c.toLowerCase() === targetCuisine);
+      if (!hasCuisine && targetCuisine === 'dessert' && !place.isPlaceholder) {
+        const dessertKeywords = ['dessert', 'tráng miệng', 'chè', 'sinh tố', 'kem', 'bánh ngọt'];
+        const searchable = [
+          place.featuredDish,
+          place.vietnameseDish,
+          ...(place.dishes || place.filters?.dishes || [])
+        ]
+          .join(' ')
+          .toLowerCase();
+        hasCuisine =
+          place.cuisines.some((c) => c.toLowerCase() === 'tráng miệng') ||
+          dessertKeywords.some((kw) => searchable.includes(kw));
+      }
       if (!hasCuisine) {
         return false;
       }
@@ -398,10 +523,18 @@ export function filterPlaces(places: Place[], filters: FilterState): Place[] {
     if (filters.dish) {
       const dishLower = filters.dish.toLowerCase();
       const placeDish = (place.vietnameseDish || place.featuredDish || '').toLowerCase();
+      const cleanPlaceDish = extractCleanFoodName(
+        place.featuredDish || place.vietnameseDish
+      ).toLowerCase();
       const placeName = place.name.toLowerCase();
       const filterDishes = place.dishes || place.filters?.dishes || [];
       const matchesDishTag = filterDishes.some((d) => d.toLowerCase().includes(dishLower));
-      if (!placeDish.includes(dishLower) && !placeName.includes(dishLower) && !matchesDishTag) {
+      if (
+        !placeDish.includes(dishLower) &&
+        !cleanPlaceDish.includes(dishLower) &&
+        !placeName.includes(dishLower) &&
+        !matchesDishTag
+      ) {
         return false;
       }
     }
@@ -1410,6 +1543,16 @@ export function getPlaceMacroProfile(
     };
   }
 
+  if (dishLower.includes('bún chả') || dishLower.includes('bun cha')) {
+    return {
+      ...CANONICAL_DISH_MACROS['place-4'],
+      id: place.id,
+      placeId: place.id,
+      placeName: place.name,
+      dishName: place.featuredDish || place.vietnameseDish || 'Bún chả'
+    };
+  }
+
   const isBeverage =
     dishLower.includes('cà phê') ||
     dishLower.includes('cafe') ||
@@ -1732,6 +1875,72 @@ export function formatRelativeTime(timestampMs?: number, fallback: string = 'Jus
   if (diffDay < 30) return `${diffDay}d ago`;
   return new Date(timestampMs).toLocaleDateString();
 }
+
+/**
+ * Extracts only the clean dish / food name from strings that include English
+ * parenthetical translations or VDD nutrition codes (e.g. "(Egg coffee • VDD SFF-113060)").
+ */
+export function extractCleanFoodName(dishText?: string | null): string {
+  if (!dishText) return '';
+  const strippedParens = dishText.replace(/\s*\([^)]*\)/g, '');
+  const strippedVdd = strippedParens.replace(/\s*[•·-]\s*VDD\b.*$/i, '');
+  return strippedVdd.replace(/\s{2,}/g, ' ').trim();
+}
+
+export const BASE_SIGNATURE_DISHES: Array<{ label: string; val: string }> = [
+  { label: 'Phở', val: 'Phở' },
+  { label: 'Bún chả', val: 'Bún chả' },
+  { label: 'Nem cua bể', val: 'Nem cua bể' },
+  { label: 'Bánh mì', val: 'Bánh mì' },
+  { label: 'Cà phê trứng', val: 'Cà phê trứng' },
+  { label: 'Chả cá', val: 'Chả cá' },
+  { label: 'Nộm', val: 'Nộm' }
+];
+
+const SEEDED_DISH_ALIASES = new Set([
+  'egg coffee',
+  'phở bò tái',
+  'chả cá lã vọng',
+  'bún nem cua bể',
+  'bún chả & bún nem cua bể',
+  'bánh mì thập cẩm',
+  'nộm bò khô'
+]);
+
+/**
+ * Automatically derives the Signature Dish filter options from live places,
+ * preserving canonical Hanoi dishes while dynamically appending any newly added dishes.
+ */
+export function deriveSignatureDishOptions(
+  places: Place[]
+): Array<{ label: string; val: string }> {
+  const options: Array<{ label: string; val: string }> = [...BASE_SIGNATURE_DISHES];
+  const seenLower = new Set(options.map((o) => o.val.toLowerCase()));
+
+  const tryAdd = (raw?: string | null) => {
+    const clean = extractCleanFoodName(raw);
+    if (!clean) return;
+    const lower = clean.toLowerCase();
+    if (seenLower.has(lower) || SEEDED_DISH_ALIASES.has(lower) || lower === 'hoàn kiếm specialty') {
+      return;
+    }
+    seenLower.add(lower);
+    const label = clean.charAt(0).toLocaleUpperCase('vi-VN') + clean.slice(1);
+    options.push({ label, val: clean });
+  };
+
+  for (const place of places) {
+    if (place.isPlaceholder) continue;
+    const tags = place.dishes || place.filters?.dishes || [];
+    for (const tag of tags) {
+      tryAdd(tag);
+    }
+    tryAdd(place.featuredDish || place.vietnameseDish);
+  }
+
+  return options;
+}
+
 
 
 

@@ -5,7 +5,8 @@ import {
   formatRating,
   formatPriceLevel,
   isMustTryPlace,
-  buildGoogleMapsPlaceUrl
+  buildGoogleMapsPlaceUrl,
+  extractCleanFoodName
 } from '../utils/directory';
 import { getTranslations } from '../utils/i18n';
 import { computeCarouselProgress } from '../utils/motion';
@@ -19,7 +20,7 @@ interface DirectoryGridProps {
   onOpenPlaceDetail: (place: Place) => void;
   onWriteReview: (placeId: string) => void;
   onOpenAddPlace: () => void;
-  onEditPlace: (place: Place) => void;
+  onEditPlace: (place: Place, focusSection?: 'details' | 'image') => void;
   onResetFilters: () => void;
 }
 
@@ -372,11 +373,15 @@ export function DirectoryGrid({
         {/* Photo Header (Clean media with measured scrim & single top-left recognition) */}
         <div className="relative w-full aspect-[16/10] min-h-[180px] overflow-hidden bg-[#f4ece8] flex flex-col justify-between p-3">
           <img
+            key={place.imageUrl}
             src={place.imageUrl}
             alt={place.imagePrompt || place.name}
             referrerPolicy="no-referrer"
             draggable={false}
             className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)]"
+            onLoad={(e) => {
+              (e.target as HTMLElement).style.display = '';
+            }}
             onError={(e) => {
               (e.target as HTMLElement).style.display = 'none';
             }}
@@ -405,17 +410,34 @@ export function DirectoryGrid({
               )}
             </div>
 
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onEditPlace(place);
-              }}
-              aria-label={`${t.editAria} ${place.name}`}
-              className="btn-tactile group/edit w-9 h-9 rounded-full bg-white/95 hover:bg-white text-[#1e1b19] shadow-xs flex items-center justify-center cursor-pointer shrink-0"
-            >
-              <span aria-hidden="true" className="material-symbols-outlined text-[16px] transition-transform duration-150 group-hover/edit:-rotate-12">edit</span>
-            </button>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                data-testid={`edit-photo-btn-${place.id}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onEditPlace(place, 'image');
+                }}
+                aria-label={`${t.editPhotoAria} ${place.name}`}
+                className="btn-tactile w-9 h-9 rounded-full bg-white/95 hover:bg-white text-[#006d43] shadow-xs flex items-center justify-center cursor-pointer shrink-0"
+              >
+                <span aria-hidden="true" className="material-symbols-outlined text-[16px]">
+                  photo_camera
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onEditPlace(place, 'details');
+                }}
+                aria-label={`${t.editAria} ${place.name}`}
+                className="btn-tactile group/edit w-9 h-9 rounded-full bg-white/95 hover:bg-white text-[#1e1b19] shadow-xs flex items-center justify-center cursor-pointer shrink-0"
+              >
+                <span aria-hidden="true" className="material-symbols-outlined text-[16px] transition-transform duration-150 group-hover/edit:-rotate-12">edit</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -446,8 +468,11 @@ export function DirectoryGrid({
               {place.name}
             </h3>
 
-            <div className="text-[#006d43] font-semibold text-xs line-clamp-1 mt-0.5">
-              {place.featuredDish || place.vietnameseDish}
+            <div
+              data-testid={`place-food-name-${place.id}`}
+              className="text-[#006d43] font-semibold text-xs line-clamp-1 mt-0.5"
+            >
+              {extractCleanFoodName(place.featuredDish || place.vietnameseDish)}
             </div>
 
             <p className="text-xs text-[#525e55] flex items-center gap-1 mt-1.5">

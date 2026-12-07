@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Language, Place, ReviewerRole, Review } from '../types';
-import { REVIEW_CONSTRAINTS } from '../firebase';
-import { clampRating, formatRating } from '../utils/directory';
+import { REVIEW_CONSTRAINTS, formatFirestoreUserError } from '../firebase';
+import { clampRating, extractCleanFoodName, formatRating } from '../utils/directory';
 import { getTranslations } from '../utils/i18n';
 
 interface TasteNoteFormProps {
@@ -101,9 +101,7 @@ export function TasteNoteForm({
       });
       setComment('');
     } catch (err) {
-      setErrorMessage(
-        err instanceof Error ? err.message : t.errSubmit
-      );
+      setErrorMessage(formatFirestoreUserError(err, t.errSubmit, t.errSubmit));
     } finally {
       setIsSubmitting(false);
     }
@@ -169,7 +167,7 @@ export function TasteNoteForm({
           >
             {reviewablePlaces.map((p) => (
               <option key={p.id} value={p.id}>
-                {p.name} ({formatRating(p.rating)} / 5.0 • {p.featuredDish || p.vietnameseDish})
+                {p.name} ({formatRating(p.rating)} / 5.0 • {extractCleanFoodName(p.featuredDish || p.vietnameseDish)})
               </option>
             ))}
           </select>

@@ -95,6 +95,31 @@ export function handleFirestoreError(
   throw new Error(JSON.stringify(errInfo));
 }
 
+export function formatFirestoreUserError(
+  err: unknown,
+  fallbackMessage: string,
+  permissionDeniedMessage: string
+): string {
+  const raw = err instanceof Error ? err.message : String(err ?? '');
+  try {
+    const parsed = JSON.parse(raw) as { error?: string };
+    if (parsed && typeof parsed.error === 'string') {
+      const lower = parsed.error.toLowerCase();
+      if (lower.includes('permission') || lower.includes('insufficient')) {
+        return permissionDeniedMessage;
+      }
+      return parsed.error;
+    }
+  } catch {
+    // Plain error message
+  }
+  const lower = raw.toLowerCase();
+  if (lower.includes('permission') || lower.includes('insufficient')) {
+    return permissionDeniedMessage;
+  }
+  return raw || fallbackMessage;
+}
+
 async function testConnection() {
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));

@@ -1,11 +1,12 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Language, Place, Zone, MealType, PriceLevel, SimpleFoodMacros } from '../types';
 import {
   ALL_ZONES,
   isValidHoanKiemCoords,
   latLngToSvgCoords,
   clampRating,
-  formatRating
+  formatRating,
+  extractCleanFoodName
 } from '../utils/directory';
 import {
   formatZoneOptionLabel,
@@ -14,7 +15,16 @@ import {
   translateDietaryLabel,
   translateMealLabel
 } from '../utils/i18n';
-import { GoogleMapsCoordinatePicker, GOOGLE_MAPS_API_KEY } from './GoogleMapsView';
+import { GoogleMapsCoordinatePicker } from './GoogleMapsView';
+import { PlaceImageEditor } from './PlaceImageEditor';
+import {
+  CoordinateImageMode,
+  needsAutoCoordinateImage,
+  parseGoogleMapsInput,
+  resolveCoordinateImage
+} from '../utils/coordinateImage';
+import { formatFirestoreUserError } from '../firebase';
+import { sanitizeScrapedGmapsPayload } from '../utils/scraplingGmaps';
 import defaultSpotImg from '../assets/images/regenerated_image_1793059706528.jpg';
 
 export interface PlaceFormPayload {
@@ -25,6 +35,7 @@ export interface PlaceFormPayload {
   lat: number;
   lng: number;
   rating: number;
+  reviewCount?: number;
   mealTypes: MealType[];
   cuisines: string[];
   dietary: string[];
@@ -35,18 +46,37 @@ export interface PlaceFormPayload {
   priceLevel: PriceLevel;
   isPlaceholder?: boolean;
   simpleMacros?: SimpleFoodMacros;
+  openHours?: string;
+  phone?: string;
+  website?: string;
+  googleCategory?: string;
+  priceRange?: string;
+  googleReviewsText?: string;
+  googleMapsUrl?: string;
 }
 
 interface PlaceModalProps {
   lang: Language;
   isOpen: boolean;
   editingPlace?: Place | null;
+  focusSection?: 'details' | 'image';
+  availableDishOptions?: Array<{ label: string; val: string }>;
+  isAuthenticated?: boolean;
+  onGoogleSignIn?: () => void;
   onClose: () => void;
   onSave: (payload: PlaceFormPayload, editingId?: string) => Promise<void>;
 }
 
 const AVAILABLE_MEALS: MealType[] = ['Breakfast', 'Lunch', 'Dinner'];
-const AVAILABLE_CUISINES = ['Vietnamese', 'Street Food', 'Cafe', 'Soups', 'Specialty', 'Healthy'];
+const AVAILABLE_CUISINES = [
+  'Vietnamese',
+  'Street Food',
+  'Cafe',
+  'Soups',
+  'Dessert',
+  'Specialty',
+  'Healthy'
+];
 const AVAILABLE_DIETARY = [
   'Vegetarian Friendly',
   'Vegan Options',
@@ -67,7 +97,17 @@ function getZoneDefaultCoords(zone: Zone): { lat: number; lng: number } {
   return found ? found.defaultCoords : { lat: 21.0342, lng: 105.8505 };
 }
 
-export function PlaceModal({ lang, isOpen, editingPlace, onClose, onSave }: PlaceModalProps) {
+export function PlaceModal({
+  lang,
+  isOpen,
+  editingPlace,
+  focusSection = 'details',
+  availableDishOptions = [],
+  isAuthenticated = true,
+  onGoogleSignIn,
+  onClose,
+  onSave
+}: PlaceModalProps) {
   const t = getTranslations(lang).placeModal;
   const [name, setName] = useState('');
   const [featuredDish, setFeaturedDish] = useState('');
@@ -80,10 +120,29 @@ export function PlaceModal({ lang, isOpen, editingPlace, onClose, onSave }: Plac
   const [cuisines, setCuisines] = useState<string[]>(['Vietnamese', 'Street Food']);
   const [dietary, setDietary] = useState<string[]>([]);
   const [dishes, setDishes] = useState<string[]>(['Phở']);
+  const [customDishInput, setCustomDishInput] = useState('');
   const [badges, setBadges] = useState<string[]>(["Travelers' Choice"]);
   const [topQuote, setTopQuote] = useState('');
   const [imageUrl, setImageUrl] = useState('');
   const [priceLevel, setPriceLevel] = useState<PriceLevel>(1);
+  const [coordImageMode, setCoordImageMode] = useState<CoordinateImageMode>('street-map');
+  const [hasCustomImage, setHasCustomImage] = useState<boolean>(false);
+  const [isAutoSyncedImage, setIsAutoSyncedImage] = useState<boolean>(false);
+  const [isResolvingCoordImage, setIsResolvingCoordImage] = useState<boolean>(false);
+  const [gmapImportText, setGmapImportText] = useState<string>('');
+  const [isScrapingGmaps, setIsScrapingGmaps] = useState<boolean>(false);
+  const [gmapImportFeedback, setGmapImportFeedback] = useState<{
+    type: 'success' | 'error';
+    text: string;
+  } | null>(null);
+  const [openHoursInput, setOpenHoursInput] = useState('');
+  const [phoneInput, setPhoneInput] = useState('');
+  const [websiteInput, setWebsiteInput] = useState('');
+  const [googleCategoryInput, setGoogleCategoryInput] = useState('');
+  const [priceRangeInput, setPriceRangeInput] = useState('');
+  const [googleReviewsTextInput, setGoogleReviewsTextInput] = useState('');
+  const [scrapedReviewCountInput, setScrapedReviewCountInput] = useState<number | undefined>(undefined);
+  const [googleMapsUrlInput, setGoogleMapsUrlInput] = useState('');
 
   // Simple Food Macros inputs
   const [caloriesInput, setCaloriesInput] = useState('');
@@ -106,11 +165,17 @@ export function PlaceModal({ lang, isOpen, editingPlace, onClose, onSave }: Plac
   useEffect(() => {
     if (!isOpen) return;
     setErrorMessage(null);
+    setCustomDishInput('');
+    setGmapImportText('');
+    setGmapImportFeedback(null);
+    setCoordImageMode('street-map');
     if (editingPlace) {
       const isBlankSlot = Boolean(editingPlace.isPlaceholder);
       setName(isBlankSlot ? '' : editingPlace.name);
       setFeaturedDish(
-        isBlankSlot ? '' : editingPlace.featuredDish || editingPlace.vietnameseDish
+        isBlankSlot
+          ? ''
+          : extractCleanFoodName(editingPlace.featuredDish || editingPlace.vietnameseDish)
       );
       setAddress(isBlankSlot ? '' : editingPlace.address);
       setZone(editingPlace.zone);
@@ -128,7 +193,11 @@ export function PlaceModal({ lang, isOpen, editingPlace, onClose, onSave }: Plac
       setDishes(editingPlace.dishes || editingPlace.filters?.dishes || []);
       setBadges(editingPlace.badges || []);
       setTopQuote(isBlankSlot ? '' : editingPlace.topQuote || '');
-      setImageUrl(isBlankSlot ? '' : editingPlace.imageUrl || '');
+      const initialImg = isBlankSlot ? '' : editingPlace.imageUrl || '';
+      const shouldAutoCoord = isBlankSlot || needsAutoCoordinateImage(initialImg, defaultSpotImg);
+      setImageUrl(shouldAutoCoord ? '' : initialImg);
+      setHasCustomImage(!shouldAutoCoord);
+      setIsAutoSyncedImage(shouldAutoCoord);
       setPriceLevel(editingPlace.priceLevel || 1);
 
       const sm = editingPlace.simpleMacros;
@@ -136,6 +205,17 @@ export function PlaceModal({ lang, isOpen, editingPlace, onClose, onSave }: Plac
       setProteinInput(sm?.protein != null ? String(sm.protein) : '');
       setCarbsInput(sm?.carbs != null ? String(sm.carbs) : '');
       setFatInput(sm?.fat != null ? String(sm.fat) : '');
+
+      setOpenHoursInput(isBlankSlot ? '' : editingPlace.openHours || '');
+      setPhoneInput(isBlankSlot ? '' : editingPlace.phone || '');
+      setWebsiteInput(isBlankSlot ? '' : editingPlace.website || '');
+      setGoogleCategoryInput(isBlankSlot ? '' : editingPlace.googleCategory || '');
+      setPriceRangeInput(isBlankSlot ? '' : editingPlace.priceRange || '');
+      setGoogleReviewsTextInput(isBlankSlot ? '' : editingPlace.googleReviewsText || '');
+      setScrapedReviewCountInput(
+        isBlankSlot ? undefined : editingPlace.reviewCount || editingPlace.reviewsCount
+      );
+      setGoogleMapsUrlInput(isBlankSlot ? '' : editingPlace.googleMapsUrl || '');
     } else {
       setName('');
       setFeaturedDish('');
@@ -151,13 +231,73 @@ export function PlaceModal({ lang, isOpen, editingPlace, onClose, onSave }: Plac
       setBadges([]);
       setTopQuote('');
       setImageUrl('');
+      setHasCustomImage(false);
+      setIsAutoSyncedImage(true);
       setPriceLevel(1);
       setCaloriesInput('');
       setProteinInput('');
       setCarbsInput('');
       setFatInput('');
+      setOpenHoursInput('');
+      setPhoneInput('');
+      setWebsiteInput('');
+      setGoogleCategoryInput('');
+      setPriceRangeInput('');
+      setGoogleReviewsTextInput('');
+      setScrapedReviewCountInput(undefined);
+      setGoogleMapsUrlInput('');
     }
   }, [isOpen, editingPlace]);
+
+  // Automatically sync place photo from Google Maps coordinates when no custom image is set
+  useEffect(() => {
+    if (!isOpen || hasCustomImage) return;
+    const parsedLat = Number(latInput);
+    const parsedLng = Number(lngInput);
+    if (!Number.isFinite(parsedLat) || !Number.isFinite(parsedLng)) return;
+
+    let cancelled = false;
+    const timer = window.setTimeout(async () => {
+      setIsResolvingCoordImage(true);
+      try {
+        const resolved = await resolveCoordinateImage({
+          lat: parsedLat,
+          lng: parsedLng,
+          zone,
+          mode: coordImageMode
+        });
+        if (!cancelled && resolved) {
+          setImageUrl(resolved);
+          setIsAutoSyncedImage(true);
+        }
+      } finally {
+        if (!cancelled) setIsResolvingCoordImage(false);
+      }
+    }, 180);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [isOpen, hasCustomImage, latInput, lngInput, zone, coordImageMode]);
+
+  const selectableDishTags = useMemo(() => {
+    const merged: string[] = [...AVAILABLE_DISHES];
+    const seen = new Set(merged.map((d) => d.toLowerCase()));
+    for (const opt of availableDishOptions) {
+      if (!seen.has(opt.val.toLowerCase())) {
+        seen.add(opt.val.toLowerCase());
+        merged.push(opt.val);
+      }
+    }
+    for (const d of dishes) {
+      if (d.trim() && !seen.has(d.trim().toLowerCase())) {
+        seen.add(d.trim().toLowerCase());
+        merged.push(d.trim());
+      }
+    }
+    return merged;
+  }, [availableDishOptions, dishes]);
 
   if (!isOpen) return null;
 
@@ -176,6 +316,128 @@ export function PlaceModal({ lang, isOpen, editingPlace, onClose, onSave }: Plac
       setLatInput(String(preset.lat));
       setLngInput(String(preset.lng));
     }
+  };
+
+  const handleRequestCoordinateImage = async (mode: CoordinateImageMode) => {
+    setCoordImageMode(mode);
+    setHasCustomImage(false);
+    const parsedLat = Number(latInput) || 21.0342;
+    const parsedLng = Number(lngInput) || 105.8505;
+    setIsResolvingCoordImage(true);
+    try {
+      const resolved = await resolveCoordinateImage({
+        lat: parsedLat,
+        lng: parsedLng,
+        zone,
+        mode
+      });
+      if (resolved) {
+        setImageUrl(resolved);
+        setIsAutoSyncedImage(true);
+      }
+    } finally {
+      setIsResolvingCoordImage(false);
+    }
+  };
+
+  const handleImportFromGoogleMaps = async (rawOverride?: string) => {
+    const raw = (rawOverride ?? gmapImportText).trim();
+    if (!raw) {
+      setGmapImportFeedback({ type: 'error', text: t.gmapImportInvalid });
+      return;
+    }
+
+    setIsScrapingGmaps(true);
+    setGmapImportFeedback(null);
+
+    try {
+      const response = await fetch('/api/scrape-gmaps', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ input: raw })
+      });
+
+      if (response.ok) {
+        const data = (await response.json()) as {
+          ok?: boolean;
+          engine?: string;
+          place?: Record<string, unknown>;
+        };
+        const scraped = data.place ? sanitizeScrapedGmapsPayload(data.place, zone) : null;
+        if (scraped) {
+          const isUrlImport = /^https?:\/\//i.test(raw);
+          setLatInput(String(scraped.lat));
+          setLngInput(String(scraped.lng));
+          if (scraped.scrapedName && (!name.trim() || isUrlImport)) {
+            setName(scraped.scrapedName);
+          }
+          if (
+            scraped.address &&
+            (!address.trim() || scraped.address.length > address.trim().length || isUrlImport)
+          ) {
+            setAddress(scraped.address);
+          }
+          if (!editingPlace || editingPlace.isPlaceholder || isUrlImport) {
+            setZone(scraped.zone);
+          }
+          if (isUrlImport && scraped.googleCategory && !featuredDish.trim()) {
+            setFeaturedDish(scraped.googleCategory);
+          }
+          if (typeof scraped.rating === 'number' && scraped.rating > 0) {
+            setRatingInput(scraped.rating);
+          }
+          if (scraped.priceLevel) {
+            setPriceLevel(scraped.priceLevel);
+          }
+          if (scraped.openHours) setOpenHoursInput(scraped.openHours);
+          if (scraped.phone) setPhoneInput(scraped.phone);
+          if (scraped.website) setWebsiteInput(scraped.website);
+          if (scraped.googleCategory) setGoogleCategoryInput(scraped.googleCategory);
+          if (scraped.priceRange) setPriceRangeInput(scraped.priceRange);
+          if (scraped.googleReviewsText) setGoogleReviewsTextInput(scraped.googleReviewsText);
+          if (typeof scraped.reviewCount === 'number' && scraped.reviewCount > 0) {
+            setScrapedReviewCountInput(scraped.reviewCount);
+          }
+          if (scraped.googleMapsUrl) setGoogleMapsUrlInput(scraped.googleMapsUrl);
+
+          if (scraped.imageUrl) {
+            setImageUrl(scraped.imageUrl);
+            setHasCustomImage(true);
+            setIsAutoSyncedImage(false);
+          } else {
+            setHasCustomImage(false);
+            setIsAutoSyncedImage(true);
+          }
+
+          setGmapImportFeedback({
+            type: 'success',
+            text:
+              data.engine === 'coordinates' || data.engine === 'fallback-coords'
+                ? t.gmapImportApplied
+                : t.gmapScrapedApplied
+          });
+          return;
+        }
+      }
+    } catch {
+      // Fallback cleanly to local Google Maps coordinate/name parser below
+    } finally {
+      setIsScrapingGmaps(false);
+    }
+
+    const parsed = parseGoogleMapsInput(raw);
+    if (!parsed) {
+      setGmapImportFeedback({ type: 'error', text: t.gmapImportInvalid });
+      return;
+    }
+    setLatInput(String(parsed.lat));
+    setLngInput(String(parsed.lng));
+    if (!name.trim() && parsed.extractedName) {
+      setName(parsed.extractedName);
+    }
+    setHasCustomImage(false);
+    setIsAutoSyncedImage(true);
+    setGmapImportFeedback({ type: 'success', text: t.gmapImportApplied });
   };
 
   const parseMacroNum = (val: string): number | null => {
@@ -229,35 +491,73 @@ export function PlaceModal({ lang, isOpen, editingPlace, onClose, onSave }: Plac
       fat: fat ?? (calories != null ? 0 : null)
     };
 
+    const cleanFeaturedDish = extractCleanFoodName(trimmedDish) || trimmedDish;
+    const normalizedDishes = [...dishes];
+    if (
+      cleanFeaturedDish &&
+      !normalizedDishes.some((d) => d.toLowerCase() === cleanFeaturedDish.toLowerCase())
+    ) {
+      normalizedDishes.push(cleanFeaturedDish);
+    }
+
     setIsSaving(true);
     try {
+      let finalImageUrl = imageUrl.trim();
+      if (!finalImageUrl) {
+        finalImageUrl = await resolveCoordinateImage({
+          lat: parsedLat,
+          lng: parsedLng,
+          zone,
+          mode: coordImageMode
+        });
+      }
+      if (finalImageUrl.length > 100000) {
+        finalImageUrl = defaultSpotImg;
+      }
+
+      const safeName = trimmedName.slice(0, 120);
+      const safeDish = cleanFeaturedDish.slice(0, 160);
+      const safeAddress = trimmedAddress.slice(0, 200);
+      const safeQuote = (
+        topQuote.trim() ||
+        `Authentic ${safeDish} prepared in ${zone} at ${safeAddress}.`
+      ).slice(0, 300);
+
       await onSave(
         {
-          name: trimmedName,
-          featuredDish: trimmedDish,
-          address: trimmedAddress,
+          name: safeName,
+          featuredDish: safeDish,
+          address: safeAddress,
           zone,
           lat: Number(parsedLat.toFixed(4)),
           lng: Number(parsedLng.toFixed(4)),
           rating: clampRating(ratingInput),
-          mealTypes,
-          cuisines: cuisines.length > 0 ? cuisines : ['Vietnamese'],
-          dietary,
-          dishes: dishes.length > 0 ? dishes : [trimmedDish],
-          badges,
-          topQuote:
-            topQuote.trim() ||
-            `Authentic ${trimmedDish} prepared in ${zone} at ${trimmedAddress}.`,
-          imageUrl: imageUrl.trim() || defaultSpotImg,
+          mealTypes: mealTypes.slice(0, 10),
+          cuisines: (cuisines.length > 0 ? cuisines : ['Vietnamese']).slice(0, 15),
+          dietary: dietary.slice(0, 10),
+          dishes: normalizedDishes.slice(0, 20),
+          badges: badges.slice(0, 10),
+          topQuote: safeQuote,
+          imageUrl: finalImageUrl || defaultSpotImg,
           priceLevel,
           isPlaceholder: false,
-          simpleMacros
+          simpleMacros,
+          ...(openHoursInput ? { openHours: openHoursInput.slice(0, 140) } : {}),
+          ...(phoneInput ? { phone: phoneInput.slice(0, 60) } : {}),
+          ...(websiteInput ? { website: websiteInput.slice(0, 160) } : {}),
+          ...(googleCategoryInput ? { googleCategory: googleCategoryInput.slice(0, 100) } : {}),
+          ...(priceRangeInput ? { priceRange: priceRangeInput.slice(0, 80) } : {}),
+          ...(googleReviewsTextInput ? { googleReviewsText: googleReviewsTextInput.slice(0, 80) } : {}),
+          ...(typeof scrapedReviewCountInput === 'number' && scrapedReviewCountInput > 0
+            ? { reviewCount: scrapedReviewCountInput }
+            : {}),
+          ...(googleMapsUrlInput ? { googleMapsUrl: googleMapsUrlInput.slice(0, 600) } : {})
         },
         editingPlace?.id
       );
       onClose();
     } catch (err) {
-      setErrorMessage(err instanceof Error ? err.message : t.errSave);
+      setErrorMessage(formatFirestoreUserError(err, t.errSave, t.errPermission));
     } finally {
       setIsSaving(false);
     }
@@ -310,6 +610,21 @@ export function PlaceModal({ lang, isOpen, editingPlace, onClose, onSave }: Plac
             <span className="material-symbols-outlined text-[20px]">close</span>
           </button>
         </div>
+
+        {!isAuthenticated && onGoogleSignIn && (
+          <div className="mb-4 p-4 rounded-xl bg-[#faf2ee] border border-[#e9e1dd] flex items-center justify-between gap-3">
+            <span className="text-xs font-bold text-[#1e1b19]">
+              {t.signInPrompt}
+            </span>
+            <button
+              type="button"
+              onClick={onGoogleSignIn}
+              className="btn-tactile min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-xs shrink-0 cursor-pointer"
+            >
+              {t.googleSignIn}
+            </button>
+          </div>
+        )}
 
         {errorMessage && (
           <div
@@ -396,6 +711,28 @@ export function PlaceModal({ lang, isOpen, editingPlace, onClose, onSave }: Plac
             </div>
           </div>
 
+          {/* Self-Add Photo, Auto-Coordinate Sync & Built-In Image Editor */}
+          <PlaceImageEditor
+            lang={lang}
+            value={imageUrl}
+            fallbackUrl={defaultSpotImg}
+            onChange={(nextUrl) => {
+              if (!nextUrl.trim()) {
+                setHasCustomImage(false);
+                setImageUrl('');
+              } else {
+                setHasCustomImage(true);
+                setIsAutoSyncedImage(false);
+                setImageUrl(nextUrl);
+              }
+            }}
+            autoFocus={focusSection === 'image'}
+            isAutoSynced={isAutoSyncedImage}
+            isResolvingCoordImage={isResolvingCoordImage}
+            coordMode={coordImageMode}
+            onRequestCoordinateImage={handleRequestCoordinateImage}
+          />
+
           {/* Simple Food Macros (Optional) */}
           <div className="p-3.5 rounded-xl bg-[#faf2ee] border border-[#e9e1dd] flex flex-col gap-2.5">
             <div className="flex items-center justify-between">
@@ -471,7 +808,7 @@ export function PlaceModal({ lang, isOpen, editingPlace, onClose, onSave }: Plac
             </div>
           </div>
 
-          {/* Coordinates within Hoàn Kiếm */}
+          {/* Coordinates within Hoàn Kiếm + Google Maps Importer */}
           <div className="p-3.5 rounded-xl bg-[#faf2ee] border border-[#e9e1dd] flex flex-col gap-3">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <span className="text-xs font-bold text-[#1e1b19] flex items-center gap-1.5">
@@ -484,6 +821,89 @@ export function PlaceModal({ lang, isOpen, editingPlace, onClose, onSave }: Plac
                 {t.radarPreview} ({previewSvg.x}, {previewSvg.y})
               </span>
             </div>
+
+            {/* Take from Google Maps URL or Coordinates */}
+            <div className="p-2.5 rounded-xl bg-white border border-[#e9e1dd] flex flex-col gap-1.5">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <label htmlFor="gmap-import-input" className="text-[11px] font-bold text-[#006d43] flex items-center gap-1">
+                  <span aria-hidden="true" className="material-symbols-outlined text-[14px]">add_location</span>
+                  <span>{t.gmapImportLabel}</span>
+                </label>
+                <a
+                  href={`https://www.google.com/maps/@${Number(latInput) || 21.0342},${Number(lngInput) || 105.8505},17z`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[11px] font-bold text-[#006d43] hover:underline inline-flex items-center gap-0.5"
+                >
+                  <span>{t.gmapImportOpen}</span>
+                  <span aria-hidden="true" className="material-symbols-outlined text-[12px]">open_in_new</span>
+                </a>
+              </div>
+              <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+                <input
+                  id="gmap-import-input"
+                  data-testid="gmap-import-input"
+                  type="text"
+                  value={gmapImportText}
+                  onChange={(e) => {
+                    setGmapImportText(e.target.value);
+                    if (gmapImportFeedback) setGmapImportFeedback(null);
+                  }}
+                  onPaste={(e) => {
+                    const pasted = e.clipboardData.getData('text');
+                    if (pasted && /^https?:\/\/(www\.)?(google\.com\/maps|maps\.app\.goo\.gl|goo\.gl\/maps)/i.test(pasted.trim())) {
+                      window.setTimeout(() => void handleImportFromGoogleMaps(pasted), 0);
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      void handleImportFromGoogleMaps();
+                    }
+                  }}
+                  placeholder={t.gmapImportPlaceholder}
+                  className="flex-1 min-w-[200px] min-h-[38px] px-3 rounded-lg bg-[#faf2ee] text-[#1e1b19] text-xs border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+                />
+                <button
+                  type="button"
+                  data-testid="gmap-import-apply-btn"
+                  disabled={isScrapingGmaps}
+                  onClick={() => void handleImportFromGoogleMaps()}
+                  className="btn-tactile min-h-[38px] px-3 py-1.5 rounded-lg bg-[#007a4b] hover:bg-[#006d43] disabled:opacity-60 text-white font-bold text-xs cursor-pointer shrink-0 inline-flex items-center gap-1.5"
+                >
+                  {isScrapingGmaps && (
+                    <span className="w-3.5 h-3.5 rounded-full border-2 border-white border-t-transparent animate-spin" />
+                  )}
+                  <span>{isScrapingGmaps ? t.gmapScraping : t.gmapImportApply}</span>
+                </button>
+                {name.trim() && (
+                  <button
+                    type="button"
+                    data-testid="gmap-scrape-spot-btn"
+                    disabled={isScrapingGmaps}
+                    onClick={() => {
+                      const q = `${name.trim()} ${address.trim()}`.trim();
+                      setGmapImportText(q);
+                      void handleImportFromGoogleMaps(q);
+                    }}
+                    className="btn-tactile min-h-[38px] px-3 py-1.5 rounded-lg bg-[#faf2ee] hover:bg-[#f4ece8] disabled:opacity-60 text-[#006d43] border border-[#e9e1dd] font-bold text-xs cursor-pointer shrink-0"
+                  >
+                    {t.gmapScrapeSpotBtn}
+                  </button>
+                )}
+              </div>
+              {gmapImportFeedback && (
+                <p
+                  data-testid="gmap-import-feedback"
+                  className={`text-[11px] font-semibold ${
+                    gmapImportFeedback.type === 'success' ? 'text-[#006d43]' : 'text-[#ba1a1a]'
+                  }`}
+                >
+                  {gmapImportFeedback.text}
+                </p>
+              )}
+            </div>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="flex flex-col gap-1">
                 <label htmlFor="place-lat-input" className="text-[11px] font-bold text-[#3d4a41]">
@@ -518,16 +938,15 @@ export function PlaceModal({ lang, isOpen, editingPlace, onClose, onSave }: Plac
                 />
               </div>
             </div>
-            {GOOGLE_MAPS_API_KEY && (
-              <GoogleMapsCoordinatePicker
-                lat={Number(latInput) || 21.0342}
-                lng={Number(lngInput) || 105.8505}
-                onSelectCoordinates={({ lat, lng }) => {
-                  setLatInput(String(lat));
-                  setLngInput(String(lng));
-                }}
-              />
-            )}
+            <GoogleMapsCoordinatePicker
+              lat={Number(latInput) || 21.0342}
+              lng={Number(lngInput) || 105.8505}
+              hintText={t.interactivePinHint}
+              onSelectCoordinates={({ lat, lng }) => {
+                setLatInput(String(lat));
+                setLngInput(String(lng));
+              }}
+            />
           </div>
 
           {/* Initial Rating Score (0.0 to 5.0) */}
@@ -639,10 +1058,10 @@ export function PlaceModal({ lang, isOpen, editingPlace, onClose, onSave }: Plac
 
           {/* Dishes & Dietary Multi-select */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-2">
               <span className="text-xs font-bold text-[#1e1b19]">{t.dishTags}</span>
               <div className="flex flex-wrap gap-1.5">
-                {AVAILABLE_DISHES.map((d) => {
+                {selectableDishTags.map((d) => {
                   const active = dishes.includes(d);
                   return (
                     <button
@@ -650,7 +1069,7 @@ export function PlaceModal({ lang, isOpen, editingPlace, onClose, onSave }: Plac
                       type="button"
                       aria-pressed={active}
                       onClick={() => toggleItem(dishes, d, setDishes)}
-                      className={`min-h-[44px] px-3 py-1.5 rounded-full text-xs font-bold transition-colors duration-150 cursor-pointer ${
+                      className={`min-h-[38px] px-3 py-1.5 rounded-full text-xs font-bold transition-colors duration-150 cursor-pointer ${
                         active
                           ? 'bg-[#006d43] text-white'
                           : 'bg-[#f4ece8] text-[#3d4a41] hover:bg-[#e9e1dd]'
@@ -660,6 +1079,41 @@ export function PlaceModal({ lang, isOpen, editingPlace, onClose, onSave }: Plac
                     </button>
                   );
                 })}
+              </div>
+              <div className="flex items-center gap-2 pt-0.5">
+                <input
+                  type="text"
+                  data-testid="custom-dish-input"
+                  value={customDishInput}
+                  onChange={(e) => setCustomDishInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      const clean = extractCleanFoodName(customDishInput.trim());
+                      if (clean && !dishes.some((x) => x.toLowerCase() === clean.toLowerCase())) {
+                        setDishes([...dishes, clean]);
+                      }
+                      setCustomDishInput('');
+                    }
+                  }}
+                  placeholder={t.customDishPlaceholder}
+                  maxLength={60}
+                  className="flex-1 min-h-[38px] px-3 rounded-xl bg-[#faf2ee] text-[#1e1b19] text-xs border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+                />
+                <button
+                  type="button"
+                  data-testid="add-custom-dish-btn"
+                  onClick={() => {
+                    const clean = extractCleanFoodName(customDishInput.trim());
+                    if (clean && !dishes.some((x) => x.toLowerCase() === clean.toLowerCase())) {
+                      setDishes([...dishes, clean]);
+                    }
+                    setCustomDishInput('');
+                  }}
+                  className="btn-tactile min-h-[38px] px-3 py-1.5 rounded-xl bg-[#1e1b19] hover:bg-[#006d43] text-white font-bold text-xs cursor-pointer shrink-0"
+                >
+                  {t.addDishBtn}
+                </button>
               </div>
             </div>
 
