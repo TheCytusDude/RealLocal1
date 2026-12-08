@@ -51,42 +51,40 @@ export function TasteLedger({
   const visitorCount = reviews.filter((r) => r.role === 'Visitor').length;
 
   return (
-    <div className="flex flex-col gap-5">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-3 mb-1 flex-wrap">
-            <h2 className="font-extrabold text-2xl md:text-3xl text-[#1e1b19]">
-              {t.heading}
-            </h2>
-            <span
-              data-testid="reviews-live-badge"
-              className="inline-flex items-center gap-1 text-[#006d43] font-semibold text-xs"
-            >
-              <span aria-hidden="true" className="material-symbols-outlined text-[15px]">sync</span>
-              <span>{t.liveSync}</span>
-            </span>
-          </div>
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <h2 className="font-extrabold text-xl md:text-2xl text-[#1e1b19]">
+            {t.heading}
+          </h2>
+          <span
+            data-testid="reviews-live-badge"
+            className="inline-flex items-center gap-1 text-[#006d43] font-semibold text-xs"
+          >
+            <span aria-hidden="true" className="material-symbols-outlined text-[14px]">sync</span>
+            <span>{t.liveSync}</span>
+          </span>
         </div>
 
         <button
           type="button"
           onClick={onOpenWriteReview}
           data-testid="open-write-review-modal-btn"
-          className="btn-tactile min-h-[44px] px-4 py-2.5 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-xs md:text-sm flex items-center justify-center gap-1.5 shadow-sm cursor-pointer shrink-0 whitespace-nowrap"
+          className="btn-tactile min-h-[38px] px-3.5 py-2 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap"
         >
-          <span aria-hidden="true" className="material-symbols-outlined text-[18px]">rate_review</span>
+          <span aria-hidden="true" className="material-symbols-outlined text-[16px]">rate_review</span>
           <span>{t.writeReview}</span>
         </button>
       </div>
 
       {/* Role Filter Tabs + Worst-to-Best Sort */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-1.5 p-1.5 bg-[#f4ece8] rounded-xl border border-[#e9e1dd] w-fit">
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex flex-wrap items-center gap-1 p-1 bg-[#f4ece8] rounded-xl border border-[#e9e1dd] w-fit">
           <button
             type="button"
             aria-pressed={activeFilter === 'all'}
             onClick={() => onChangeFilter('all')}
-            className={`btn-tactile min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer tabular-nums whitespace-nowrap ${
+            className={`min-h-[34px] px-3 py-1 rounded-lg text-xs font-bold cursor-pointer tabular-nums whitespace-nowrap ${
               activeFilter === 'all'
                 ? 'bg-white text-[#1e1b19] shadow-xs'
                 : 'text-[#3d4a41] hover:text-[#1e1b19]'
@@ -98,7 +96,7 @@ export function TasteLedger({
             type="button"
             aria-pressed={activeFilter === 'Local resident'}
             onClick={() => onChangeFilter('Local resident')}
-            className={`btn-tactile min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer tabular-nums whitespace-nowrap ${
+            className={`min-h-[34px] px-3 py-1 rounded-lg text-xs font-bold cursor-pointer tabular-nums whitespace-nowrap ${
               activeFilter === 'Local resident'
                 ? 'bg-white text-[#1e1b19] shadow-xs'
                 : 'text-[#3d4a41] hover:text-[#1e1b19]'
@@ -110,7 +108,7 @@ export function TasteLedger({
             type="button"
             aria-pressed={activeFilter === 'Visitor'}
             onClick={() => onChangeFilter('Visitor')}
-            className={`btn-tactile min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer tabular-nums whitespace-nowrap ${
+            className={`min-h-[34px] px-3 py-1 rounded-lg text-xs font-bold cursor-pointer tabular-nums whitespace-nowrap ${
               activeFilter === 'Visitor'
                 ? 'bg-white text-[#1e1b19] shadow-xs'
                 : 'text-[#3d4a41] hover:text-[#1e1b19]'
@@ -133,7 +131,7 @@ export function TasteLedger({
               setSortBy(e.target.value as ReviewSortOrder);
               setVisibleCount(10);
             }}
-            className="min-h-[40px] px-3 py-1.5 rounded-xl bg-white text-[#1e1b19] text-xs font-bold border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] cursor-pointer"
+            className="min-h-[36px] px-3 py-1 rounded-xl bg-white text-[#1e1b19] text-xs font-bold border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] cursor-pointer"
           >
             <option value="recent">{t.sortRecent}</option>
             <option value="worst-to-best">{t.sortWorstToBest}</option>
@@ -163,7 +161,7 @@ export function TasteLedger({
                 setRatingFilter(tier.id);
                 setVisibleCount(10);
               }}
-              className={`btn-tactile min-h-[34px] px-3 py-1 rounded-full text-xs font-bold tabular-nums transition-colors cursor-pointer border ${
+              className={`min-h-[30px] px-2.5 py-0.5 rounded-lg text-xs font-bold tabular-nums transition-colors cursor-pointer border ${
                 active
                   ? tier.id === 'low'
                     ? 'bg-[#8c2d19] text-white border-[#8c2d19]'
@@ -178,17 +176,17 @@ export function TasteLedger({
       </div>
 
       {/* Reviews Cards List */}
-      <div className="flex flex-col gap-4" id="reviews-stream">
+      <div className="flex flex-col gap-3" id="reviews-stream">
         {isLoading ? (
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col gap-3">
             {[1, 2, 3].map((n) => (
               <div
                 key={n}
-                className="p-5 rounded-2xl bg-white border border-[#eee7e3] space-y-3"
+                className="p-4 rounded-2xl bg-white border border-[#eee7e3] space-y-2.5"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[#e9e1dd] shimmer-surface" />
-                  <div className="space-y-2 flex-1">
+                  <div className="w-9 h-9 rounded-full bg-[#e9e1dd] shimmer-surface" />
+                  <div className="space-y-1.5 flex-1">
                     <div className="h-3.5 w-32 bg-[#e9e1dd] rounded shimmer-surface" />
                     <div className="h-3 w-48 bg-[#f4ece8] rounded shimmer-surface" />
                   </div>
@@ -198,8 +196,7 @@ export function TasteLedger({
             ))}
           </div>
         ) : filteredReviews.length === 0 ? (
-          <div className="p-8 rounded-2xl bg-[#faf2ee] text-center text-[#525e55] text-sm border border-[#e9e1dd] flex flex-col items-center gap-3">
-            <span aria-hidden="true" className="material-symbols-outlined text-[40px] text-[#006d43]">reviews</span>
+          <div className="p-6 rounded-2xl bg-[#faf2ee] text-center text-[#525e55] text-sm border border-[#e9e1dd] flex flex-col items-center gap-2.5">
             <p className="font-bold text-[#1e1b19]">
               {ratingFilter !== 'all' ? t.noTierMatches : t.emptyPrompt}
             </p>
@@ -207,7 +204,7 @@ export function TasteLedger({
               <button
                 type="button"
                 onClick={() => setRatingFilter('all')}
-                className="btn-tactile min-h-[40px] px-4 py-2 rounded-xl bg-white hover:bg-[#f4ece8] text-[#006d43] border border-[#e9e1dd] font-bold text-xs cursor-pointer"
+                className="btn-tactile min-h-[36px] px-4 py-1.5 rounded-xl bg-white hover:bg-[#f4ece8] text-[#006d43] border border-[#e9e1dd] font-bold text-xs cursor-pointer"
               >
                 {t.tierAll}
               </button>
@@ -215,7 +212,7 @@ export function TasteLedger({
               <button
                 type="button"
                 onClick={onOpenWriteReview}
-                className="btn-tactile min-h-[44px] px-4 py-2 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-xs cursor-pointer"
+                className="btn-tactile min-h-[38px] px-4 py-2 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-xs cursor-pointer"
               >
                 {t.writeReview}
               </button>
@@ -234,7 +231,7 @@ export function TasteLedger({
               <div
                 key={rev.id}
                 data-testid={`review-card-${rev.id}`}
-                className="p-5 rounded-2xl bg-white shadow-xs border border-[#eee7e3] flex flex-col gap-3 transition-all duration-180 hover:-translate-y-0.5 hover:shadow-md hover:border-[#d6d9d5]"
+                className="p-4 rounded-2xl bg-white border border-[#eae2dd] flex flex-col gap-2.5"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">

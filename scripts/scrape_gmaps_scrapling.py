@@ -110,8 +110,11 @@ def infer_zone_from_address(address: str, lat: float, lng: float, fallback: str 
         ("lý nam đế", "Cửa Đông"),
         ("cửa đông", "Cửa Đông"),
         ("nhà thờ", "Nhà Thờ"),
+        ("lý quốc sư", "Nhà Thờ"),
         ("hàng trống", "Nhà Thờ"),
         ("tràng tiền", "Tràng Tiền"),
+        ("lê thạch", "French Quarter"),
+        ("french quarter", "French Quarter"),
         ("lý thường kiệt", "Lý Thường Kiệt"),
         ("trần hưng đạo", "Lý Thường Kiệt"),
         ("lê duẩn", "Cửa Nam"),
@@ -295,11 +298,11 @@ def _extract_prices_from_reviews(reviews: List[Dict[str, Any]]) -> Optional[str]
         txt = str(rev.get("comment") or "")
         for m in re.finditer(r"(?<![\d.,])\b(\d{2,3})\s*k\b", txt, re.IGNORECASE):
             val = int(m.group(1)) * 1000
-            if 15000 <= val <= 600000:
+            if 10000 <= val <= 600000:
                 amounts.append(val)
         for m in re.finditer(r"(?<!\d)(\d{2,3}[.,]\d{3})\s*(?:₫|đ|vnd)\b", txt, re.IGNORECASE):
             val = int(re.sub(r"[^\d]", "", m.group(1)))
-            if 15000 <= val <= 800000:
+            if 10000 <= val <= 800000:
                 amounts.append(val)
     if not amounts:
         return None
@@ -483,6 +486,63 @@ def _extract_reviews_and_gallery_via_browser(p: Any, captured: Dict[str, Any]) -
                         })
                 except Exception:
                     continue
+
+            # If default sort only yielded high ratings, fetch lowest-rated reviews too so reviews span worst-to-best
+            if recent_reviews and all(r.get("rating", 5.0) >= 4.0 for r in recent_reviews):
+                try:
+                    sort_btn = p.locator('button[aria-label*="Sắp xếp"], button[data-value="Sort"], button:has-text("Phù hợp nhất")')
+                    if sort_btn.count() > 0:
+                        sort_btn.first.click(timeout=1200)
+                        p.wait_for_timeout(600)
+                        menu_items = p.locator('div[role="menuitemradio"], div[role="menuitem"]')
+                        switched = False
+                        for mi in range(menu_items.count()):
+                            lbl = (menu_items.nth(mi).inner_text() or "").lower()
+                            if "thấp nhất" in lbl or "lowest" in lbl:
+                                menu_items.nth(mi).click(timeout=1200)
+                                p.wait_for_timeout(1200)
+                                switched = True
+                                break
+                        if switched:
+                            low_more = p.locator("div.jftiEf button.w8nwRe")
+                            for mi in range(min(3, low_more.count())):
+                                try:
+                                    low_more.nth(mi).click(timeout=400)
+                                except Exception:
+                                    pass
+                            if low_more.count() > 0:
+                                p.wait_for_timeout(200)
+                            low_cards = p.locator("div.jftiEf")
+                            seen_authors = {r["authorName"] for r in recent_reviews}
+                            added_low = 0
+                            for ci in range(min(4, low_cards.count())):
+                                if added_low >= 2:
+                                    break
+                                card = low_cards.nth(ci)
+                                try:
+                                    author = (card.locator("div.d4r55").first.inner_text() or "").strip() if card.locator("div.d4r55").count() else ""
+                                    meta = (card.locator("div.RfnDt").first.inner_text() or "").strip() if card.locator("div.RfnDt").count() else ""
+                                    stars_label = (card.locator("span.kvMYJc").first.get_attribute("aria-label") or "") if card.locator("span.kvMYJc").count() else ""
+                                    rel_time = (card.locator("span.rsqaWe").first.inner_text() or "").strip() if card.locator("span.rsqaWe").count() else ""
+                                    comment = (card.locator("span.wiI7pd").first.inner_text() or "").strip() if card.locator("span.wiI7pd").count() else ""
+                                    m_star = re.search(r"(\d+(?:[.,]\d+)?)", stars_label)
+                                    star_val = float(m_star.group(1).replace(",", ".")) if m_star else 1.0
+                                    star_val = min(5.0, max(1.0, star_val))
+                                    if author and comment and author not in seen_authors:
+                                        seen_authors.add(author)
+                                        recent_reviews.append({
+                                            "authorName": author[:80],
+                                            "authorMeta": meta[:120],
+                                            "role": _map_reviewer_role(meta, comment),
+                                            "rating": round(star_val, 1),
+                                            "relativeTime": rel_time[:60] or "Gần đây",
+                                            "comment": re.sub(r"\s+", " ", comment)[:450],
+                                        })
+                                        added_low += 1
+                                except Exception:
+                                    continue
+                except Exception:
+                    pass
     except Exception:
         pass
     captured["recentReviews"] = recent_reviews

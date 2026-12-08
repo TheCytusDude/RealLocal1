@@ -83,6 +83,12 @@ import { PlaceDetailModal } from './components/PlaceDetailModal';
 import { ReviewModal, ReviewFormPayload } from './components/ReviewModal';
 import { ToastContainer, ToastMessage } from './components/Toast';
 import LiveVisitors from './components/oversight/LiveVisitors';
+import {
+  applyViewHit,
+  computeLiveSyncCounts,
+  LiveViewsState,
+  resolvePlaceViews
+} from './utils/views';
 import defaultSpotImg from './assets/images/regenerated_image_1793059706528.jpg';
 
 const SCRAPED_OWNED_PLACES = scrapedOwnedPlacesJson as ScrapedGmapsPlace[];
@@ -138,6 +144,13 @@ export default function App() {
 
   const [lang, setLang] = useState<Language>(() => getInitialLanguage());
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
+  const [viewsPaused, setViewsPaused] = useState<boolean>(false);
+  const [liveViews, setLiveViews] = useState<LiveViewsState>({
+    totalViews: 4820,
+    activeViewers: 1,
+    placeViews: {},
+    updatedAt: ''
+  });
   const reviewsReveal = useScrollReveal(0.06);
 
   useEffect(() => {
@@ -171,6 +184,46 @@ export default function App() {
     }, 30000);
     return () => clearInterval(timer);
   }, []);
+
+  // Real-time SSE subscription + initial guide view hit for live views
+  useEffect(() => {
+    if (viewsPaused) return;
+    let source: EventSource | null = null;
+    let cancelled = false;
+
+    fetch('/api/views/hit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data && typeof data.totalViews === 'number') {
+          setLiveViews(data as LiveViewsState);
+        }
+      })
+      .catch(() => {});
+
+    if (typeof EventSource !== 'undefined') {
+      source = new EventSource('/api/views/stream');
+      source.onmessage = (event) => {
+        if (cancelled) return;
+        try {
+          const parsed = JSON.parse(event.data) as LiveViewsState;
+          if (parsed && typeof parsed.totalViews === 'number') {
+            setLiveViews(parsed);
+          }
+        } catch {
+          // ignore malformed SSE frame
+        }
+      };
+    }
+
+    return () => {
+      cancelled = true;
+      source?.close();
+    };
+  }, [viewsPaused]);
 
   // Track Firebase Authentication state (verified Google accounts only; sign out anonymous/unverified sessions)
   useEffect(() => {
@@ -525,10 +578,28 @@ export default function App() {
     () => places.filter((p) => !p.isPlaceholder).length,
     [places]
   );
-  const openSlotCount = useMemo(
-    () => places.filter((p) => Boolean(p.isPlaceholder)).length,
-    [places]
+  const liveSummary = useMemo(
+    () => computeLiveSyncCounts(places, reviews, liveViews),
+    [places, reviews, liveViews]
   );
+
+  const recordPlaceView = (place: Place) => {
+    if (place.isPlaceholder) return;
+    const currentBase = resolvePlaceViews(place, liveViews.placeViews);
+    setLiveViews((prev) => applyViewHit(prev, place.id, currentBase));
+    fetch('/api/views/hit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ placeId: place.id, baseViews: currentBase })
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data.totalViews === 'number') {
+          setLiveViews(data as LiveViewsState);
+        }
+      })
+      .catch(() => {});
+  };
 
   // Toast Helper
   const showToast = (text: string, type: 'success' | 'info' = 'success') => {
@@ -873,15 +944,14 @@ export default function App() {
         }}
       />
 
-      <main className="w-full pt-16 flex-1 flex flex-col">
-        {/* Hero Section */}
+      <main className="w-full pt-14 flex-1 flex flex-col">
+        {/* Simplified Header / Search / 5-Stream Live Sync */}
         <HeroSection
           lang={lang}
           searchQuery={filters.searchQuery}
           onSearchChange={handleSearchChange}
           onClearSearch={handleClearSearch}
-          stallCount={filledStallCount}
-          openSlotCount={openSlotCount}
+          liveSummary={liveSummary}
         />
 
         {/* Filter Bar */}
@@ -891,22 +961,24 @@ export default function App() {
           dishOptions={dynamicDishOptions}
           totalCount={places.length}
           filledCount={filledStallCount}
-          openSlotCount={openSlotCount}
+          openSlotCount={places.length - filledStallCount}
           matchingCount={filteredPlaces.length}
           onFilterChange={handleFilterChange}
           onResetFilters={handleResetFilters}
         />
 
-        {/* Swipeable Places & 20 Open Slots */}
+        {/* Swipeable / Grid Places with Live Prices, Views & Food Macros */}
         <DirectoryGrid
           lang={lang}
           places={filteredPlaces}
+          placeViewsMap={liveViews.placeViews}
           isLoading={placesLoading && places.length === 0}
           selectedPlaceId={selectedPlaceId}
           onSelectPlace={handleSelectPlace}
           onOpenPlaceDetail={(place) => {
             setSelectedPlaceId(place.id);
             setDetailModalPlaceId(place.id);
+            recordPlaceView(place);
           }}
           onWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
           onOpenAddPlace={() => {
@@ -922,18 +994,14 @@ export default function App() {
           onResetFilters={handleResetFilters}
         />
 
-        <div className="max-w-7xl mx-auto px-4 md:px-6 w-full" aria-hidden="true">
-          <div className="hairline-rule" />
-        </div>
-
-        {/* Real-Time Community Reviews */}
-        <section className="w-full py-12 md:py-16" id="reviews-section">
+        {/* Real-Time Community Reviews & Live Views */}
+        <section className="w-full py-8 md:py-12 border-t border-[#e9e1dd]" id="reviews-section">
           <div
             ref={reviewsReveal.ref}
             data-visible={reviewsReveal.isVisible ? 'true' : 'false'}
             className="max-w-7xl mx-auto px-4 md:px-6 scroll-reveal"
           >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               {/* Ledger Feed (7 cols) */}
               <div className="lg:col-span-7">
                 <TasteLedger
@@ -953,12 +1021,16 @@ export default function App() {
                 />
               </div>
 
-              {/* Quick Inline Submission Form + Live Visitors Widget (5 cols) */}
-              <div className="lg:col-span-5 flex flex-col gap-6">
+              {/* Quick Inline Review Form + Live Views Pulse (5 cols) */}
+              <div className="lg:col-span-5 flex flex-col gap-4">
                 <LiveVisitors
                   lang={lang}
                   placeCount={filledStallCount}
                   reviewCount={reviews.length}
+                  totalViews={liveSummary.totalViews}
+                  activeViewers={liveSummary.activeViewers}
+                  paused={viewsPaused}
+                  onTogglePause={() => setViewsPaused((p) => !p)}
                 />
                 <TasteNoteForm
                   lang={lang}
@@ -986,6 +1058,8 @@ export default function App() {
         onSelectSpot={(spotId) => {
           handleSelectPlace(spotId);
           setDetailModalPlaceId(spotId);
+          const found = places.find((p) => p.id === spotId);
+          if (found) recordPlaceView(found);
         }}
       />
 
@@ -994,6 +1068,12 @@ export default function App() {
         lang={lang}
         place={places.find((p) => p.id === detailModalPlaceId) || null}
         reviews={reviews}
+        viewsCount={
+          (() => {
+            const target = places.find((p) => p.id === detailModalPlaceId);
+            return target ? resolvePlaceViews(target, liveViews.placeViews) : undefined;
+          })()
+        }
         onClose={() => setDetailModalPlaceId(null)}
         onWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
         onEditPlace={(place, focusSection = 'details') => {

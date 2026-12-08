@@ -29,6 +29,85 @@ interface CachedScrapeEntry {
 const scrapeCache = new Map<string, CachedScrapeEntry>();
 const inFlightScrapes = new Map<string, Promise<Record<string, unknown>>>();
 
+const VIEWS_FILE = path.join(__dirname, 'data', 'views.json');
+const SAFE_PLACE_ID_RE = /^[a-zA-Z0-9_-]{1,128}$/;
+
+interface ServerViewsState {
+  totalViews: number;
+  placeViews: Record<string, number>;
+  updatedAt: string;
+}
+
+function loadInitialViewsState(): ServerViewsState {
+  const fallback: ServerViewsState = {
+    totalViews: 4820,
+    placeViews: {
+      'place-1': 612,
+      'place-2': 745,
+      'place-3': 534,
+      'place-4': 688,
+      'place-5': 890,
+      'place-6': 418,
+      'place-20': 933
+    },
+    updatedAt: new Date().toISOString()
+  };
+
+  try {
+    if (fs.existsSync(VIEWS_FILE)) {
+      const parsed = JSON.parse(fs.readFileSync(VIEWS_FILE, 'utf8')) as Partial<ServerViewsState>;
+      if (parsed && typeof parsed.totalViews === 'number') {
+        return {
+          totalViews: Math.max(1, Math.round(parsed.totalViews)),
+          placeViews:
+            parsed.placeViews && typeof parsed.placeViews === 'object' ? parsed.placeViews : fallback.placeViews,
+          updatedAt: typeof parsed.updatedAt === 'string' ? parsed.updatedAt : new Date().toISOString()
+        };
+      }
+    }
+  } catch {
+    // Use fallback if file doesn't exist or is unreadable
+  }
+  return fallback;
+}
+
+const viewsState: ServerViewsState = loadInitialViewsState();
+const sseClients = new Set<express.Response>();
+let persistViewsTimer: ReturnType<typeof setTimeout> | null = null;
+
+function schedulePersistViews() {
+  if (persistViewsTimer) return;
+  persistViewsTimer = setTimeout(() => {
+    persistViewsTimer = null;
+    try {
+      fs.mkdirSync(path.dirname(VIEWS_FILE), { recursive: true });
+      fs.writeFileSync(VIEWS_FILE, JSON.stringify(viewsState, null, 2), 'utf8');
+    } catch {
+      // Ignore write failures in read-only environments
+    }
+  }, 800);
+}
+
+function getViewsPayload() {
+  return {
+    totalViews: viewsState.totalViews,
+    activeViewers: Math.max(1, sseClients.size),
+    placeViews: viewsState.placeViews,
+    updatedAt: viewsState.updatedAt
+  };
+}
+
+function broadcastViewsUpdate() {
+  const payload = `data: ${JSON.stringify(getViewsPayload())}\n\n`;
+  for (const client of sseClients) {
+    try {
+      client.write(payload);
+    } catch {
+      sseClients.delete(client);
+    }
+  }
+}
+
 function findPythonExecutable(): string {
   if (fs.existsSync(VENV_PYTHON)) return VENV_PYTHON;
   return 'python3';
@@ -216,6 +295,59 @@ async function startServer() {
       pythonAvailable: fs.existsSync(VENV_PYTHON),
       scriptAvailable: fs.existsSync(SCRAPER_SCRIPT)
     });
+  });
+
+  app.get('/api/views', (_req, res) => {
+    res.json(getViewsPayload());
+  });
+
+  app.get('/api/views/stream', (req, res) => {
+    res.setHeader('Content-Type', 'text/event-stream');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('Connection', 'keep-alive');
+    res.flushHeaders?.();
+
+    sseClients.add(res);
+    res.write(`data: ${JSON.stringify(getViewsPayload())}\n\n`);
+    broadcastViewsUpdate();
+
+    const heartbeat = setInterval(() => {
+      try {
+        res.write(': ping\n\n');
+      } catch {
+        clearInterval(heartbeat);
+      }
+    }, 25000);
+
+    req.on('close', () => {
+      clearInterval(heartbeat);
+      sseClients.delete(res);
+      broadcastViewsUpdate();
+    });
+  });
+
+  app.post('/api/views/hit', (req, res) => {
+    const rawPlaceId = typeof req.body?.placeId === 'string' ? req.body.placeId.trim() : '';
+    const placeId = SAFE_PLACE_ID_RE.test(rawPlaceId) ? rawPlaceId : '';
+    const rawBase = Number(req.body?.baseViews);
+    const boundedBase =
+      Number.isFinite(rawBase) && rawBase >= 120 && rawBase <= 100000
+        ? Math.round(rawBase)
+        : 140;
+
+    viewsState.totalViews += 1;
+    if (placeId) {
+      const current = viewsState.placeViews[placeId];
+      viewsState.placeViews[placeId] =
+        typeof current === 'number' && Number.isFinite(current) && current > 0
+          ? current + 1
+          : boundedBase + 1;
+    }
+    viewsState.updatedAt = new Date().toISOString();
+    schedulePersistViews();
+    broadcastViewsUpdate();
+
+    res.json(getViewsPayload());
   });
 
   app.post('/api/scrape-gmaps', async (req, res) => {

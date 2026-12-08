@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
+import { Eye } from 'lucide-react';
 import { Language, Place, Review } from '../types';
+import { formatViewCount } from '../utils/views';
 import {
   getRatingBubbles,
   formatRating,
@@ -32,6 +34,7 @@ interface PlaceDetailModalProps {
   lang: Language;
   place: Place | null;
   reviews: Review[];
+  viewsCount?: number;
   onClose: () => void;
   onWriteReview: (placeId: string) => void;
   onEditPlace: (place: Place, focusSection?: 'details' | 'image') => void;
@@ -41,6 +44,7 @@ export function PlaceDetailModal({
   lang,
   place,
   reviews,
+  viewsCount,
   onClose,
   onWriteReview,
   onEditPlace
@@ -294,6 +298,15 @@ export function PlaceDetailModal({
               <span className="text-xs text-white/85">
                 ({place.googleReviewsText || `${place.reviewsCount.toLocaleString()} ${t.reviewsWord}`})
               </span>
+              {typeof viewsCount === 'number' && viewsCount > 0 && (
+                <span
+                  data-testid="modal-live-views"
+                  className="inline-flex items-center gap-1 pl-2 ml-1 border-l border-white/25 text-xs font-bold text-[#77fbb5] tabular-nums"
+                >
+                  <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{formatViewCount(viewsCount)}</span>
+                </span>
+              )}
             </div>
           </div>
         </div>

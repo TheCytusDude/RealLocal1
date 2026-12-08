@@ -285,14 +285,204 @@ export const INITIAL_PLACES: Place[] = [
     { zone: 'Hàng Buồm' as Zone, lat: 21.0351, lng: 105.8542 },
     { zone: 'Chương Dương' as Zone, lat: 21.0324, lng: 105.8588 },
     { zone: 'Chương Dương' as Zone, lat: 21.0312, lng: 105.8594 },
-    { zone: 'Lý Thường Kiệt' as Zone, lat: 21.0226, lng: 105.8524 },
-    { zone: 'Lý Thường Kiệt' as Zone, lat: 21.0229, lng: 105.8496 },
-    { zone: 'Cửa Đông' as Zone, lat: 21.0345, lng: 105.8454 },
-    { zone: 'Cửa Đông' as Zone, lat: 21.0352, lng: 105.8468 },
-    { zone: 'Nhà Thờ' as Zone, lat: 21.0289, lng: 105.8493 },
-    { zone: 'Nhà Thờ' as Zone, lat: 21.0296, lng: 105.8484 }
+    { zone: 'Lý Thường Kiệt' as Zone, lat: 21.0226, lng: 105.8524 }
   ].map((slot, idx): Place => {
     const pinNumber = 7 + idx;
+    return {
+      id: `place-${pinNumber}`,
+      pinNumber,
+      name: '',
+      featuredDish: '',
+      vietnameseDish: '',
+      address: '',
+      zone: slot.zone,
+      avgRating: 0,
+      rating: 0,
+      reviewCount: 0,
+      reviewsCount: 0,
+      meals: [],
+      cuisines: [],
+      dietary: [],
+      dishes: [],
+      badges: [],
+      filters: {
+        establishmentType: 'Restaurants',
+        mealTypes: [],
+        cuisines: [],
+        dietary: [],
+        dishes: [],
+        badges: []
+      },
+      coordinates: latLngToSvgCoords(slot.lat, slot.lng),
+      geoCoordinates: { lat: slot.lat, lng: slot.lng },
+      topQuote: '',
+      imageUrl: '',
+      imagePrompt: '',
+      priceLevel: 1,
+      isPlaceholder: true,
+      simpleMacros: {
+        dishName: '',
+        calories: null,
+        protein: null,
+        carbs: null,
+        fat: null
+      }
+    };
+  }),
+  {
+    id: 'place-22',
+    pinNumber: 22,
+    name: 'Cửa hàng bánh gối Lý Quốc Sư',
+    featuredDish: 'Bánh gối & Bánh rán mặn (Crispy pillow dumplings)',
+    vietnameseDish: 'Bánh gối & Bánh rán mặn (Crispy pillow dumplings)',
+    address: '52 P. Lý Quốc Sư, Hoàn Kiếm, Hà Nội',
+    zone: 'Nhà Thờ',
+    avgRating: 4.3,
+    rating: 4.3,
+    reviewCount: 876,
+    reviewsCount: 876,
+    googleReviewsText: '876 bài viết',
+    googleCategory: 'Nhà hàng Việt Nam',
+    phone: '+84 946 656 056',
+    website: 'foody.vn',
+    meals: ['Lunch', 'Dinner'],
+    cuisines: ['Street Food', 'Vietnamese', 'Snacks'],
+    dietary: [],
+    dishes: ['Bánh gối', 'Bánh rán mặn', 'Nem cua bể'],
+    badges: ['Local Favorite'],
+    filters: {
+      establishmentType: 'Restaurants',
+      mealTypes: ['Lunch', 'Dinner'],
+      cuisines: ['Street Food', 'Vietnamese', 'Snacks'],
+      dietary: [],
+      dishes: ['Bánh gối', 'Bánh rán mặn', 'Nem cua bể'],
+      badges: ['Local Favorite']
+    },
+    coordinates: latLngToSvgCoords(21.0293, 105.8492),
+    geoCoordinates: { lat: 21.0293, lng: 105.8492 },
+    googleMapsUrl:
+      'https://www.google.com/maps/place/C%E1%BB%ADa+h%C3%A0ng+b%C3%A1nh+g%E1%BB%91i+L%C3%BD+Qu%E1%BB%91c+S%C6%B0/@21.0293406,105.8492227,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab959f39165f:0xf23b896a3af9a538!8m2!3d21.0293406!4d105.8492227!16s%2Fg%2F11gdkkb29w?entry=tts&hl=vi',
+    topQuote:
+      'Google Maps (4.3/5.0 • 876 bài viết): Quán bánh gối nổi tiếng phố Lý Quốc Sư gần Nhà Thờ Lớn với vỏ giòn rụm, nhân đầy đặn, bánh rán mặn và nước chấm chua ngọt hài hòa.',
+    imageUrl:
+      'https://lh3.googleusercontent.com/grass-cs/AABkmLc2y5lrSLdom9iB-z7gfalVAJ39qSD213cVSoAmWaaezAsaEyaZodizpFBjLoj8PbUpfyf-yRjMU_OqgwG0LxKCU3Zvyr1pEqrgze2khKSpk6oXOzL_xTD3sdqI3_w2bPmDmMx32N0buWI=w640-h400-k-no',
+    imagePrompt:
+      'Crispy golden Vietnamese bánh gối pillow dumplings and bánh rán mặn served with fresh herbs and sweet-sour dipping fish sauce at 52 Lý Quốc Sư.',
+    openHours: '09:00–21:00',
+    priceRange: '~14.000 ₫',
+    priceLevel: 1,
+    simpleMacros: {
+      dishName: 'Bánh gối Lý Quốc Sư (2 chiếc)',
+      calories: 465,
+      protein: 14.5,
+      carbs: 48.2,
+      fat: 23.8
+    }
+  },
+  {
+    id: 'place-23',
+    pinNumber: 23,
+    name: 'Every Half Coffee Roasters - Bưu Điện Hà Nội',
+    featuredDish: 'Specialty Pour-Over & Cà phê sữa',
+    vietnameseDish: 'Specialty Pour-Over & Cà phê sữa',
+    address: '10 P. Lê Thạch, French Quarter, Hoàn Kiếm, Hà Nội',
+    zone: 'French Quarter',
+    avgRating: 4.8,
+    rating: 4.8,
+    reviewCount: 204,
+    reviewsCount: 204,
+    googleReviewsText: '204 bài viết',
+    googleCategory: 'Quán cà phê',
+    phone: '+84 838 999 125',
+    website: 'everyhalf.vn',
+    meals: ['Breakfast', 'Lunch'],
+    cuisines: ['Cafe', 'Vietnamese', 'Specialty'],
+    dietary: ['Vegetarian Friendly'],
+    dishes: ['Cà phê sữa', 'Pour-over coffee', 'Matcha'],
+    badges: ["Travelers' Choice", 'Best of the Best'],
+    filters: {
+      establishmentType: 'Restaurants',
+      mealTypes: ['Breakfast', 'Lunch'],
+      cuisines: ['Cafe', 'Vietnamese', 'Specialty'],
+      dietary: ['Vegetarian Friendly'],
+      dishes: ['Cà phê sữa', 'Pour-over coffee', 'Matcha'],
+      badges: ["Travelers' Choice", 'Best of the Best']
+    },
+    coordinates: latLngToSvgCoords(21.0271, 105.8541),
+    geoCoordinates: { lat: 21.0271, lng: 105.8541 },
+    googleMapsUrl:
+      'https://www.google.com/maps/place/Every+Half+Coffee+Roasters+-+B%C6%B0u+%C4%90i%E1%BB%87n+H%C3%A0+N%E1%BB%99i/@21.0271251,105.849298,17z/data=!4m7!3m6!1s0x3135ab401f72e97d:0xc73709678b0d826!8m2!3d21.0271251!4d105.8540616!16s%2Fg%2F11zggkqytz?entry=tts&hl=vi',
+    topQuote:
+      'Google Maps (4.8/5.0 • 204 bài viết): Quán cà phê rang xay specialty ngay cạnh Bưu Điện Hà Nội và vườn hoa Bờ Hồ, nổi bật với cà phê sữa, pour-over và không gian xanh sáng sủa.',
+    imageUrl:
+      'https://lh3.googleusercontent.com/grass-cs/AABkmLdOJkGHd1hwBAeZyMUgiB8IRsJrCBjNF9EFpUnKlD0nmaDUe6T_LwxSYHDyZdJ6RRRmX-QHAVNvoUZE_jx13_Bp5wCU6TAEOJqO--jKGuqwFcisqvktuRiYzmCHosGh9qbFF6IOi2NNyYcb=w640-h400-k-no',
+    imagePrompt:
+      'Every Half Coffee Roasters specialty coffee bar at 10 Lê Thạch near Hanoi Post Office and Hoàn Kiếm Lake.',
+    openHours: '07:00–21:30',
+    priceRange: '1-100.000 ₫',
+    priceLevel: 2,
+    simpleMacros: {
+      dishName: 'Cà phê sữa & Pour-Over (1 ly)',
+      calories: 145,
+      protein: 3.2,
+      carbs: 18.5,
+      fat: 6.4
+    }
+  },
+  {
+    id: 'place-24',
+    pinNumber: 24,
+    name: 'Cafe Phố Cổ',
+    featuredDish: 'Cà phê trứng & Cacao trứng',
+    vietnameseDish: 'Cà phê trứng & Cacao trứng',
+    address: '11 P. Hàng Gai, Hoàn Kiếm, Hà Nội 10000',
+    zone: 'Old Quarter',
+    avgRating: 4.3,
+    rating: 4.3,
+    reviewCount: 3251,
+    reviewsCount: 3251,
+    googleReviewsText: '3.251 bài viết',
+    googleCategory: 'Quán cà phê',
+    phone: '+84 24 3928 8153',
+    meals: ['Breakfast', 'Lunch', 'Dinner'],
+    cuisines: ['Cafe', 'Vietnamese', 'Heritage Beverage'],
+    dietary: ['Vegetarian Friendly'],
+    dishes: ['Cà phê trứng', 'Cacao trứng'],
+    badges: ['Lake Legend', 'Heritage View'],
+    filters: {
+      establishmentType: 'Restaurants',
+      mealTypes: ['Breakfast', 'Lunch', 'Dinner'],
+      cuisines: ['Cafe', 'Vietnamese', 'Heritage Beverage'],
+      dietary: ['Vegetarian Friendly'],
+      dishes: ['Cà phê trứng', 'Cacao trứng'],
+      badges: ['Lake Legend', 'Heritage View']
+    },
+    coordinates: latLngToSvgCoords(21.0322, 105.8511),
+    geoCoordinates: { lat: 21.0322, lng: 105.8511 },
+    googleMapsUrl:
+      'https://www.google.com/maps/place/Cafe+Ph%E1%BB%91+C%E1%BB%95/@21.0322129,105.8462875,17z/data=!4m7!3m6!1s0x3135abbeed1a0639:0x1aa441a5b73b8bce!8m2!3d21.0322129!4d105.8510511!16s%2Fg%2F1tg4hvx2?entry=tts&hl=vi',
+    topQuote:
+      'Google Maps (4.3/5.0 • 3.251 bài viết): Ngôi nhà cổ ẩn sau con ngõ 11 Hàng Gai với ban công tầng thượng ngắm trọn Hồ Gươm & Tháp Rùa cùng cà phê trứng và cacao trứng béo mịn.',
+    imageUrl:
+      'https://lh3.googleusercontent.com/grass-cs/AABkmLdpNnI3fU3YRnQLYem7q9q9SuTNGvXT48Yt6wCgGIuWTmfO6QLh3aPma6W4rRHDlNzlO8XXZUHoSh9WUq5s39q8nIhB0CDtLdWDhauBI96PzMio8dwNfjrrZKD0slNWQDd5OE-_tQ=w640-h400-k-no',
+    imagePrompt:
+      'Hidden rooftop egg coffee house at 11 Hàng Gai overlooking Hoàn Kiếm Lake and Turtle Tower in Hanoi Old Quarter.',
+    openHours: '08:00–22:30',
+    priceRange: '35.000 – 65.000 ₫',
+    priceLevel: 1,
+    simpleMacros: {
+      dishName: 'Cà phê trứng Phố Cổ (1 ly)',
+      calories: 232,
+      protein: 5.4,
+      carbs: 21.0,
+      fat: 14.2
+    }
+  },
+  ...[
+    { zone: 'Cửa Đông' as Zone, lat: 21.0352, lng: 105.8468 },
+    { zone: 'Nhà Thờ' as Zone, lat: 21.0296, lng: 105.8484 }
+  ].map((slot, idx): Place => {
+    const pinNumber = 25 + idx;
     return {
       id: `place-${pinNumber}`,
       pinNumber,

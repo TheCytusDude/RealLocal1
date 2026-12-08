@@ -108,7 +108,7 @@ export function TasteNoteForm({
   };
 
   return (
-    <div className="relative overflow-hidden bg-white p-6 sm:p-8 rounded-2xl shadow-md border border-[#e9e1dd] sticky top-24">
+    <div className="relative overflow-hidden bg-white p-5 rounded-2xl border border-[#e9e1dd] sticky top-20">
       {isSubmitting && (
         <div
           data-testid="taste-form-progress"
@@ -118,9 +118,9 @@ export function TasteNoteForm({
           <div className="h-full w-full bg-[#00aa6c] progress-indeterminate" />
         </div>
       )}
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="font-extrabold text-xl text-[#1e1b19]">{t.heading}</h3>
-        <span aria-hidden="true" className="material-symbols-outlined text-[#007a4b] text-[24px]">rate_review</span>
+      <div className="flex items-center justify-between mb-3.5">
+        <h3 className="font-extrabold text-lg text-[#1e1b19]">{t.heading}</h3>
+        <span aria-hidden="true" className="material-symbols-outlined text-[#007a4b] text-[20px]">rate_review</span>
       </div>
 
       {!isGoogleAuth && (
