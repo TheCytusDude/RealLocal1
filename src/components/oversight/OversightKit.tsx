@@ -36,7 +36,8 @@ export const NUM: CSSProperties = {
 export const LABEL: CSSProperties = {
   fontSize: 11,
   fontWeight: 700,
-  letterSpacing: '0.02em'
+  letterSpacing: '0.06em',
+  textTransform: 'uppercase'
 };
 
 export function mix(hex: string, pct: number, onto: string = '#ffffff'): string {
@@ -62,7 +63,7 @@ export function Plate({
   return (
     <div
       data-testid={testId}
-      className={`ow-plate rounded-2xl border p-4 transition-[border-color] duration-150 ${className}`}
+      className={`ow-plate rounded-2xl border p-4 transition-shadow duration-200 ${className}`}
       style={{
         fontFamily: FONT,
         backgroundColor: k.bg,

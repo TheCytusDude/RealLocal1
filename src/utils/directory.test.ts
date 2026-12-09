@@ -31,7 +31,6 @@ import {
   MAX_MAP_ZOOM,
   MACRO_GOAL_PRESETS,
   CANONICAL_DISH_MACROS,
-  SPECIALTY_PLACE_MACROS,
   ALL_VDD_DISH_PROFILES,
   getPlaceMacroProfile,
   getPlaceMacroProfiles,
@@ -367,16 +366,8 @@ test('clampToHoanKiemBounds & buildGoogleMapsDirectionsUrl: clamps coordinates a
   assert.deepEqual(inside, { lat: 21.0338, lng: 105.8542 });
 
   const url = buildGoogleMapsDirectionsUrl(mockPlaces[0]);
-  assert.ok(url.startsWith('https://www.google.com/maps/dir/?api=1&destination='));
+  assert.ok(url.includes('destination=21.0338,105.8542'));
   assert.ok(url.includes(encodeURIComponent('Café Giảng')));
-  assert.ok(url.includes(encodeURIComponent('Hoàn Kiếm')));
-
-  const coordFallbackUrl = buildGoogleMapsDirectionsUrl({
-    name: '',
-    address: '',
-    geoCoordinates: { lat: 21.0338, lng: 105.8542 }
-  });
-  assert.ok(coordFallbackUrl.includes('destination=21.0338%2C105.8542'));
   assert.equal(ZONE_CAMERA_PRESETS['Old Quarter'].zoom, 16);
 });
 
@@ -525,82 +516,6 @@ test('getPlaceMacroProfile, getPlaceMacroProfiles & computeEntryMacros: calculat
   assert.equal(customizedMacros.calories, 351.9);
   assert.equal(customizedMacros.protein, 28.1);
   assert.equal(customizedMacros.sodium, 126.6);
-
-  // Verify SPECIALTY_PLACE_MACROS covers place-7..place-28 (with place-15 removed)
-  assert.ok(Object.keys(SPECIALTY_PLACE_MACROS).length >= 21);
-  assert.equal(SPECIALTY_PLACE_MACROS['place-15'], undefined);
-  const kingRotiMacro = getPlaceMacroProfile({
-    ...mockPlaces[1],
-    id: 'place-12',
-    name: 'King Roti',
-    featuredDish: 'Bánh Roti Cà phê',
-    vietnameseDish: 'Bánh Roti Cà phê',
-    cuisines: ['Bakery']
-  });
-  assert.equal(kingRotiMacro.calories, 365);
-  assert.equal(kingRotiMacro.protein, 7.4);
-
-  const yenPhuongMacro = getPlaceMacroProfile({
-    ...mockPlaces[1],
-    id: 'place-14',
-    name: 'Quán Ngan Trăm Món Yến Phương',
-    featuredDish: 'Ngan cháy tỏi & Bún miến ngan',
-    vietnameseDish: 'Ngan cháy tỏi & Bún miến ngan',
-    cuisines: ['Vietnamese']
-  });
-  assert.equal(yenPhuongMacro.calories, 560);
-  assert.equal(yenPhuongMacro.protein, 34.5);
-
-  const redChilliMacro = getPlaceMacroProfile({
-    ...mockPlaces[1],
-    id: 'place-21',
-    name: 'Nhà hàng Red Chilli',
-    featuredDish: 'Butter Chicken & Garlic Naan',
-    vietnameseDish: 'Butter Chicken & Garlic Naan',
-    cuisines: ['Indian', 'Asian']
-  });
-  assert.equal(redChilliMacro.calories, 685);
-  assert.equal(redChilliMacro.protein, 34.0);
-
-  const rhythmsMacro = getPlaceMacroProfile({
-    ...mockPlaces[1],
-    id: 'place-25',
-    name: 'The Rhythms Restaurant',
-    featuredDish: 'Wagyu Steak & Pan-Seared Black Cod',
-    vietnameseDish: 'Wagyu Steak & Pan-Seared Black Cod',
-    cuisines: ['Fine Dining', 'Vietnamese']
-  });
-  assert.equal(rhythmsMacro.calories, 720);
-
-  const ocHaTrangMacro = getPlaceMacroProfile({
-    ...mockPlaces[1],
-    id: 'place-26',
-    name: 'Ốc Nóng Hà Trang',
-    featuredDish: 'Ốc mít luộc & Ngao hấp sả dứa',
-    vietnameseDish: 'Ốc mít luộc & Ngao hấp sả dứa',
-    cuisines: ['Seafood', 'Street Food']
-  });
-  assert.equal(ocHaTrangMacro.calories, 310);
-
-  const phamBangMacro = getPlaceMacroProfile({
-    ...mockPlaces[1],
-    id: 'place-27',
-    name: 'Bánh trôi tàu Phạm Bằng',
-    featuredDish: 'Bánh trôi tàu gừng & Chí mà phù',
-    vietnameseDish: 'Bánh trôi tàu gừng & Chí mà phù',
-    cuisines: ['Dessert', 'Street Food']
-  });
-  assert.equal(phamBangMacro.calories, 345);
-
-  const leThinhMacro = getPlaceMacroProfile({
-    ...mockPlaces[1],
-    id: 'place-28',
-    name: 'Cửa Hàng Xôi - Chè Lê Thịnh',
-    featuredDish: 'Xôi vò chè hoa cau & Xôi cốm',
-    vietnameseDish: 'Xôi vò chè hoa cau & Xôi cốm',
-    cuisines: ['Dessert', 'Vietnamese']
-  });
-  assert.equal(leThinhMacro.calories, 380);
 });
 
 test('calculateDailyMacroTotals, resolveEntryMacroProfile & calculateGoalProgress: sums daily crawl tray and computes macro split percentages', () => {

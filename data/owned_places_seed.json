@@ -204,6 +204,21 @@
     "source": "firestore"
   },
   {
+    "id": "place-15",
+    "pinNumber": 15,
+    "name": "Nem nướng Nha Trang Quế Hoa",
+    "featuredDish": "Nem nướng",
+    "address": "23 P. Hồ Hoàn Kiếm",
+    "zone": "Lake Area",
+    "googleMapsUrl": "",
+    "lat": 21.0288,
+    "lng": 105.8525,
+    "rating": 4.5,
+    "reviewCount": 1,
+    "isPlaceholder": false,
+    "source": "firestore"
+  },
+  {
     "id": "place-16",
     "pinNumber": 16,
     "name": "Bún đậu An An",
@@ -293,50 +308,5 @@
     "reviewCount": 1,
     "isPlaceholder": false,
     "source": "firestore"
-  },
-  {
-    "id": "place-22",
-    "pinNumber": 22,
-    "name": "Cửa hàng bánh gối Lý Quốc Sư",
-    "featuredDish": "Bánh gối & Bánh rán mặn (Crispy pillow dumplings)",
-    "address": "52 P. Lý Quốc Sư, Hoàn Kiếm, Hà Nội",
-    "zone": "Nhà Thờ",
-    "googleMapsUrl": "https://maps.app.goo.gl/bEaYnUhMUsSVHmVz8",
-    "lat": 21.0293,
-    "lng": 105.8492,
-    "rating": 4.3,
-    "reviewCount": 876,
-    "isPlaceholder": false,
-    "source": "pinned-override"
-  },
-  {
-    "id": "place-23",
-    "pinNumber": 23,
-    "name": "Every Half Coffee Roasters - Bưu Điện Hà Nội",
-    "featuredDish": "Specialty Pour-Over & Cà phê sữa",
-    "address": "10 P. Lê Thạch, French Quarter, Hoàn Kiếm, Hà Nội",
-    "zone": "French Quarter",
-    "googleMapsUrl": "https://maps.app.goo.gl/8tQsKmn5MowKdGBZ6",
-    "lat": 21.0271,
-    "lng": 105.8541,
-    "rating": 4.8,
-    "reviewCount": 204,
-    "isPlaceholder": false,
-    "source": "pinned-override"
-  },
-  {
-    "id": "place-24",
-    "pinNumber": 24,
-    "name": "Cafe Phố Cổ",
-    "featuredDish": "Cà phê trứng & Cacao trứng",
-    "address": "11 P. Hàng Gai, Hoàn Kiếm, Hà Nội 10000",
-    "zone": "Old Quarter",
-    "googleMapsUrl": "https://maps.app.goo.gl/sDVpt23CBBcRpCTC9",
-    "lat": 21.0322,
-    "lng": 105.8511,
-    "rating": 4.3,
-    "reviewCount": 3251,
-    "isPlaceholder": false,
-    "source": "pinned-override"
   }
 ]

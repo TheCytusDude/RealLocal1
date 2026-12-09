@@ -172,11 +172,11 @@ export function FilterBar({
   return (
     <section
       id="filter-section"
-      className="w-full bg-white border-b border-[#e9e1dd]"
+      className="w-full bg-white border-y border-[#e9e1dd] shadow-[0_1px_6px_rgba(30,27,25,0.03)]"
     >
-      <div className="max-w-7xl mx-auto px-4 md:px-6 py-2.5 flex flex-col gap-2.5">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 py-3.5 flex flex-col gap-3">
         {/* Primary Filter Row */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
           {/* Status Segmented Control */}
           <div
             role="group"

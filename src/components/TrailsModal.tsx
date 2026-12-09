@@ -71,7 +71,7 @@ export function TrailsModal({ lang, modal, onClose, onSelectSpot }: TrailsModalP
             {/* Trail 1 */}
             <div className="p-4 rounded-2xl bg-[#faf2ee] border border-[#e9e1dd] flex flex-col gap-3">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-[#006d43] text-xs">
+                <span className="font-bold text-[#006d43] text-xs uppercase tracking-wider">
                   {t.morningTag}
                 </span>
                 <span className="px-2 py-0.5 rounded-full bg-[#aaefc7] text-[#2c6e4f] text-xs font-bold">
@@ -107,7 +107,7 @@ export function TrailsModal({ lang, modal, onClose, onSelectSpot }: TrailsModalP
             {/* Trail 2 */}
             <div className="p-4 rounded-2xl bg-[#faf2ee] border border-[#e9e1dd] flex flex-col gap-3">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-[#855300] text-xs">
+                <span className="font-bold text-[#855300] text-xs uppercase tracking-wider">
                   {t.afternoonTag}
                 </span>
                 <span className="px-2 py-0.5 rounded-full bg-[#ffddb8] text-[#855300] text-xs font-bold">
@@ -133,7 +133,7 @@ export function TrailsModal({ lang, modal, onClose, onSelectSpot }: TrailsModalP
                     onSelectSpot('place-6');
                     onClose();
                   }}
-                  className="btn-tactile min-h-[38px] px-3 py-1.5 rounded-lg bg-white border border-[#e9e1dd] text-[#1e1b19] font-bold text-xs hover:bg-[#f4ece8] cursor-pointer"
+                  className="px-3 py-1.5 rounded-lg bg-white border border-[#e9e1dd] text-[#1e1b19] font-bold text-xs hover:bg-[#f4ece8] transition-colors cursor-pointer"
                 >
                   {t.locateNom}
                 </button>

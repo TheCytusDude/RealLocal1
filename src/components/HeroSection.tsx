@@ -1,152 +1,221 @@
-import { Search, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import { Language } from '../types';
 import { getTranslations } from '../utils/i18n';
-import { formatViewCount, LiveSyncSummary } from '../utils/views';
+import { computeParallaxOffset } from '../utils/motion';
+import { WebGLFluidBackground } from './WebGLFluidBackground';
 
 interface HeroSectionProps {
   lang: Language;
   searchQuery: string;
   onSearchChange: (query: string) => void;
   onClearSearch: () => void;
-  liveSummary: LiveSyncSummary;
+  stallCount: number;
+  openSlotCount?: number;
 }
-
-const HERO_HANOI_IMAGES = [
-  {
-    src: '/assets/aistudio/_nh_8e18f9a0.png',
-    alt: 'Cầu Thê Húc & Đền Ngọc Sơn, Hoàn Kiếm, Hà Nội',
-    altEn: 'The Huc Red Bridge and Ngoc Son Temple, Hoan Kiem Lake, Hanoi'
-  },
-  {
-    src: '/assets/aistudio/_nh_f7fa409e.png',
-    alt: 'Hà Nội Phố Cổ, Nhà Thờ Lớn & Tháp Rùa Hoàn Kiếm',
-    altEn: 'Hanoi Old Quarter, St. Joseph Cathedral, and Turtle Tower collage'
-  },
-  {
-    src: '/assets/aistudio/_nh_0582dd8a.png',
-    alt: 'Quán cà phê 84 Phố Hàng Quạt, Hoàn Kiếm, Hà Nội',
-    altEn: 'Heritage Cafe 84 on Hang Quat Street, Hoan Kiem, Hanoi'
-  }
-];
 
 export function HeroSection({
   lang,
   searchQuery,
   onSearchChange,
-  onClearSearch,
-  liveSummary
+  onClearSearch
 }: HeroSectionProps) {
   const t = getTranslations(lang).hero;
+  const parallaxBgRef = useRef<HTMLDivElement | null>(null);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const focusTimerRef = useRef<number | null>(null);
+  const [isSearchOpen, setIsSearchOpen] = useState<boolean>(() => searchQuery.length > 0);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const showSearch = isSearchOpen || searchQuery.length > 0;
+
+  useEffect(() => {
+    return () => {
+      if (focusTimerRef.current !== null) {
+        window.clearTimeout(focusTimerRef.current);
+      }
+    };
+  }, []);
+
+  // Real-time 1:1 scroll parallax on ambient hero backdrop (compositor transform only)
+  useEffect(() => {
+    let rafId = 0;
+
+    const updateParallax = () => {
+      rafId = 0;
+      if (!parallaxBgRef.current) return;
+      const offset = computeParallaxOffset(window.scrollY, 0.14, 42);
+      parallaxBgRef.current.style.transform = `translate3d(0, ${offset}px, 0)`;
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateParallax);
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+
+  const handleScrollToGrid = (e: React.MouseEvent | React.FormEvent) => {
     e.preventDefault();
     document.getElementById('directory-grid')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  return (
-    <section className="w-full bg-[#fff8f5] border-b border-[#e9e1dd] py-6 md:py-9">
-      <div className="max-w-7xl mx-auto px-4 md:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-        {/* Left Editorial Controls */}
-        <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left gap-3.5">
-          <h1 className="font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#1e1b19] tracking-tight leading-tight">
-            {t.title}
-          </h1>
+  const handleToggleSearch = () => {
+    if (focusTimerRef.current !== null) {
+      window.clearTimeout(focusTimerRef.current);
+      focusTimerRef.current = null;
+    }
 
-          <p className="text-[#525e55] text-xs sm:text-sm max-w-xl">
-            {t.subtitle}
-          </p>
+    if (showSearch) {
+      if (searchQuery) {
+        onClearSearch();
+      }
+      setIsSearchOpen(false);
+      inputRef.current?.blur();
+    } else {
+      setIsSearchOpen(true);
+      focusTimerRef.current = window.setTimeout(() => {
+        inputRef.current?.focus({ preventScroll: true });
+        focusTimerRef.current = null;
+      }, 120);
+    }
+  };
 
-          {/* Clean, Always-Ready Search Input */}
-          <form
-            onSubmit={handleSubmit}
-            data-testid="hero-search-bar"
-            className="w-full max-w-md relative mt-1"
+  // Highlight the focal geographic keyword while preserving exact wording
+  const renderHighlightedTitle = () => {
+    const keyword = lang === 'vn' ? 'Ẩm Thực Hoàn Kiếm' : 'Hoàn Kiếm';
+    const idx = t.title.indexOf(keyword);
+    if (idx === -1) return t.title;
+    const before = t.title.slice(0, idx);
+    const match = t.title.slice(idx, idx + keyword.length);
+    const after = t.title.slice(idx + keyword.length);
+
+    return (
+      <>
+        {before}
+        <span className="relative inline-block text-[#006d43]">
+          <span className="relative z-10">{match}</span>
+          <svg
+            aria-hidden="true"
+            data-testid="hero-accent-underline"
+            viewBox="0 0 260 14"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute -bottom-1 left-0 w-full h-[10px] sm:h-[12px]"
           >
-            <Search
-              aria-hidden="true"
-              className="w-4 h-4 text-[#006d43] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+            <path
+              key={lang}
+              d="M3 10.5C68 3.5 186 2.5 257 8.5"
+              fill="none"
+              stroke="#00aa6c"
+              strokeWidth="4.5"
+              strokeLinecap="round"
+              className="hero-accent-path"
             />
+          </svg>
+        </span>
+        {after}
+      </>
+    );
+  };
+
+  const headerT = getTranslations(lang).header;
+
+  return (
+    <section className="relative w-full bg-gradient-to-b from-[#faf2ee] via-[#fff8f5] to-[#fff8f5] overflow-hidden py-8 md:py-12">
+      {/* Interactive WebGL Fluid Background (tkabalin/WebGL-Fluid-Background adapted to ivory/botanical palette) */}
+      <WebGLFluidBackground className="absolute inset-0 w-full h-full z-0" />
+
+      {/* Subtle Real-Time Parallax Ambient Depth */}
+      <div
+        ref={parallaxBgRef}
+        data-testid="hero-parallax-layer"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -top-12 h-72 flex justify-center will-change-transform z-0"
+      >
+        <div className="w-[680px] h-full rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,170,108,0.09)_0%,rgba(250,242,238,0)_70%)]" />
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 md:px-6 relative z-10 flex flex-col items-center text-center">
+        {/* Clean Unboxed Regional Marker (moved out of Top Bar) */}
+        <p className="hero-stagger-1 text-xs font-bold tracking-wide text-[#006d43] mb-2">
+          {headerT.edition}
+        </p>
+
+        {/* Hero Title with Botanical Keyword Highlight */}
+        <h1 className="hero-stagger-1 font-extrabold text-3xl sm:text-4xl md:text-5xl text-[#1e1b19] tracking-tight max-w-3xl mb-3 leading-tight">
+          {renderHighlightedTitle()}
+        </h1>
+
+        {/* Hero Subtitle */}
+        <p className="hero-stagger-2 text-[#3d4a41] text-sm md:text-base max-w-xl mb-6">
+          {t.subtitle}
+        </p>
+
+        {/* Bedimcode-Adapted Expandable Animated Search Bar */}
+        <div className="hero-stagger-3 w-full flex flex-col items-center gap-4">
+          <form
+            onSubmit={handleScrollToGrid}
+            data-testid="hero-search-bar"
+            className={`bedim-search ${showSearch ? 'show-search' : ''}`}
+          >
             <input
+              ref={inputRef}
               type="text"
               value={searchQuery}
-              onChange={(e) => onSearchChange(e.target.value)}
+              onChange={(e) => {
+                if (!isSearchOpen) setIsSearchOpen(true);
+                onSearchChange(e.target.value);
+              }}
               onKeyDown={(e) => {
-                if (e.key === 'Escape' && searchQuery) {
-                  onClearSearch();
+                if (e.key === 'Escape') {
+                  if (searchQuery) onClearSearch();
+                  setIsSearchOpen(false);
+                  inputRef.current?.blur();
                 }
               }}
               placeholder={t.searchPlaceholder}
+              className="bedim-search__input"
               aria-label={t.searchAria}
-              data-testid="hero-search-input"
-              className="w-full h-11 pl-10 pr-10 rounded-xl bg-white border border-[#e9e1dd] text-sm text-[#1e1b19] placeholder:text-[#768279] focus:outline-none focus:border-[#007a4b] shadow-2xs"
+              tabIndex={showSearch ? 0 : -1}
             />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={onClearSearch}
-                aria-label={t.clearSearchAria}
-                data-testid="hero-search-clear"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg text-[#525e55] hover:bg-[#f4ece8] flex items-center justify-center cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={handleToggleSearch}
+              data-testid="hero-search-toggle"
+              aria-expanded={showSearch}
+              aria-label={showSearch ? t.clearSearchAria : t.searchAria}
+              className="bedim-search__button"
+            >
+              <span aria-hidden="true" className="material-symbols-outlined bedim-search__icon">
+                search
+              </span>
+              <span aria-hidden="true" className="material-symbols-outlined bedim-search__close">
+                close
+              </span>
+            </button>
           </form>
 
-          {/* Compact 5-Stream Real-Time Data Strip */}
-          <div
-            data-testid="live-sync-summary"
-            className="flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 text-xs font-semibold text-[#525e55] pt-1 tabular-nums"
+          <a
+            href="#directory-grid"
+            onClick={handleScrollToGrid}
+            data-testid="hero-find-spot-cta"
+            className="btn-tactile cta-primary-accent group/cta px-6 py-2.5 rounded-full bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer shadow-sm whitespace-nowrap"
           >
-            <span className="inline-flex items-center gap-1.5 text-[#006d43] font-bold">
-              <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[#00aa6c] animate-pulse" />
-              <span>{liveSummary.placesCount} {t.placesLabel}</span>
-            </span>
-            <span aria-hidden="true">·</span>
-            <span>
-              {liveSummary.pricedPlacesCount}{' '}
-              {lang === 'vn' ? 'Giá trực tiếp' : 'Live Prices'}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span>
-              {liveSummary.commentsCount}{' '}
-              {lang === 'vn' ? 'Bình luận' : 'Comments'}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span data-testid="hero-total-views">
-              {formatViewCount(liveSummary.totalViews)}{' '}
-              {lang === 'vn' ? 'Lượt xem' : 'Views'}
-            </span>
-            <span aria-hidden="true">·</span>
-            <span>
-              {liveSummary.macroPlacesCount}{' '}
-              {lang === 'vn' ? 'Macro món ăn' : 'Food Macros'}
-            </span>
-          </div>
-        </div>
-
-        {/* Right Editorial Hanoi Gallery (3 User-Supplied Portrait Photos) */}
-        <div
-          data-testid="hero-hanoi-gallery"
-          className="lg:col-span-6 grid grid-cols-3 gap-2.5 sm:gap-3"
-        >
-          {HERO_HANOI_IMAGES.map((photo, idx) => (
-            <div
-              key={photo.src}
-              className="aspect-[3/4] rounded-2xl overflow-hidden border border-[#e9e1dd] bg-[#f4ece8] shadow-xs"
+            <span>{t.findSpot}</span>
+            <span
+              aria-hidden="true"
+              className="material-symbols-outlined text-[18px] transition-transform duration-150 group-hover/cta:translate-y-0.5"
             >
-              <img
-                src={photo.src}
-                alt={lang === 'vn' ? photo.alt : photo.altEn}
-                data-testid={`hero-gallery-img-${idx}`}
-                decoding="async"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover transition-transform duration-300 ease-out hover:scale-[1.03]"
-              />
-            </div>
-          ))}
+              arrow_downward
+            </span>
+          </a>
         </div>
       </div>
     </section>
   );
 }
+
