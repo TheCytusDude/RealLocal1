@@ -183,30 +183,53 @@ export function PlaceImageEditor({
     showFeedback = false
   ) => {
     setProcessError(null);
+    const triggerAppliedFlash = () => {
+      if (!showFeedback) return;
+      if (appliedFlashTimerRef.current !== null) {
+        window.clearTimeout(appliedFlashTimerRef.current);
+      }
+      setAppliedFlash(true);
+      appliedFlashTimerRef.current = window.setTimeout(() => {
+        setAppliedFlash(false);
+        appliedFlashTimerRef.current = null;
+      }, 4000);
+    };
+
+    const isRemoteHttp = /^https?:\/\//i.test(imgSrc);
     const img = new Image();
-    if (/^https?:\/\//i.test(imgSrc)) {
+    if (isRemoteHttp) {
       img.crossOrigin = 'anonymous';
     }
     img.onload = () => {
       try {
         const baked = renderEditedImageToDataUrl(img, opts);
         emitChange(baked);
-        if (showFeedback) {
-          if (appliedFlashTimerRef.current !== null) {
-            window.clearTimeout(appliedFlashTimerRef.current);
-          }
-          setAppliedFlash(true);
-          appliedFlashTimerRef.current = window.setTimeout(() => {
-            setAppliedFlash(false);
-            appliedFlashTimerRef.current = null;
-          }, 4000);
-        }
+        triggerAppliedFlash();
       } catch {
-        setProcessError(t.errImageProcess);
+        if (isRemoteHttp) {
+          emitChange(imgSrc);
+          triggerAppliedFlash();
+        } else {
+          setProcessError(t.errImageProcess);
+        }
       }
     };
     img.onerror = () => {
-      setProcessError(t.errImageProcess);
+      if (isRemoteHttp) {
+        // Remote hosts like lh3.googleusercontent.com often block CORS canvas export; verify direct load and preserve URL cleanly
+        const fallbackImg = new Image();
+        fallbackImg.referrerPolicy = 'no-referrer';
+        fallbackImg.onload = () => {
+          emitChange(imgSrc);
+          triggerAppliedFlash();
+        };
+        fallbackImg.onerror = () => {
+          setProcessError(t.errImageProcess);
+        };
+        fallbackImg.src = imgSrc;
+      } else {
+        setProcessError(t.errImageProcess);
+      }
     };
     img.src = imgSrc;
   };

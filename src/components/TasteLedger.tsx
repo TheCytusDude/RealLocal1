@@ -1,8 +1,11 @@
 import { useState } from 'react';
+import { ExternalLink, Globe } from 'lucide-react';
 import { Language, Review, ReviewerRole } from '../types';
 import { getRatingBubbles, formatRating } from '../utils/directory';
 import { getTranslations, translateRoleLabel } from '../utils/i18n';
 import {
+  buildReviewsTabHref,
+  classifyReviewLanguage,
   computeReviewTierCounts,
   ReviewRatingFilter,
   ReviewSortOrder,
@@ -33,22 +36,32 @@ export function TasteLedger({
   onDeleteReview
 }: TasteLedgerProps) {
   const t = getTranslations(lang).reviews;
-  const [visibleCount, setVisibleCount] = useState<number>(10);
   const [sortBy, setSortBy] = useState<ReviewSortOrder>('recent');
   const [ratingFilter, setRatingFilter] = useState<ReviewRatingFilter>('all');
 
+  // Automatically sync review comment language with active site toggle (EN -> English, VN -> Vietnamese)
+  const langScopedReviews = reviews.filter(
+    (r) => classifyReviewLanguage(r.comment) === lang
+  );
+
   const roleFiltered =
     activeFilter === 'all'
-      ? reviews
-      : reviews.filter((r) => r.role === activeFilter);
+      ? langScopedReviews
+      : langScopedReviews.filter((r) => r.role === activeFilter);
+
   const tierCounts = computeReviewTierCounts(roleFiltered);
-  const filteredReviews = sortAndFilterReviews(roleFiltered, { sortBy, ratingFilter });
-  const visibleReviews = filteredReviews.slice(0, visibleCount);
+  const filteredReviews = sortAndFilterReviews(roleFiltered, {
+    sortBy,
+    ratingFilter,
+    languageFilter: lang
+  });
+
+  const visibleReviews = filteredReviews.slice(0, 10);
   const remainingCount = Math.max(0, filteredReviews.length - visibleReviews.length);
 
-  const allCount = reviews.length;
-  const localCount = reviews.filter((r) => r.role === 'Local resident').length;
-  const visitorCount = reviews.filter((r) => r.role === 'Visitor').length;
+  const allCount = langScopedReviews.length;
+  const localCount = langScopedReviews.filter((r) => r.role === 'Local resident').length;
+  const visitorCount = langScopedReviews.filter((r) => r.role === 'Visitor').length;
 
   return (
     <div className="flex flex-col gap-4">
@@ -66,15 +79,29 @@ export function TasteLedger({
           </span>
         </div>
 
-        <button
-          type="button"
-          onClick={onOpenWriteReview}
-          data-testid="open-write-review-modal-btn"
-          className="btn-tactile min-h-[38px] px-3.5 py-2 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap"
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={onOpenWriteReview}
+            data-testid="open-write-review-modal-btn"
+            className="btn-tactile min-h-[38px] px-3.5 py-2 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+          >
+            <span aria-hidden="true" className="material-symbols-outlined text-[16px]">rate_review</span>
+            <span>{t.writeReview}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Auto-Synced Language Section Indicator */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div
+          data-testid="active-language-section-label"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#f4ece8] border border-[#e9e1dd] text-xs font-extrabold text-[#006d43]"
         >
-          <span aria-hidden="true" className="material-symbols-outlined text-[16px]">rate_review</span>
-          <span>{t.writeReview}</span>
-        </button>
+          <Globe className="w-3.5 h-3.5" aria-hidden="true" />
+          <span>{lang === 'vn' ? t.vnSectionTitle : t.enSectionTitle}</span>
+          <span className="text-[#525e55] font-bold tabular-nums">({allCount})</span>
+        </div>
       </div>
 
       {/* Role Filter Tabs + Worst-to-Best Sort */}
@@ -127,10 +154,7 @@ export function TasteLedger({
             data-testid="review-sort-select"
             aria-label={t.sortLabel}
             value={sortBy}
-            onChange={(e) => {
-              setSortBy(e.target.value as ReviewSortOrder);
-              setVisibleCount(10);
-            }}
+            onChange={(e) => setSortBy(e.target.value as ReviewSortOrder)}
             className="min-h-[36px] px-3 py-1 rounded-xl bg-white text-[#1e1b19] text-xs font-bold border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] cursor-pointer"
           >
             <option value="recent">{t.sortRecent}</option>
@@ -157,10 +181,7 @@ export function TasteLedger({
               type="button"
               data-testid={`review-tier-${tier.id}`}
               aria-pressed={active}
-              onClick={() => {
-                setRatingFilter(tier.id);
-                setVisibleCount(10);
-              }}
+              onClick={() => setRatingFilter(tier.id)}
               className={`min-h-[30px] px-2.5 py-0.5 rounded-lg text-xs font-bold tabular-nums transition-colors cursor-pointer border ${
                 active
                   ? tier.id === 'low'
@@ -226,116 +247,143 @@ export function TasteLedger({
             const isOwner = Boolean(
               currentUserUid && (rev.isCurrentUser || rev.uid === currentUserUid)
             );
+            const reviewHref = buildReviewsTabHref({
+              languageFilter: lang,
+              placeId: rev.placeId,
+              reviewId: rev.id
+            });
 
             return (
               <div
                 key={rev.id}
                 data-testid={`review-card-${rev.id}`}
-                className="p-4 rounded-2xl bg-white border border-[#eae2dd] flex flex-col gap-2.5"
+                className="p-4 rounded-2xl bg-white border border-[#eae2dd] hover:border-[#007a4b]/40 transition-colors flex flex-col gap-2.5"
               >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div
-                      aria-hidden="true"
-                      className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm text-white shrink-0 ${
-                        isLocal ? 'bg-[#007a4b]' : 'bg-[#276a4b]'
-                      }`}
-                    >
-                      {displayAuthor.charAt(0).toUpperCase()}
-                    </div>
-                    <div>
-                      <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="font-bold text-sm text-[#1e1b19]">{displayAuthor}</span>
-                        <span aria-hidden="true" className="text-[#8a968d]">·</span>
-                        <span
-                          className={`text-xs font-semibold ${
-                            isLocal ? 'text-[#006d43]' : 'text-[#525e55]'
-                          }`}
-                        >
-                          {translateRoleLabel(rev.role, lang)}
+                <a
+                  href={reviewHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-testid={`review-card-link-${rev.id}`}
+                  className="flex flex-col gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00aa6c] rounded-xl"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <div
+                        aria-hidden="true"
+                        className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm text-white shrink-0 ${
+                          isLocal ? 'bg-[#007a4b]' : 'bg-[#276a4b]'
+                        }`}
+                      >
+                        {displayAuthor.charAt(0).toUpperCase()}
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <span className="font-bold text-sm text-[#1e1b19] group-hover:text-[#006d43] transition-colors">
+                            {displayAuthor}
+                          </span>
+                          <span aria-hidden="true" className="text-[#8a968d]">·</span>
+                          <span
+                            className={`text-xs font-semibold ${
+                              isLocal ? 'text-[#006d43]' : 'text-[#525e55]'
+                            }`}
+                          >
+                            {translateRoleLabel(rev.role, lang)}
+                          </span>
+                        </div>
+                        <span className="text-xs text-[#525e55]">
+                          {t.forPlace} <strong className="text-[#1e1b19]">{rev.placeName}</strong>{' '}
+                          <span aria-hidden="true">·</span> {rev.time}
                         </span>
                       </div>
-                      <span className="text-xs text-[#525e55]">
-                        {t.forPlace} <strong className="text-[#1e1b19]">{rev.placeName}</strong>{' '}
-                        <span aria-hidden="true">·</span> {rev.time}
+                    </div>
+
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <div className="flex items-center gap-1" aria-hidden="true">
+                        {bubbles.map((b, i) => (
+                          <span
+                            key={i}
+                            className={`w-2.5 h-2.5 rounded-full inline-block ${
+                              b === 'full'
+                                ? 'bg-[#007a4b]'
+                                : b === 'half'
+                                ? 'bg-[#58de9b]'
+                                : 'bg-[#e9e1dd]'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                      <span className="font-bold text-xs text-[#1e1b19] tabular-nums">
+                        {formatRating(rev.rating)} / 5.0
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <div className="flex items-center gap-1" aria-hidden="true">
-                      {bubbles.map((b, i) => (
-                        <span
-                          key={i}
-                          className={`w-2.5 h-2.5 rounded-full inline-block ${
-                            b === 'full'
-                              ? 'bg-[#007a4b]'
-                              : b === 'half'
-                              ? 'bg-[#58de9b]'
-                              : 'bg-[#e9e1dd]'
-                          }`}
-                        />
-                      ))}
-                    </div>
-                    <span className="font-bold text-xs text-[#1e1b19] tabular-nums">
-                      {formatRating(rev.rating)} / 5.0
+                  <p className="text-sm text-[#3d4a41] leading-relaxed">&ldquo;{rev.comment}&rdquo;</p>
+                </a>
+
+                <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#f4ece8] text-xs flex-wrap">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`px-2 py-0.5 rounded-md text-[11px] font-extrabold ${
+                        lang === 'vn'
+                          ? 'bg-[#ffe8e3] text-[#9b2c1a]'
+                          : 'bg-[#e6f4ee] text-[#006d43]'
+                      }`}
+                    >
+                      {lang.toUpperCase()}
                     </span>
+                    <a
+                      href={reviewHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-testid={`review-newtab-${rev.id}`}
+                      className="min-h-[30px] px-2.5 py-1 rounded-lg bg-[#faf2ee] hover:bg-[#f4ece8] text-[#006d43] font-bold inline-flex items-center gap-1 border border-[#e9e1dd]"
+                    >
+                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                      <span>{t.openNewTab}</span>
+                    </a>
                   </div>
+
+                  {isOwner && (
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => onEditReview(rev)}
+                        className="btn-tactile min-h-[34px] px-3 py-1 rounded-lg bg-[#faf2ee] hover:bg-[#f4ece8] text-[#006d43] font-bold flex items-center gap-1 cursor-pointer border border-[#e9e1dd]"
+                      >
+                        <span aria-hidden="true" className="material-symbols-outlined text-[14px]">edit</span>
+                        {t.edit}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onDeleteReview(rev.id)}
+                        className="btn-tactile min-h-[34px] px-3 py-1 rounded-lg bg-[#ffdad6]/50 hover:bg-[#ffdad6] text-[#ba1a1a] font-bold flex items-center gap-1 cursor-pointer"
+                      >
+                        <span aria-hidden="true" className="material-symbols-outlined text-[14px]">delete</span>
+                        {t.delete}
+                      </button>
+                    </div>
+                  )}
                 </div>
-
-                <p className="text-sm text-[#3d4a41] leading-relaxed">&ldquo;{rev.comment}&rdquo;</p>
-
-                {isOwner && (
-                  <div className="flex items-center justify-end gap-3 pt-2 border-t border-[#f4ece8] text-xs">
-                    <button
-                      type="button"
-                      onClick={() => onEditReview(rev)}
-                      className="btn-tactile min-h-[38px] px-3 py-1 rounded-lg bg-[#faf2ee] hover:bg-[#f4ece8] text-[#006d43] font-bold flex items-center gap-1 cursor-pointer border border-[#e9e1dd]"
-                    >
-                      <span aria-hidden="true" className="material-symbols-outlined text-[14px]">edit</span>
-                      {t.edit}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onDeleteReview(rev.id)}
-                      className="btn-tactile min-h-[38px] px-3 py-1 rounded-lg bg-[#ffdad6]/50 hover:bg-[#ffdad6] text-[#ba1a1a] font-bold flex items-center gap-1 cursor-pointer"
-                    >
-                      <span aria-hidden="true" className="material-symbols-outlined text-[14px]">delete</span>
-                      {t.delete}
-                    </button>
-                  </div>
-                )}
               </div>
             );
           })
         )}
 
-        {filteredReviews.length > 10 && (
+        {filteredReviews.length > 0 && (
           <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-            {remainingCount > 0 && (
-              <button
-                type="button"
-                data-testid="reviews-show-more-btn"
-                onClick={() => setVisibleCount((prev) => prev + 12)}
-                className="btn-tactile min-h-[42px] px-5 py-2 rounded-xl bg-[#faf2ee] hover:bg-[#f4ece8] border border-[#e9e1dd] text-[#006d43] font-bold text-xs flex items-center gap-1.5 cursor-pointer"
-              >
-                <span aria-hidden="true" className="material-symbols-outlined text-[16px]">expand_more</span>
-                <span>
-                  {t.showMore} ({remainingCount})
-                </span>
-              </button>
-            )}
-            {visibleCount > 10 && (
-              <button
-                type="button"
-                data-testid="reviews-show-less-btn"
-                onClick={() => setVisibleCount(10)}
-                className="btn-tactile min-h-[42px] px-5 py-2 rounded-xl bg-[#faf2ee] hover:bg-[#f4ece8] border border-[#e9e1dd] text-[#3d4a41] font-bold text-xs flex items-center gap-1.5 cursor-pointer"
-              >
-                <span aria-hidden="true" className="material-symbols-outlined text-[16px]">expand_less</span>
-                <span>{t.showLess}</span>
-              </button>
-            )}
+            <a
+              href={buildReviewsTabHref({ languageFilter: lang })}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="reviews-show-more-link"
+              className="btn-tactile min-h-[42px] px-5 py-2 rounded-xl bg-[#faf2ee] hover:bg-[#f4ece8] border border-[#e9e1dd] text-[#006d43] font-bold text-xs inline-flex items-center gap-1.5"
+            >
+              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>
+                {t.showMore} ({remainingCount > 0 ? `+${remainingCount} · ` : ''}{filteredReviews.length})
+              </span>
+            </a>
           </div>
         )}
       </div>

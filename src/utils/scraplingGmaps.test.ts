@@ -2,8 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildLiveScrapedReviews,
+  classifyReviewLanguage,
+  computeReviewLanguageCounts,
   computeReviewTierCounts,
   inferZoneFromAddress,
+  isAllowedImageUrl,
   isGenericZoneDefaultCoords,
   mergeScrapedDataIntoPlace,
   sanitizeScrapedGmapsPayload,
@@ -194,6 +197,17 @@ test('mergeScrapedDataIntoPlace upgrades real-time metrics/gallery/reviews while
   assert.equal(preserved.imageUrl, 'data:image/webp;base64,CUSTOM_PHOTO_BYTES');
   assert.equal(preserved.images?.[0], 'data:image/webp;base64,CUSTOM_PHOTO_BYTES');
   assert.equal(preserved.geoCoordinates.lat, 21.0315);
+
+  // CID-verified Google Maps URL (!1s0x...) updates stale non-default coords
+  const cidVerified = mergeScrapedDataIntoPlace(withCustomPhoto, {
+    ...scraped,
+    lat: 21.0335,
+    lng: 105.8545,
+    googleMapsUrl:
+      'https://www.google.com/maps/place/Caf%C3%A9+Gi%E1%BA%A3ng/@21.0334664,105.854518,17z/data=!3m1!4b1!4m6!3m5!1s0x3135abc0ee85335d:0xfca3408ac50e7363!8m2!3d21.0334664!4d105.854518'
+  });
+  assert.equal(cidVerified.geoCoordinates.lat, 21.0335);
+  assert.equal(cidVerified.geoCoordinates.lng, 105.8545);
 });
 
 test('mergeScrapedDataIntoPlace replaces stale Bún riêu place-20 when forceReplaceFromLink is true', () => {
@@ -339,5 +353,49 @@ test('sortAndFilterReviews & computeReviewTierCounts: sorts worst-to-best, best-
     high: 2
   });
 });
+
+test('classifyReviewLanguage, computeReviewLanguageCounts & languageFilter separate VN vs EN/other cleanly', () => {
+  assert.equal(
+    classifyReviewLanguage('Cà phê trứng rất ngon, béo ngậy nhưng không gian hơi chật.'),
+    'vn'
+  );
+  assert.equal(
+    classifyReviewLanguage('do an ngon lam, gia re va phuc vu nhanh'),
+    'vn'
+  );
+  assert.equal(
+    classifyReviewLanguage(
+      'Authentic 1946 egg coffee in Hoàn Kiếm! The Phở nearby was also great, friendly staff.'
+    ),
+    'en'
+  );
+  assert.equal(
+    classifyReviewLanguage('Très bon café aux œufs près du lac Hoàn Kiếm, service rapide.'),
+    'en'
+  );
+
+  const mixedReviews: Review[] = [
+    { id: 'v1', placeId: 'p1', placeName: 'Café Giảng', authorName: 'Lan', author: 'Lan', role: 'Local resident', rating: 5, comment: 'Cà phê trứng béo thơm ngon tuyệt vời.', time: '1d ago' },
+    { id: 'v2', placeId: 'p1', placeName: 'Café Giảng', authorName: 'Minh', author: 'Minh', role: 'Local resident', rating: 2, comment: 'Quán hơi đông và phục vụ khá chậm.', time: '2d ago' },
+    { id: 'e1', placeId: 'p1', placeName: 'Café Giảng', authorName: 'Elena', author: 'Elena', role: 'Visitor', rating: 4.5, comment: 'Rich espresso flavor with sweet custard foam in Hoàn Kiếm.', time: '3d ago' },
+    { id: 'e2', placeId: 'p1', placeName: 'Café Giảng', authorName: 'Mark', author: 'Mark', role: 'Visitor', rating: 1.5, comment: 'Too crowded and waited 25 minutes for a table.', time: '4d ago' }
+  ];
+
+  assert.deepEqual(computeReviewLanguageCounts(mixedReviews), {
+    all: 4,
+    vn: 2,
+    en: 2
+  });
+
+  const vnOnly = sortAndFilterReviews(mixedReviews, { languageFilter: 'vn', sortBy: 'worst-to-best' });
+  assert.deepEqual(vnOnly.map((r) => r.id), ['v2', 'v1']);
+
+  const enOnly = sortAndFilterReviews(mixedReviews, { languageFilter: 'en', sortBy: 'worst-to-best' });
+  assert.deepEqual(enOnly.map((r) => r.id), ['e2', 'e1']);
+
+  assert.equal(isAllowedImageUrl('/assets/red_chilli_hanoi.jpg'), true);
+  assert.equal(isAllowedImageUrl('javascript:alert(1)'), false);
+});
+
 
 

@@ -350,6 +350,113 @@ async function startServer() {
     res.json(getViewsPayload());
   });
 
+const SCRAPED_PLACES_FILE = path.join(__dirname, 'src', 'data', 'scrapedOwnedPlaces.json');
+
+interface ServerScrapedPlace {
+  id?: string | null;
+  pinNumber?: number | null;
+  ownedName?: string | null;
+  scrapedName?: string;
+  address?: string;
+  zone?: string;
+  lat?: number;
+  lng?: number;
+  googleMapsUrl?: string | null;
+  [key: string]: unknown;
+}
+
+let cachedKnownPlaces: ServerScrapedPlace[] | null = null;
+function loadKnownScrapedPlaces(): ServerScrapedPlace[] {
+  if (cachedKnownPlaces) return cachedKnownPlaces;
+  try {
+    if (fs.existsSync(SCRAPED_PLACES_FILE)) {
+      const raw = JSON.parse(fs.readFileSync(SCRAPED_PLACES_FILE, 'utf8'));
+      if (Array.isArray(raw)) {
+        cachedKnownPlaces = raw as ServerScrapedPlace[];
+        return cachedKnownPlaces;
+      }
+    }
+  } catch {
+    // ignore read failure
+  }
+  return [];
+}
+
+function findKnownScrapedPlace(rawInput: string): ServerScrapedPlace | null {
+  const known = loadKnownScrapedPlaces();
+  if (known.length === 0) return null;
+  const trimmed = rawInput.trim();
+  const lower = trimmed.toLowerCase();
+
+  const cidMatch = trimmed.match(/!1s(0x[a-f0-9]+:0x[a-f0-9]+)/i);
+  if (cidMatch?.[1]) {
+    const cid = cidMatch[1].toLowerCase();
+    const byCid = known.find((p) => (p.googleMapsUrl || '').toLowerCase().includes(cid));
+    if (byCid) return byCid;
+  }
+
+  let extractedUrlName = '';
+  const placeSeg = trimmed.match(/\/maps\/place\/([^/@?]+)/i);
+  if (placeSeg?.[1]) {
+    try {
+      extractedUrlName = decodeURIComponent(placeSeg[1].replace(/\+/g, ' ')).trim().toLowerCase();
+    } catch {
+      extractedUrlName = '';
+    }
+  }
+
+  const exact = known.find((p) => {
+    const owned = (p.ownedName || '').trim().toLowerCase();
+    const scraped = (p.scrapedName || '').trim().toLowerCase();
+    const url = (p.googleMapsUrl || '').trim().toLowerCase();
+    return (
+      (p.id && p.id.toLowerCase() === lower) ||
+      (owned && (owned === lower || lower.includes(owned) || (extractedUrlName && extractedUrlName.includes(owned)))) ||
+      (scraped && (scraped === lower || lower.includes(scraped) || (extractedUrlName && extractedUrlName.includes(scraped)))) ||
+      (url && url === lower)
+    );
+  });
+  if (exact) return exact;
+
+  const fallbackParsed = parseCoordsFallback(trimmed);
+  if (fallbackParsed) {
+    const byNearby = known.find(
+      (p) =>
+        typeof p.lat === 'number' &&
+        typeof p.lng === 'number' &&
+        Math.abs(p.lat - fallbackParsed.lat) < 0.0006 &&
+        Math.abs(p.lng - fallbackParsed.lng) < 0.0006
+    );
+    if (byNearby) return byNearby;
+  }
+
+  return null;
+}
+
+async function resolveShortMapsUrl(rawInput: string): Promise<string | null> {
+  const trimmed = rawInput.trim();
+  if (!/^https?:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps)\//i.test(trimmed)) {
+    return null;
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 7000);
+  try {
+    const response = await fetch(trimmed, {
+      method: 'GET',
+      redirect: 'follow',
+      signal: controller.signal,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (compatible; RealLocalHoanKiem/1.0)'
+      }
+    });
+    return response.url || null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
   app.post('/api/scrape-gmaps', async (req, res) => {
     const rawInput = typeof req.body?.input === 'string' ? req.body.input.trim() : '';
     if (!rawInput || rawInput.length > 600) {
@@ -367,20 +474,53 @@ async function startServer() {
       }
     }
 
-    try {
-      const result = await runScraplingLookup(rawInput);
-      res.json(result);
-    } catch (err) {
-      const fallback = parseCoordsFallback(rawInput);
-      if (fallback) {
-        res.json({ ok: true, engine: 'fallback-coords', place: fallback });
+    // Resolve known spots from our verified Hoan Kiem dataset immediately
+    const directKnown = findKnownScrapedPlace(rawInput);
+    if (directKnown) {
+      res.json({ ok: true, engine: 'scraped-directory', place: directKnown });
+      return;
+    }
+
+    // Resolve shortened maps.app.goo.gl URLs natively in Node
+    const redirectedUrl = await resolveShortMapsUrl(rawInput);
+    if (redirectedUrl) {
+      const matchedAfterRedirect = findKnownScrapedPlace(redirectedUrl);
+      if (matchedAfterRedirect) {
+        res.json({ ok: true, engine: 'scraped-directory', place: matchedAfterRedirect });
         return;
       }
-      res.status(502).json({
-        ok: false,
-        error: err instanceof Error ? err.message : 'Unable to scrape Google Maps right now.'
-      });
+      const redirectedCoords = parseCoordsFallback(redirectedUrl);
+      if (redirectedCoords) {
+        res.json({
+          ok: true,
+          engine: 'fallback-coords',
+          place: { ...redirectedCoords, googleMapsUrl: redirectedUrl }
+        });
+        return;
+      }
     }
+
+    const pythonAvailable = fs.existsSync(VENV_PYTHON) && fs.existsSync(SCRAPER_SCRIPT);
+    if (pythonAvailable) {
+      try {
+        const result = await runScraplingLookup(redirectedUrl || rawInput);
+        res.json(result);
+        return;
+      } catch {
+        // Fall through cleanly to coordinate parser
+      }
+    }
+
+    const fallback = parseCoordsFallback(redirectedUrl || rawInput);
+    if (fallback) {
+      res.json({ ok: true, engine: 'fallback-coords', place: fallback });
+      return;
+    }
+
+    res.status(422).json({
+      ok: false,
+      error: 'Could not extract a matching Hoan Kiem place or coordinates from that input.'
+    });
   });
 
   if (!isProduction) {

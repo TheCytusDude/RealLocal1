@@ -204,21 +204,6 @@
     "source": "firestore"
   },
   {
-    "id": "place-15",
-    "pinNumber": 15,
-    "name": "Nem nướng Nha Trang Quế Hoa",
-    "featuredDish": "Nem nướng",
-    "address": "23 P. Hồ Hoàn Kiếm",
-    "zone": "Lake Area",
-    "googleMapsUrl": "",
-    "lat": 21.0288,
-    "lng": 105.8525,
-    "rating": 4.5,
-    "reviewCount": 1,
-    "isPlaceholder": false,
-    "source": "firestore"
-  },
-  {
     "id": "place-16",
     "pinNumber": 16,
     "name": "Bún đậu An An",

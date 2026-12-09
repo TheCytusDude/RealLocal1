@@ -346,9 +346,11 @@ export function DirectoryGrid({
             key={place.imageUrl}
             src={place.imageUrl}
             alt={place.imagePrompt || place.name}
+            loading={index < 3 ? 'eager' : 'lazy'}
+            decoding="async"
             referrerPolicy="no-referrer"
             draggable={false}
-            className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-200"
+            className="absolute inset-0 w-full h-full object-cover [@media(hover:hover)]:group-hover:scale-[1.03] transition-transform duration-200 ease-[var(--ease-out-expo)]"
             onLoad={(e) => {
               (e.target as HTMLElement).style.display = '';
             }}
@@ -369,7 +371,7 @@ export function DirectoryGrid({
             )}
           </div>
 
-          <div className="relative z-10 flex items-center gap-1 opacity-90 sm:opacity-0 sm:group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
+          <div className="relative z-10 flex items-center gap-1.5 opacity-95 sm:opacity-0 [@media(hover:hover)]:sm:group-hover:opacity-100 focus-within:opacity-100 transition-opacity duration-150">
             <button
               type="button"
               data-testid={`edit-photo-btn-${place.id}`}
@@ -378,9 +380,9 @@ export function DirectoryGrid({
                 onEditPlace(place, 'image');
               }}
               aria-label={`${t.editPhotoAria} ${place.name}`}
-              className="w-8 h-8 rounded-full bg-white/95 hover:bg-white text-[#006d43] shadow-xs flex items-center justify-center cursor-pointer"
+              className="w-9 h-9 rounded-full bg-white/95 hover:bg-white text-[#006d43] shadow-xs flex items-center justify-center cursor-pointer"
             >
-              <span aria-hidden="true" className="material-symbols-outlined text-[15px]">
+              <span aria-hidden="true" className="material-symbols-outlined text-[16px]">
                 photo_camera
               </span>
             </button>
@@ -392,9 +394,9 @@ export function DirectoryGrid({
                 onEditPlace(place, 'details');
               }}
               aria-label={`${t.editAria} ${place.name}`}
-              className="w-8 h-8 rounded-full bg-white/95 hover:bg-white text-[#1e1b19] shadow-xs flex items-center justify-center cursor-pointer"
+              className="w-9 h-9 rounded-full bg-white/95 hover:bg-white text-[#1e1b19] shadow-xs flex items-center justify-center cursor-pointer"
             >
-              <span aria-hidden="true" className="material-symbols-outlined text-[15px]">edit</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[16px]">edit</span>
             </button>
           </div>
         </div>

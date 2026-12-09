@@ -137,22 +137,18 @@ h1, h2, h3 {
   outline-offset: 2px;
 }
 
-/* Tactile Micro-interactions (<= 180ms settle) */
+/* Tactile Micro-interactions (Compositor-only transform & cheap color, <= 180ms settle) */
 .btn-tactile {
   transition:
     transform 160ms var(--ease-out-expo),
     background-color 160ms var(--ease-out-expo),
     border-color 160ms var(--ease-out-expo),
-    box-shadow 160ms var(--ease-out-expo),
-    color 160ms var(--ease-out-expo);
-}
-
-.btn-tactile:hover:not(:disabled) {
-  transform: translateY(-1px);
+    color 160ms var(--ease-out-expo),
+    opacity 160ms var(--ease-out-expo);
 }
 
 .btn-tactile:active:not(:disabled) {
-  transform: translateY(0) scale(0.975);
+  transform: translate3d(0, 0, 0) scale(0.975);
 }
 
 /* Clean Typography Nav Link Underline */
@@ -174,27 +170,50 @@ h1, h2, h3 {
   transition: transform 180ms var(--ease-out-expo);
 }
 
-.nav-link-underline:hover::after,
 .nav-link-underline:focus-visible::after,
 .nav-link-underline[data-active="true"]::after {
   transform: scaleX(1);
 }
 
-/* Interactive Card Elevation (<= 200ms budget) */
+/* Interactive Card Elevation (Compositor-only transform + ::after opacity shadow, <= 200ms) */
 .card-interactive {
+  position: relative;
   transition:
     transform 190ms var(--ease-out-expo),
-    box-shadow 190ms var(--ease-out-expo),
     border-color 180ms var(--ease-out-expo);
 }
 
-.card-interactive:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 26px -10px rgba(30, 27, 25, 0.14);
+.card-interactive::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 12px 26px -10px rgba(30, 27, 25, 0.16);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 190ms var(--ease-out-expo);
 }
 
 .card-interactive:active {
-  transform: translateY(-1px) scale(0.994);
+  transform: translate3d(0, -1px, 0) scale(0.994);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-tactile:hover:not(:disabled) {
+    transform: translate3d(0, -1px, 0);
+  }
+
+  .nav-link-underline:hover::after {
+    transform: scaleX(1);
+  }
+
+  .card-interactive:hover {
+    transform: translate3d(0, -3px, 0);
+  }
+
+  .card-interactive:hover::after {
+    opacity: 1;
+  }
 }
 
 /* Hero Staggered Entrance (Triggered non-real-time sequence) */
@@ -243,8 +262,10 @@ h1, h2, h3 {
   pointer-events: none;
 }
 
-.cta-primary-accent:hover::after {
-  animation: ctaSheen 850ms var(--ease-out-quint) forwards;
+@media (hover: hover) and (pointer: fine) {
+  .cta-primary-accent:hover::after {
+    animation: ctaSheen 850ms var(--ease-out-quint) forwards;
+  }
 }
 
 /* Hairline / Astryx Architectural Dividers & Precision Surfaces */
@@ -280,163 +301,6 @@ h1, h2, h3 {
   box-shadow:
     0 1px 2px rgba(30, 27, 25, 0.04),
     0 8px 24px -16px rgba(30, 27, 25, 0.08);
-}
-
-/* Bedimcode-Adapted Animated Pill Search Bar (Unified smooth ease-out across desktop & mobile) */
-.bedim-search {
-  position: relative;
-  width: 64px;
-  max-width: min(460px, calc(100vw - 2rem));
-  height: 64px;
-  background-color: #ffffff;
-  border: 1px solid #e9e1dd;
-  box-shadow: 0 6px 24px -6px rgba(30, 27, 25, 0.12);
-  border-radius: 9999px;
-  padding: 8px;
-  overflow: hidden;
-  will-change: width;
-  transition:
-    width 420ms var(--ease-out-quint),
-    box-shadow 260ms var(--ease-out-expo),
-    border-color 220ms var(--ease-out-expo),
-    transform 240ms var(--ease-out-quint);
-}
-
-@media (hover: hover) {
-  .bedim-search:not(.show-search):hover {
-    border-color: #c8d3ca;
-    box-shadow: 0 12px 28px -10px rgba(0, 109, 67, 0.22);
-    transform: translate3d(0, -1px, 0);
-  }
-}
-
-.bedim-search.show-search:hover {
-  border-color: #c8d3ca;
-  box-shadow: 0 12px 28px -10px rgba(0, 109, 67, 0.2);
-}
-
-.bedim-search:focus-within {
-  border-color: var(--moss);
-  box-shadow:
-    0 16px 34px -12px rgba(0, 109, 67, 0.26),
-    0 0 0 3px rgba(0, 122, 75, 0.12);
-}
-
-.bedim-search__input {
-  border: none;
-  outline: none;
-  background: transparent;
-  width: calc(100% - 56px);
-  height: 100%;
-  border-radius: 9999px;
-  padding-left: 18px;
-  padding-right: 8px;
-  font-family: var(--font-body);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--pine);
-  opacity: 0;
-  transform: translate3d(-8px, 0, 0);
-  pointer-events: none;
-  transition:
-    opacity 160ms ease,
-    transform 200ms var(--ease-out-quint);
-}
-
-.bedim-search__input::placeholder {
-  color: var(--muted);
-}
-
-.bedim-search__input:focus-visible {
-  outline: none;
-}
-
-.bedim-search__input:-webkit-autofill {
-  box-shadow: 0 0 0 100px #ffffff inset;
-}
-
-.bedim-search__button {
-  width: 48px;
-  height: 48px;
-  background-color: var(--moss);
-  border-radius: 50%;
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 7px;
-  margin: auto;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition:
-    transform 420ms var(--ease-out-quint),
-    background-color 180ms var(--ease-out-expo);
-}
-
-.bedim-search__button:hover {
-  background-color: var(--moss-deep);
-}
-
-.bedim-search__button:active {
-  transform: scale(0.94);
-}
-
-.bedim-search__icon,
-.bedim-search__close {
-  color: #ffffff;
-  font-size: 22px;
-  position: absolute;
-  line-height: 1;
-  transition:
-    opacity 260ms var(--ease-out-quint),
-    transform 280ms var(--ease-out-quint);
-}
-
-.bedim-search__icon {
-  opacity: 1;
-  transform: scale(1) rotate(0deg);
-}
-
-.bedim-search__close {
-  opacity: 0;
-  transform: scale(0.65) rotate(-45deg);
-}
-
-.bedim-search.show-search {
-  width: min(460px, 100%);
-}
-
-.bedim-search.show-search .bedim-search__input {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-  pointer-events: initial;
-  transition:
-    opacity 280ms var(--ease-out-quint) 90ms,
-    transform 340ms var(--ease-out-quint) 70ms;
-}
-
-.bedim-search.show-search .bedim-search__button {
-  transform: rotate(90deg);
-}
-
-.bedim-search.show-search .bedim-search__button:active {
-  transform: rotate(90deg) scale(0.94);
-}
-
-.bedim-search.show-search .bedim-search__icon {
-  opacity: 0;
-  transform: scale(0.65) rotate(-45deg);
-}
-
-.bedim-search.show-search .bedim-search__close {
-  opacity: 1;
-  transform: scale(1) rotate(0deg);
-}
-
-@media screen and (min-width: 576px) {
-  .bedim-search.show-search {
-    width: min(460px, calc(100vw - 2rem));
-  }
 }
 
 /* Modal & Drawer Transitions */
@@ -536,12 +400,12 @@ h1, h2, h3 {
 
   .btn-tactile,
   .card-interactive,
-  .bedim-search,
-  .bedim-search__input,
-  .bedim-search__button,
-  .bedim-search__icon,
-  .bedim-search__close,
+  .card-interactive::after,
   .nav-link-underline::after {
     transition: none;
+  }
+
+  .animate-pulse {
+    animation: none !important;
   }
 }

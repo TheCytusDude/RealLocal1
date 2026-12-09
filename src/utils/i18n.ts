@@ -125,6 +125,19 @@ export interface TranslationBundle {
     tierMid: string;
     tierHigh: string;
     noTierMatches: string;
+    langAll: string;
+    langVn: string;
+    langEn: string;
+    vnSectionTitle: string;
+    enSectionTitle: string;
+    noLangMatches: string;
+    popoutReview: string;
+    popoutAllReviews: string;
+    openNewTab: string;
+    openAllNewTab: string;
+    backToDirectory: string;
+    closePopout: string;
+    allPlacesLabel: string;
   };
   tasteForm: {
     heading: string;
@@ -443,7 +456,20 @@ const EN_BUNDLE: TranslationBundle = {
     tierLow: '1–2★ Critical',
     tierMid: '3★ Mixed',
     tierHigh: '4–5★ Positive',
-    noTierMatches: 'No reviews match this rating range.'
+    noTierMatches: 'No reviews match this rating range.',
+    langAll: 'All Languages',
+    langVn: 'VN Section',
+    langEn: 'EN Section',
+    vnSectionTitle: 'Vietnamese Reviews (VN)',
+    enSectionTitle: 'English & International Reviews (EN)',
+    noLangMatches: 'No reviews in this language section match the selected rating range.',
+    popoutReview: 'Pop-out',
+    popoutAllReviews: 'Pop-out Reviews',
+    openNewTab: 'New Tab',
+    openAllNewTab: 'Open in New Tab',
+    backToDirectory: 'Back to Food Guide',
+    closePopout: 'Close pop-out',
+    allPlacesLabel: 'All Hoàn Kiếm Spots'
   },
   tasteForm: {
     heading: 'Write a Review',
@@ -500,7 +526,7 @@ const EN_BUNDLE: TranslationBundle = {
     liveEmbedTab: 'Live Google Map',
     staticMapBadge: 'Static map from place link',
     openGoogleMaps: 'Open in Google Maps',
-    popoutGoogleMaps: 'Pop-out to Google Maps',
+    popoutGoogleMaps: 'Open in Google Maps',
     directions: 'Turn-by-Turn Directions',
     writeReview: 'Write Review'
   },
@@ -576,9 +602,9 @@ const EN_BUNDLE: TranslationBundle = {
     sourceNearbyPhoto: 'Nearby Photo',
     coordAutoNotice: 'Auto-synced from Google Maps coordinates',
     interactivePinHint: 'Click anywhere on the Hoàn Kiếm map below to pin exact GPS coordinates:',
-    signInPrompt: 'Sign in with a verified Google account to save or update directory spots.',
+    signInPrompt: 'Changes save right away in this browser. Sign in with Google to sync publicly.',
     googleSignIn: 'Google Sign-In',
-    errPermission: 'Permission denied. Please sign in with a verified Google account and ensure coordinates are within Hoàn Kiếm.'
+    errPermission: 'Could not sync to cloud. Sign in with Google or try saving again.'
   },
   reviewModal: {
     badge: 'Community Taste Ledger',
@@ -762,7 +788,20 @@ const VN_BUNDLE: TranslationBundle = {
     tierLow: '1–2★ Thấp',
     tierMid: '3★ Trung bình',
     tierHigh: '4–5★ Tốt',
-    noTierMatches: 'Chưa có đánh giá nào ở mức sao này.'
+    noTierMatches: 'Chưa có đánh giá nào ở mức sao này.',
+    langAll: 'Tất cả ngôn ngữ',
+    langVn: 'Mục Tiếng Việt (VN)',
+    langEn: 'Mục Tiếng Anh & Khác (EN)',
+    vnSectionTitle: 'Đánh giá Tiếng Việt (VN)',
+    enSectionTitle: 'Đánh giá Tiếng Anh & Quốc tế (EN)',
+    noLangMatches: 'Chưa có đánh giá nào trong mục ngôn ngữ và mức sao này.',
+    popoutReview: 'Mở Pop-out',
+    popoutAllReviews: 'Mở cửa sổ đánh giá',
+    openNewTab: 'Tab mới',
+    openAllNewTab: 'Mở tab mới',
+    backToDirectory: 'Quay lại Danh bạ',
+    closePopout: 'Đóng cửa sổ',
+    allPlacesLabel: 'Tất cả quán tại Hoàn Kiếm'
   },
   tasteForm: {
     heading: 'Viết Đánh Giá',
@@ -818,8 +857,8 @@ const VN_BUNDLE: TranslationBundle = {
     staticMapTab: 'Bản đồ tĩnh',
     liveEmbedTab: 'Google Maps trực tiếp',
     staticMapBadge: 'Bản đồ tĩnh từ link quán',
-    openGoogleMaps: 'Mở trên Google Maps',
-    popoutGoogleMaps: 'Mở Google Maps',
+    openGoogleMaps: 'Open in Google Maps',
+    popoutGoogleMaps: 'Mở trên Google Maps',
     directions: 'Chỉ đường chi tiết',
     writeReview: 'Viết đánh giá'
   },
@@ -895,9 +934,9 @@ const VN_BUNDLE: TranslationBundle = {
     sourceNearbyPhoto: 'Ảnh gần đây',
     coordAutoNotice: 'Tự động tạo từ tọa độ Google Maps',
     interactivePinHint: 'Nhấp lên bản đồ Hoàn Kiếm bên dưới để ghim tọa độ GPS chính xác:',
-    signInPrompt: 'Đăng nhập bằng tài khoản Google đã xác minh để lưu hoặc cập nhật địa điểm.',
+    signInPrompt: 'Thay đổi sẽ được lưu ngay trên trình duyệt. Đăng nhập Google để đồng bộ công khai.',
     googleSignIn: 'Đăng nhập Google',
-    errPermission: 'Không có quyền truy cập. Vui lòng đăng nhập tài khoản Google đã xác minh và kiểm tra tọa độ thuộc Hoàn Kiếm.'
+    errPermission: 'Chưa thể đồng bộ đám mây. Hãy đăng nhập Google hoặc thử lưu lại.'
   },
   reviewModal: {
     badge: 'Sổ Tay Cộng Đồng',
@@ -1020,6 +1059,20 @@ export function translateCuisineLabel(cuisine: string, lang: Language): string {
       return 'Đặc sản';
     case 'Healthy':
       return 'Thanh đạm';
+    case 'Indian':
+      return 'Món Ấn Độ';
+    case 'Asian':
+      return 'Món Á';
+    case 'Seafood':
+      return 'Hải sản & Ốc';
+    case 'Snacks':
+      return 'Ăn vặt';
+    case 'Bakery':
+      return 'Tiệm bánh';
+    case 'Fine Dining':
+      return 'Fine Dining';
+    case 'Heritage Beverage':
+      return 'Đồ uống truyền thống';
     default:
       return cuisine;
   }
