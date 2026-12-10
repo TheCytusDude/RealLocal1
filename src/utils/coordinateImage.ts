@@ -198,7 +198,7 @@ export function needsAutoCoordinateImage(
   const trimmed = (imageUrl || '').trim();
   if (!trimmed) return true;
   if (defaultFallbackUrl && trimmed === defaultFallbackUrl) return true;
-  if (trimmed.includes('regenerated_image_1793059706528')) return true;
+  if (trimmed.includes('placeholder-spot')) return true;
   return false;
 }
 

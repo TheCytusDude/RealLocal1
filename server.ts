@@ -8,8 +8,12 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PORT = Number(process.env.PORT || 3000);
-const isProduction = process.env.NODE_ENV === 'production';
+const PORT = Number(process.env.PORT || 3000) || 3000;
+const distDir = path.join(__dirname, 'dist');
+const distIndexFile = path.join(distDir, 'index.html');
+const isProduction =
+  process.env.NODE_ENV === 'production' ||
+  (process.env.NODE_ENV !== 'development' && fs.existsSync(distIndexFile));
 
 const SCRAPER_SCRIPT = path.join(__dirname, 'scripts', 'scrape_gmaps_scrapling.py');
 const VENV_PYTHON = '/tmp/scrapling_venv/bin/python';
@@ -28,6 +32,85 @@ interface CachedScrapeEntry {
 
 const scrapeCache = new Map<string, CachedScrapeEntry>();
 const inFlightScrapes = new Map<string, Promise<Record<string, unknown>>>();
+
+const VIEWS_FILE = path.join(__dirname, 'data', 'views.json');
+const SAFE_PLACE_ID_RE = /^[a-zA-Z0-9_-]{1,128}$/;
+
+interface ServerViewsState {
+  totalViews: number;
+  placeViews: Record<string, number>;
+  updatedAt: string;
+}
+
+function loadInitialViewsState(): ServerViewsState {
+  const fallback: ServerViewsState = {
+    totalViews: 4820,
+    placeViews: {
+      'place-1': 612,
+      'place-2': 745,
+      'place-3': 534,
+      'place-4': 688,
+      'place-5': 890,
+      'place-6': 418,
+      'place-20': 933
+    },
+    updatedAt: new Date().toISOString()
+  };
+
+  try {
+    if (fs.existsSync(VIEWS_FILE)) {
+      const parsed = JSON.parse(fs.readFileSync(VIEWS_FILE, 'utf8')) as Partial<ServerViewsState>;
+      if (parsed && typeof parsed.totalViews === 'number') {
+        return {
+          totalViews: Math.max(1, Math.round(parsed.totalViews)),
+          placeViews:
+            parsed.placeViews && typeof parsed.placeViews === 'object' ? parsed.placeViews : fallback.placeViews,
+          updatedAt: typeof parsed.updatedAt === 'string' ? parsed.updatedAt : new Date().toISOString()
+        };
+      }
+    }
+  } catch {
+    // Use fallback if file doesn't exist or is unreadable
+  }
+  return fallback;
+}
+
+const viewsState: ServerViewsState = loadInitialViewsState();
+const sseClients = new Set<express.Response>();
+let persistViewsTimer: ReturnType<typeof setTimeout> | null = null;
+
+function schedulePersistViews() {
+  if (persistViewsTimer) return;
+  persistViewsTimer = setTimeout(() => {
+    persistViewsTimer = null;
+    try {
+      fs.mkdirSync(path.dirname(VIEWS_FILE), { recursive: true });
+      fs.writeFileSync(VIEWS_FILE, JSON.stringify(viewsState, null, 2), 'utf8');
+    } catch {
+      // Ignore write failures in read-only environments
+    }
+  }, 800);
+}
+
+function getViewsPayload() {
+  return {
+    totalViews: viewsState.totalViews,
+    activeViewers: Math.max(1, sseClients.size),
+    placeViews: viewsState.placeViews,
+    updatedAt: viewsState.updatedAt
+  };
+}
+
+function broadcastViewsUpdate() {
+  const payload = `data: ${JSON.stringify(getViewsPayload())}\n\n`;
+  for (const client of sseClients) {
+    try {
+      client.write(payload);
+    } catch {
+      sseClients.delete(client);
+    }
+  }
+}
 
 function findPythonExecutable(): string {
   if (fs.existsSync(VENV_PYTHON)) return VENV_PYTHON;
@@ -204,6 +287,113 @@ function runScraplingLookup(input: string): Promise<Record<string, unknown>> {
   return promise;
 }
 
+const SCRAPED_PLACES_FILE = path.join(__dirname, 'src', 'data', 'scrapedOwnedPlaces.json');
+
+interface ServerScrapedPlace {
+  id?: string | null;
+  pinNumber?: number | null;
+  ownedName?: string | null;
+  scrapedName?: string;
+  address?: string;
+  zone?: string;
+  lat?: number;
+  lng?: number;
+  googleMapsUrl?: string | null;
+  [key: string]: unknown;
+}
+
+let cachedKnownPlaces: ServerScrapedPlace[] | null = null;
+function loadKnownScrapedPlaces(): ServerScrapedPlace[] {
+  if (cachedKnownPlaces) return cachedKnownPlaces;
+  try {
+    if (fs.existsSync(SCRAPED_PLACES_FILE)) {
+      const raw = JSON.parse(fs.readFileSync(SCRAPED_PLACES_FILE, 'utf8'));
+      if (Array.isArray(raw)) {
+        cachedKnownPlaces = raw as ServerScrapedPlace[];
+        return cachedKnownPlaces;
+      }
+    }
+  } catch {
+    // ignore read failure
+  }
+  return [];
+}
+
+function findKnownScrapedPlace(rawInput: string): ServerScrapedPlace | null {
+  const known = loadKnownScrapedPlaces();
+  if (known.length === 0) return null;
+  const trimmed = rawInput.trim();
+  const lower = trimmed.toLowerCase();
+
+  const cidMatch = trimmed.match(/!1s(0x[a-f0-9]+:0x[a-f0-9]+)/i);
+  if (cidMatch?.[1]) {
+    const cid = cidMatch[1].toLowerCase();
+    const byCid = known.find((p) => (p.googleMapsUrl || '').toLowerCase().includes(cid));
+    if (byCid) return byCid;
+  }
+
+  let extractedUrlName = '';
+  const placeSeg = trimmed.match(/\/maps\/place\/([^/@?]+)/i);
+  if (placeSeg?.[1]) {
+    try {
+      extractedUrlName = decodeURIComponent(placeSeg[1].replace(/\+/g, ' ')).trim().toLowerCase();
+    } catch {
+      extractedUrlName = '';
+    }
+  }
+
+  const exact = known.find((p) => {
+    const owned = (p.ownedName || '').trim().toLowerCase();
+    const scraped = (p.scrapedName || '').trim().toLowerCase();
+    const url = (p.googleMapsUrl || '').trim().toLowerCase();
+    return (
+      (p.id && p.id.toLowerCase() === lower) ||
+      (owned && (owned === lower || lower.includes(owned) || (extractedUrlName && extractedUrlName.includes(owned)))) ||
+      (scraped && (scraped === lower || lower.includes(scraped) || (extractedUrlName && extractedUrlName.includes(scraped)))) ||
+      (url && url === lower)
+    );
+  });
+  if (exact) return exact;
+
+  const fallbackParsed = parseCoordsFallback(trimmed);
+  if (fallbackParsed) {
+    const byNearby = known.find(
+      (p) =>
+        typeof p.lat === 'number' &&
+        typeof p.lng === 'number' &&
+        Math.abs(p.lat - fallbackParsed.lat) < 0.0006 &&
+        Math.abs(p.lng - fallbackParsed.lng) < 0.0006
+    );
+    if (byNearby) return byNearby;
+  }
+
+  return null;
+}
+
+async function resolveShortMapsUrl(rawInput: string): Promise<string | null> {
+  const trimmed = rawInput.trim();
+  if (!/^https?:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps)\//i.test(trimmed)) {
+    return null;
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 7000);
+  try {
+    const response = await fetch(trimmed, {
+      method: 'GET',
+      redirect: 'follow',
+      signal: controller.signal,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (compatible; RealLocalHoanKiem/1.0)'
+      }
+    });
+    return response.url || null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function startServer() {
   const app = express();
   const httpServer = http.createServer(app);
@@ -216,6 +406,59 @@ async function startServer() {
       pythonAvailable: fs.existsSync(VENV_PYTHON),
       scriptAvailable: fs.existsSync(SCRAPER_SCRIPT)
     });
+  });
+
+  app.get('/api/views', (_req, res) => {
+    res.json(getViewsPayload());
+  });
+
+  app.get('/api/views/stream', (req, res) => {
+    res.setHeader('Content-Type', 'text/event-stream');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('Connection', 'keep-alive');
+    res.flushHeaders?.();
+
+    sseClients.add(res);
+    res.write(`data: ${JSON.stringify(getViewsPayload())}\n\n`);
+    broadcastViewsUpdate();
+
+    const heartbeat = setInterval(() => {
+      try {
+        res.write(': ping\n\n');
+      } catch {
+        clearInterval(heartbeat);
+      }
+    }, 25000);
+
+    req.on('close', () => {
+      clearInterval(heartbeat);
+      sseClients.delete(res);
+      broadcastViewsUpdate();
+    });
+  });
+
+  app.post('/api/views/hit', (req, res) => {
+    const rawPlaceId = typeof req.body?.placeId === 'string' ? req.body.placeId.trim() : '';
+    const placeId = SAFE_PLACE_ID_RE.test(rawPlaceId) ? rawPlaceId : '';
+    const rawBase = Number(req.body?.baseViews);
+    const boundedBase =
+      Number.isFinite(rawBase) && rawBase >= 120 && rawBase <= 100000
+        ? Math.round(rawBase)
+        : 140;
+
+    viewsState.totalViews += 1;
+    if (placeId) {
+      const current = viewsState.placeViews[placeId];
+      viewsState.placeViews[placeId] =
+        typeof current === 'number' && Number.isFinite(current) && current > 0
+          ? current + 1
+          : boundedBase + 1;
+    }
+    viewsState.updatedAt = new Date().toISOString();
+    schedulePersistViews();
+    broadcastViewsUpdate();
+
+    res.json(getViewsPayload());
   });
 
   app.post('/api/scrape-gmaps', async (req, res) => {
@@ -235,20 +478,53 @@ async function startServer() {
       }
     }
 
-    try {
-      const result = await runScraplingLookup(rawInput);
-      res.json(result);
-    } catch (err) {
-      const fallback = parseCoordsFallback(rawInput);
-      if (fallback) {
-        res.json({ ok: true, engine: 'fallback-coords', place: fallback });
+    // Resolve known spots from our verified Hoan Kiem dataset immediately
+    const directKnown = findKnownScrapedPlace(rawInput);
+    if (directKnown) {
+      res.json({ ok: true, engine: 'scraped-directory', place: directKnown });
+      return;
+    }
+
+    // Resolve shortened maps.app.goo.gl URLs natively in Node
+    const redirectedUrl = await resolveShortMapsUrl(rawInput);
+    if (redirectedUrl) {
+      const matchedAfterRedirect = findKnownScrapedPlace(redirectedUrl);
+      if (matchedAfterRedirect) {
+        res.json({ ok: true, engine: 'scraped-directory', place: matchedAfterRedirect });
         return;
       }
-      res.status(502).json({
-        ok: false,
-        error: err instanceof Error ? err.message : 'Unable to scrape Google Maps right now.'
-      });
+      const redirectedCoords = parseCoordsFallback(redirectedUrl);
+      if (redirectedCoords) {
+        res.json({
+          ok: true,
+          engine: 'fallback-coords',
+          place: { ...redirectedCoords, googleMapsUrl: redirectedUrl }
+        });
+        return;
+      }
     }
+
+    const pythonAvailable = fs.existsSync(VENV_PYTHON) && fs.existsSync(SCRAPER_SCRIPT);
+    if (pythonAvailable) {
+      try {
+        const result = await runScraplingLookup(redirectedUrl || rawInput);
+        res.json(result);
+        return;
+      } catch {
+        // Fall through cleanly to coordinate parser
+      }
+    }
+
+    const fallback = parseCoordsFallback(redirectedUrl || rawInput);
+    if (fallback) {
+      res.json({ ok: true, engine: 'fallback-coords', place: fallback });
+      return;
+    }
+
+    res.status(422).json({
+      ok: false,
+      error: 'Could not extract a matching Hoan Kiem place or coordinates from that input.'
+    });
   });
 
   if (!isProduction) {
@@ -263,16 +539,25 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    const distDir = path.join(__dirname, 'dist');
     app.use(express.static(distDir));
     app.get(/.*/, (_req, res) => {
-      res.sendFile(path.join(distDir, 'index.html'));
+      if (!fs.existsSync(distIndexFile)) {
+        res.status(503).send('Production build missing. Run npm run build first.');
+        return;
+      }
+      res.sendFile(distIndexFile);
     });
   }
 
   httpServer.listen(PORT, '0.0.0.0', () => {
     console.log(`Server listening on http://0.0.0.0:${PORT}`);
   });
+
+  const shutdown = () => {
+    httpServer.close(() => process.exit(0));
+  };
+  process.once('SIGTERM', shutdown);
+  process.once('SIGINT', shutdown);
 }
 
 startServer().catch((err) => {

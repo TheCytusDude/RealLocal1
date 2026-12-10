@@ -15,6 +15,7 @@ import {
   validateAuthForm,
   formatVerificationMessage
 } from '../utils/auth';
+import { BrandLogo } from './BrandLogo';
 
 interface AuthScreenProps {
   initialUnverifiedEmail?: string | null;
@@ -138,10 +139,8 @@ export function AuthScreen({
       {/* Minimal Header bar matching existing app header */}
       <header className="w-full bg-[#fff8f5]/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-b border-[#e9e1dd]">
         <div className="h-16 max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <span className="font-bold text-xl md:text-2xl tracking-tight text-[#1e1b19]">
-              Real<span className="text-[#00aa6c]">Local</span>
-            </span>
+          <div className="flex items-center gap-3 group">
+            <BrandLogo variant="light" size="sm" />
             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#00aa6c] text-white text-xs font-bold tracking-wide">
               Hoan Kiem Edition
             </span>

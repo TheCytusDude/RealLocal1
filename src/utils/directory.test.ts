@@ -31,6 +31,7 @@ import {
   MAX_MAP_ZOOM,
   MACRO_GOAL_PRESETS,
   CANONICAL_DISH_MACROS,
+  SPECIALTY_PLACE_MACROS,
   ALL_VDD_DISH_PROFILES,
   getPlaceMacroProfile,
   getPlaceMacroProfiles,
@@ -44,8 +45,14 @@ import {
   getSimpleDishMacrosForPlace,
   formatRelativeTime,
   extractCleanFoodName,
-  deriveSignatureDishOptions
+  deriveSignatureDishOptions,
+  isValidGoogleMapsUrl,
+  resolveCoordsFromGoogleMapsLinkOrZone,
+  isRetiredPlace,
+  resolveSafePinNumber
 } from './directory';
+import fs from 'node:fs';
+import path from 'node:path';
 import { Place, Review, FilterState, MacroLogEntry } from '../types';
 
 const mockPlaces: Place[] = [
@@ -190,6 +197,71 @@ test('filterPlaces: searches across name and street address', () => {
   assert.equal(searchCafe[0].name, 'Café Giảng');
 });
 
+test('filterPlaces: filters by priceLevel, macroFocus, and expanded dietary/cuisine options', () => {
+  const withRichSpots: Place[] = [
+    ...mockPlaces,
+    {
+      ...mockPlaces[2],
+      id: 'place-26',
+      pinNumber: 26,
+      name: 'Ốc Nóng Hà Trang',
+      featuredDish: 'Ốc mít luộc & Ngao hấp sả dứa',
+      vietnameseDish: 'Ốc mít luộc & Ngao hấp sả dứa',
+      cuisines: ['Seafood', 'Street Food', 'Vietnamese'],
+      dietary: ['Vegan Options'],
+      priceLevel: 2,
+      simpleMacros: {
+        dishName: 'Ốc mít luộc',
+        calories: 310,
+        protein: 28,
+        carbs: 22,
+        fat: 8
+      }
+    }
+  ];
+
+  const budgetOnly = filterPlaces(withRichSpots, { ...defaultFilters, priceLevel: 1 });
+  assert.deepEqual(
+    budgetOnly.map((p) => p.id),
+    ['place-1', 'place-6']
+  );
+
+  const highProteinOnly = filterPlaces(withRichSpots, {
+    ...defaultFilters,
+    macroFocus: 'high-protein'
+  });
+  assert.ok(highProteinOnly.some((p) => p.id === 'place-26'));
+  assert.equal(
+    highProteinOnly.some((p) => p.id === 'place-1'),
+    false
+  );
+
+  const lightOnly = filterPlaces(withRichSpots, {
+    ...defaultFilters,
+    macroFocus: 'light-kcal'
+  });
+  assert.ok(lightOnly.some((p) => p.id === 'place-1'));
+  assert.ok(lightOnly.some((p) => p.id === 'place-26'));
+
+  const seafoodOnly = filterPlaces(withRichSpots, {
+    ...defaultFilters,
+    cuisine: 'Seafood'
+  });
+  assert.deepEqual(
+    seafoodOnly.map((p) => p.id),
+    ['place-26']
+  );
+
+  const veganOnly = filterPlaces(withRichSpots, {
+    ...defaultFilters,
+    dietary: 'Vegan Options'
+  });
+  assert.deepEqual(
+    veganOnly.map((p) => p.id),
+    ['place-26']
+  );
+});
+
 test('countActiveFilters: calculates active filters accurately', () => {
   assert.equal(countActiveFilters(defaultFilters), 0);
 
@@ -198,9 +270,11 @@ test('countActiveFilters: calculates active filters accurately', () => {
     zone: 'Old Quarter',
     meal: 'Breakfast',
     cuisine: 'Vietnamese',
+    priceLevel: 1,
+    macroFocus: 'high-protein',
     searchQuery: 'pho'
   };
-  assert.equal(countActiveFilters(withFilters), 4);
+  assert.equal(countActiveFilters(withFilters), 6);
 });
 
 test('isValidHoanKiemCoords & latLngToSvgCoords: validates and projects Hoàn Kiếm coordinates', () => {
@@ -366,8 +440,16 @@ test('clampToHoanKiemBounds & buildGoogleMapsDirectionsUrl: clamps coordinates a
   assert.deepEqual(inside, { lat: 21.0338, lng: 105.8542 });
 
   const url = buildGoogleMapsDirectionsUrl(mockPlaces[0]);
-  assert.ok(url.includes('destination=21.0338,105.8542'));
+  assert.ok(url.startsWith('https://www.google.com/maps/dir/?api=1&destination='));
   assert.ok(url.includes(encodeURIComponent('Café Giảng')));
+  assert.ok(url.includes(encodeURIComponent('Hoàn Kiếm')));
+
+  const coordFallbackUrl = buildGoogleMapsDirectionsUrl({
+    name: '',
+    address: '',
+    geoCoordinates: { lat: 21.0338, lng: 105.8542 }
+  });
+  assert.ok(coordFallbackUrl.includes('destination=21.0338%2C105.8542'));
   assert.equal(ZONE_CAMERA_PRESETS['Old Quarter'].zoom, 16);
 });
 
@@ -516,6 +598,82 @@ test('getPlaceMacroProfile, getPlaceMacroProfiles & computeEntryMacros: calculat
   assert.equal(customizedMacros.calories, 351.9);
   assert.equal(customizedMacros.protein, 28.1);
   assert.equal(customizedMacros.sodium, 126.6);
+
+  // Verify SPECIALTY_PLACE_MACROS covers place-7..place-31 (with place-15 removed)
+  assert.ok(Object.keys(SPECIALTY_PLACE_MACROS).length >= 24);
+  assert.equal(SPECIALTY_PLACE_MACROS['place-15'], undefined);
+  const kingRotiMacro = getPlaceMacroProfile({
+    ...mockPlaces[1],
+    id: 'place-12',
+    name: 'King Roti',
+    featuredDish: 'Bánh Roti Cà phê',
+    vietnameseDish: 'Bánh Roti Cà phê',
+    cuisines: ['Bakery']
+  });
+  assert.equal(kingRotiMacro.calories, 365);
+  assert.equal(kingRotiMacro.protein, 7.4);
+
+  const yenPhuongMacro = getPlaceMacroProfile({
+    ...mockPlaces[1],
+    id: 'place-14',
+    name: 'Quán Ngan Trăm Món Yến Phương',
+    featuredDish: 'Ngan cháy tỏi & Bún miến ngan',
+    vietnameseDish: 'Ngan cháy tỏi & Bún miến ngan',
+    cuisines: ['Vietnamese']
+  });
+  assert.equal(yenPhuongMacro.calories, 560);
+  assert.equal(yenPhuongMacro.protein, 34.5);
+
+  const redChilliMacro = getPlaceMacroProfile({
+    ...mockPlaces[1],
+    id: 'place-21',
+    name: 'Nhà hàng Red Chilli',
+    featuredDish: 'Butter Chicken & Garlic Naan',
+    vietnameseDish: 'Butter Chicken & Garlic Naan',
+    cuisines: ['Indian', 'Asian']
+  });
+  assert.equal(redChilliMacro.calories, 685);
+  assert.equal(redChilliMacro.protein, 34.0);
+
+  const rhythmsMacro = getPlaceMacroProfile({
+    ...mockPlaces[1],
+    id: 'place-25',
+    name: 'The Rhythms Restaurant',
+    featuredDish: 'Wagyu Steak & Pan-Seared Black Cod',
+    vietnameseDish: 'Wagyu Steak & Pan-Seared Black Cod',
+    cuisines: ['Fine Dining', 'Vietnamese']
+  });
+  assert.equal(rhythmsMacro.calories, 720);
+
+  const ocHaTrangMacro = getPlaceMacroProfile({
+    ...mockPlaces[1],
+    id: 'place-26',
+    name: 'Ốc Nóng Hà Trang',
+    featuredDish: 'Ốc mít luộc & Ngao hấp sả dứa',
+    vietnameseDish: 'Ốc mít luộc & Ngao hấp sả dứa',
+    cuisines: ['Seafood', 'Street Food']
+  });
+  assert.equal(ocHaTrangMacro.calories, 310);
+
+  const phamBangMacro = getPlaceMacroProfile({
+    ...mockPlaces[1],
+    id: 'place-27',
+    name: 'Bánh trôi tàu Phạm Bằng',
+    featuredDish: 'Bánh trôi tàu gừng & Chí mà phù',
+    vietnameseDish: 'Bánh trôi tàu gừng & Chí mà phù',
+    cuisines: ['Dessert', 'Street Food']
+  });
+  assert.equal(phamBangMacro.calories, 345);
+
+  const leThinhMacro = getPlaceMacroProfile({
+    ...mockPlaces[1],
+    id: 'place-28',
+    name: 'Cửa Hàng Xôi - Chè Lê Thịnh',
+    featuredDish: 'Xôi vò chè hoa cau & Xôi cốm',
+    vietnameseDish: 'Xôi vò chè hoa cau & Xôi cốm',
+    cuisines: ['Dessert', 'Vietnamese']
+  });
+  assert.equal(leThinhMacro.calories, 380);
 });
 
 test('calculateDailyMacroTotals, resolveEntryMacroProfile & calculateGoalProgress: sums daily crawl tray and computes macro split percentages', () => {
@@ -828,6 +986,54 @@ test('getPlaceEmbedMapUrl & buildGoogleMapsEmbedUrlFromLink: builds exact CID-pi
   assert.ok(coordFallback.includes('ll=21.0355,105.8531'));
   assert.ok(coordFallback.includes('output=embed'));
 });
+
+test('isValidGoogleMapsUrl & resolveCoordsFromGoogleMapsLinkOrZone: validates Google Maps URLs and extracts or falls back coords', () => {
+  assert.equal(
+    isValidGoogleMapsUrl('https://www.google.com/maps/place/Ph%E1%BB%9F+Th%C3%ACn/@21.0285,105.8520,17z'),
+    true
+  );
+  assert.equal(isValidGoogleMapsUrl('https://maps.app.goo.gl/abc123XYZ'), true);
+  assert.equal(isValidGoogleMapsUrl('https://goo.gl/maps/abc123'), true);
+  assert.equal(isValidGoogleMapsUrl('https://maps.google.com/?q=21.0338,105.8542'), true);
+
+  assert.equal(isValidGoogleMapsUrl(''), false);
+  assert.equal(isValidGoogleMapsUrl('not a link'), false);
+  assert.equal(isValidGoogleMapsUrl('https://example.com/maps'), false);
+  assert.equal(isValidGoogleMapsUrl('https://www.google.com/search?q=pho'), false);
+  assert.equal(isValidGoogleMapsUrl('javascript:alert(1)'), false);
+
+  const fromLink = resolveCoordsFromGoogleMapsLinkOrZone(
+    'https://www.google.com/maps/place/Test/@21.0335,105.8545,17z',
+    'Old Quarter'
+  );
+  assert.deepEqual(fromLink, { lat: 21.0335, lng: 105.8545 });
+
+  const fromShortLink = resolveCoordsFromGoogleMapsLinkOrZone(
+    'https://maps.app.goo.gl/shortExample123',
+    'French Quarter'
+  );
+  assert.deepEqual(fromShortLink, { lat: 21.0235, lng: 105.8555 });
+});
+
+test('isRetiredPlace & resolveSafePinNumber: removes #15 and preserves pinNumber 16+', () => {
+  assert.equal(isRetiredPlace({ id: 'place-15', pinNumber: 15 }), true);
+  assert.equal(isRetiredPlace({ id: 'place-custom', pinNumber: 15 }), true);
+  assert.equal(isRetiredPlace({ id: 'place-16', pinNumber: 16 }), false);
+
+  assert.equal(resolveSafePinNumber(16, 14), 16);
+  assert.equal(resolveSafePinNumber(undefined, 14), 16);
+  assert.equal(resolveSafePinNumber(15, 14), 16);
+
+  const rawInitial = fs.readFileSync(path.join(process.cwd(), 'src/data/initialData.ts'), 'utf8');
+  assert.equal(/\bpinNumber:\s*15\b/.test(rawInitial), false);
+  assert.equal(/place-15/.test(rawInitial), false);
+  assert.equal(/regenerated_image/.test(rawInitial), false);
+  assert.equal(/export const INITIAL_REVIEWS: Review\[\] = \[\];/.test(rawInitial), true);
+  assert.equal(rawInitial.includes('Tiệm Chay Lá'), true);
+  assert.equal(rawInitial.includes('Halal Food Station'), true);
+  assert.equal(rawInitial.includes('Kachi Kitchen'), true);
+});
+
 
 
 

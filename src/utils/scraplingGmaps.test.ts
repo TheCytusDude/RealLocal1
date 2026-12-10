@@ -2,8 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildLiveScrapedReviews,
+  classifyReviewLanguage,
+  computeReviewLanguageCounts,
   computeReviewTierCounts,
   inferZoneFromAddress,
+  isAllowedImageUrl,
   isGenericZoneDefaultCoords,
   mergeScrapedDataIntoPlace,
   sanitizeScrapedGmapsPayload,
@@ -32,7 +35,7 @@ const baseOwnedPlace: Place = {
   coordinates: { x: 400, y: 270 },
   geoCoordinates: { lat: 21.0342, lng: 105.8505 }, // Old Quarter default
   topQuote: 'Authentic Bún chả',
-  imageUrl: '/assets/regenerated_image_1793059706528-DfVeyUts.jpg',
+  imageUrl: '/assets/placeholder-spot.jpg',
   imagePrompt: 'Bún Chả Hùng Lẩu',
   priceLevel: 1
 };
@@ -42,6 +45,8 @@ test('inferZoneFromAddress detects Hoàn Kiếm sub-districts accurately', () =>
   assert.equal(inferZoneFromAddress('65 Lý Nam Đế, Hoàn Kiếm', 21.0345, 105.8454), 'Cửa Đông');
   assert.equal(inferZoneFromAddress('101 Lê Duẩn, Hoàn Kiếm', 21.0289, 105.8438), 'Cửa Nam');
   assert.equal(inferZoneFromAddress('47 Hàng Lược, Hoàn Kiếm', 21.0332, 105.8442), 'Phùng Hưng');
+  assert.equal(inferZoneFromAddress('52 P. Lý Quốc Sư, Hoàn Kiếm', 21.0293, 105.8492), 'Nhà Thờ');
+  assert.equal(inferZoneFromAddress('10 P. Lê Thạch, French Quarter, Hoàn Kiếm', 21.0271, 105.8541), 'French Quarter');
   assert.equal(inferZoneFromAddress('99 Phố Bát Đàn', 21.0336, 105.8465), 'Old Quarter');
 });
 
@@ -192,6 +197,17 @@ test('mergeScrapedDataIntoPlace upgrades real-time metrics/gallery/reviews while
   assert.equal(preserved.imageUrl, 'data:image/webp;base64,CUSTOM_PHOTO_BYTES');
   assert.equal(preserved.images?.[0], 'data:image/webp;base64,CUSTOM_PHOTO_BYTES');
   assert.equal(preserved.geoCoordinates.lat, 21.0315);
+
+  // CID-verified Google Maps URL (!1s0x...) updates stale non-default coords
+  const cidVerified = mergeScrapedDataIntoPlace(withCustomPhoto, {
+    ...scraped,
+    lat: 21.0335,
+    lng: 105.8545,
+    googleMapsUrl:
+      'https://www.google.com/maps/place/Caf%C3%A9+Gi%E1%BA%A3ng/@21.0334664,105.854518,17z/data=!3m1!4b1!4m6!3m5!1s0x3135abc0ee85335d:0xfca3408ac50e7363!8m2!3d21.0334664!4d105.854518'
+  });
+  assert.equal(cidVerified.geoCoordinates.lat, 21.0335);
+  assert.equal(cidVerified.geoCoordinates.lng, 105.8545);
 });
 
 test('mergeScrapedDataIntoPlace replaces stale Bún riêu place-20 when forceReplaceFromLink is true', () => {
@@ -337,5 +353,115 @@ test('sortAndFilterReviews & computeReviewTierCounts: sorts worst-to-best, best-
     high: 2
   });
 });
+
+test('classifyReviewLanguage, computeReviewLanguageCounts & languageFilter separate VN vs EN/other cleanly', () => {
+  assert.equal(
+    classifyReviewLanguage('Cà phê trứng rất ngon, béo ngậy nhưng không gian hơi chật.'),
+    'vn'
+  );
+  assert.equal(
+    classifyReviewLanguage('do an ngon lam, gia re va phuc vu nhanh'),
+    'vn'
+  );
+  assert.equal(
+    classifyReviewLanguage(
+      'Authentic 1946 egg coffee in Hoàn Kiếm! The Phở nearby was also great, friendly staff.'
+    ),
+    'en'
+  );
+  assert.equal(
+    classifyReviewLanguage('Très bon café aux œufs près du lac Hoàn Kiếm, service rapide.'),
+    'en'
+  );
+
+  const mixedReviews: Review[] = [
+    { id: 'v1', placeId: 'p1', placeName: 'Café Giảng', authorName: 'Lan', author: 'Lan', role: 'Local resident', rating: 5, comment: 'Cà phê trứng béo thơm ngon tuyệt vời.', time: '1d ago' },
+    { id: 'v2', placeId: 'p1', placeName: 'Café Giảng', authorName: 'Minh', author: 'Minh', role: 'Local resident', rating: 2, comment: 'Quán hơi đông và phục vụ khá chậm.', time: '2d ago' },
+    { id: 'e1', placeId: 'p1', placeName: 'Café Giảng', authorName: 'Elena', author: 'Elena', role: 'Visitor', rating: 4.5, comment: 'Rich espresso flavor with sweet custard foam in Hoàn Kiếm.', time: '3d ago' },
+    { id: 'e2', placeId: 'p1', placeName: 'Café Giảng', authorName: 'Mark', author: 'Mark', role: 'Visitor', rating: 1.5, comment: 'Too crowded and waited 25 minutes for a table.', time: '4d ago' }
+  ];
+
+  assert.deepEqual(computeReviewLanguageCounts(mixedReviews), {
+    all: 4,
+    vn: 2,
+    en: 2
+  });
+
+  const vnOnly = sortAndFilterReviews(mixedReviews, { languageFilter: 'vn', sortBy: 'worst-to-best' });
+  assert.deepEqual(vnOnly.map((r) => r.id), ['v2', 'v1']);
+
+  const enOnly = sortAndFilterReviews(mixedReviews, { languageFilter: 'en', sortBy: 'worst-to-best' });
+  assert.deepEqual(enOnly.map((r) => r.id), ['e2', 'e1']);
+
+  assert.equal(isAllowedImageUrl('https://lh3.googleusercontent.com/grass-cs/sample=w800-h500-k-no'), true);
+  assert.equal(isAllowedImageUrl('javascript:alert(1)'), false);
+});
+
+import fs from 'node:fs';
+import path from 'node:path';
+
+test('buildLiveScrapedReviews skips retired place-15, placeholders, empty comments, and external links', () => {
+  const places: Place[] = [
+    {
+      ...baseOwnedPlace,
+      id: 'place-15',
+      pinNumber: 15,
+      name: 'Retired Place',
+      recentReviews: [
+        { authorName: 'Ghost', role: 'Visitor', rating: 5, relativeTime: '1 day ago', comment: 'Should be excluded' }
+      ]
+    },
+    {
+      ...baseOwnedPlace,
+      id: 'place-32',
+      pinNumber: 32,
+      name: '',
+      isPlaceholder: true,
+      recentReviews: [
+        { authorName: 'Blank', role: 'Visitor', rating: 5, relativeTime: '1 day ago', comment: 'Should be excluded' }
+      ]
+    },
+    {
+      ...baseOwnedPlace,
+      id: 'place-7',
+      recentReviews: [
+        { authorName: 'Hùng', role: 'Local resident', rating: 5, relativeTime: '2 ngày trước', comment: 'Thịt nướng than hoa rất thơm.' },
+        { authorName: '', role: 'Visitor', rating: 5, relativeTime: '2 days ago', comment: 'No author' },
+        { authorName: 'Spammer', role: 'Visitor', rating: 5, relativeTime: '2 days ago', comment: 'Watch https://youtu.be/U_VHzYYC8as' }
+      ]
+    }
+  ];
+
+  const reviews = buildLiveScrapedReviews(places);
+  assert.equal(reviews.length, 1);
+  assert.equal(reviews[0].placeId, 'place-7');
+  assert.equal(reviews[0].authorName, 'Hùng');
+});
+
+test('scrapedOwnedPlaces.json contains strictly authentic Google Maps reviews for active places with no place-15 or link spam', () => {
+  const jsonPath = path.resolve(process.cwd(), 'src/data/scrapedOwnedPlaces.json');
+  const raw = JSON.parse(fs.readFileSync(jsonPath, 'utf8')) as ScrapedGmapsPlace[];
+
+  assert.equal(raw.length, 30);
+  assert.equal(raw.some((p) => p.id === 'place-15' || p.pinNumber === 15), false);
+
+  for (const place of raw) {
+    assert.ok(place.id, 'Place must have an id');
+    assert.ok(
+      place.googleMapsUrl && /google\.com\/maps|maps\.google\.com/i.test(place.googleMapsUrl),
+      `${place.id} must have a valid Google Maps URL`
+    );
+    assert.ok(Array.isArray(place.recentReviews) && place.recentReviews.length > 0, `${place.id} must include authentic Google Maps reviews`);
+    for (const rev of place.recentReviews) {
+      assert.ok(rev.authorName && rev.authorName.trim().length > 0, `${place.id} review missing author`);
+      assert.ok(rev.comment && rev.comment.trim().length > 0, `${place.id} review missing comment`);
+      assert.ok(rev.relativeTime && rev.relativeTime.trim().length > 0, `${place.id} review missing timestamp`);
+      assert.ok(rev.rating >= 1 && rev.rating <= 5, `${place.id} review invalid rating`);
+      assert.equal(/https?:\/\/|youtu\.be|youtube\.com/i.test(rev.comment), false, `${place.id} review contains link spam`);
+    }
+  }
+});
+
+
 
 

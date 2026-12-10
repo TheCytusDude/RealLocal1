@@ -1,10 +1,11 @@
-import { Place, PriceLevel, Review, ScrapedReviewItem, Zone } from '../types';
+import { MealType, Place, PriceLevel, Review, ScrapedReviewItem, SimpleFoodMacros, Zone } from '../types';
 import {
   ALL_ZONES,
   VALID_ZONE_VALUES,
   clampRating,
   clampToHoanKiemBounds,
   extractCleanFoodName,
+  isRetiredPlace,
   latLngToSvgCoords
 } from './directory';
 import { needsAutoCoordinateImage } from './coordinateImage';
@@ -15,6 +16,7 @@ export interface ScrapedGmapsPlace {
   ownedName?: string | null;
   featuredDish?: string | null;
   forceReplaceFromLink?: boolean;
+  preferLocalImage?: boolean;
   scrapedName: string;
   address: string;
   zone: Zone;
@@ -32,6 +34,12 @@ export interface ScrapedGmapsPlace {
   website?: string | null;
   priceRange?: string | null;
   priceLevel?: PriceLevel | null;
+  cuisines?: string[];
+  mealTypes?: MealType[];
+  dietary?: string[];
+  dishes?: string[];
+  badges?: string[];
+  simpleMacros?: SimpleFoodMacros;
   imageUrl?: string | null;
   images?: string[];
   recentReviews?: ScrapedReviewItem[];
@@ -63,8 +71,11 @@ export function inferZoneFromAddress(
     ['lý nam đế', 'Cửa Đông'],
     ['cửa đông', 'Cửa Đông'],
     ['nhà thờ', 'Nhà Thờ'],
+    ['lý quốc sư', 'Nhà Thờ'],
     ['hàng trống', 'Nhà Thờ'],
     ['tràng tiền', 'Tràng Tiền'],
+    ['lê thạch', 'French Quarter'],
+    ['french quarter', 'French Quarter'],
     ['lý thường kiệt', 'Lý Thường Kiệt'],
     ['trần hưng đạo', 'Lý Thường Kiệt'],
     ['lê duẩn', 'Cửa Nam'],
@@ -99,11 +110,18 @@ export function isSafeHttpUrl(url: unknown): url is string {
   return /^https?:\/\/[^\s]+$/i.test(trimmed);
 }
 
+export function isAllowedImageUrl(url: unknown): url is string {
+  if (typeof url !== 'string') return false;
+  const trimmed = url.trim();
+  if (!trimmed) return false;
+  return isSafeHttpUrl(trimmed) || /^\/[a-zA-Z0-9._\-\/]+$/.test(trimmed);
+}
+
 function sanitizeImageList(rawImages: unknown, primaryImageUrl: string | null): string[] {
   const list: string[] = [];
   const seen = new Set<string>();
   const push = (candidate: unknown) => {
-    if (!isSafeHttpUrl(candidate)) return;
+    if (!isAllowedImageUrl(candidate)) return;
     const clean = candidate.trim().slice(0, 1200);
     if (!seen.has(clean)) {
       seen.add(clean);
@@ -128,7 +146,7 @@ function sanitizeRecentReviews(rawReviews: unknown): ScrapedReviewItem[] {
     const obj = item as Record<string, unknown>;
     const authorName = typeof obj.authorName === 'string' ? obj.authorName.trim().slice(0, 80) : '';
     const comment = typeof obj.comment === 'string' ? obj.comment.trim().slice(0, 1000) : '';
-    if (!authorName || !comment) continue;
+    if (!authorName || !comment || /https?:\/\/|youtu\.be|youtube\.com/i.test(comment)) continue;
     const ratingVal = Number(obj.rating);
     const rating = Number.isFinite(ratingVal) && ratingVal > 0 ? clampRating(ratingVal) : 5;
     out.push({
@@ -191,7 +209,7 @@ export function sanitizeScrapedGmapsPayload(
   const priceLevel: PriceLevel | null =
     rawPrice === 1 || rawPrice === 2 || rawPrice === 3 ? rawPrice : null;
 
-  const imageUrl = isSafeHttpUrl(raw.imageUrl) ? raw.imageUrl.trim().slice(0, 1200) : null;
+  const imageUrl = isAllowedImageUrl(raw.imageUrl) ? raw.imageUrl.trim().slice(0, 1200) : null;
   const images = sanitizeImageList(raw.images, imageUrl);
   const recentReviews = sanitizeRecentReviews(raw.recentReviews);
 
@@ -204,6 +222,7 @@ export function sanitizeScrapedGmapsPayload(
         ? raw.featuredDish.trim().slice(0, 160)
         : null,
     forceReplaceFromLink: Boolean(raw.forceReplaceFromLink),
+    preferLocalImage: Boolean(raw.preferLocalImage),
     scrapedName,
     address,
     zone,
@@ -227,6 +246,21 @@ export function sanitizeScrapedGmapsPayload(
     website: typeof raw.website === 'string' ? raw.website.trim().slice(0, 160) : null,
     priceRange: typeof raw.priceRange === 'string' ? raw.priceRange.trim().slice(0, 80) : null,
     priceLevel,
+    cuisines: Array.isArray(raw.cuisines)
+      ? raw.cuisines.filter((x): x is string => typeof x === 'string')
+      : undefined,
+    mealTypes: Array.isArray(raw.mealTypes)
+      ? raw.mealTypes.filter((x): x is MealType => x === 'Breakfast' || x === 'Lunch' || x === 'Dinner')
+      : undefined,
+    dietary: Array.isArray(raw.dietary)
+      ? raw.dietary.filter((x): x is string => typeof x === 'string')
+      : undefined,
+    dishes: Array.isArray(raw.dishes)
+      ? raw.dishes.filter((x): x is string => typeof x === 'string')
+      : undefined,
+    badges: Array.isArray(raw.badges)
+      ? raw.badges.filter((x): x is string => typeof x === 'string')
+      : undefined,
     imageUrl,
     images,
     recentReviews,
@@ -283,19 +317,12 @@ function mergeGalleryImages(primaryUrl: string, scrapedImages?: string[]): strin
   return out.length > 0 ? out : undefined;
 }
 
-/**
- * Merges Scrapling-scraped Google Maps metadata into an owned `Place` record.
- * - When `scraped.forceReplaceFromLink` is true (e.g. a spot replaced from a Google Maps link),
- *   replaces stale name, dish, address, zone, coordinates, photos, and metadata cleanly.
- * - For existing owned spots, updates real-time ratings, review counts, opening hours, price ranges,
- *   gallery photos, and live Google Maps reviews while preserving custom user-uploaded photos & macros.
- */
 export function mergeScrapedDataIntoPlace(
   place: Place,
   scraped: ScrapedGmapsPlace | undefined,
   defaultFallbackUrl?: string
 ): Place {
-  if (!scraped || place.isPlaceholder) return place;
+  if (!scraped || (place.isPlaceholder && !scraped.forceReplaceFromLink)) return place;
 
   const isCustomDataUpload =
     typeof place.imageUrl === 'string' && place.imageUrl.startsWith('data:image/');
@@ -303,6 +330,10 @@ export function mergeScrapedDataIntoPlace(
 
   if (scraped.forceReplaceFromLink) {
     const nextName = (scraped.ownedName || scraped.scrapedName || place.name).trim();
+    const isRenamedSpot =
+      place.isPlaceholder ||
+      !place.name.trim() ||
+      place.name.trim().toLowerCase() !== nextName.toLowerCase();
     const nextDish = (
       scraped.featuredDish ||
       scraped.googleCategory ||
@@ -316,7 +347,7 @@ export function mergeScrapedDataIntoPlace(
 
     const nextImageUrl = isCustomDataUpload
       ? place.imageUrl
-      : scraped.imageUrl && isSafeHttpUrl(scraped.imageUrl)
+      : scraped.imageUrl && isAllowedImageUrl(scraped.imageUrl)
       ? scraped.imageUrl
       : place.imageUrl;
     const nextImages = mergeGalleryImages(nextImageUrl, scraped.images);
@@ -331,6 +362,7 @@ export function mergeScrapedDataIntoPlace(
       scraped.googleReviewsText || `${nextReviewCount.toLocaleString('vi-VN')} bài viết`;
 
     const staleQuote =
+      isRenamedSpot ||
       !place.topQuote ||
       place.topQuote.toLowerCase().includes('bún riêu') ||
       place.topQuote.toLowerCase().includes('ngô quyền') ||
@@ -344,27 +376,60 @@ export function mergeScrapedDataIntoPlace(
 
     const existingDishes = place.dishes || place.filters?.dishes || [];
     const hasOldDishOnly = existingDishes.some((d) => d.toLowerCase().includes('bún riêu'));
-    const nextDishes = hasOldDishOnly || existingDishes.length === 0 ? [cleanDish] : existingDishes;
+    const nextDishes =
+      scraped.dishes && scraped.dishes.length > 0
+        ? scraped.dishes
+        : isRenamedSpot || hasOldDishOnly || existingDishes.length === 0
+        ? [cleanDish]
+        : existingDishes;
 
-    const nextSimpleMacros =
-      place.simpleMacros?.dishName &&
-      place.simpleMacros.dishName.toLowerCase().includes('bún riêu')
-        ? undefined
-        : place.simpleMacros;
+    const nextMeals =
+      scraped.mealTypes && scraped.mealTypes.length > 0
+        ? scraped.mealTypes
+        : place.meals.length > 0
+        ? place.meals
+        : (['Lunch', 'Dinner'] as MealType[]);
+    const nextCuisines =
+      scraped.cuisines && scraped.cuisines.length > 0
+        ? scraped.cuisines
+        : place.cuisines.length > 0
+        ? place.cuisines
+        : ['Vietnamese', 'Street Food'];
+    const nextDietary =
+      scraped.dietary && scraped.dietary.length > 0 ? scraped.dietary : place.dietary;
+    const nextBadges =
+      scraped.badges && scraped.badges.length > 0 ? scraped.badges : place.badges;
+
+    const nextSimpleMacros = scraped.simpleMacros
+      ? scraped.simpleMacros
+      : isRenamedSpot ||
+        (place.simpleMacros?.dishName &&
+          place.simpleMacros.dishName.toLowerCase().includes('bún riêu'))
+      ? undefined
+      : place.simpleMacros;
 
     const nextFilters = place.filters
       ? {
           ...place.filters,
-          dishes: nextDishes
+          mealTypes: nextMeals,
+          cuisines: nextCuisines,
+          dietary: nextDietary,
+          dishes: nextDishes,
+          badges: nextBadges
         }
       : undefined;
 
     return {
       ...place,
+      isPlaceholder: false,
       name: nextName,
       featuredDish: cleanDish,
       vietnameseDish: cleanDish,
+      meals: nextMeals,
+      cuisines: nextCuisines,
+      dietary: nextDietary,
       dishes: nextDishes,
+      badges: nextBadges,
       filters: nextFilters,
       simpleMacros: nextSimpleMacros,
       address: nextAddress,
@@ -392,10 +457,11 @@ export function mergeScrapedDataIntoPlace(
     };
   }
 
-  const shouldUpgradeCoords = isGenericZoneDefaultCoords(
-    place.geoCoordinates.lat,
-    place.geoCoordinates.lng
-  );
+  const shouldUpgradeCoords =
+    isGenericZoneDefaultCoords(
+      place.geoCoordinates.lat,
+      place.geoCoordinates.lng
+    ) || Boolean(scraped.googleMapsUrl?.includes('!1s0x'));
   const nextGeo = shouldUpgradeCoords
     ? clampToHoanKiemBounds(scraped.lat, scraped.lng)
     : place.geoCoordinates;
@@ -405,7 +471,12 @@ export function mergeScrapedDataIntoPlace(
 
   const isFallbackImg = needsAutoCoordinateImage(place.imageUrl, defaultFallbackUrl);
   const nextImageUrl =
-    isFallbackImg && scraped.imageUrl && isSafeHttpUrl(scraped.imageUrl)
+    !isCustomDataUpload &&
+    scraped.imageUrl &&
+    isAllowedImageUrl(scraped.imageUrl) &&
+    (isFallbackImg ||
+      scraped.preferLocalImage ||
+      scraped.imageUrl.startsWith('https://lh3.googleusercontent.com/'))
       ? scraped.imageUrl
       : place.imageUrl;
   const nextImages = mergeGalleryImages(nextImageUrl, scraped.images);
@@ -414,7 +485,9 @@ export function mergeScrapedDataIntoPlace(
   const hasFresherGoogleCount =
     typeof scraped.reviewCount === 'number' &&
     scraped.reviewCount > 0 &&
-    (hasBaselineReviewsOnly || scraped.reviewCount >= place.reviewCount);
+    (hasBaselineReviewsOnly ||
+      scraped.reviewCount >= place.reviewCount ||
+      scraped.scraperEngine === 'Playwright/GoogleMapsLive');
 
   const nextRating =
     hasFresherGoogleCount && typeof scraped.rating === 'number' && scraped.rating > 0
@@ -440,8 +513,18 @@ export function mergeScrapedDataIntoPlace(
       ? scraped.address
       : place.address;
 
+  const nextDishes =
+    scraped.dishes && scraped.dishes.length > 0 ? scraped.dishes : place.dishes;
+  const nextFeaturedDish =
+    scraped.preferLocalImage && scraped.featuredDish
+      ? extractCleanFoodName(scraped.featuredDish) || scraped.featuredDish
+      : place.featuredDish;
+
   return {
     ...place,
+    featuredDish: nextFeaturedDish,
+    vietnameseDish: nextFeaturedDish,
+    dishes: nextDishes,
     address: nextAddress,
     geoCoordinates: nextGeo,
     coordinates: nextSvg,
@@ -493,20 +576,36 @@ export function buildLiveScrapedReviews(places: Place[]): Review[] {
   const items: Array<{ review: Review; freshnessScore: number; placeOrder: number }> = [];
 
   places.forEach((place, placeIdx) => {
-    if (place.isPlaceholder || !place.recentReviews || place.recentReviews.length === 0) return;
+    const placeName = place.name?.trim();
+    if (
+      place.isPlaceholder ||
+      isRetiredPlace(place) ||
+      !placeName ||
+      !place.recentReviews ||
+      place.recentReviews.length === 0
+    ) {
+      return;
+    }
+
     place.recentReviews.forEach((rev, revIdx) => {
+      const authorName = rev.authorName?.trim();
+      const comment = rev.comment?.trim();
+      if (!authorName || !comment || /https?:\/\/|youtu\.be|youtube\.com/i.test(comment)) {
+        return;
+      }
+
       items.push({
         review: {
           id: `gmaps-${place.id}-${revIdx}`,
           placeId: place.id,
-          placeName: place.name,
-          authorName: rev.authorName,
-          author: rev.authorName,
+          placeName,
+          authorName,
+          author: authorName,
           isAnonymous: false,
           role: rev.role,
           rating: clampRating(rev.rating),
-          comment: rev.comment,
-          time: `Google Maps • ${rev.relativeTime}`,
+          comment,
+          time: `Google Maps • ${rev.relativeTime || 'Verified'}`,
           isCurrentUser: false
         },
         freshnessScore: estimateRelativeTimeOrderScore(rev.relativeTime) + (place.id === 'place-20' ? -50 : 0),
@@ -521,6 +620,44 @@ export function buildLiveScrapedReviews(places: Place[]): Review[] {
 
 export type ReviewSortOrder = 'recent' | 'worst-to-best' | 'best-to-worst';
 export type ReviewRatingFilter = 'all' | 'low' | 'mid' | 'high';
+export type ReviewLanguageFilter = 'all' | 'vn' | 'en';
+
+const VN_PROPER_NOUNS_IN_ENGLISH =
+  /\b(hoàn kiếm|hà nội|phố cổ|hồ gươm|café giảng|giảng|phở bò|phở|bát đàn|bún chả|đắc kim|hàng mành|bánh mì|hàng cá|long vi dung|nộm bò khô|hàng bạc|chả cá|lý thường kiệt|chân cầm|tố tịch|tạ hiện|thuốc bắc|hàng gai|tôn thất thiệp|lý nam đế|quế hoa|ngô gạch|hàng lược|hàng điếu|hàng giầy|lê duẩn|hàng bông|lý quốc sư|lê thạch|hàng dầu|đinh liệt|gia ngư|phạm bằng|yến phương|thắng béo|lê thịnh|hà trang|nem nướng|bánh gối|bánh trôi tàu|xôi chè|ốc nóng)\b/gi;
+
+const VN_INDICATOR_WORDS =
+  /\b(mình|bạn|quán|ngon|ăn|uống|giá|nước|thịt|không|được|rất|hơi|nhưng|nên|với|của|cho|đây|lắm|thấy|nhân viên|khách|người|chỗ|ngồi|món|đồ|sẽ|trải nghiệm|tạm|dở|tệ|nguội|mặn|nhạt|chật|đông|nóng|béo|ngậy|giòn|thơm|sạch|vừa|đậm|bát|suất|đĩa|cốc|ly|nhà|hôm|này|khi|cũng|quá|nhiều|ít|mọi người|lâu|nhanh|chậm|thái độ|phục vụ|đắt|rẻ|ổn|xuất sắc|tuyệt vời|thất vọng|hài lòng|thật|luôn|nhé|nha|ạ)\b/gi;
+
+const EN_INDICATOR_WORDS =
+  /\b(the|and|was|were|with|very|good|great|best|nice|place|food|coffee|staff|service|price|worth|wait|waited|order|ordered|try|tried|clean|small|busy|recommend|delicious|tasty|bad|slow|rude|overpriced|disappointing|table|street|noodles|soup|broth|crispy|fresh|menu|tea|egg|duck|pork|beef|salad|restaurant|friendly|atmosphere|portion|flavor|flavour|average|ok|okay|nothing|special|tourists|locals|noisy|crowded|amazing|terrible|horrible)\b/gi;
+
+/**
+ * Classifies a review into Vietnamese (`vn`) vs English & other international languages (`en`).
+ * Strips known Hanoi dish/street loanwords before checking Vietnamese diacritics so English reviews
+ * mentioning "Hoàn Kiếm" or "Phở" stay in `en`.
+ */
+export function classifyReviewLanguage(comment: string): 'vn' | 'en' {
+  const text = (comment || '').trim();
+  if (!text) return 'en';
+
+  const strippedLoanwords = text.replace(VN_PROPER_NOUNS_IN_ENGLISH, ' ');
+  const vnWordMatches = strippedLoanwords.match(VN_INDICATOR_WORDS)?.length ?? 0;
+  const enWordMatches = strippedLoanwords.match(EN_INDICATOR_WORDS)?.length ?? 0;
+  const vnSpecificChars =
+    strippedLoanwords.match(/[ăâđêôơưàảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/gi)
+      ?.length ?? 0;
+
+  if (vnSpecificChars >= 2 && vnWordMatches >= 1) {
+    return vnWordMatches * 2 + vnSpecificChars >= enWordMatches * 2 ? 'vn' : 'en';
+  }
+  if (vnSpecificChars >= 3 && enWordMatches === 0) {
+    return 'vn';
+  }
+  if (vnWordMatches >= 2 && enWordMatches === 0) {
+    return 'vn';
+  }
+  return 'en';
+}
 
 export function matchesReviewRatingTier(rating: number, tier: ReviewRatingFilter): boolean {
   const r = clampRating(rating);
@@ -542,14 +679,21 @@ export function sortAndFilterReviews(
   options: {
     sortBy?: ReviewSortOrder;
     ratingFilter?: ReviewRatingFilter;
+    languageFilter?: ReviewLanguageFilter;
   } = {}
 ): Review[] {
   const sortBy = options.sortBy ?? 'recent';
   const ratingFilter = options.ratingFilter ?? 'all';
-  const filtered =
-    ratingFilter === 'all'
+  const languageFilter = options.languageFilter ?? 'all';
+
+  let filtered =
+    languageFilter === 'all'
       ? [...reviews]
-      : reviews.filter((r) => matchesReviewRatingTier(r.rating, ratingFilter));
+      : reviews.filter((r) => classifyReviewLanguage(r.comment) === languageFilter);
+
+  if (ratingFilter !== 'all') {
+    filtered = filtered.filter((r) => matchesReviewRatingTier(r.rating, ratingFilter));
+  }
 
   if (sortBy === 'worst-to-best') {
     return filtered.sort((a, b) => clampRating(a.rating) - clampRating(b.rating));
@@ -577,4 +721,38 @@ export function computeReviewTierCounts(reviews: Review[]): {
   }
   return { all: reviews.length, low, mid, high };
 }
+
+export function computeReviewLanguageCounts(reviews: Review[]): {
+  all: number;
+  vn: number;
+  en: number;
+} {
+  let vn = 0;
+  let en = 0;
+  for (const rev of reviews) {
+    if (classifyReviewLanguage(rev.comment) === 'vn') vn += 1;
+    else en += 1;
+  }
+  return { all: reviews.length, vn, en };
+}
+
+export function buildReviewsTabHref(params: {
+  languageFilter?: ReviewLanguageFilter;
+  placeId?: string;
+  reviewId?: string;
+}): string {
+  const search = new URLSearchParams();
+  search.set('reviewsTab', '1');
+  if (params.languageFilter && params.languageFilter !== 'all') {
+    search.set('reviewLang', params.languageFilter);
+  }
+  if (params.placeId) {
+    search.set('placeId', params.placeId);
+  }
+  if (params.reviewId) {
+    search.set('reviewId', params.reviewId);
+  }
+  return `?${search.toString()}`;
+}
+
 

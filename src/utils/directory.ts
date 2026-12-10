@@ -356,9 +356,13 @@ export function getPlaceEmbedMapUrl(place: {
     return `https://maps.google.com/maps?ll=${linkCoords.lat},${linkCoords.lng}&q=${linkCoords.lat},${linkCoords.lng}&hl=vi&z=17&output=embed`;
   }
   const addr = (place.address || '').trim();
-  const hasHoanKiem = addr.toLowerCase().includes('hoàn kiếm');
+  const lowerAddr = addr.toLowerCase();
+  const hasDistrict =
+    lowerAddr.includes('hoàn kiếm') ||
+    lowerAddr.includes('ba đình') ||
+    lowerAddr.includes('hà nội');
   const rawQuery = addr
-    ? hasHoanKiem
+    ? hasDistrict
       ? `${place.name}, ${addr}`
       : `${place.name}, ${addr}, Hoàn Kiếm, Hà Nội`
     : `${place.name}, Hoàn Kiếm, Hà Nội`;
@@ -381,9 +385,13 @@ export function buildGoogleMapsPlaceUrl(place: {
     return matched.googleMapsUrl;
   }
   const addr = (place.address || '').trim();
-  const hasHoanKiem = addr.toLowerCase().includes('hoàn kiếm');
+  const lowerAddr = addr.toLowerCase();
+  const hasDistrict =
+    lowerAddr.includes('hoàn kiếm') ||
+    lowerAddr.includes('ba đình') ||
+    lowerAddr.includes('hà nội');
   const rawQuery = addr
-    ? hasHoanKiem
+    ? hasDistrict
       ? `${place.name}, ${addr}`
       : `${place.name}, ${addr}, Hoàn Kiếm, Hà Nội`
     : `${place.name}, Hoàn Kiếm, Hà Nội`;
@@ -395,18 +403,88 @@ export function buildGoogleMapsDirectionsUrl(place: {
   name: string;
   address: string;
   geoCoordinates: GeoCoordinates;
+  googleMapsUrl?: string;
 }): string {
-  const { lat, lng } = place.geoCoordinates;
+  const linkPlaceName = extractPlaceNameFromGoogleMapsLink(place.googleMapsUrl);
+  const displayName = (linkPlaceName || place.name || '').trim();
   const addr = (place.address || '').trim();
-  const hasHoanKiem = addr.toLowerCase().includes('hoàn kiếm');
+  const lowerAddr = addr.toLowerCase();
+  const hasDistrict =
+    lowerAddr.includes('hoàn kiếm') ||
+    lowerAddr.includes('ba đình') ||
+    lowerAddr.includes('hà nội');
   const rawQuery = addr
-    ? hasHoanKiem
-      ? `${place.name}, ${addr}`
-      : `${place.name}, ${addr}, Hoàn Kiếm, Hà Nội`
-    : `${place.name}, Hoàn Kiếm, Hà Nội`;
-  const queryText = encodeURIComponent(rawQuery);
-  return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&destination_place_id=&query=${queryText}`;
+    ? hasDistrict
+      ? `${displayName}, ${addr}`
+      : `${displayName}, ${addr}, Hoàn Kiếm, Hà Nội`
+    : displayName
+    ? `${displayName}, Hoàn Kiếm, Hà Nội`
+    : `${place.geoCoordinates.lat},${place.geoCoordinates.lng}`;
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(rawQuery)}`;
 }
+
+export function isValidGoogleMapsUrl(rawUrl?: string | null): boolean {
+  if (!rawUrl) return false;
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.length > 600) return false;
+
+  let parsed: URL;
+  try {
+    parsed = new URL(trimmed);
+  } catch {
+    return false;
+  }
+
+  if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+    return false;
+  }
+
+  const host = parsed.hostname.toLowerCase();
+  const path = parsed.pathname.toLowerCase();
+
+  if (host === 'maps.app.goo.gl') {
+    return path.length > 1;
+  }
+  if (host === 'goo.gl') {
+    return path.startsWith('/maps/') && path.length > 6;
+  }
+  if (/^maps\.google\.[a-z.]+$/i.test(host)) {
+    return true;
+  }
+  if (/^(www\.)?google\.[a-z.]+$/i.test(host)) {
+    return path === '/maps' || path.startsWith('/maps/');
+  }
+
+  return false;
+}
+
+export function resolveCoordsFromGoogleMapsLinkOrZone(
+  googleMapsUrl: string,
+  zone: Zone
+): GeoCoordinates {
+  const extracted = extractCoordsFromGoogleMapsLink(googleMapsUrl);
+  if (extracted && Number.isFinite(extracted.lat) && Number.isFinite(extracted.lng)) {
+    return clampToHoanKiemBounds(extracted.lat, extracted.lng);
+  }
+  const zoneConfig = ALL_ZONES.find((z) => z.value === zone);
+  return zoneConfig ? zoneConfig.defaultCoords : HOAN_KIEM_MAP_CENTER;
+}
+
+export function isRetiredPlace(place: { id?: string | null; pinNumber?: number | null }): boolean {
+  return place.id === 'place-15' || Number(place.pinNumber) === 15;
+}
+
+export function resolveSafePinNumber(
+  rawPinNumber: number | undefined | null,
+  fallbackIndex: number
+): number {
+  if (typeof rawPinNumber === 'number' && Number.isFinite(rawPinNumber) && rawPinNumber > 0 && rawPinNumber !== 15) {
+    return rawPinNumber;
+  }
+  const sequential = fallbackIndex + 1;
+  return sequential >= 15 ? sequential + 1 : sequential;
+}
+
 
 
 export function latLngToSvgCoords(lat: number, lng: number): Coordinates {
@@ -514,6 +592,37 @@ export function filterPlaces(places: Place[], filters: FilterState): Place[] {
       }
     }
 
+    // Price level filter
+    if (filters.priceLevel != null) {
+      if (place.isPlaceholder || place.priceLevel !== filters.priceLevel) {
+        return false;
+      }
+    }
+
+    // Food macro focus filter
+    if (filters.macroFocus) {
+      if (place.isPlaceholder) {
+        return false;
+      }
+      const macrosList = getSimpleDishMacrosForPlace(place);
+      if (macrosList.length === 0) {
+        return false;
+      }
+      if (filters.macroFocus === 'light-kcal') {
+        if (!macrosList.some((m) => m.calories > 0 && m.calories <= 350)) {
+          return false;
+        }
+      } else if (filters.macroFocus === 'high-protein') {
+        if (!macrosList.some((m) => m.protein >= 25)) {
+          return false;
+        }
+      } else if (filters.macroFocus === 'hearty-feast') {
+        if (!macrosList.some((m) => m.calories >= 600)) {
+          return false;
+        }
+      }
+    }
+
     // Min rating filter
     if (filters.minRating > 0 && place.rating < filters.minRating) {
       return false;
@@ -576,6 +685,8 @@ export function countActiveFilters(filters: FilterState): number {
   if (filters.meal !== null) count++;
   if (filters.cuisine) count++;
   if (filters.dietary) count++;
+  if (filters.priceLevel != null) count++;
+  if (filters.macroFocus != null) count++;
   if (filters.minRating > 0) count++;
   if (filters.dish !== null) count++;
   if (filters.badge !== null) count++;
@@ -1416,6 +1527,441 @@ export const CANONICAL_DISH_MACROS: Record<string, DishMacroProfile> = {
   }
 };
 
+export const SPECIALTY_PLACE_MACROS: Record<string, DishMacroProfile> = {
+  'place-7': {
+    id: 'place-7',
+    placeId: 'place-7',
+    placeName: 'Bún Chả Hùng Lẩu',
+    dishName: 'Bún chả Hùng Lẩu (1 suất)',
+    vietnameseTitle: 'Bún chả',
+    englishTitle: 'Charcoal grilled pork & rice vermicelli',
+    servingSizeLabel: '1 standard street portion (bún + chả nướng + nước chấm)',
+    calories: 645,
+    protein: 28.5,
+    carbs: 72.0,
+    fat: 26.8,
+    fiber: 3.4,
+    sodium: 1620,
+    satietyTag: 'Balanced Charcoal Pork & Vermicelli',
+    nutritionNote: '240g bún tươi, 115g chả miếng & chả băm nướng than hoa, đu đủ ngâm giấm và rau sống.',
+    modifiers: []
+  },
+  'place-8': {
+    id: 'place-8',
+    placeId: 'place-8',
+    placeName: 'Miến lươn Chân Cầm',
+    dishName: 'Miến lươn giòn / nước (1 bát)',
+    vietnameseTitle: 'Miến lươn',
+    englishTitle: 'Crispy eel glass noodle soup',
+    servingSizeLabel: '1 standard bowl (~420g)',
+    calories: 385,
+    protein: 22.4,
+    carbs: 48.0,
+    fat: 11.2,
+    fiber: 2.1,
+    sodium: 1280,
+    satietyTag: 'Lean Crispy Eel & Mung Bean Noodle',
+    nutritionNote: 'Miến dong truyền thống kết hợp lươn đồng chiên giòn, hành phi, rau răm và nước dùng ninh xương lươn.',
+    modifiers: []
+  },
+  'place-9': {
+    id: 'place-9',
+    placeId: 'place-9',
+    placeName: 'Sinh tố Hoa Béo',
+    dishName: 'Sinh tố bơ xoài sữa đặc (1 ly)',
+    vietnameseTitle: 'Sinh tố bơ xoài',
+    englishTitle: 'Avocado & mango smoothie',
+    servingSizeLabel: '1 tall glass (350ml)',
+    calories: 295,
+    protein: 4.5,
+    carbs: 34.0,
+    fat: 16.5,
+    fiber: 5.2,
+    sodium: 45,
+    satietyTag: 'Fresh Avocado Healthy Fats',
+    nutritionNote: 'Bơ sáp dẻo xay cùng xoài chín, sữa tươi và sữa đặc.',
+    modifiers: []
+  },
+  'place-10': {
+    id: 'place-10',
+    placeId: 'place-10',
+    placeName: 'Bánh Mỳ Cô Nga',
+    dishName: 'Bánh mỳ pate trứng kẹp (1 ổ)',
+    vietnameseTitle: 'Bánh mỳ pate trứng',
+    englishTitle: 'Crisp Hanoi baguette with pate & egg',
+    servingSizeLabel: '1 baguette (~210g)',
+    calories: 490,
+    protein: 19.2,
+    carbs: 54.0,
+    fat: 21.5,
+    fiber: 2.8,
+    sodium: 980,
+    satietyTag: 'Classic Morning Baguette',
+    nutritionNote: 'Bánh mì nướng giòn với pate gan tự làm, trứng ốp la, dưa chuột và rau mùi.',
+    modifiers: []
+  },
+  'place-11': {
+    id: 'place-11',
+    placeId: 'place-11',
+    placeName: 'Cháo lòng Thuốc Bắc',
+    dishName: 'Cháo lòng & dồi sụn (1 bát)',
+    vietnameseTitle: 'Cháo lòng',
+    englishTitle: 'Hanoi pork offal & blood sausage congee',
+    servingSizeLabel: '1 hot bowl (~460g)',
+    calories: 430,
+    protein: 24.0,
+    carbs: 46.5,
+    fat: 16.0,
+    fiber: 1.4,
+    sodium: 1340,
+    satietyTag: 'Warm Savory Congee & Herbs',
+    nutritionNote: 'Cháo gạo dẻo ninh nước luộc lòng ăn kèm dồi rán, gan, dạ dày giòn, hành lá và hạt tiêu.',
+    modifiers: []
+  },
+  'place-12': {
+    id: 'place-12',
+    placeId: 'place-12',
+    placeName: 'King Roti',
+    dishName: 'Bánh Roti Cà phê bơ (1 chiếc)',
+    vietnameseTitle: 'Bánh Roti cà phê',
+    englishTitle: 'Warm coffee-crusted butter bun',
+    servingSizeLabel: '1 baked bun (~115g)',
+    calories: 365,
+    protein: 7.4,
+    carbs: 44.5,
+    fat: 17.6,
+    fiber: 1.5,
+    sodium: 310,
+    satietyTag: 'Freshly Baked Coffee Brioche',
+    nutritionNote: 'Vỏ bánh phủ kem cà phê nướng giòn thơm, nhân bơ mặn tan chảy bên trong.',
+    modifiers: []
+  },
+  'place-13': {
+    id: 'place-13',
+    placeId: 'place-13',
+    placeName: 'Nôm nem tai Thắng Béo',
+    dishName: 'Nộm nem tai thính gạo (1 đĩa)',
+    vietnameseTitle: 'Nộm nem tai',
+    englishTitle: 'Roasted rice-powder pork ear salad',
+    servingSizeLabel: '1 street plate (~260g)',
+    calories: 340,
+    protein: 18.5,
+    carbs: 26.0,
+    fat: 17.8,
+    fiber: 4.1,
+    sodium: 1120,
+    satietyTag: 'Crunchy Herb & Pork Ear Salad',
+    nutritionNote: 'Tai lợn thái mỏng trộn thính gạo thơm, lá sung, rau kinh giới và nước mắm chua ngọt.',
+    modifiers: []
+  },
+  'place-14': {
+    id: 'place-14',
+    placeId: 'place-14',
+    placeName: 'Quán Ngan Trăm Món Yến Phương',
+    dishName: 'Ngan cháy tỏi & Bún miến ngan (1 phần)',
+    vietnameseTitle: 'Ngan cháy tỏi Yến Phương',
+    englishTitle: 'Garlic fried Muscovy duck & bamboo shoot vermicelli',
+    servingSizeLabel: '1 standard serving (~480g)',
+    calories: 560,
+    protein: 34.5,
+    carbs: 48.0,
+    fat: 24.5,
+    fiber: 2.8,
+    sodium: 1540,
+    satietyTag: 'Garlic-Seared Duck & Bamboo Shoot Soup',
+    nutritionNote: 'Ngan cháy tỏi thơm giòn ăn kèm canh măng tiết, bún rối và nước chấm xì dầu tỏi ớt.',
+    modifiers: []
+  },
+  'place-16': {
+    id: 'place-16',
+    placeId: 'place-16',
+    placeName: 'Bún đậu An An',
+    dishName: 'Mẹt bún đậu thập cẩm (1 mẹt)',
+    vietnameseTitle: 'Bún đậu mắm tôm',
+    englishTitle: 'Vermicelli, crispy tofu, pork & chả cốm',
+    servingSizeLabel: '1 full platter (~610g)',
+    calories: 780,
+    protein: 34.5,
+    carbs: 78.0,
+    fat: 36.2,
+    fiber: 4.8,
+    sodium: 2150,
+    satietyTag: 'Full Old Quarter Bun Dau Platter',
+    nutritionNote: 'Bún lá, đậu rán giòn, thịt chân giò luộc, chả cốm, dồi sụn và rau kinh giới.',
+    modifiers: []
+  },
+  'place-17': {
+    id: 'place-17',
+    placeId: 'place-17',
+    placeName: 'Bún Riêu Cô Hoàn',
+    dishName: 'Bún riêu cua sườn sụn bò (1 bát)',
+    vietnameseTitle: 'Bún riêu cua',
+    englishTitle: 'Freshwater crab noodle soup with beef & tofu',
+    servingSizeLabel: '1 full bowl (~560g)',
+    calories: 515,
+    protein: 27.6,
+    carbs: 58.5,
+    fat: 18.4,
+    fiber: 3.6,
+    sodium: 1680,
+    satietyTag: 'Tangy Crab Broth & Lean Beef',
+    nutritionNote: 'Gạch cua đồng chưng thơm, cà chua, đậu rán, giò tai, thịt bò chần và rau sống.',
+    modifiers: []
+  },
+  'place-18': {
+    id: 'place-18',
+    placeId: 'place-18',
+    placeName: 'Xôi chè bà Thìn',
+    dishName: 'Xôi vò chè hoa cau / Bà cốt (1 bát)',
+    vietnameseTitle: 'Xôi chè bà Thìn',
+    englishTitle: 'Mung-bean sticky rice with sweet tapioca soup',
+    servingSizeLabel: '1 traditional bowl (~240g)',
+    calories: 325,
+    protein: 7.2,
+    carbs: 62.5,
+    fat: 5.4,
+    fiber: 2.9,
+    sodium: 140,
+    satietyTag: 'Heritage Light Dessert (1930s)',
+    nutritionNote: 'Xôi vò đậu xanh tơi mềm kết hợp chè hoa cau hoặc chè bà cốt gừng ấm.',
+    modifiers: []
+  },
+  'place-19': {
+    id: 'place-19',
+    placeId: 'place-19',
+    placeName: 'Cháo Sườn Bà Lợi Còng',
+    dishName: 'Cháo sườn quẩy ruốc (1 bát)',
+    vietnameseTitle: 'Cháo sườn quẩy ruốc',
+    englishTitle: 'Silky pork-rib rice flour porridge',
+    servingSizeLabel: '1 bowl + crispy quẩy (~380g)',
+    calories: 410,
+    protein: 16.8,
+    carbs: 54.0,
+    fat: 14.2,
+    fiber: 1.1,
+    sodium: 1090,
+    satietyTag: 'Comfort Rice-Flour Porridge',
+    nutritionNote: 'Bột gạo tẻ quấy mịn ninh nước sườn non, phủ ruốc thịt lợn và quẩy giòn cắt nhỏ.',
+    modifiers: []
+  },
+  'place-20': {
+    id: 'place-20',
+    placeId: 'place-20',
+    placeName: 'Bún Chả Que Tre Huyền Anh',
+    dishName: 'Bún chả que tre (1 suất)',
+    vietnameseTitle: 'Bún chả que tre',
+    englishTitle: 'Bamboo-skewer charcoal pork & vermicelli',
+    servingSizeLabel: '1 full serving (~620g)',
+    calories: 695,
+    protein: 32.0,
+    carbs: 74.5,
+    fat: 29.5,
+    fiber: 3.8,
+    sodium: 1790,
+    satietyTag: 'Smoky Bamboo-Grilled Pork',
+    nutritionNote: 'Thịt ba chỉ & chả băm kẹp que tre nướng thơm, bún rối, nộm đu đủ cà rốt và rau thơm.',
+    modifiers: []
+  },
+  'place-21': {
+    id: 'place-21',
+    placeId: 'place-21',
+    placeName: 'Nhà hàng Red Chilli',
+    dishName: 'Butter Chicken & Garlic Naan (1 phần)',
+    vietnameseTitle: 'Cà ri gà bơ & Bánh mì Naan tỏi',
+    englishTitle: 'Creamy Indian Butter Chicken with charred garlic naan',
+    servingSizeLabel: '1 standard platter (~430g)',
+    calories: 685,
+    protein: 34.0,
+    carbs: 66.0,
+    fat: 31.5,
+    fiber: 4.5,
+    sodium: 1420,
+    satietyTag: 'Spiced Tandoori & Creamy Curry',
+    nutritionNote: 'Gà nướng tandoori sốt cà chua kem bơ Ấn Độ ăn kèm bánh naan nướng bơ tỏi và cơm basmati.',
+    modifiers: []
+  },
+  'place-22': {
+    id: 'place-22',
+    placeId: 'place-22',
+    placeName: 'Cửa hàng bánh gối Lý Quốc Sư',
+    dishName: 'Bánh gối Lý Quốc Sư (2 chiếc)',
+    vietnameseTitle: 'Bánh gối & Bánh rán mặn',
+    englishTitle: 'Crispy pork & glass-noodle pillow dumplings',
+    servingSizeLabel: '2 bánh gối + nước chấm',
+    calories: 465,
+    protein: 14.5,
+    carbs: 48.2,
+    fat: 23.8,
+    fiber: 2.5,
+    sodium: 890,
+    satietyTag: 'Crispy Golden Street Snack',
+    nutritionNote: 'Vỏ bột mì chiên giòn nhân thịt băm, miến, mộc nhĩ, trứng cút ăn kèm rau sống và nước chấm chua ngọt.',
+    modifiers: []
+  },
+  'place-23': {
+    id: 'place-23',
+    placeId: 'place-23',
+    placeName: 'Every Half Coffee Roasters - Bưu Điện Hà Nội',
+    dishName: 'Cà phê sữa & Pour-Over (1 ly)',
+    vietnameseTitle: 'Cà phê sữa Specialty',
+    englishTitle: 'Single-origin pour-over & milk coffee',
+    servingSizeLabel: '1 cup (240ml)',
+    calories: 145,
+    protein: 3.2,
+    carbs: 18.5,
+    fat: 6.4,
+    fiber: 0,
+    sodium: 55,
+    satietyTag: 'Light Specialty Roast',
+    nutritionNote: 'Cà phê hạt rang xay specialty pha cùng sữa đặc hoặc sữa tươi thanh trùng.',
+    modifiers: []
+  },
+  'place-24': {
+    id: 'place-24',
+    placeId: 'place-24',
+    placeName: 'Cafe Phố Cổ',
+    dishName: 'Cà phê trứng Phố Cổ (1 ly)',
+    vietnameseTitle: 'Cà phê trứng Phố Cổ',
+    englishTitle: 'Old Quarter whipped egg coffee',
+    servingSizeLabel: '1 traditional glass',
+    calories: 232,
+    protein: 5.4,
+    carbs: 21.0,
+    fat: 14.2,
+    fiber: 0,
+    sodium: 70,
+    satietyTag: 'Classic Whipped Yolk Coffee',
+    nutritionNote: 'Lòng đỏ trứng gà đánh bông mịn với đường, sữa đặc phủ lên cốt cà phê phin đậm đà.',
+    modifiers: []
+  },
+  'place-25': {
+    id: 'place-25',
+    placeId: 'place-25',
+    placeName: 'The Rhythms Restaurant',
+    dishName: 'Wagyu Steak & Pan-Seared Black Cod (1 phần)',
+    vietnameseTitle: 'Bít tết Wagyu & Cá tuyết áp chảo',
+    englishTitle: 'Fine-dining Wagyu striploin & miso glazed black cod',
+    servingSizeLabel: '1 main course (~410g)',
+    calories: 720,
+    protein: 46.0,
+    carbs: 34.0,
+    fat: 44.0,
+    fiber: 4.2,
+    sodium: 1180,
+    satietyTag: 'Rooftop Fine Dining Overlooking Hoan Kiem Lake',
+    nutritionNote: 'Thịt bò Wagyu nướng vừa ăn kèm khoai nghiền truffle, măng tây hoặc cá tuyết áp chảo.',
+    modifiers: []
+  },
+  'place-26': {
+    id: 'place-26',
+    placeId: 'place-26',
+    placeName: 'Ốc Nóng Hà Trang',
+    dishName: 'Ốc mít luộc & Ngao hấp sả dứa (1 suất)',
+    vietnameseTitle: 'Ốc luộc lá chanh & Ngao hấp',
+    englishTitle: 'Boiled sea snails with ginger-lemongrass dipping sauce',
+    servingSizeLabel: '1 bowl of snails + dipping sauce (~380g)',
+    calories: 310,
+    protein: 28.0,
+    carbs: 24.0,
+    fat: 11.0,
+    fiber: 2.1,
+    sodium: 1620,
+    satietyTag: 'Lean Protein Street Snail Bowl',
+    nutritionNote: 'Ốc mít, ốc vặn luộc sả lá chanh ăn kèm sung muối, ngao hấp dứa và nước mắm gừng ớt quất.',
+    modifiers: []
+  },
+  'place-27': {
+    id: 'place-27',
+    placeId: 'place-27',
+    placeName: 'Bánh trôi tàu Phạm Bằng',
+    dishName: 'Bánh trôi tàu gừng & Chí mà phù (1 bát)',
+    vietnameseTitle: 'Bánh trôi tàu & Chí mà phù',
+    englishTitle: 'Warm ginger glutinous rice dumplings & black sesame soup',
+    servingSizeLabel: '1 warm bowl (2 dumplings ~260g)',
+    calories: 345,
+    protein: 7.5,
+    carbs: 66.0,
+    fat: 6.2,
+    fiber: 2.8,
+    sodium: 95,
+    satietyTag: 'Warm Heritage Winter Sweet Soup',
+    nutritionNote: 'Hai viên bánh nhân đậu xanh & vừng đen dẻo thơm trong nước đường mật gừng nóng rắc lạc vừng.',
+    modifiers: []
+  },
+  'place-28': {
+    id: 'place-28',
+    placeId: 'place-28',
+    placeName: 'Cửa Hàng Xôi - Chè Lê Thịnh',
+    dishName: 'Xôi vò chè hoa cau & Xôi cốm (1 phần)',
+    vietnameseTitle: 'Xôi vò chè hoa cau & Xôi cốm',
+    englishTitle: 'Mung-bean sticky rice & green rice flake sweet soup',
+    servingSizeLabel: '1 traditional serving (~270g)',
+    calories: 380,
+    protein: 8.4,
+    carbs: 68.0,
+    fat: 8.2,
+    fiber: 3.1,
+    sodium: 165,
+    satietyTag: 'Classic Hanoi Sticky Rice & Sweet Soup',
+    nutritionNote: 'Xôi cốm sen dừa hoặc xôi vò tơi hạt kết hợp chè bà cốt, chè đỗ đen thanh nhẹ.',
+    modifiers: []
+  },
+  'place-29': {
+    id: 'place-29',
+    placeId: 'place-29',
+    placeName: 'Tiệm Chay Lá - Vegetarian Cuisine',
+    dishName: 'Cơm chay & Món Việt thuần chay (1 suất)',
+    vietnameseTitle: 'Cơm chay & Món Việt thuần chay',
+    englishTitle: 'Vietnamese home-cooked vegan platter',
+    servingSizeLabel: '1 vegan home platter (~420g)',
+    calories: 430,
+    protein: 18.5,
+    carbs: 62.0,
+    fat: 11.2,
+    fiber: 8.4,
+    sodium: 680,
+    satietyTag: 'Plant-Based Home-Cooked Balance',
+    nutritionNote: 'Đậu phụ sốt thảo mộc, rau củ theo mùa, nấm xào sả ớt và cơm gạo dẻo thuần chay.',
+    modifiers: []
+  },
+  'place-30': {
+    id: 'place-30',
+    placeId: 'place-30',
+    placeName: 'Halal Food Station',
+    dishName: 'Phở Bò Halal & Cơm Gà Halal (1 bát)',
+    vietnameseTitle: 'Phở Bò Halal đặc biệt',
+    englishTitle: 'Certified Halal Vietnamese Beef Pho & Chicken Rice',
+    servingSizeLabel: '1 full Halal bowl (~520g)',
+    calories: 460,
+    protein: 28.0,
+    carbs: 58.0,
+    fat: 12.0,
+    fiber: 2.4,
+    sodium: 1120,
+    satietyTag: 'High-Protein Certified Halal Vietnamese',
+    nutritionNote: 'Nước dùng xương bò hầm 12 giờ cùng thịt bò Halal thái mỏng, bánh phở tươi và rau thơm.',
+    modifiers: []
+  },
+  'place-31': {
+    id: 'place-31',
+    placeId: 'place-31',
+    placeName: 'Kachi Kitchen',
+    dishName: 'Chicken Biryani, Masala & Món Halal (1 phần)',
+    vietnameseTitle: 'Chicken Biryani & Masala Halal',
+    englishTitle: 'Spiced Halal Basmati Biryani & Tandoori Grill',
+    servingSizeLabel: '1 generous platter (~460g)',
+    calories: 640,
+    protein: 34.0,
+    carbs: 72.0,
+    fat: 22.0,
+    fiber: 4.5,
+    sodium: 1090,
+    satietyTag: 'Hearty Spiced Halal Protein Platter',
+    nutritionNote: 'Cơm Basmati nấu nghệ tây cùng gà nướng tandoori và sốt masala gia vị Ấn - Việt Halal.',
+    modifiers: []
+  }
+};
+
 export const ALL_VDD_DISH_PROFILES: DishMacroProfile[] = [
   CANONICAL_DISH_MACROS['place-1'],
   CANONICAL_DISH_MACROS['place-2'],
@@ -1521,6 +2067,13 @@ export function getPlaceMacroProfile(
   if (CANONICAL_DISH_MACROS[place.id]) {
     return {
       ...CANONICAL_DISH_MACROS[place.id],
+      placeName: place.name
+    };
+  }
+
+  if (SPECIALTY_PLACE_MACROS[place.id]) {
+    return {
+      ...SPECIALTY_PLACE_MACROS[place.id],
       placeName: place.name
     };
   }

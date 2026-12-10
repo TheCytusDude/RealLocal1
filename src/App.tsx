@@ -29,7 +29,9 @@ import {
   buildGoogleMapsPlaceUrl,
   clampRating,
   formatRelativeTime,
-  deriveSignatureDishOptions
+  deriveSignatureDishOptions,
+  isRetiredPlace,
+  resolveSafePinNumber
 } from './utils/directory';
 import {
   getInitialLanguage,
@@ -46,6 +48,7 @@ import {
   buildLiveScrapedReviews,
   findScrapedMatchForPlace,
   mergeScrapedDataIntoPlace,
+  ReviewLanguageFilter,
   ScrapedGmapsPlace
 } from './utils/scraplingGmaps';
 import { useScrollReveal } from './utils/motion';
@@ -76,16 +79,29 @@ import { FilterBar } from './components/FilterBar';
 import { DirectoryGrid } from './components/DirectoryGrid';
 import { TasteLedger } from './components/TasteLedger';
 import { TasteNoteForm } from './components/TasteNoteForm';
+import { CtaSection } from './components/CtaSection';
 import { Footer } from './components/Footer';
 import { TrailsModal } from './components/TrailsModal';
 import { PlaceModal, PlaceFormPayload } from './components/PlaceModal';
 import { PlaceDetailModal } from './components/PlaceDetailModal';
 import { ReviewModal, ReviewFormPayload } from './components/ReviewModal';
+import { ReviewPopoutModal, ReviewPopoutTarget } from './components/ReviewPopoutModal';
+import { ReviewsTabView } from './components/ReviewsTabView';
 import { ToastContainer, ToastMessage } from './components/Toast';
 import LiveVisitors from './components/oversight/LiveVisitors';
-import defaultSpotImg from './assets/images/regenerated_image_1793059706528.jpg';
+import {
+  applyViewHit,
+  computeLiveSyncCounts,
+  LiveViewsState,
+  resolvePlaceViews
+} from './utils/views';
+
+const DEFAULT_GMAPS_SPOT_IMAGE =
+  'https://lh3.googleusercontent.com/grass-cs/AL4_8WgFwCVlsbL05cem4Co-wD874yAH5GyuicOmU_LAAhrDG01ghKi0uAC5Q5bYHcVqe3hxY1XpdufmPD1s8pnXJv_m-DbwfpxgyaR3AFIsj1GKxde03dr6ETau-yyaFLy73F2cDIpqJmjZWjpS=w800-h500-k-no';
 
 const SCRAPED_OWNED_PLACES = scrapedOwnedPlacesJson as ScrapedGmapsPlace[];
+const LOCAL_PLACES_STORAGE_KEY = 'reallocal_hoankiem_local_places';
+const RETIRED_PLACE_IDS = new Set<string>(['place-15']);
 
 function extractTimestampMs(val: unknown): number | undefined {
   if (val && typeof val === 'object' && 'toMillis' in val && typeof (val as { toMillis: () => number }).toMillis === 'function') {
@@ -113,6 +129,7 @@ function parseSimpleMacros(raw: unknown): SimpleFoodMacros | undefined {
 
 export default function App() {
   const [firestorePlaces, setFirestorePlaces] = useState<Place[]>([]);
+  const [firestoreUserEditedIds, setFirestoreUserEditedIds] = useState<Set<string>>(() => new Set());
   const [localPlaces, setLocalPlaces] = useState<Place[]>([]);
   const [firestoreReviews, setFirestoreReviews] = useState<Review[]>([]);
   const [autoCoordImages, setAutoCoordImages] = useState<Record<string, string>>({});
@@ -130,15 +147,67 @@ export default function App() {
 
   // Community CRUD Modal States
   const [placeModalOpen, setPlaceModalOpen] = useState<boolean>(false);
-  const [placeModalFocusSection, setPlaceModalFocusSection] = useState<'details' | 'image'>('details');
   const [editingPlace, setEditingPlace] = useState<Place | null>(null);
   const [reviewModalOpen, setReviewModalOpen] = useState<boolean>(false);
   const [reviewModalPlaceId, setReviewModalPlaceId] = useState<string>('place-1');
   const [editingReview, setEditingReview] = useState<Review | null>(null);
+  const [reviewsTabState, setReviewsTabState] = useState<{
+    active: boolean;
+    reviewLang: ReviewLanguageFilter;
+    placeId: string;
+    reviewId: string;
+  }>({ active: false, reviewLang: 'all', placeId: '', reviewId: '' });
+  const [reviewPopoutTarget, setReviewPopoutTarget] = useState<ReviewPopoutTarget>({
+    open: false,
+    mode: 'all'
+  });
 
   const [lang, setLang] = useState<Language>(() => getInitialLanguage());
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
+  const [viewsPaused, setViewsPaused] = useState<boolean>(false);
+  const [liveViews, setLiveViews] = useState<LiveViewsState>({
+    totalViews: 4820,
+    activeViewers: 1,
+    placeViews: {},
+    updatedAt: ''
+  });
   const reviewsReveal = useScrollReveal(0.06);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      const savedLocal = window.localStorage?.getItem(LOCAL_PLACES_STORAGE_KEY);
+      if (savedLocal) {
+        const parsed = JSON.parse(savedLocal);
+        if (Array.isArray(parsed)) {
+          setLocalPlaces(
+            (parsed as Place[]).filter(
+              (p) => p && typeof p.id === 'string' && !RETIRED_PLACE_IDS.has(p.id) && !isRetiredPlace(p)
+            )
+          );
+        }
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('reviewsTab') === '1') {
+      const langParam = params.get('reviewLang');
+      const reviewLang: ReviewLanguageFilter =
+        langParam === 'vn' || langParam === 'en' ? langParam : 'all';
+      if (reviewLang === 'vn' || reviewLang === 'en') {
+        setLang(reviewLang);
+        saveLanguagePreference(reviewLang);
+      }
+      setReviewsTabState({
+        active: true,
+        reviewLang,
+        placeId: params.get('placeId') || '',
+        reviewId: params.get('reviewId') || ''
+      });
+    }
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang === 'vn' ? 'vi' : 'en';
@@ -157,6 +226,8 @@ export default function App() {
     meal: null,
     cuisine: null,
     dietary: null,
+    priceLevel: null,
+    macroFocus: null,
     minRating: 0,
     dish: null,
     badge: null,
@@ -171,6 +242,46 @@ export default function App() {
     }, 30000);
     return () => clearInterval(timer);
   }, []);
+
+  // Real-time SSE subscription + initial guide view hit for live views
+  useEffect(() => {
+    if (viewsPaused) return;
+    let source: EventSource | null = null;
+    let cancelled = false;
+
+    fetch('/api/views/hit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!cancelled && data && typeof data.totalViews === 'number') {
+          setLiveViews(data as LiveViewsState);
+        }
+      })
+      .catch(() => {});
+
+    if (typeof EventSource !== 'undefined') {
+      source = new EventSource('/api/views/stream');
+      source.onmessage = (event) => {
+        if (cancelled) return;
+        try {
+          const parsed = JSON.parse(event.data) as LiveViewsState;
+          if (parsed && typeof parsed.totalViews === 'number') {
+            setLiveViews(parsed);
+          }
+        } catch {
+          // ignore malformed SSE frame
+        }
+      };
+    }
+
+    return () => {
+      cancelled = true;
+      source?.close();
+    };
+  }, [viewsPaused]);
 
   // Track Firebase Authentication state (verified Google accounts only; sign out anonymous/unverified sessions)
   useEffect(() => {
@@ -193,8 +304,17 @@ export default function App() {
     const unsubscribe = onSnapshot(
       placesQuery,
       (snapshot) => {
-        const loaded: Place[] = snapshot.docs.map((docSnap, idx) => {
+        const editedIds = new Set<string>();
+        const loaded: Place[] = snapshot.docs
+          .filter((docSnap) => {
+            if (RETIRED_PLACE_IDS.has(docSnap.id)) return false;
+            return Number(docSnap.data().pinNumber) !== 15;
+          })
+          .map((docSnap, idx) => {
           const data = docSnap.data();
+          if (typeof data.uid === 'string' && data.uid.trim() && !data.isPlaceholder) {
+            editedIds.add(docSnap.id);
+          }
           const isPlaceholder = Boolean(data.isPlaceholder);
           const lat = Number(data.coordinates?.lat ?? 21.0338);
           const lng = Number(data.coordinates?.lng ?? 105.8512);
@@ -225,9 +345,10 @@ export default function App() {
             ? (data.zone as Zone)
             : 'Old Quarter';
 
+          const fallbackPin = resolveSafePinNumber(undefined, idx);
           return {
             id: docSnap.id,
-            pinNumber: Number(data.pinNumber || idx + 1),
+            pinNumber: resolveSafePinNumber(Number(data.pinNumber), idx) || fallbackPin,
             name: isPlaceholder ? String(data.name ?? '') : String(data.name || 'Hoàn Kiếm Spot'),
             featuredDish,
             vietnameseDish: featuredDish,
@@ -262,7 +383,7 @@ export default function App() {
                 ),
             imageUrl: isPlaceholder
               ? String(data.imageUrl ?? '')
-              : String(data.imageUrl || defaultSpotImg),
+              : String(data.imageUrl || DEFAULT_GMAPS_SPOT_IMAGE),
             imagePrompt: isPlaceholder ? '' : String(data.name || 'Hoàn Kiếm culinary spot'),
             priceLevel: (Number(data.priceLevel) >= 1 && Number(data.priceLevel) <= 3
               ? Number(data.priceLevel)
@@ -278,6 +399,7 @@ export default function App() {
             googleMapsUrl: typeof data.googleMapsUrl === 'string' ? data.googleMapsUrl : undefined
           };
         });
+        setFirestoreUserEditedIds(editedIds);
         setFirestorePlaces(loaded);
         setPlacesLoading(false);
       },
@@ -303,7 +425,9 @@ export default function App() {
     const unsubscribe = onSnapshot(
       reviewsQuery,
       (snapshot) => {
-        const loaded: Review[] = snapshot.docs.map((docSnap) => {
+        const loaded: Review[] = snapshot.docs
+          .filter((docSnap) => !RETIRED_PLACE_IDS.has(String(docSnap.data().placeId || '')))
+          .map((docSnap) => {
           const data = docSnap.data();
           const authorName = String(data.authorName || data.author || 'Verified Diner');
           const uid = String(data.uid || data.authorUid || '');
@@ -355,7 +479,11 @@ export default function App() {
     }
 
     for (const p of firestorePlaces) {
+      if (RETIRED_PLACE_IDS.has(p.id) || p.pinNumber === 15) continue;
       const existingCanonical = baseMap.get(p.id);
+      if (existingCanonical && !existingCanonical.isPlaceholder) {
+        continue;
+      }
       const merged: Place = existingCanonical
         ? {
             ...existingCanonical,
@@ -376,7 +504,14 @@ export default function App() {
       });
     }
 
+    const localEditedIds = new Set<string>();
     for (const p of localPlaces) {
+      if (RETIRED_PLACE_IDS.has(p.id) || p.pinNumber === 15) continue;
+      const existingCanonical = baseMap.get(p.id);
+      if (existingCanonical && !existingCanonical.isPlaceholder) {
+        continue;
+      }
+      localEditedIds.add(p.id);
       baseMap.set(p.id, {
         ...p,
         embedMapUrl: p.isPlaceholder ? undefined : getPlaceEmbedMapUrl(p),
@@ -385,12 +520,26 @@ export default function App() {
     }
 
     return Array.from(baseMap.values()).map((rawPlace, index) => {
-      if (rawPlace.isPlaceholder) {
-        return { ...rawPlace, pinNumber: index + 1 };
+      const resolvedPinNumber = resolveSafePinNumber(rawPlace.pinNumber, index);
+      const scrapedMatch = findScrapedMatchForPlace(rawPlace, SCRAPED_OWNED_PLACES);
+      if (rawPlace.isPlaceholder && !scrapedMatch?.forceReplaceFromLink) {
+        return { ...rawPlace, pinNumber: resolvedPinNumber };
       }
 
-      const scrapedMatch = findScrapedMatchForPlace(rawPlace, SCRAPED_OWNED_PLACES);
-      const p = mergeScrapedDataIntoPlace(rawPlace, scrapedMatch, defaultSpotImg);
+      const isCanonicalSeed = INITIAL_PLACES.some(
+        (initP) => initP.id === rawPlace.id && !initP.isPlaceholder
+      );
+      const isUserEdited =
+        !isCanonicalSeed &&
+        (localEditedIds.has(rawPlace.id) || firestoreUserEditedIds.has(rawPlace.id));
+      const p = isUserEdited
+        ? {
+            ...rawPlace,
+            recentReviews: scrapedMatch?.recentReviews
+              ? rawPlace.recentReviews || (scrapedMatch.recentReviews as unknown as Place['recentReviews'])
+              : rawPlace.recentReviews
+          }
+        : mergeScrapedDataIntoPlace(rawPlace, scrapedMatch);
       const embedMapUrl = getPlaceEmbedMapUrl(p);
       const googleMapsUrl = p.googleMapsUrl || buildGoogleMapsPlaceUrl(p);
 
@@ -399,20 +548,20 @@ export default function App() {
         p.geoCoordinates.lng,
         'street-map'
       );
-      const needsAuto = needsAutoCoordinateImage(p.imageUrl, defaultSpotImg);
+      const needsAuto = needsAutoCoordinateImage(p.imageUrl);
       const fallbackSafeUrl =
-        needsAuto && p.imageUrl.includes('regenerated_image_1793059706528')
-          ? defaultSpotImg
+        needsAuto && p.imageUrl.includes('placeholder-spot')
+          ? DEFAULT_GMAPS_SPOT_IMAGE
           : p.imageUrl;
       const resolvedImage = needsAuto
-        ? autoCoordImages[coordKey] || fallbackSafeUrl
+        ? autoCoordImages[coordKey] || fallbackSafeUrl || DEFAULT_GMAPS_SPOT_IMAGE
         : p.imageUrl;
 
       const placeUserRevs = firestoreReviews.filter((r) => r.placeId === p.id);
       if (placeUserRevs.length === 0) {
         return {
           ...p,
-          pinNumber: index + 1,
+          pinNumber: resolvedPinNumber,
           imageUrl: resolvedImage,
           embedMapUrl,
           googleMapsUrl
@@ -425,7 +574,7 @@ export default function App() {
       );
       return {
         ...p,
-        pinNumber: index + 1,
+        pinNumber: resolvedPinNumber,
         imageUrl: resolvedImage,
         embedMapUrl,
         googleMapsUrl,
@@ -435,15 +584,22 @@ export default function App() {
         reviewsCount
       };
     });
-  }, [firestorePlaces, localPlaces, firestoreReviews, autoCoordImages]);
+  }, [firestorePlaces, firestoreUserEditedIds, localPlaces, firestoreReviews, autoCoordImages]);
 
-  // Real-time combined review ledger: live Firestore reviews (newest-first) + live scraped Google Maps reviews + archival curator reviews
+  // Real-time combined review ledger: strictly authentic reviews tied to active Google Maps places on the site
   const reviews = useMemo(() => {
     void relativeTimeTick;
     const activeUid =
       currentUser && !currentUser.isAnonymous ? currentUser.uid : null;
     const seenIds = new Set<string>();
     const combined: Review[] = [];
+    const activePlaceById = new Map<string, Place>();
+
+    for (const p of places) {
+      if (!p.isPlaceholder && !isRetiredPlace(p) && p.name.trim().length > 0) {
+        activePlaceById.set(p.id, p);
+      }
+    }
 
     const sortedFirestore = [...firestoreReviews].sort(
       (a, b) => (b.createdAtMs ?? 0) - (a.createdAtMs ?? 0)
@@ -451,10 +607,17 @@ export default function App() {
     const liveScraped = buildLiveScrapedReviews(places);
 
     for (const r of [...sortedFirestore, ...liveScraped, ...INITIAL_REVIEWS]) {
+      if (RETIRED_PLACE_IDS.has(r.placeId)) continue;
+      const activePlace = activePlaceById.get(r.placeId);
+      if (!activePlace) continue;
+      const cleanComment = (r.comment || '').trim();
+      if (!cleanComment || /https?:\/\/|youtu\.be|youtube\.com/i.test(cleanComment)) continue;
       if (!seenIds.has(r.id)) {
         seenIds.add(r.id);
         combined.push({
           ...r,
+          placeName: activePlace.name,
+          comment: cleanComment,
           time: r.createdAtMs ? formatRelativeTime(r.createdAtMs, r.time) : r.time,
           isCurrentUser: Boolean(activeUid && r.uid && r.uid === activeUid)
         });
@@ -466,7 +629,7 @@ export default function App() {
   // Automatically populate coordinate-based images in parallel for any filled places missing a custom photo
   useEffect(() => {
     const candidates = [...INITIAL_PLACES, ...firestorePlaces, ...localPlaces].filter(
-      (p) => !p.isPlaceholder && needsAutoCoordinateImage(p.imageUrl, defaultSpotImg)
+      (p) => !p.isPlaceholder && needsAutoCoordinateImage(p.imageUrl)
     );
     if (candidates.length === 0) return;
 
@@ -525,10 +688,28 @@ export default function App() {
     () => places.filter((p) => !p.isPlaceholder).length,
     [places]
   );
-  const openSlotCount = useMemo(
-    () => places.filter((p) => Boolean(p.isPlaceholder)).length,
-    [places]
+  const liveSummary = useMemo(
+    () => computeLiveSyncCounts(places, reviews, liveViews),
+    [places, reviews, liveViews]
   );
+
+  const recordPlaceView = (place: Place) => {
+    if (place.isPlaceholder) return;
+    const currentBase = resolvePlaceViews(place, liveViews.placeViews);
+    setLiveViews((prev) => applyViewHit(prev, place.id, currentBase));
+    fetch('/api/views/hit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ placeId: place.id, baseViews: currentBase })
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data.totalViews === 'number') {
+          setLiveViews(data as LiveViewsState);
+        }
+      })
+      .catch(() => {});
+  };
 
   // Toast Helper
   const showToast = (text: string, type: 'success' | 'info' = 'success') => {
@@ -578,17 +759,9 @@ export default function App() {
     return user;
   };
 
-  // Save Place (Add, Edit, or Fill Blank Slot via PlaceModal)
+  // Save Place (Add, Edit, or Fill Blank Slot via PlaceModal; syncs to Firestore when signed in, saves locally otherwise)
   const handleSavePlace = async (payload: PlaceFormPayload, editingId?: string) => {
     const user = getVerifiedGoogleUser();
-    if (!user) {
-      const msg =
-        auth.currentUser && !auth.currentUser.isAnonymous && !auth.currentUser.emailVerified
-          ? tToasts.verifyEmailRequired
-          : tToasts.signInRequiredPlace;
-      showToast(msg, 'info');
-      throw new Error(msg);
-    }
 
     const rawId = editingId || `place-${Date.now()}`;
     const placeId = REVIEW_CONSTRAINTS.ID_PATTERN.test(rawId)
@@ -608,7 +781,7 @@ export default function App() {
     const safeImageUrl =
       payload.imageUrl && payload.imageUrl.length <= 100000
         ? payload.imageUrl
-        : defaultSpotImg;
+        : DEFAULT_GMAPS_SPOT_IMAGE;
 
     const safeFilters = {
       establishmentType: 'Restaurants',
@@ -642,9 +815,13 @@ export default function App() {
     const safeGoogleMapsUrl =
       (payload.googleMapsUrl || existing?.googleMapsUrl || '').trim().slice(0, 600) || undefined;
 
+    const maxExistingPin = places.reduce((max, p) => Math.max(max, p.pinNumber || 0), 0);
+    const candidatePin = maxExistingPin + 1;
+    const fallbackPin = candidatePin === 15 ? 16 : candidatePin;
+
     const newPlaceObj: Place = {
       id: placeId,
-      pinNumber: existing ? existing.pinNumber : places.length + 1,
+      pinNumber: existing && existing.pinNumber !== 15 ? existing.pinNumber : fallbackPin,
       name: safeName,
       featuredDish: safeDish,
       vietnameseDish: safeDish,
@@ -661,6 +838,8 @@ export default function App() {
       website: safeWebsite,
       priceRange: safePriceRange,
       googleMapsUrl: safeGoogleMapsUrl,
+      images: existing?.images,
+      recentReviews: existing?.recentReviews,
       meals: safeFilters.mealTypes,
       cuisines: safeFilters.cuisines,
       dietary: safeFilters.dietary,
@@ -677,48 +856,81 @@ export default function App() {
       simpleMacros: payload.simpleMacros
     };
 
-    try {
-      await setDoc(doc(db, 'places', placeId), {
-        uid: user.uid,
-        name: safeName,
-        featuredDish: safeDish,
-        address: safeAddress,
-        zone: safeZone,
-        coordinates: safeCoords,
-        svgCoordinates: svgCoords,
-        filters: safeFilters,
-        avgRating,
-        reviewCount: safeReviewCount,
-        imageUrl: safeImageUrl,
-        topQuote: safeTopQuote,
-        priceLevel: safePriceLevel,
-        pinNumber: Math.min(500, Math.max(1, newPlaceObj.pinNumber)),
-        isPlaceholder: false,
-        ...(safeOpenHours ? { openHours: safeOpenHours } : {}),
-        ...(safePhone ? { phone: safePhone } : {}),
-        ...(safeWebsite ? { website: safeWebsite } : {}),
-        ...(safeCategory ? { googleCategory: safeCategory } : {}),
-        ...(safePriceRange ? { priceRange: safePriceRange } : {}),
-        ...(safeReviewsText ? { googleReviewsText: safeReviewsText } : {}),
-        ...(safeGoogleMapsUrl ? { googleMapsUrl: safeGoogleMapsUrl } : {}),
-        ...(payload.simpleMacros ? { simpleMacros: payload.simpleMacros } : {}),
-        createdAt: serverTimestamp()
+    const persistLocally = () => {
+      setLocalPlaces((prev) => {
+        const next = [...prev.filter((p) => p.id !== placeId), newPlaceObj];
+        try {
+          if (typeof window !== 'undefined' && window.localStorage) {
+            window.localStorage.setItem(LOCAL_PLACES_STORAGE_KEY, JSON.stringify(next));
+          }
+        } catch {
+          // Ignore storage quota errors
+        }
+        return next;
       });
-    } catch (error) {
-      handleFirestoreError(error, OperationType.WRITE, `places/${placeId}`);
+    };
+
+    if (user) {
+      try {
+        await setDoc(doc(db, 'places', placeId), {
+          uid: user.uid,
+          name: safeName,
+          featuredDish: safeDish,
+          address: safeAddress,
+          zone: safeZone,
+          coordinates: safeCoords,
+          svgCoordinates: svgCoords,
+          filters: safeFilters,
+          avgRating,
+          reviewCount: safeReviewCount,
+          imageUrl: safeImageUrl,
+          topQuote: safeTopQuote,
+          priceLevel: safePriceLevel,
+          pinNumber: Math.min(500, Math.max(1, newPlaceObj.pinNumber)),
+          isPlaceholder: false,
+          ...(safeOpenHours ? { openHours: safeOpenHours } : {}),
+          ...(safePhone ? { phone: safePhone } : {}),
+          ...(safeWebsite ? { website: safeWebsite } : {}),
+          ...(safeCategory ? { googleCategory: safeCategory } : {}),
+          ...(safePriceRange ? { priceRange: safePriceRange } : {}),
+          ...(safeReviewsText ? { googleReviewsText: safeReviewsText } : {}),
+          ...(safeGoogleMapsUrl ? { googleMapsUrl: safeGoogleMapsUrl } : {}),
+          ...(payload.simpleMacros ? { simpleMacros: payload.simpleMacros } : {}),
+          createdAt: serverTimestamp()
+        });
+        setLocalPlaces((prev) => {
+          const next = prev.filter((p) => p.id !== placeId);
+          try {
+            if (typeof window !== 'undefined' && window.localStorage) {
+              window.localStorage.setItem(LOCAL_PLACES_STORAGE_KEY, JSON.stringify(next));
+            }
+          } catch {
+            // ignore
+          }
+          return next;
+        });
+      } catch {
+        persistLocally();
+      }
+    } else {
+      persistLocally();
     }
 
-    setLocalPlaces((prev) => prev.filter((p) => p.id !== placeId));
     setSelectedPlaceId(placeId);
 
     showToast(
-      editingId
-        ? lang === 'vn'
-          ? `Đã lưu "${payload.name}" vào danh bạ Hoàn Kiếm!`
-          : `Saved "${payload.name}" in Hoàn Kiếm directory!`
+      user
+        ? editingId
+          ? lang === 'vn'
+            ? `Đã lưu "${payload.name}" vào danh bạ Hoàn Kiếm!`
+            : `Saved "${payload.name}" in Hoàn Kiếm directory!`
+          : lang === 'vn'
+          ? `Đã thêm "${payload.name}" vào danh bạ Hoàn Kiếm!`
+          : `Added "${payload.name}" to Hoàn Kiếm directory!`
         : lang === 'vn'
-        ? `Đã thêm "${payload.name}" vào danh bạ Hoàn Kiếm!`
-        : `Added "${payload.name}" to Hoàn Kiếm directory!`
+        ? `Đã lưu "${payload.name}" trên trình duyệt!`
+        : `Saved "${payload.name}" locally in browser!`,
+      'success'
     );
   };
 
@@ -821,6 +1033,8 @@ export default function App() {
       meal: null,
       cuisine: null,
       dietary: null,
+      priceLevel: null,
+      macroFocus: null,
       minRating: 0,
       dish: null,
       badge: null,
@@ -851,6 +1065,39 @@ export default function App() {
     throw fatalFirestoreError;
   }
 
+  if (reviewsTabState.active) {
+    return (
+      <>
+        <ToastContainer toasts={toasts} onDismiss={handleDismissToast} />
+        <ReviewsTabView
+          lang={lang}
+          onChangeLang={handleChangeLang}
+          places={places}
+          reviews={reviews}
+          initialLanguageFilter={reviewsTabState.reviewLang}
+          initialPlaceId={reviewsTabState.placeId}
+          focusedReviewId={reviewsTabState.reviewId}
+          onOpenWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
+        />
+        <ReviewModal
+          lang={lang}
+          isOpen={reviewModalOpen}
+          places={places}
+          preselectedPlaceId={reviewModalPlaceId}
+          editingReview={editingReview}
+          defaultAuthorName={defaultAuthorName}
+          isAuthenticated={isAuthenticated}
+          onGoogleSignIn={handleGoogleSignIn}
+          onClose={() => {
+            setReviewModalOpen(false);
+            setEditingReview(null);
+          }}
+          onSave={handleSaveReview}
+        />
+      </>
+    );
+  }
+
   return (
     <div className="min-h-dvh flex flex-col bg-[#fff8f5] text-[#1e1b19]">
       {/* Dynamic Toast Container */}
@@ -868,20 +1115,25 @@ export default function App() {
         onOpenModal={(modal) => setActiveModal(modal)}
         onOpenAddPlace={() => {
           setEditingPlace(null);
-          setPlaceModalFocusSection('details');
           setPlaceModalOpen(true);
         }}
       />
 
-      <main className="w-full pt-16 flex-1 flex flex-col">
-        {/* Hero Section */}
+      <main className="w-full flex-1 flex flex-col">
+        {/* Full-Bleed Place Hero / Search / 5-Stream Live Sync */}
         <HeroSection
           lang={lang}
           searchQuery={filters.searchQuery}
           onSearchChange={handleSearchChange}
           onClearSearch={handleClearSearch}
-          stallCount={filledStallCount}
-          openSlotCount={openSlotCount}
+          liveSummary={liveSummary}
+          places={places}
+          onSelectSpot={(spotId) => {
+            handleSelectPlace(spotId);
+            setDetailModalPlaceId(spotId);
+            const found = places.find((p) => p.id === spotId);
+            if (found) recordPlaceView(found);
+          }}
         />
 
         {/* Filter Bar */}
@@ -891,49 +1143,45 @@ export default function App() {
           dishOptions={dynamicDishOptions}
           totalCount={places.length}
           filledCount={filledStallCount}
-          openSlotCount={openSlotCount}
+          openSlotCount={places.length - filledStallCount}
           matchingCount={filteredPlaces.length}
           onFilterChange={handleFilterChange}
           onResetFilters={handleResetFilters}
         />
 
-        {/* Swipeable Places & 20 Open Slots */}
+        {/* Swipeable / Grid Places with Live Prices, Views & Food Macros */}
         <DirectoryGrid
           lang={lang}
           places={filteredPlaces}
+          placeViewsMap={liveViews.placeViews}
           isLoading={placesLoading && places.length === 0}
           selectedPlaceId={selectedPlaceId}
           onSelectPlace={handleSelectPlace}
           onOpenPlaceDetail={(place) => {
             setSelectedPlaceId(place.id);
             setDetailModalPlaceId(place.id);
+            recordPlaceView(place);
           }}
           onWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
           onOpenAddPlace={() => {
             setEditingPlace(null);
-            setPlaceModalFocusSection('details');
             setPlaceModalOpen(true);
           }}
-          onEditPlace={(place, focusSection = 'details') => {
+          onFillSlot={(place) => {
             setEditingPlace(place);
-            setPlaceModalFocusSection(focusSection);
             setPlaceModalOpen(true);
           }}
           onResetFilters={handleResetFilters}
         />
 
-        <div className="max-w-7xl mx-auto px-4 md:px-6 w-full" aria-hidden="true">
-          <div className="hairline-rule" />
-        </div>
-
-        {/* Real-Time Community Reviews */}
-        <section className="w-full py-12 md:py-16" id="reviews-section">
+        {/* Real-Time Community Reviews & Live Views */}
+        <section className="w-full py-8 md:py-12 border-t border-[#e9e1dd]" id="reviews-section">
           <div
             ref={reviewsReveal.ref}
             data-visible={reviewsReveal.isVisible ? 'true' : 'false'}
             className="max-w-7xl mx-auto px-4 md:px-6 scroll-reveal"
           >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               {/* Ledger Feed (7 cols) */}
               <div className="lg:col-span-7">
                 <TasteLedger
@@ -944,6 +1192,7 @@ export default function App() {
                   activeFilter={reviewFilter}
                   onChangeFilter={(filter) => setReviewFilter(filter)}
                   onOpenWriteReview={() => handleOpenWriteReviewModal()}
+                  onOpenPopout={(opts) => setReviewPopoutTarget({ open: true, ...opts })}
                   onEditReview={(rev) => {
                     setEditingReview(rev);
                     setReviewModalPlaceId(rev.placeId);
@@ -953,12 +1202,16 @@ export default function App() {
                 />
               </div>
 
-              {/* Quick Inline Submission Form + Live Visitors Widget (5 cols) */}
-              <div className="lg:col-span-5 flex flex-col gap-6">
+              {/* Quick Inline Review Form + Live Views Pulse (5 cols) */}
+              <div className="lg:col-span-5 flex flex-col gap-4">
                 <LiveVisitors
                   lang={lang}
                   placeCount={filledStallCount}
                   reviewCount={reviews.length}
+                  totalViews={liveSummary.totalViews}
+                  activeViewers={liveSummary.activeViewers}
+                  paused={viewsPaused}
+                  onTogglePause={() => setViewsPaused((p) => !p)}
                 />
                 <TasteNoteForm
                   lang={lang}
@@ -973,10 +1226,34 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        {/* Atmospheric Call-to-Action (Evergrid CTA 01) */}
+        <CtaSection
+          lang={lang}
+          onOpenWriteReview={() => handleOpenWriteReviewModal()}
+          onOpenAddPlace={() => {
+            setEditingPlace(null);
+            setPlaceModalOpen(true);
+          }}
+        />
       </main>
 
-      {/* Global Footer */}
-      <Footer lang={lang} />
+      {/* Global Forest Footer (Evergrid Footer 01) */}
+      <Footer
+        lang={lang}
+        onOpenWriteReview={() => handleOpenWriteReviewModal()}
+        onOpenAddPlace={() => {
+          setEditingPlace(null);
+          setPlaceModalOpen(true);
+        }}
+        onOpenModal={(modal) => setActiveModal(modal)}
+        onSelectZone={(zone) =>
+          handleFilterChange({
+            ...filters,
+            zone
+          })
+        }
+      />
 
       {/* Interactive Exploration Modals */}
       <TrailsModal
@@ -986,6 +1263,8 @@ export default function App() {
         onSelectSpot={(spotId) => {
           handleSelectPlace(spotId);
           setDetailModalPlaceId(spotId);
+          const found = places.find((p) => p.id === spotId);
+          if (found) recordPlaceView(found);
         }}
       />
 
@@ -994,28 +1273,49 @@ export default function App() {
         lang={lang}
         place={places.find((p) => p.id === detailModalPlaceId) || null}
         reviews={reviews}
+        viewsCount={
+          (() => {
+            const target = places.find((p) => p.id === detailModalPlaceId);
+            return target ? resolvePlaceViews(target, liveViews.placeViews) : undefined;
+          })()
+        }
         onClose={() => setDetailModalPlaceId(null)}
         onWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
-        onEditPlace={(place, focusSection = 'details') => {
+        onOpenReviewPopout={(opts) => setReviewPopoutTarget({ open: true, ...opts })}
+        onFillSlot={(place) => {
           setEditingPlace(place);
-          setPlaceModalFocusSection(focusSection);
           setPlaceModalOpen(true);
         }}
       />
 
-      {/* Add / Edit / Fill Place Modal */}
+      {/* In-App Pop-out Review Modal */}
+      <ReviewPopoutModal
+        lang={lang}
+        onChangeLang={handleChangeLang}
+        target={reviewPopoutTarget}
+        places={places}
+        reviews={reviews}
+        currentUserUid={isAuthenticated ? currentUser?.uid : null}
+        onClose={() => setReviewPopoutTarget((prev) => ({ ...prev, open: false }))}
+        onOpenWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
+        onEditReview={(rev) => {
+          setEditingReview(rev);
+          setReviewModalPlaceId(rev.placeId);
+          setReviewModalOpen(true);
+        }}
+        onDeleteReview={handleDeleteReview}
+      />
+
+      {/* Add / Fill New Spot Modal */}
       <PlaceModal
         lang={lang}
         isOpen={placeModalOpen}
         editingPlace={editingPlace}
-        focusSection={placeModalFocusSection}
-        availableDishOptions={dynamicDishOptions}
         isAuthenticated={isAuthenticated}
         onGoogleSignIn={handleGoogleSignIn}
         onClose={() => {
           setPlaceModalOpen(false);
           setEditingPlace(null);
-          setPlaceModalFocusSection('details');
         }}
         onSave={handleSavePlace}
       />

@@ -3,6 +3,7 @@ import { Language, Place, Review, ReviewerRole } from '../types';
 import { REVIEW_CONSTRAINTS, formatFirestoreUserError } from '../firebase';
 import { clampRating, extractCleanFoodName, formatRating } from '../utils/directory';
 import { getTranslations } from '../utils/i18n';
+import { InteractiveStarRating } from './InteractiveStarRating';
 
 export interface ReviewFormPayload {
   placeId: string;
@@ -174,21 +175,6 @@ export function ReviewModal({
           </button>
         </div>
 
-        {!isAuthenticated && onGoogleSignIn && (
-          <div className="mb-4 p-4 rounded-xl bg-[#faf2ee] border border-[#e9e1dd] flex items-center justify-between gap-3">
-            <span className="text-xs font-bold text-[#1e1b19]">
-              {t.signInPrompt}
-            </span>
-            <button
-              type="button"
-              onClick={onGoogleSignIn}
-              className="btn-tactile min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-xs shrink-0 cursor-pointer"
-            >
-              {t.googleSignIn}
-            </button>
-          </div>
-        )}
-
         {errorMessage && (
           <div
             role="alert"
@@ -270,6 +256,12 @@ export function ReviewModal({
                 {formatRating(rating)} / 5.0
               </span>
             </div>
+            <InteractiveStarRating
+              value={rating}
+              onChange={(val) => setRating(clampRating(val))}
+              lang={lang}
+              testId="modal-star-rating"
+            />
             <div className="flex items-center gap-3">
               <input
                 id="modal-review-rating-slider"

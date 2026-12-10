@@ -1,0 +1,2989 @@
+# Evergrid — Home — Navigation 01
+
+Evergrid — Home — Navigation 01 is the Navigation section on the Home page of the Evergrid Webflow template, sort order 1. It is a shared component. Shared Navbar component instance. Also used on Product, Pricing, Blog, Case Studies, Contact.
+
+Rebuild this as one section. The element tree, the class CSS, the breakpoint overrides, and the interactions below are taken from the capture. The file in **Full source code** is the Webflow clipboard payload (`@webflow/XscpData`). Create `webflow.json` with those contents exactly. Do not reformat, rename classes, or restyle it. Pasting that payload into Webflow Designer is the section. Rebuilding it in code means following the copy, the classes, and the asset URLs, with the JSON as the source of truth when the prose and the JSON disagree.
+
+## Stack & dependencies
+
+Webflow. There is no React app and no npm install for this section. Layout is Webflow classes. Breakpoints saved on the classes are `main` (desktop), `medium` (tablet, 991px and below), `small` (mobile landscape, 767px and below), and `tiny` (mobile portrait, 479px and below). Motion is Webflow interactions: IX2 and IX3.
+
+Type named in the classes:
+
+- `42 Dotsans`
+
+## Layout & content
+
+Capture note: Shared Navbar component instance. Also used on Product, Pricing, Blog, Case Studies, Contact.
+
+Visible copy, first occurrence in document order. A string that is repeated in the tree is listed once here and still appears everywhere the tree shows it.
+
+- `a` — Home
+- `a` — Features
+- `a` — Case Studies
+- `a` — Company
+- `a` — Insights
+- `a` — Pricing
+- `a` — Contact
+- `div` — Buy Template
+
+Element tree. Indent is nesting. Class names are the Webflow class names.
+
+```
+NavbarWrapper div .Navbar
+  Block div .Container .NavBar Container
+    Block div .Navbar Holder
+      Block div .Navbar Container
+        NavbarBrand a .Brand — {"mode":"page","pageId":"69a5e88d484cbf5ba1c535c7"}
+          Image img .Brand Image — alt "__wf_reserved_inherit" · https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5ef93c9e436f30c9f3dd7_Logo.svg · Logo.svg
+        NavbarMenu nav .Nav Menu
+          Block div .Nav Menu Link Holder
+            Block div .Nav Menu Link Container
+              Block div .Nav Links
+                Block div .Nav Link Wrapper
+                  NavbarLink a .Nav Link — {"mode":"external","href":"#"}
+                    Text: Home
+                  Block div .Nav Line
+                Block div .Nav Link Wrapper
+                  NavbarLink a .Nav Link — {"mode":"external","href":"#"}
+                    Text: Features
+                  Block div .Nav Line
+                Block div .Nav Link Wrapper
+                  NavbarLink a .Nav Link — {"mode":"external","href":"#"}
+                    Text: Case Studies
+                  Block div .Nav Line
+                Block div .Nav Link Wrapper
+                  NavbarLink a .Nav Link — {"mode":"external","href":"#"}
+                    Text: Company
+                  Block div .Nav Line
+                Block div .Nav Link Wrapper
+                  NavbarLink a .Nav Link — {"mode":"external","href":"#"}
+                    Text: Insights
+                  Block div .Nav Line
+                Block div .Nav Link Wrapper
+                  NavbarLink a .Nav Link — {"mode":"external","href":"#"}
+                    Text: Pricing
+                  Block div .Nav Line
+                Block div .Nav Link Wrapper
+                  NavbarLink a .Nav Link — {"mode":"external","href":"#"}
+                    Text: Contact
+                  Block div .Nav Line
+              Link a .Button — https://webflow.com/templates/designers/over-sight
+                Block div .Button Text Holder
+                  Block div .Button Text
+                    Text: Buy Template
+                  Block div .Button Text
+                    Text: Buy Template
+        NavbarButton div .Menu Button
+          Icon div .Icon
+```
+
+Base styles (`main`). Breakpoint overrides are in **Responsive behaviour**, not repeated here.
+
+**Nav Menu**
+
+```css
+display: flex; width: 100%; height: 100%; padding-left: 40px; justify-content: flex-end; align-items: center;
+```
+
+**Navbar Container**
+
+```css
+display: flex; width: 100%; height: 100%; justify-content: space-between; align-items: center;
+```
+
+**Brand Image**
+
+```css
+width: 100%;
+```
+
+**Button Text**
+
+```css
+position: relative; z-index: 1; line-height: 110%;
+```
+
+**Navbar**
+
+```css
+position: sticky; top: 0px; z-index: 50; display: flex; padding-top: 9px; padding-right: 3em; padding-bottom: 9px; padding-left: 3em; flex-direction: column; justify-content: center; align-items: center; background-color: hsla(0, 0.00%, 96.86%, 0.00);
+```
+
+**Container**
+
+```css
+position: relative; z-index: 3; max-width: 1440px; margin-right: auto; margin-left: auto; padding-top: 3em; padding-right: 3em; padding-bottom: 3em; padding-left: 3em;
+```
+
+**Brand**
+
+```css
+width: 100%; max-width: 142px; padding-top: 12px; padding-right: 12px; padding-bottom: 12px; padding-left: 12px;
+```
+
+**Nav Menu Link Container**
+
+```css
+display: flex; height: 100%; justify-content: flex-end; align-items: center; flex-grow: 1; flex-shrink: 1; flex-basis: 0%;
+```
+
+**Nav Line**
+
+```css
+position: absolute; left: 0%; top: auto; right: 0%; bottom: 0%; width: 0%; height: 2px; background-color: #24483a;
+```
+
+**Icon**
+
+```css
+/* no base declarations */
+```
+
+**Nav Menu Link Holder**
+
+```css
+display: flex; width: 100%; height: 100%; justify-content: flex-end; align-items: center;
+```
+
+**NavBar Container** (combo `&`)
+
+```css
+display: flex; padding-top: 0.3em; padding-right: 0.7em; padding-bottom: 0.3em; padding-left: 0.7em; align-items: center; border-top-left-radius: 300px; border-top-right-radius: 300px; border-bottom-left-radius: 300px; border-bottom-right-radius: 300px; background-color: hsla(53.33333333333336, 31.03%, 94.31%, 0.70); backdrop-filter: blur(9px);
+```
+
+**Menu Button**
+
+```css
+/* no base declarations */
+```
+
+**Nav Links**
+
+```css
+display: flex; padding-top: 6px; padding-right: 12px; padding-bottom: 6px; padding-left: 12px; justify-content: flex-start; align-items: center; grid-column-gap: 12px;
+```
+
+**Navbar Holder**
+
+```css
+width: 100%; height: 100%;
+```
+
+**Button Text Holder**
+
+```css
+display: flex; overflow: hidden; height: 19px; flex-direction: column; flex-wrap: nowrap; grid-column-gap: 5px; grid-row-gap: 5px;
+```
+
+**Nav Link**
+
+```css
+bottom: -1px; display: flex; padding-top: 6px; padding-right: 6px; padding-bottom: 4px; padding-left: 6px; justify-content: center; align-items: center; border-bottom-style: solid; border-bottom-width: 3px; border-bottom-color: hsla(0, 0.00%, 100.00%, 0.00); border-top-left-radius: 6px; border-top-right-radius: 6px; border-bottom-left-radius: 6px; border-bottom-right-radius: 6px; transition-property: opacity; transition-duration: 400ms; transition-timing-function: ease; font-family: 42 Dotsans; color: hsla(152.3076923076923, 0.00%, 7.87%, 0.80); font-size: 14px; line-height: 110%; font-weight: 500; white-space: nowrap;
+```
+
+**Nav Link Wrapper**
+
+```css
+position: relative; display: flex; overflow: hidden; flex-direction: column; justify-content: flex-start; flex-wrap: nowrap; align-items: center;
+```
+
+**Button**
+
+```css
+display: flex; overflow: hidden; padding-top: 14px; padding-right: 34px; padding-bottom: 14px; padding-left: 34px; justify-content: center; align-items: center; grid-column-gap: 12px; grid-row-gap: 12px; border-top-left-radius: 30px; border-top-right-radius: 30px; border-bottom-left-radius: 30px; border-bottom-right-radius: 30px; background-color: #24483a; transition-property: transform, background-position, background-color; transition-duration: 325ms, 250ms, 450ms; transition-timing-function: cubic-bezier(.175, .885, .32, 1.275), ease, ease; font-family: 42 Dotsans; color: hsla(0, 0.00%, 100.00%, 1.00); font-size: 16px; font-weight: 500; text-align: center; letter-spacing: 0.1px;
+```
+
+## Interactions & animation timeline
+
+IX2
+
+- IX2 `MOUSE_OVER` on `Nav Link Wrapper` starts **Nav Link -> Hover On**. Breakpoints: main.
+- IX2 `MOUSE_OUT` on `Nav Link Wrapper` starts **Nav Link -> Hover Out**. Breakpoints: main.
+- IX2 `MOUSE_OVER` on `Nav Link Wrapper` starts **Nav Link -> Hover On 2**. Breakpoints: main.
+- IX2 `MOUSE_OUT` on `Nav Link Wrapper` starts **Nav Link -> Hover Out 2**. Breakpoints: main.
+
+**Nav Link -> Hover On**
+1. STYLE_SIZE · 500ms · on ELEMENT_CLASS; TRANSFORM_MOVE · 500ms · x 0% · on ELEMENT_CLASS
+2. STYLE_SIZE · 700ms · outExpo · on ELEMENT_CLASS; TRANSFORM_MOVE · 700ms · outExpo · x 0% · on ELEMENT_CLASS
+
+**Nav Link -> Hover Out**
+1. STYLE_SIZE · 500ms · outExpo · on ELEMENT_CLASS; TRANSFORM_MOVE · 500ms · outExpo · x 100% · on ELEMENT_CLASS
+2. TRANSFORM_MOVE · x 0% · on ELEMENT_CLASS; STYLE_SIZE · on ELEMENT_CLASS
+
+**Nav Link -> Hover On 2**
+1. STYLE_SIZE · 500ms · on ELEMENT_CLASS; TRANSFORM_MOVE · 500ms · x 0% · on ELEMENT_CLASS
+2. STYLE_SIZE · 700ms · outExpo · on ELEMENT_CLASS; TRANSFORM_MOVE · 700ms · outExpo · x 0% · on ELEMENT_CLASS
+
+**Nav Link -> Hover Out 2**
+1. STYLE_SIZE · 500ms · outExpo · on ELEMENT_CLASS; TRANSFORM_MOVE · 500ms · outExpo · x 100% · on ELEMENT_CLASS
+2. TRANSFORM_MOVE · x 0% · on ELEMENT_CLASS; STYLE_SIZE · on ELEMENT_CLASS
+
+IX3
+
+**Fade In On Load** — trigger `wf:load`.
+- `Fade In`. class `0e9e8af5-5f53-bb4b-acbf-0702424c3d0f`. duration 0.8s. starts at 0.3s. stagger 0.35s. ease id 26. opacity 0% → 100%. y 65px → 0px.
+- `Hero Text`. class `50d75125-1fc7-1531-856b-f0846199f43c`. duration 0.5s. starts at 0.05s. stagger 0.3s. ease id 26. opacity 0% → 100%. y 120px → 0px.
+- `Navbar`. class `Navbar`. duration 0.5s. starts at 0.94s. ease id 26. y -100% → 0%.
+- `Navbar Links`. class `Nav Link`. duration 0.2s. starts at 1.16s. stagger 0.2s. ease id 26. y -100% → 0%.
+- `Hero Icons`. class `6a4f1a58-2fdd-8ec7-bd59-4c99c82ee9f3`. duration 1.1s. starts at 0.8s. stagger 0.4s. ease id 26. opacity 0% → 100%. y 50px → 0px. scale 1.
+
+## Responsive behaviour
+
+Only classes that store an override are listed. A width with no entry for a class keeps the base styles. Webflow’s cascade is desktop, then tablet, then mobile landscape, then mobile portrait: a `tiny` override does not apply on tablet.
+
+**Nav Menu**
+- tablet (medium, 991px and below): `height: auto; padding-left: 0px; background-color: #f5f4ec;`
+
+**Navbar Container**
+- tablet (medium, 991px and below): `grid-column-gap: 80px;`
+
+**Navbar**
+- mobile portrait (tiny, 479px and below): `padding-right: 6px; padding-left: 6px;`
+- tablet (medium, 991px and below): `padding-right: 1.6em; padding-left: 1.6em;`
+
+**Brand**
+- mobile landscape (small, 767px and below): `max-width: 130px; padding-left: 12px;`
+
+**Nav Menu Link Container**
+- tablet (medium, 991px and below): `width: 100%; height: auto; padding-left: 0px;`
+
+**Nav Menu Link Holder**
+- tablet (medium, 991px and below): `height: auto; padding-top: 27px; padding-right: 27px; padding-bottom: 27px; padding-left: 27px; flex-direction: column; grid-row-gap: 20px;`
+- mobile landscape (small, 767px and below): `background-color: #f5f4ec;`
+
+**NavBar Container**
+- mobile portrait (tiny, 479px and below): `width: 100%; padding-right: 0em; padding-left: 0em;`
+
+**Menu Button**
+- tablet (medium, 991px and below): `padding-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px; border-top-style: none; border-top-width: 2px; border-top-color: hsla(233.33333333333334, 32.85%, 26.86%, 0.00); border-right-style: none; border-right-width: 2px; border-right-color: hsla(233.33333333333334, 32.85%, 26.86%, 0.00); border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: hsla(233.33333333333334, 32.85%, 26.86%, 0.00); border-left-style: none; border-left-width: 2px; border-left-color: hsla(233.33333333333334, 32.85%, 26.86%, 0.00); border-top-left-radius: 0px; border-top-right-radius: 0px; border-bottom-left-radius: 0px; border-bottom-right-radius: 0px; transition-property: background-color; transition-duration: 400ms; transition-timing-function: ease;`
+- medium_open: `padding-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px; border-top-style: none; border-top-width: 2px; border-top-color: #1e382c; border-right-style: none; border-right-width: 2px; border-right-color: #1e382c; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #1e382c; border-left-style: none; border-left-width: 2px; border-left-color: #1e382c; border-top-left-radius: 50px; border-top-right-radius: 50px; border-bottom-left-radius: 50px; border-bottom-right-radius: 50px; background-color: #24483a; color: #f5f4ec;`
+
+**Nav Links**
+- tablet (medium, 991px and below): `width: 100%; height: auto; flex-direction: column; grid-row-gap: 20px; border-top-left-radius: 12px; border-top-right-radius: 12px; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px;`
+
+**Nav Link**
+- main_current: `border-top-left-radius: 20px; border-top-right-radius: 20px; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; opacity: 100; color: #1e382c; font-weight: 600;`
+- tablet (medium, 991px and below): `padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; font-family: 42 Dotsans; font-size: 28px;`
+- main_hover: `opacity: 100; color: #1e382c;`
+
+**Button**
+- main_hover: `transform: scale(1.05);`
+- mobile portrait (tiny, 479px and below): `backdrop-filter: blur(5px); text-align: center;`
+
+## Accessibility & robustness
+
+Images in this capture use Webflow reserved alt values (`__wf_reserved_inherit` or `__wf_reserved_decorative`) or have no alt stored on the node. Do not invent descriptive alt text that the capture does not have.
+
+Heading text, in document order:
+
+No heading tags.
+
+## Full source code
+
+Create this file exactly. Do not reformat it.
+
+### `webflow.json`
+
+```json
+{
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      {
+        "_id": "635c8c3c-e153-5f04-b3cf-8523fad25e8d",
+        "type": "NavbarWrapper",
+        "tag": "div",
+        "classes": [
+          "5db79913-ce1f-b210-8717-ee76f7ca6cdf"
+        ],
+        "children": [
+          "43aadc14-f201-ec81-7e91-5c7c25cabe53"
+        ],
+        "data": {
+          "search": {
+            "exclude": true
+          },
+          "navbar": {
+            "animation": "default",
+            "collapse": "medium",
+            "docHeight": false,
+            "duration": 400,
+            "easing": "ease",
+            "easing2": "ease",
+            "noScroll": false,
+            "type": "wrapper"
+          },
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "43aadc14-f201-ec81-7e91-5c7c25cabe53",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "a4083756-4a2d-f846-9988-48f343c7c9d0",
+          "f90f4f90-f729-3523-ef67-f5cbc8cf4aab"
+        ],
+        "children": [
+          "20413dab-8f24-a581-44b4-521c5136737c"
+        ],
+        "data": {
+          "text": false,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "20413dab-8f24-a581-44b4-521c5136737c",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "adec15a1-14e1-17a5-6429-353854bc3842"
+        ],
+        "children": [
+          "bd25a9a6-58ed-5a0a-4721-3280bbc701d1"
+        ],
+        "data": {
+          "text": false,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "bd25a9a6-58ed-5a0a-4721-3280bbc701d1",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "f81dea21-3248-65b1-8b50-4bedb49e5bde"
+        ],
+        "children": [
+          "542187d0-8e8e-38a0-9178-ee801f3943f2",
+          "307bcb96-236e-1d44-6dfd-065c9fd49ac5",
+          "12bd71ac-41eb-e379-d8fd-cbd0dc148294"
+        ],
+        "data": {
+          "text": false,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "542187d0-8e8e-38a0-9178-ee801f3943f2",
+        "type": "NavbarBrand",
+        "tag": "a",
+        "classes": [
+          "85655636-4498-7105-d2db-2117db8c6877"
+        ],
+        "children": [
+          "c3e6c3c4-5285-7268-b7ca-3a98a1be0e1e"
+        ],
+        "data": {
+          "navbar": {
+            "type": "brand"
+          },
+          "attr": {
+            "href": "#"
+          },
+          "link": {
+            "mode": "page",
+            "pageId": "69a5e88d484cbf5ba1c535c7"
+          },
+          "eventIds": [],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "c3e6c3c4-5285-7268-b7ca-3a98a1be0e1e",
+        "type": "Image",
+        "tag": "img",
+        "classes": [
+          "a72a26a1-cfab-df0a-c805-815147f7e8d2"
+        ],
+        "children": [],
+        "data": {
+          "attr": {
+            "src": "https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5ef93c9e436f30c9f3dd7_Logo.svg",
+            "loading": "lazy",
+            "width": "auto",
+            "height": "auto",
+            "alt": "__wf_reserved_inherit"
+          },
+          "img": {
+            "id": "69a5ef93c9e436f30c9f3dd7"
+          },
+          "srcsetDisabled": false,
+          "sizes": [
+            {
+              "max": 563,
+              "size": "98vw"
+            },
+            {
+              "max": 10000,
+              "size": "552px"
+            }
+          ],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "307bcb96-236e-1d44-6dfd-065c9fd49ac5",
+        "type": "NavbarMenu",
+        "tag": "nav",
+        "classes": [
+          "a8fbb4a1-339f-e40e-d9b4-c42bc6732425"
+        ],
+        "children": [
+          "a2fa0bda-f85b-aba0-ef71-b3b593d65a99"
+        ],
+        "data": {
+          "navbar": {
+            "type": "menu"
+          },
+          "attr": {
+            "role": "navigation"
+          },
+          "tag": "nav",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "a2fa0bda-f85b-aba0-ef71-b3b593d65a99",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "c8fb14a7-fbd1-7c14-2897-791cd99fb1e5"
+        ],
+        "children": [
+          "9face802-7428-0da9-f83d-837da7a22fbe"
+        ],
+        "data": {
+          "text": false,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "9face802-7428-0da9-f83d-837da7a22fbe",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e48143e5-54d6-abc8-3758-1d56847df188"
+        ],
+        "children": [
+          "6f698c44-c60d-eed0-cc8a-7a97b4ad83ef",
+          "865ac3d0-5238-e9e7-aa58-a0bbaa8c1dfd"
+        ],
+        "data": {
+          "text": false,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "6f698c44-c60d-eed0-cc8a-7a97b4ad83ef",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "01831e4a-dc8f-0ac0-f938-0f074fb646d9"
+        ],
+        "children": [
+          "8b180c25-3b9f-4e83-5b4b-6649040e92f4",
+          "16b4837d-0035-b482-0d43-09fb47b33e94",
+          "a168486e-d7c3-ed8f-b004-122bdd8ab31d",
+          "bb4aeb4d-5692-0bfd-5715-d51750b70737",
+          "1347694f-0c44-18a1-79fd-d9d4454047a3",
+          "ed72b394-e4d5-32bb-014a-bd078a3922ac",
+          "de3d69d2-9eb0-6a13-4e01-dccba2463ce7"
+        ],
+        "data": {
+          "text": false,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "8b180c25-3b9f-4e83-5b4b-6649040e92f4",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+        ],
+        "children": [
+          "69b284e6-159a-eb12-432d-41a08f3a5a14",
+          "0cbb8dab-aea0-b9c3-3b98-5c5385ec42fb"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "69b284e6-159a-eb12-432d-41a08f3a5a14",
+        "type": "NavbarLink",
+        "tag": "a",
+        "classes": [
+          "648be50e-e418-48d7-460f-adf3576a3188"
+        ],
+        "children": [
+          "86823bad-7e4f-c7e5-8d6c-a8caa93a16ac"
+        ],
+        "data": {
+          "navbar": {
+            "type": "link"
+          },
+          "attr": {
+            "href": "#",
+            "id": ""
+          },
+          "link": {
+            "mode": "external",
+            "href": "#"
+          },
+          "eventIds": [],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "86823bad-7e4f-c7e5-8d6c-a8caa93a16ac",
+        "text": true,
+        "v": "Home"
+      },
+      {
+        "_id": "0cbb8dab-aea0-b9c3-3b98-5c5385ec42fb",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "16b4837d-0035-b482-0d43-09fb47b33e94",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+        ],
+        "children": [
+          "1f336e80-41c4-551e-b0f9-98f699af8d38",
+          "b80dfd2e-9325-7471-c54a-3b3f2cb53734"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "1f336e80-41c4-551e-b0f9-98f699af8d38",
+        "type": "NavbarLink",
+        "tag": "a",
+        "classes": [
+          "648be50e-e418-48d7-460f-adf3576a3188"
+        ],
+        "children": [
+          "8e785fac-6ae8-4f76-fbae-2ae82baeaec8"
+        ],
+        "data": {
+          "navbar": {
+            "type": "link"
+          },
+          "attr": {
+            "href": "#",
+            "id": ""
+          },
+          "link": {
+            "mode": "external",
+            "href": "#"
+          },
+          "eventIds": [],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "8e785fac-6ae8-4f76-fbae-2ae82baeaec8",
+        "text": true,
+        "v": "Features"
+      },
+      {
+        "_id": "b80dfd2e-9325-7471-c54a-3b3f2cb53734",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "a168486e-d7c3-ed8f-b004-122bdd8ab31d",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+        ],
+        "children": [
+          "bba32351-a5a0-bcbc-fd46-b313109caef8",
+          "beaee43d-524d-db42-82be-05e7412ef3ca"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "bba32351-a5a0-bcbc-fd46-b313109caef8",
+        "type": "NavbarLink",
+        "tag": "a",
+        "classes": [
+          "648be50e-e418-48d7-460f-adf3576a3188"
+        ],
+        "children": [
+          "5bf66f0d-1d7d-c54f-4773-1506b64f4088"
+        ],
+        "data": {
+          "navbar": {
+            "type": "link"
+          },
+          "attr": {
+            "href": "#",
+            "id": ""
+          },
+          "link": {
+            "mode": "external",
+            "href": "#"
+          },
+          "eventIds": [],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "5bf66f0d-1d7d-c54f-4773-1506b64f4088",
+        "text": true,
+        "v": "Case Studies"
+      },
+      {
+        "_id": "beaee43d-524d-db42-82be-05e7412ef3ca",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "bb4aeb4d-5692-0bfd-5715-d51750b70737",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+        ],
+        "children": [
+          "b7b97474-5987-798a-4330-bd1dfb7a7705",
+          "ed94bfd4-f942-2e25-dc8c-c53011406001"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "b7b97474-5987-798a-4330-bd1dfb7a7705",
+        "type": "NavbarLink",
+        "tag": "a",
+        "classes": [
+          "648be50e-e418-48d7-460f-adf3576a3188"
+        ],
+        "children": [
+          "899a7ec0-5a62-9aca-8fec-e7e33dafe133"
+        ],
+        "data": {
+          "navbar": {
+            "type": "link"
+          },
+          "attr": {
+            "href": "#",
+            "id": ""
+          },
+          "link": {
+            "mode": "external",
+            "href": "#"
+          },
+          "eventIds": [],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "899a7ec0-5a62-9aca-8fec-e7e33dafe133",
+        "text": true,
+        "v": "Company"
+      },
+      {
+        "_id": "ed94bfd4-f942-2e25-dc8c-c53011406001",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "1347694f-0c44-18a1-79fd-d9d4454047a3",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+        ],
+        "children": [
+          "73767499-62fd-552f-4c72-78bd26389542",
+          "8640d6ee-8227-c570-d27c-b3326fb5bdad"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "73767499-62fd-552f-4c72-78bd26389542",
+        "type": "NavbarLink",
+        "tag": "a",
+        "classes": [
+          "648be50e-e418-48d7-460f-adf3576a3188"
+        ],
+        "children": [
+          "c669cd0c-aaff-30d0-4415-3c5698668952"
+        ],
+        "data": {
+          "navbar": {
+            "type": "link"
+          },
+          "attr": {
+            "href": "#",
+            "id": ""
+          },
+          "link": {
+            "mode": "external",
+            "href": "#"
+          },
+          "eventIds": [],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "c669cd0c-aaff-30d0-4415-3c5698668952",
+        "text": true,
+        "v": "Insights"
+      },
+      {
+        "_id": "8640d6ee-8227-c570-d27c-b3326fb5bdad",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "ed72b394-e4d5-32bb-014a-bd078a3922ac",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+        ],
+        "children": [
+          "a9a56d8c-43ba-b5d8-9035-a23a4a814f42",
+          "90b4c42b-7e0a-e0cd-bc1f-032eab4c1c72"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "a9a56d8c-43ba-b5d8-9035-a23a4a814f42",
+        "type": "NavbarLink",
+        "tag": "a",
+        "classes": [
+          "648be50e-e418-48d7-460f-adf3576a3188"
+        ],
+        "children": [
+          "5ae24409-a577-b9a0-a8d8-436307c9234d"
+        ],
+        "data": {
+          "navbar": {
+            "type": "link"
+          },
+          "attr": {
+            "href": "#",
+            "id": ""
+          },
+          "link": {
+            "mode": "external",
+            "href": "#"
+          },
+          "eventIds": [],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "5ae24409-a577-b9a0-a8d8-436307c9234d",
+        "text": true,
+        "v": "Pricing"
+      },
+      {
+        "_id": "90b4c42b-7e0a-e0cd-bc1f-032eab4c1c72",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "de3d69d2-9eb0-6a13-4e01-dccba2463ce7",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+        ],
+        "children": [
+          "ac975e67-0764-8a0b-e790-2b7678c1313e",
+          "ffeea605-e060-94cc-545b-6b2d0e472f76"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "ac975e67-0764-8a0b-e790-2b7678c1313e",
+        "type": "NavbarLink",
+        "tag": "a",
+        "classes": [
+          "648be50e-e418-48d7-460f-adf3576a3188"
+        ],
+        "children": [
+          "af9801d8-d7ad-cf69-400a-2de15c145db4"
+        ],
+        "data": {
+          "navbar": {
+            "type": "link"
+          },
+          "attr": {
+            "href": "#",
+            "id": ""
+          },
+          "link": {
+            "mode": "external",
+            "href": "#"
+          },
+          "eventIds": [],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "af9801d8-d7ad-cf69-400a-2de15c145db4",
+        "text": true,
+        "v": "Contact"
+      },
+      {
+        "_id": "ffeea605-e060-94cc-545b-6b2d0e472f76",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "865ac3d0-5238-e9e7-aa58-a0bbaa8c1dfd",
+        "type": "Link",
+        "tag": "a",
+        "classes": [
+          "a4083756-4a2d-f846-9988-48f343c7c9d4"
+        ],
+        "children": [
+          "fdecf617-dccc-b92a-0c5c-f9285253ccb3"
+        ],
+        "data": {
+          "button": false,
+          "block": "inline",
+          "link": {
+            "mode": "external",
+            "url": "https://webflow.com/templates/designers/over-sight",
+            "target": "_blank"
+          },
+          "eventIds": [],
+          "attr": {
+            "id": ""
+          },
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "fdecf617-dccc-b92a-0c5c-f9285253ccb3",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "71638534-d38d-47bb-98af-d9271a09d2e1"
+        ],
+        "children": [
+          "d3b1f6b5-093e-9c2c-8da7-376b8ba6b806",
+          "a94fb475-80b2-8abf-ab28-2416dd5179da"
+        ],
+        "data": {
+          "text": false,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "d3b1f6b5-093e-9c2c-8da7-376b8ba6b806",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "1f5034f4-fde4-d21e-4297-65ee9733f513"
+        ],
+        "children": [
+          "3ddab432-12d7-cc6b-c67c-1998b51df2d0"
+        ],
+        "data": {
+          "text": true,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "3ddab432-12d7-cc6b-c67c-1998b51df2d0",
+        "text": true,
+        "v": "Buy Template"
+      },
+      {
+        "_id": "a94fb475-80b2-8abf-ab28-2416dd5179da",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "1f5034f4-fde4-d21e-4297-65ee9733f513"
+        ],
+        "children": [
+          "514e9702-d8e0-c172-7d85-e67685e65485"
+        ],
+        "data": {
+          "text": true,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "514e9702-d8e0-c172-7d85-e67685e65485",
+        "text": true,
+        "v": "Buy Template"
+      },
+      {
+        "_id": "12bd71ac-41eb-e379-d8fd-cbd0dc148294",
+        "type": "NavbarButton",
+        "tag": "div",
+        "classes": [
+          "63913273-9f65-63a4-d681-de845d79a2dd"
+        ],
+        "children": [
+          "d0421f5a-fa30-7873-ee72-3966e4e103b4"
+        ],
+        "data": {
+          "tag": "div",
+          "navbar": {
+            "type": "button"
+          },
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "d0421f5a-fa30-7873-ee72-3966e4e103b4",
+        "type": "Icon",
+        "tag": "div",
+        "classes": [
+          "b690ea0e-b519-4c03-19e5-4b00eb0fe55f"
+        ],
+        "children": [],
+        "data": {
+          "widget": {
+            "type": "icon",
+            "icon": "nav-menu"
+          },
+          "search": {
+            "exclude": true
+          },
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      }
+    ],
+    "styles": [
+      {
+        "_id": "a8fbb4a1-339f-e40e-d9b4-c42bc6732425",
+        "fake": false,
+        "type": "class",
+        "name": "Nav Menu",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "display: flex; width: 100%; height: 100%; padding-left: 40px; justify-content: flex-end; align-items: center;",
+        "variants": {
+          "medium": {
+            "styleLess": "height: auto; padding-left: 0px; background-color: #f5f4ec;"
+          }
+        },
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "f81dea21-3248-65b1-8b50-4bedb49e5bde",
+        "fake": false,
+        "type": "class",
+        "name": "Navbar Container",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "display: flex; width: 100%; height: 100%; justify-content: space-between; align-items: center;",
+        "variants": {
+          "medium": {
+            "styleLess": "grid-column-gap: 80px;"
+          }
+        },
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "a72a26a1-cfab-df0a-c805-815147f7e8d2",
+        "fake": false,
+        "type": "class",
+        "name": "Brand Image",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "width: 100%;",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "1f5034f4-fde4-d21e-4297-65ee9733f513",
+        "fake": false,
+        "type": "class",
+        "name": "Button Text",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "position: relative; z-index: 1; line-height: 110%;",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "5db79913-ce1f-b210-8717-ee76f7ca6cdf",
+        "fake": false,
+        "type": "class",
+        "name": "Navbar",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "position: sticky; top: 0px; z-index: 50; display: flex; padding-top: 9px; padding-right: 3em; padding-bottom: 9px; padding-left: 3em; flex-direction: column; justify-content: center; align-items: center; background-color: hsla(0, 0.00%, 96.86%, 0.00);",
+        "variants": {
+          "tiny": {
+            "styleLess": "padding-right: 6px; padding-left: 6px;"
+          },
+          "medium": {
+            "styleLess": "padding-right: 1.6em; padding-left: 1.6em;"
+          }
+        },
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "a4083756-4a2d-f846-9988-48f343c7c9d0",
+        "fake": false,
+        "type": "class",
+        "name": "Container",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "position: relative; z-index: 3; max-width: 1440px; margin-right: auto; margin-left: auto; padding-top: 3em; padding-right: 3em; padding-bottom: 3em; padding-left: 3em;",
+        "variants": {},
+        "children": [
+          "f90f4f90-f729-3523-ef67-f5cbc8cf4aab",
+          "b6f5b02d-b839-60ed-05d5-05532cc55e52",
+          "124e5381-cd08-77de-afe4-66b304481c92",
+          "bffb3d83-c2e7-0a1d-cb7c-c143b43deff3",
+          "c548dc2d-f636-3063-78de-297b1d40591c",
+          "6c4301b3-bcff-2cfd-f06d-eb6f91fe63ec",
+          "99379f23-6789-a48a-3c82-3e0cba4a8bb9"
+        ],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "85655636-4498-7105-d2db-2117db8c6877",
+        "fake": false,
+        "type": "class",
+        "name": "Brand",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "width: 100%; max-width: 142px; padding-top: 12px; padding-right: 12px; padding-bottom: 12px; padding-left: 12px;",
+        "variants": {
+          "small": {
+            "styleLess": "max-width: 130px; padding-left: 12px;"
+          }
+        },
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "e48143e5-54d6-abc8-3758-1d56847df188",
+        "fake": false,
+        "type": "class",
+        "name": "Nav Menu Link Container",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "display: flex; height: 100%; justify-content: flex-end; align-items: center; flex-grow: 1; flex-shrink: 1; flex-basis: 0%;",
+        "variants": {
+          "medium": {
+            "styleLess": "width: 100%; height: auto; padding-left: 0px;"
+          }
+        },
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "dadaace4-3b23-4134-1c1b-c18ff48d6322",
+        "fake": false,
+        "type": "class",
+        "name": "Nav Line",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "position: absolute; left: 0%; top: auto; right: 0%; bottom: 0%; width: 0%; height: 2px; background-color: #24483a;",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "b690ea0e-b519-4c03-19e5-4b00eb0fe55f",
+        "fake": false,
+        "type": "class",
+        "name": "Icon",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "c8fb14a7-fbd1-7c14-2897-791cd99fb1e5",
+        "fake": false,
+        "type": "class",
+        "name": "Nav Menu Link Holder",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "display: flex; width: 100%; height: 100%; justify-content: flex-end; align-items: center;",
+        "variants": {
+          "medium": {
+            "styleLess": "height: auto; padding-top: 27px; padding-right: 27px; padding-bottom: 27px; padding-left: 27px; flex-direction: column; grid-row-gap: 20px;"
+          },
+          "small": {
+            "styleLess": "background-color: #f5f4ec;"
+          }
+        },
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "f90f4f90-f729-3523-ef67-f5cbc8cf4aab",
+        "fake": false,
+        "type": "class",
+        "name": "NavBar Container",
+        "namespace": "",
+        "comb": "&",
+        "styleLess": "display: flex; padding-top: 0.3em; padding-right: 0.7em; padding-bottom: 0.3em; padding-left: 0.7em; align-items: center; border-top-left-radius: 300px; border-top-right-radius: 300px; border-bottom-left-radius: 300px; border-bottom-right-radius: 300px; background-color: hsla(53.33333333333336, 31.03%, 94.31%, 0.70); backdrop-filter: blur(9px);",
+        "variants": {
+          "tiny": {
+            "styleLess": "width: 100%; padding-right: 0em; padding-left: 0em;"
+          }
+        },
+        "children": [],
+        "createdBy": null,
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "63913273-9f65-63a4-d681-de845d79a2dd",
+        "fake": false,
+        "type": "class",
+        "name": "Menu Button",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "",
+        "variants": {
+          "medium": {
+            "styleLess": "padding-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px; border-top-style: none; border-top-width: 2px; border-top-color: hsla(233.33333333333334, 32.85%, 26.86%, 0.00); border-right-style: none; border-right-width: 2px; border-right-color: hsla(233.33333333333334, 32.85%, 26.86%, 0.00); border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: hsla(233.33333333333334, 32.85%, 26.86%, 0.00); border-left-style: none; border-left-width: 2px; border-left-color: hsla(233.33333333333334, 32.85%, 26.86%, 0.00); border-top-left-radius: 0px; border-top-right-radius: 0px; border-bottom-left-radius: 0px; border-bottom-right-radius: 0px; transition-property: background-color; transition-duration: 400ms; transition-timing-function: ease;"
+          },
+          "medium_open": {
+            "styleLess": "padding-top: 10px; padding-right: 10px; padding-bottom: 10px; padding-left: 10px; border-top-style: none; border-top-width: 2px; border-top-color: #1e382c; border-right-style: none; border-right-width: 2px; border-right-color: #1e382c; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #1e382c; border-left-style: none; border-left-width: 2px; border-left-color: #1e382c; border-top-left-radius: 50px; border-top-right-radius: 50px; border-bottom-left-radius: 50px; border-bottom-right-radius: 50px; background-color: #24483a; color: #f5f4ec;"
+          }
+        },
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "01831e4a-dc8f-0ac0-f938-0f074fb646d9",
+        "fake": false,
+        "type": "class",
+        "name": "Nav Links",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "display: flex; padding-top: 6px; padding-right: 12px; padding-bottom: 6px; padding-left: 12px; justify-content: flex-start; align-items: center; grid-column-gap: 12px;",
+        "variants": {
+          "medium": {
+            "styleLess": "width: 100%; height: auto; flex-direction: column; grid-row-gap: 20px; border-top-left-radius: 12px; border-top-right-radius: 12px; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px;"
+          }
+        },
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "adec15a1-14e1-17a5-6429-353854bc3842",
+        "fake": false,
+        "type": "class",
+        "name": "Navbar Holder",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "width: 100%; height: 100%;",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "71638534-d38d-47bb-98af-d9271a09d2e1",
+        "fake": false,
+        "type": "class",
+        "name": "Button Text Holder",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "display: flex; overflow: hidden; height: 19px; flex-direction: column; flex-wrap: nowrap; grid-column-gap: 5px; grid-row-gap: 5px;",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "648be50e-e418-48d7-460f-adf3576a3188",
+        "fake": false,
+        "type": "class",
+        "name": "Nav Link",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "bottom: -1px; display: flex; padding-top: 6px; padding-right: 6px; padding-bottom: 4px; padding-left: 6px; justify-content: center; align-items: center; border-bottom-style: solid; border-bottom-width: 3px; border-bottom-color: hsla(0, 0.00%, 100.00%, 0.00); border-top-left-radius: 6px; border-top-right-radius: 6px; border-bottom-left-radius: 6px; border-bottom-right-radius: 6px; transition-property: opacity; transition-duration: 400ms; transition-timing-function: ease; font-family: 42 Dotsans; color: hsla(152.3076923076923, 0.00%, 7.87%, 0.80); font-size: 14px; line-height: 110%; font-weight: 500; white-space: nowrap;",
+        "variants": {
+          "main_current": {
+            "styleLess": "border-top-left-radius: 20px; border-top-right-radius: 20px; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; opacity: 100; color: #1e382c; font-weight: 600;"
+          },
+          "medium": {
+            "styleLess": "padding-top: 0px; padding-right: 0px; padding-bottom: 0px; padding-left: 0px; font-family: 42 Dotsans; font-size: 28px;"
+          },
+          "main_hover": {
+            "styleLess": "opacity: 100; color: #1e382c;"
+          }
+        },
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "e6d750e3-a1f7-4bc7-0009-650cd8920037",
+        "fake": false,
+        "type": "class",
+        "name": "Nav Link Wrapper",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "position: relative; display: flex; overflow: hidden; flex-direction: column; justify-content: flex-start; flex-wrap: nowrap; align-items: center;",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "a4083756-4a2d-f846-9988-48f343c7c9d4",
+        "fake": false,
+        "type": "class",
+        "name": "Button",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "display: flex; overflow: hidden; padding-top: 14px; padding-right: 34px; padding-bottom: 14px; padding-left: 34px; justify-content: center; align-items: center; grid-column-gap: 12px; grid-row-gap: 12px; border-top-left-radius: 30px; border-top-right-radius: 30px; border-bottom-left-radius: 30px; border-bottom-right-radius: 30px; background-color: #24483a; transition-property: transform, background-position, background-color; transition-duration: 325ms, 250ms, 450ms; transition-timing-function: cubic-bezier(.175, .885, .32, 1.275), ease, ease; font-family: 42 Dotsans; color: hsla(0, 0.00%, 100.00%, 1.00); font-size: 16px; font-weight: 500; text-align: center; letter-spacing: 0.1px;",
+        "variants": {
+          "main_hover": {
+            "styleLess": "transform: scale(1.05);"
+          },
+          "tiny": {
+            "styleLess": "backdrop-filter: blur(5px); text-align: center;"
+          }
+        },
+        "children": [
+          "009a6a4b-8f39-c4af-3177-ab5eb4cc56be",
+          "53992433-a876-9e41-deef-2f58292dc99a",
+          "99a94e48-a735-8089-203f-754811b16bc9",
+          "914c9457-13f2-ff8b-73de-70cea1c8c3a8"
+        ],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      }
+    ],
+    "assets": [
+      {
+        "cdnUrl": "https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5ef93c9e436f30c9f3dd7_Logo.svg",
+        "siteId": "69a5e88d484cbf5ba1c535db",
+        "width": 106,
+        "isHD": false,
+        "height": 29,
+        "fileName": "69a5ef93c9e436f30c9f3dd7_Logo.svg",
+        "createdOn": "2026-03-02T20:14:11.409Z",
+        "origFileName": "Logo.svg",
+        "alt": "",
+        "fileHash": "ff64ce84c05eecf75e16169f6bb1f98e",
+        "translationLoading": false,
+        "variants": [],
+        "mimeType": "image/svg+xml",
+        "isFromWellKnownFolder": false,
+        "s3Url": "https://s3.amazonaws.com/webflow-prod-assets/69a5e88d484cbf5ba1c535db/69a5ef93c9e436f30c9f3dd7_Logo.svg",
+        "thumbUrl": "https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5ef93c9e436f30c9f3dd7_Logo.svg",
+        "_id": "69a5ef93c9e436f30c9f3dd7",
+        "updatedOn": "2026-03-02T20:14:11.409Z",
+        "fileSize": 8243,
+        "localizedSettings": {}
+      }
+    ],
+    "ix1": [],
+    "ix2": {
+      "interactions": [
+        {
+          "id": "i-263",
+          "interactionTypeId": "MOUSE_HOVER_INTERACTION",
+          "eventIds": [
+            "e-524",
+            "e-525"
+          ],
+          "target": "7c0598a5-ee0f-6552-ecb2-96125ccd5ce2",
+          "createdOn": 1759507442617
+        },
+        {
+          "id": "i-408",
+          "interactionTypeId": "MOUSE_HOVER_INTERACTION",
+          "eventIds": [
+            "e-797",
+            "e-798"
+          ],
+          "target": "69a5e88d484cbf5ba1c535c7|1347694f-0c44-18a1-79fd-d9d4454047a3",
+          "createdOn": 1786400289920
+        }
+      ],
+      "events": [
+        {
+          "id": "e-524",
+          "name": "",
+          "animationType": "custom",
+          "eventTypeId": "MOUSE_OVER",
+          "action": {
+            "id": "",
+            "actionTypeId": "GENERAL_START_ACTION",
+            "instant": true,
+            "config": {
+              "delay": 0,
+              "easing": "",
+              "duration": 0,
+              "actionListId": "a-88",
+              "affectedElements": {},
+              "playInReverse": false,
+              "autoStopEventId": "e-525"
+            }
+          },
+          "mediaQueries": [
+            "main"
+          ],
+          "target": {
+            "id": "7c0598a5-ee0f-6552-ecb2-96125ccd5ce2",
+            "appliesTo": "CLASS",
+            "styleBlockIds": [
+              "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+            ]
+          },
+          "targets": [
+            {
+              "id": "7c0598a5-ee0f-6552-ecb2-96125ccd5ce2",
+              "appliesTo": "CLASS",
+              "styleBlockIds": [
+                "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+              ]
+            }
+          ],
+          "config": {
+            "loop": false,
+            "playInReverse": false,
+            "scrollOffsetValue": null,
+            "scrollOffsetUnit": null,
+            "delay": null,
+            "direction": null,
+            "effectIn": null
+          },
+          "createdOn": 1759507442617
+        },
+        {
+          "id": "e-525",
+          "name": "",
+          "animationType": "custom",
+          "eventTypeId": "MOUSE_OUT",
+          "action": {
+            "id": "",
+            "actionTypeId": "GENERAL_START_ACTION",
+            "instant": true,
+            "config": {
+              "delay": 0,
+              "easing": "",
+              "duration": 0,
+              "actionListId": "a-89",
+              "affectedElements": {},
+              "playInReverse": false,
+              "autoStopEventId": "e-524"
+            }
+          },
+          "mediaQueries": [
+            "main"
+          ],
+          "target": {
+            "id": "7c0598a5-ee0f-6552-ecb2-96125ccd5ce2",
+            "appliesTo": "CLASS",
+            "styleBlockIds": [
+              "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+            ]
+          },
+          "targets": [
+            {
+              "id": "7c0598a5-ee0f-6552-ecb2-96125ccd5ce2",
+              "appliesTo": "CLASS",
+              "styleBlockIds": [
+                "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+              ]
+            }
+          ],
+          "config": {
+            "loop": false,
+            "playInReverse": false,
+            "scrollOffsetValue": null,
+            "scrollOffsetUnit": null,
+            "delay": null,
+            "direction": null,
+            "effectIn": null
+          },
+          "createdOn": 1759507442618
+        },
+        {
+          "id": "e-797",
+          "name": "",
+          "animationType": "preset",
+          "eventTypeId": "MOUSE_OVER",
+          "action": {
+            "id": "",
+            "actionTypeId": "GENERAL_START_ACTION",
+            "instant": true,
+            "config": {
+              "delay": 0,
+              "easing": "",
+              "duration": 0,
+              "actionListId": "a-136",
+              "affectedElements": {},
+              "playInReverse": false,
+              "autoStopEventId": "e-798"
+            }
+          },
+          "mediaQueries": [
+            "main"
+          ],
+          "target": {
+            "id": "69a5e88d484cbf5ba1c535c7|1347694f-0c44-18a1-79fd-d9d4454047a3",
+            "appliesTo": "CLASS",
+            "styleBlockIds": [
+              "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+            ]
+          },
+          "targets": [],
+          "config": {
+            "loop": false,
+            "playInReverse": false,
+            "scrollOffsetValue": null,
+            "scrollOffsetUnit": null,
+            "delay": null,
+            "direction": null,
+            "effectIn": null
+          },
+          "createdOn": 1786400289920
+        },
+        {
+          "id": "e-798",
+          "name": "",
+          "animationType": "preset",
+          "eventTypeId": "MOUSE_OUT",
+          "action": {
+            "id": "",
+            "actionTypeId": "GENERAL_START_ACTION",
+            "instant": true,
+            "config": {
+              "delay": 0,
+              "easing": "",
+              "duration": 0,
+              "actionListId": "a-137",
+              "affectedElements": {},
+              "playInReverse": false,
+              "autoStopEventId": "e-797"
+            }
+          },
+          "mediaQueries": [
+            "main"
+          ],
+          "target": {
+            "id": "69a5e88d484cbf5ba1c535c7|1347694f-0c44-18a1-79fd-d9d4454047a3",
+            "appliesTo": "CLASS",
+            "styleBlockIds": [
+              "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+            ]
+          },
+          "targets": [],
+          "config": {
+            "loop": false,
+            "playInReverse": false,
+            "scrollOffsetValue": null,
+            "scrollOffsetUnit": null,
+            "delay": null,
+            "direction": null,
+            "effectIn": null
+          },
+          "createdOn": 1786400289920
+        }
+      ],
+      "actionLists": [
+        {
+          "id": "a-88",
+          "title": "Nav Link -> Hover On",
+          "actionItemGroups": [
+            {
+              "actionItems": [
+                {
+                  "id": "a-88-n",
+                  "actionTypeId": "STYLE_SIZE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "",
+                    "duration": 500,
+                    "target": {
+                      "nodeId": "cab5436a-b5a3-45cf-91ac-341addd93f79",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "widthValue": 0,
+                    "widthUnit": "%",
+                    "heightUnit": "PX",
+                    "locked": false
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-88-n-3",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "",
+                    "duration": 500,
+                    "target": {
+                      "nodeId": "cab5436a-b5a3-45cf-91ac-341addd93f79",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "xValue": 0,
+                    "xUnit": "%",
+                    "yUnit": "PX",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                }
+              ]
+            },
+            {
+              "actionItems": [
+                {
+                  "id": "a-88-n-2",
+                  "actionTypeId": "STYLE_SIZE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "outExpo",
+                    "duration": 700,
+                    "target": {
+                      "nodeId": "cab5436a-b5a3-45cf-91ac-341addd93f79",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "widthValue": 100,
+                    "widthUnit": "%",
+                    "heightUnit": "PX",
+                    "locked": false
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-88-n-4",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "outExpo",
+                    "duration": 700,
+                    "target": {
+                      "nodeId": "cab5436a-b5a3-45cf-91ac-341addd93f79",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "xValue": 0,
+                    "xUnit": "%",
+                    "yUnit": "PX",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                }
+              ]
+            }
+          ],
+          "useFirstGroupAsInitialState": true,
+          "createdOn": 1759507444501
+        },
+        {
+          "id": "a-89",
+          "title": "Nav Link -> Hover Out",
+          "actionItemGroups": [
+            {
+              "actionItems": [
+                {
+                  "id": "a-89-n",
+                  "actionTypeId": "STYLE_SIZE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "outExpo",
+                    "duration": 500,
+                    "target": {
+                      "nodeId": "cab5436a-b5a3-45cf-91ac-341addd93f79",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "widthValue": 100,
+                    "widthUnit": "%",
+                    "heightUnit": "PX",
+                    "locked": false
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-89-n-2",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "outExpo",
+                    "duration": 500,
+                    "target": {
+                      "nodeId": "cab5436a-b5a3-45cf-91ac-341addd93f79",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "xValue": 100,
+                    "xUnit": "%",
+                    "yUnit": "PX",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                }
+              ]
+            },
+            {
+              "actionItems": [
+                {
+                  "id": "a-89-n-3",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "",
+                    "duration": 0,
+                    "target": {
+                      "nodeId": "cab5436a-b5a3-45cf-91ac-341addd93f79",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "xValue": 0,
+                    "xUnit": "%",
+                    "yUnit": "PX",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-89-n-4",
+                  "actionTypeId": "STYLE_SIZE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "",
+                    "duration": 0,
+                    "target": {
+                      "nodeId": "cab5436a-b5a3-45cf-91ac-341addd93f79",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "widthValue": 0,
+                    "widthUnit": "%",
+                    "heightUnit": "PX",
+                    "locked": false
+                  },
+                  "instant": false
+                }
+              ]
+            }
+          ],
+          "useFirstGroupAsInitialState": false,
+          "createdOn": 1759507444501
+        },
+        {
+          "id": "a-136",
+          "title": "Nav Link -> Hover On 2",
+          "actionItemGroups": [
+            {
+              "actionItems": [
+                {
+                  "id": "a-136-n",
+                  "actionTypeId": "STYLE_SIZE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "",
+                    "duration": 500,
+                    "target": {
+                      "nodeId": "69a5e88d484cbf5ba1c535c7|8640d6ee-8227-c570-d27c-b3326fb5bdad",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "widthValue": 0,
+                    "widthUnit": "%",
+                    "heightUnit": "PX",
+                    "locked": false
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-136-n-2",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "",
+                    "duration": 500,
+                    "target": {
+                      "nodeId": "69a5e88d484cbf5ba1c535c7|8640d6ee-8227-c570-d27c-b3326fb5bdad",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "xValue": 0,
+                    "xUnit": "%",
+                    "yUnit": "PX",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                }
+              ]
+            },
+            {
+              "actionItems": [
+                {
+                  "id": "a-136-n-3",
+                  "actionTypeId": "STYLE_SIZE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "outExpo",
+                    "duration": 700,
+                    "target": {
+                      "nodeId": "69a5e88d484cbf5ba1c535c7|8640d6ee-8227-c570-d27c-b3326fb5bdad",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "widthValue": 100,
+                    "widthUnit": "%",
+                    "heightUnit": "PX",
+                    "locked": false
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-136-n-4",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "outExpo",
+                    "duration": 700,
+                    "target": {
+                      "nodeId": "69a5e88d484cbf5ba1c535c7|8640d6ee-8227-c570-d27c-b3326fb5bdad",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "xValue": 0,
+                    "xUnit": "%",
+                    "yUnit": "PX",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                }
+              ]
+            }
+          ],
+          "useFirstGroupAsInitialState": true,
+          "createdOn": 1759507444501
+        },
+        {
+          "id": "a-137",
+          "title": "Nav Link -> Hover Out 2",
+          "actionItemGroups": [
+            {
+              "actionItems": [
+                {
+                  "id": "a-137-n",
+                  "actionTypeId": "STYLE_SIZE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "outExpo",
+                    "duration": 500,
+                    "target": {
+                      "nodeId": "69a5e88d484cbf5ba1c535c7|8640d6ee-8227-c570-d27c-b3326fb5bdad",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "widthValue": 100,
+                    "widthUnit": "%",
+                    "heightUnit": "PX",
+                    "locked": false
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-137-n-2",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "outExpo",
+                    "duration": 500,
+                    "target": {
+                      "nodeId": "69a5e88d484cbf5ba1c535c7|8640d6ee-8227-c570-d27c-b3326fb5bdad",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "xValue": 100,
+                    "xUnit": "%",
+                    "yUnit": "PX",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                }
+              ]
+            },
+            {
+              "actionItems": [
+                {
+                  "id": "a-137-n-3",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "",
+                    "duration": 0,
+                    "target": {
+                      "nodeId": "69a5e88d484cbf5ba1c535c7|8640d6ee-8227-c570-d27c-b3326fb5bdad",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "xValue": 0,
+                    "xUnit": "%",
+                    "yUnit": "PX",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-137-n-4",
+                  "actionTypeId": "STYLE_SIZE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "",
+                    "duration": 0,
+                    "target": {
+                      "nodeId": "69a5e88d484cbf5ba1c535c7|8640d6ee-8227-c570-d27c-b3326fb5bdad",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "widthValue": 0,
+                    "widthUnit": "%",
+                    "heightUnit": "PX",
+                    "locked": false
+                  },
+                  "instant": false
+                }
+              ]
+            }
+          ],
+          "useFirstGroupAsInitialState": false,
+          "createdOn": 1759507444501
+        }
+      ]
+    },
+    "ix3": {
+      "interactions": [
+        {
+          "id": "i-ff1fe5ea",
+          "version": 17,
+          "name": "Fade In On Load",
+          "pageId": "69a5e88d484cbf5ba1c535d5",
+          "scope": {
+            "type": "site"
+          },
+          "triggers": [
+            [
+              "wf:load",
+              {
+                "controlType": "load"
+              }
+            ]
+          ],
+          "timelineIds": [
+            "t-d1409585"
+          ],
+          "conditionalPlayback": [],
+          "deleted": false
+        }
+      ],
+      "timelines": [
+        {
+          "id": "t-d1409585",
+          "pageId": "69a5e88d484cbf5ba1c535d5",
+          "actions": [
+            {
+              "id": "ta-ab1dca49",
+              "name": "Fade In",
+              "color": "pink",
+              "targets": [
+                [
+                  "wf:class",
+                  [
+                    "0e9e8af5-5f53-bb4b-acbf-0702424c3d0f"
+                  ],
+                  {
+                    "relationship": "none",
+                    "filterBy": [
+                      "wf:class",
+                      []
+                    ],
+                    "firstMatchOnly": false
+                  }
+                ]
+              ],
+              "timing": {
+                "duration": 0.8,
+                "position": 0.3,
+                "stagger": {
+                  "amount": 0.35
+                },
+                "ease": 26
+              },
+              "tt": 2,
+              "properties": {
+                "wf:transform": {
+                  "opacity": [
+                    "0%",
+                    "100%"
+                  ],
+                  "x": null,
+                  "y": [
+                    "65px",
+                    "0px"
+                  ],
+                  "scale": null
+                }
+              }
+            },
+            {
+              "id": "ta-b113aedb",
+              "name": "Hero Text",
+              "color": "blue",
+              "targets": [
+                [
+                  "wf:class",
+                  [
+                    "50d75125-1fc7-1531-856b-f0846199f43c"
+                  ],
+                  {
+                    "relationship": "none",
+                    "filterBy": [
+                      "wf:class",
+                      []
+                    ],
+                    "firstMatchOnly": false
+                  }
+                ]
+              ],
+              "timing": {
+                "duration": 0.5,
+                "position": 0.05,
+                "stagger": {
+                  "amount": 0.3
+                },
+                "ease": 26
+              },
+              "tt": 2,
+              "properties": {
+                "wf:transform": {
+                  "opacity": [
+                    "0%",
+                    "100%"
+                  ],
+                  "x": null,
+                  "y": [
+                    "120px",
+                    "0px"
+                  ],
+                  "scale": null
+                }
+              },
+              "splitText": {
+                "type": "chars"
+              }
+            },
+            {
+              "id": "ta-8fca3a8b",
+              "name": "Navbar",
+              "color": "orange",
+              "targets": [
+                [
+                  "wf:class",
+                  [
+                    "5db79913-ce1f-b210-8717-ee76f7ca6cdf"
+                  ],
+                  {
+                    "relationship": "none",
+                    "filterBy": [
+                      "wf:class",
+                      []
+                    ],
+                    "firstMatchOnly": false
+                  }
+                ]
+              ],
+              "timing": {
+                "duration": 0.5,
+                "position": 0.94,
+                "ease": 26
+              },
+              "tt": 2,
+              "properties": {
+                "wf:transform": {
+                  "y": [
+                    "-100%",
+                    "0%"
+                  ]
+                },
+                "wf:style": {
+                  "backgroundColor": [
+                    "hsla(0, 0.00%, 100.00%, 0.00)",
+                    "hsla(0, 0.00%, 100.00%, 0.00)"
+                  ]
+                }
+              }
+            },
+            {
+              "id": "ta-d029c5ff",
+              "name": "Navbar Links",
+              "color": "purple",
+              "targets": [
+                [
+                  "wf:class",
+                  [
+                    "648be50e-e418-48d7-460f-adf3576a3188"
+                  ],
+                  {
+                    "relationship": "none",
+                    "filterBy": [
+                      "wf:class",
+                      []
+                    ],
+                    "firstMatchOnly": false
+                  }
+                ]
+              ],
+              "timing": {
+                "duration": 0.2,
+                "position": 1.16,
+                "stagger": {
+                  "amount": 0.2
+                },
+                "ease": 26
+              },
+              "tt": 2,
+              "properties": {
+                "wf:transform": {
+                  "opacity": null,
+                  "x": null,
+                  "y": [
+                    "-100%",
+                    "0%"
+                  ],
+                  "scale": null
+                }
+              }
+            },
+            {
+              "id": "ta-81ae05a3",
+              "name": "Hero Icons",
+              "color": "pink",
+              "targets": [
+                [
+                  "wf:class",
+                  [
+                    "6a4f1a58-2fdd-8ec7-bd59-4c99c82ee9f3"
+                  ],
+                  {
+                    "relationship": "none",
+                    "filterBy": [
+                      "wf:class",
+                      [
+                        "6a4f1a58-2fdd-8ec7-bd59-4c99c82ee9f3",
+                        "fee78aea-5945-beb9-89a7-a1fa8b9d6c69"
+                      ]
+                    ],
+                    "firstMatchOnly": false
+                  }
+                ]
+              ],
+              "timing": {
+                "duration": 1.1,
+                "position": 0.8,
+                "stagger": {
+                  "amount": 0.4,
+                  "ease": 26,
+                  "from": "end"
+                },
+                "ease": 26
+              },
+              "tt": 2,
+              "properties": {
+                "wf:transform": {
+                  "opacity": [
+                    "0%",
+                    "100%"
+                  ],
+                  "x": null,
+                  "y": [
+                    "50px",
+                    "0px"
+                  ],
+                  "scale": [
+                    0,
+                    1
+                  ]
+                }
+              }
+            }
+          ],
+          "deleted": false,
+          "version": 45
+        }
+      ]
+    }
+  },
+  "meta": {
+    "droppedLinks": 7,
+    "dynBindRemovedCount": 0,
+    "dynListBindRemovedCount": 0,
+    "paginationRemovedCount": 0,
+    "universalBindingsRemovedCount": 0,
+    "unlinkedSymbolCount": 1,
+    "codeComponentsRemovedCount": 0,
+    "richTextComponentsStripped": false
+  }
+}
+```
+
+## Assets
+
+These files are already hosted. Use the URL. Do not download replacements and do not swap the art.
+
+- `Logo.svg` — 106×29 — https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5ef93c9e436f30c9f3dd7_Logo.svg
+
+## Build / run
+
+The payload is `@webflow/XscpData`. In Webflow Designer it is the clipboard format of a copied section. An agent that can paste that format should paste `webflow.json` unchanged onto a blank page, as the only section, unless the page already has the shared navbar or footer this component belongs to.
+
+`meta.json` in the same folder is the library record (name, category, page, sort order). It is not part of the Designer paste.
+
+## Limitations
+
+- Shared Navbar component instance. Also used on Product, Pricing, Blog, Case Studies, Contact.
+- The capture meta records removed bindings: droppedLinks 7, unlinkedSymbolCount 1. Live CMS or component bindings that were stripped are not in `webflow.json`.
+- Images and icons resolve from `cdn.prod.website-files.com`. If a URL 404s, that asset is gone; do not substitute a different picture.
+- Site-wide body type, color variables, and classes that are not in this payload are not included. Only the classes listed above ship with the paste.

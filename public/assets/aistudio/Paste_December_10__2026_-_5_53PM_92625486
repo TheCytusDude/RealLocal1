@@ -1,0 +1,2724 @@
+# Evergrid — Home — CTA 01
+
+Evergrid — Home — CTA 01 is the CTA section on the Home page of the Evergrid Webflow template, sort order 9. The headline is “Ready to track impact with confidence?”. It is a shared component. Shared Call to action component. Also on Product, Pricing, About, Contact, Case Studies.
+
+Rebuild this as one section. The element tree, the class CSS, the breakpoint overrides, and the interactions below are taken from the capture. The file in **Full source code** is the Webflow clipboard payload (`@webflow/XscpData`). Create `webflow.json` with those contents exactly. Do not reformat, rename classes, or restyle it. Pasting that payload into Webflow Designer is the section. Rebuilding it in code means following the copy, the classes, and the asset URLs, with the JSON as the source of truth when the prose and the JSON disagree.
+
+## Stack & dependencies
+
+Webflow. There is no React app and no npm install for this section. Layout is Webflow classes. Breakpoints saved on the classes are `main` (desktop), `medium` (tablet, 991px and below), `small` (mobile landscape, 767px and below), and `tiny` (mobile portrait, 479px and below). Motion is Webflow interactions: IX2.
+
+No `font-family` is set on these classes. Type comes from the site styles outside this paste.
+
+## Layout & content
+
+Capture note: Shared Call to action component. Also on Product, Pricing, About, Contact, Case Studies.
+
+Visible copy, first occurrence in document order. A string that is repeated in the tree is listed once here and still appears everywhere the tree shows it.
+
+- `h2` — Ready to track impact with confidence?
+- `p` — See how Evergrid centralizes your data, simplifies reporting, and helps you move faster toward net-zero goals.
+- `div` — Start Tracking Now
+- `p` — Start with a clean baseline today
+
+Element tree. Indent is nesting. Class names are the Webflow class names.
+
+```
+Block div .Section .Dark Section
+  Block div .Container
+    Block div .CTA Holder
+      Block div .CTA Content
+        Block div .Fade In On Scroll
+          Heading h2 .White Text .No Margins
+            Text: Ready to track impact with confidence?
+        Block div .Fade In On Scroll
+          Block div .Paragraph Holder .Medium
+            Paragraph p .White Text
+              Text: See how Evergrid centralizes your data, simplifies reporting, and helps you move faster toward net-zero goals.
+      Block div .Fade In On Scroll
+        Block div .Button Holder .CTA Buttons
+          Link a .Fancy Button  .White — {"mode":"external","href":"#"}
+            Block div .Button Wrap Arrows
+              Block div .Button Icon Holder .Inverted
+                Image img .Button Icon Small — alt "__wf_reserved_inherit" · Right Arrow.svg
+              Block div .Overlay .White Overlay
+            Block div .Fancy Text
+              Block div .Fancy Button Text .Dark Text
+                Text: Start Tracking Now
+              Block div .Fancy Button Text .Top .Dark Text
+                Text: Start Tracking Now
+            Block div .Button Icon Holder .Second .Inverted
+              Image img .Button Icon Small — alt "__wf_reserved_inherit" · Right Arrow.svg
+          Paragraph p .White Text
+            Text: Start with a clean baseline today
+  Block div .CTA BG Holder
+    Image img .CTA BG — alt "__wf_reserved_inherit" · https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5ef950b97c7aac1c679e2_Hero.jpg · Hero.jpg
+    Block div .CTA Dashboard Overlay 
+```
+
+Base styles (`main`). Breakpoint overrides are in **Responsive behaviour**, not repeated here.
+
+**Top** (combo `&`)
+
+```css
+position: absolute; left: 0%; top: 0%; right: 0%; bottom: 0%; z-index: 5; opacity: 0;
+```
+
+**White Overlay** (combo `&`)
+
+```css
+background-image: linear-gradient(90deg, #f5f4ec 85%, hsla(53.33333333333336, 31.03%, 94.31%, 0.00));
+```
+
+**White** (combo `&`)
+
+```css
+background-color: #f5f4ec;
+```
+
+**Inverted** (combo `&`)
+
+```css
+/* no base declarations */
+```
+
+**Fancy Text**
+
+```css
+position: relative;
+```
+
+**CTA Content**
+
+```css
+display: flex; margin-top: -30px; padding-left: 20px; flex-direction: column; justify-content: space-between; flex-wrap: nowrap; align-items: center; grid-column-gap: 12px; grid-row-gap: 12px;
+```
+
+**Second** (combo `&`)
+
+```css
+position: absolute; left: 6px; top: auto; right: auto; z-index: 4; opacity: 0;
+```
+
+**Button Holder**
+
+```css
+display: flex; width: 100%; justify-content: center; align-items: center; grid-column-gap: 14px; grid-row-gap: 14px;
+```
+
+**Container**
+
+```css
+position: relative; z-index: 3; max-width: 1440px; margin-right: auto; margin-left: auto; padding-top: 3em; padding-right: 3em; padding-bottom: 3em; padding-left: 3em;
+```
+
+**CTA BG**
+
+```css
+z-index: 1; width: 100%; height: 100%; object-fit: cover;
+```
+
+**Section**
+
+```css
+/* no base declarations */
+```
+
+**Overlay**
+
+```css
+position: absolute; left: 0%; top: 0%; right: 0%; bottom: 0%; z-index: 1; width: 150%; background-image: linear-gradient(90deg, #24483a 85%, hsla(221.21212121212122, 83.19%, 53.33%, 0.00)); opacity: 1; transform: translate(-77%, 0px);
+```
+
+**White Text**
+
+```css
+margin-bottom: 0px; color: hsla(0, 0.00%, 100.00%, 1.00); font-weight: 400;
+```
+
+**Dark Text** (combo `&`)
+
+```css
+color: #173529;
+```
+
+**Button Icon Small**
+
+```css
+/* no base declarations */
+```
+
+**Fancy Button **
+
+```css
+position: relative; display: flex; overflow: hidden; height: 65px; padding-top: 23px; padding-right: 20px; padding-bottom: 23px; padding-left: 67px; justify-content: center; align-items: center; grid-column-gap: 12px; grid-row-gap: 12px; border-top-style: solid; border-top-width: 1px; border-top-color: rgba(49, 43, 36, 0.14); border-right-style: solid; border-right-width: 1px; border-right-color: rgba(49, 43, 36, 0.14); border-bottom-style: solid; border-bottom-width: 1px; border-bottom-color: rgba(49, 43, 36, 0.14); border-left-style: solid; border-left-width: 1px; border-left-color: rgba(49, 43, 36, 0.14); border-top-left-radius: 300px; border-top-right-radius: 300px; border-bottom-left-radius: 300px; border-bottom-right-radius: 300px; background-color: #24483a; color: hsla(0, 0.00%, 0.00%, 1.00); font-size: 16px; font-weight: 400; text-align: center; letter-spacing: -0.1px;
+```
+
+**Dark Text** (combo `&`)
+
+```css
+/* no base declarations */
+```
+
+**Paragraph Holder**
+
+```css
+display: flex; max-width: 90%; flex-direction: column; justify-content: flex-end; flex-wrap: nowrap; align-items: flex-start; grid-column-gap: 12px; grid-row-gap: 12px;
+```
+
+**Fade In On Scroll**
+
+```css
+/* no base declarations */
+```
+
+**Button Wrap Arrows**
+
+```css
+position: absolute; left: 0%; top: 0%; right: 0%; bottom: 0%; z-index: 3; display: flex; overflow: visible; padding-left: 5px; justify-content: flex-start; align-items: center; border-top-left-radius: 300px; border-top-right-radius: 300px; border-bottom-left-radius: 300px; border-bottom-right-radius: 300px;
+```
+
+**No Margins** (combo `&`)
+
+```css
+/* no base declarations */
+```
+
+**Dark Section** (combo `&`)
+
+```css
+position: relative; z-index: 4; background-color: #173529;
+```
+
+**Medium** (combo `&`)
+
+```css
+max-width: 500px;
+```
+
+**Inverted** (combo `&`)
+
+```css
+background-color: #24483a;
+```
+
+**CTA Buttons** (combo `&`)
+
+```css
+width: auto; flex-direction: column; justify-content: flex-start; flex-wrap: nowrap; align-items: center; grid-column-gap: NaNpx; grid-row-gap: NaNpx;
+```
+
+**Fancy Button Text**
+
+```css
+color: hsla(0, 0.00%, 100.00%, 1.00); font-size: 16px; line-height: 110%; font-weight: 500;
+```
+
+**CTA BG Holder**
+
+```css
+position: absolute; left: 0%; top: 0%; right: 0%; bottom: 0%;
+```
+
+**CTA Holder**
+
+```css
+position: relative; display: flex; overflow: hidden; margin-top: 60px; padding-top: 300px; padding-right: 90px; padding-bottom: 20px; padding-left: 90px; flex-direction: column; justify-content: center; justify-items: center; flex-wrap: nowrap; align-items: center; grid-auto-columns: 1fr; grid-column-gap: 40px; grid-row-gap: 40px; grid-template-columns: 1fr 1fr; grid-template-rows: auto; text-align: center;
+```
+
+**CTA Dashboard Overlay **
+
+```css
+position: absolute; left: 0%; top: 0%; right: 0%; bottom: 0%; z-index: 2; background-color: hsla(0, 0.00%, 0.00%, 0.30); background-image: linear-gradient(180deg, #f5f4ec, hsla(53.33333333333336, 31.03%, 94.31%, 0.00) 27%), linear-gradient(to bottom, hsla(156.66666666666666, 33.33%, 21.18%, 0.00),hsla(156.66666666666666, 33.33%, 21.18%, 0.00)), linear-gradient(0deg, #173529 9%, hsla(156, 39.47%, 14.90%, 0.00) 40%); pointer-events: none;
+```
+
+**Button Icon Holder**
+
+```css
+position: relative; z-index: 2; display: flex; width: 55px; height: 55px; justify-content: center; align-items: center; border-top-left-radius: 300px; border-top-right-radius: 300px; border-bottom-left-radius: 300px; border-bottom-right-radius: 300px; background-color: white;
+```
+
+## Interactions & animation timeline
+
+IX2
+
+- IX2 `SCROLL_INTO_VIEW` on `Fade In On Scroll`, scroll offset 10% starts **👁 Fade In On Scroll**. Breakpoints: main, medium, small, tiny.
+- IX2 `SCROLL_OUT_OF_VIEW` on `Fade In On Scroll`, scroll offset 0% (no action on this event). Breakpoints: main, medium, small, tiny.
+- IX2 `SCROLL_INTO_VIEW` on `Paragraph Holder`, scroll offset 15% starts **👁 Fade In On Scroll**. Breakpoints: main, medium, small, tiny.
+- IX2 `SCROLL_OUT_OF_VIEW` on `Paragraph Holder`, scroll offset 0% (no action on this event). Breakpoints: main, medium, small, tiny.
+- IX2 `MOUSE_OVER` on `Fancy Button  + White` starts **Button -> Hover On**. Breakpoints: main, medium, small, tiny.
+- IX2 `MOUSE_OUT` on `Fancy Button  + White` starts **Button -> Hover Out**. Breakpoints: main, medium, small, tiny.
+
+**👁 Fade In On Scroll**
+1. TRANSFORM_MOVE · 500ms · y 45px · on TRIGGER_ELEMENT; STYLE_FILTER · 500ms · blur 10px · on TRIGGER_ELEMENT; STYLE_OPACITY · 500ms · opacity 0% · on TRIGGER_ELEMENT
+2. STYLE_FILTER · 800ms · delay 150ms · outExpo · blur 0px · on TRIGGER_ELEMENT; TRANSFORM_MOVE · 800ms · delay 150ms · outExpo · y 0px · on TRIGGER_ELEMENT; STYLE_OPACITY · 800ms · delay 150ms · outExpo · opacity 100% · on TRIGGER_ELEMENT
+
+**Button -> Hover On**
+1. TRANSFORM_MOVE · 500ms · x 0% · on ELEMENT_CLASS; STYLE_OPACITY · 500ms · opacity 0% · on ELEMENT_CLASS; TRANSFORM_MOVE · 500ms · x -70px · on ELEMENT_CLASS; STYLE_OPACITY · 500ms · opacity 0% · on ELEMENT_CLASS; TRANSFORM_MOVE · 500ms · x -30px · on ELEMENT_CLASS
+2. TRANSFORM_MOVE · 1200ms · outExpo · x 100% · on ELEMENT_CLASS; STYLE_OPACITY · 1200ms · delay 250ms · outExpo · opacity 100% · on ELEMENT_CLASS; TRANSFORM_MOVE · 1200ms · delay 250ms · outExpo · x 0px · on ELEMENT_CLASS; TRANSFORM_MOVE · 1200ms · delay 400ms · outExpo · x 0px · on ELEMENT_CLASS; STYLE_OPACITY · 1200ms · delay 400ms · outExpo · opacity 100% · on ELEMENT_CLASS
+
+**Button -> Hover Out**
+1. TRANSFORM_MOVE · 600ms · outExpo · x 0% · on ELEMENT_CLASS; STYLE_OPACITY · 600ms · outExpo · opacity 0% · on ELEMENT_CLASS; TRANSFORM_MOVE · 600ms · outExpo · x -70px · on ELEMENT_CLASS; STYLE_OPACITY · 600ms · outExpo · opacity 0% · on ELEMENT_CLASS; TRANSFORM_MOVE · 600ms · outExpo · x -30px · on ELEMENT_CLASS
+
+## Responsive behaviour
+
+Only classes that store an override are listed. A width with no entry for a class keeps the base styles. Webflow’s cascade is desktop, then tablet, then mobile landscape, then mobile portrait: a `tiny` override does not apply on tablet.
+
+**CTA Content**
+- mobile landscape (small, 767px and below): `margin-top: 0px; padding-left: 0px; grid-column-gap: 12px; grid-row-gap: 12px;`
+
+**Button Holder**
+- mobile portrait (tiny, 479px and below): `width: 100%; flex-direction: column; flex-wrap: nowrap; align-items: stretch;`
+
+**White Text**
+- mobile portrait (tiny, 479px and below): `margin-top: 0px; font-weight: 300; letter-spacing: -0.2px;`
+- mobile landscape (small, 767px and below): `font-weight: 400; letter-spacing: -0.3px;`
+
+**CTA Buttons**
+- mobile portrait (tiny, 479px and below): `align-items: stretch;`
+
+**CTA Holder**
+- tablet (medium, 991px and below): `padding-top: 75px; padding-right: 22px; padding-left: 22px;`
+- mobile landscape (small, 767px and below): `display: flex; padding-top: 100px; padding-right: 40px; padding-left: 40px; flex-direction: column; flex-wrap: nowrap; grid-column-gap: 80px; grid-row-gap: 80px;`
+- mobile portrait (tiny, 479px and below): `padding-top: 100px; padding-right: 27px; padding-bottom: 100px; padding-left: 27px;`
+
+## Accessibility & robustness
+
+Images in this capture use Webflow reserved alt values (`__wf_reserved_inherit` or `__wf_reserved_decorative`) or have no alt stored on the node. Do not invent descriptive alt text that the capture does not have.
+
+Heading text, in document order:
+
+- `h2` Ready to track impact with confidence?
+
+## Full source code
+
+Create this file exactly. Do not reformat it.
+
+### `webflow.json`
+
+```json
+{
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      {
+        "_id": "031b2d17-f9a3-6ed2-b136-2b20d0b43888",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "a4083756-4a2d-f846-9988-48f343c7c9d8",
+          "47c2a0bb-5822-5e1a-e8b8-99e1c8f5054b"
+        ],
+        "children": [
+          "ed0e4562-0c4c-43ff-1347-c2f87768dc31",
+          "00795cb3-b282-54c7-2e20-ecf2fde2e315"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "ed0e4562-0c4c-43ff-1347-c2f87768dc31",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "a4083756-4a2d-f846-9988-48f343c7c9d0"
+        ],
+        "children": [
+          "e2d6f2cf-52aa-0442-6748-ccfb4121e00e"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "e2d6f2cf-52aa-0442-6748-ccfb4121e00e",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "43e125cd-3c4a-921b-168a-e14e847743d3"
+        ],
+        "children": [
+          "32cb45ef-ecfb-4610-d247-1c2185220e93",
+          "844101ad-a63f-d2cb-7bc8-689ad8984b96"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "32cb45ef-ecfb-4610-d247-1c2185220e93",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "b96ae85d-3494-0aa0-0991-8c9d15821f6c"
+        ],
+        "children": [
+          "ad17bf79-eb9f-4e03-11bd-5b44e40f4b1d",
+          "05702e56-a5de-1255-65fd-017991c7d733"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "ad17bf79-eb9f-4e03-11bd-5b44e40f4b1d",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "a4083756-4a2d-f846-9988-48f343c7c9d2"
+        ],
+        "children": [
+          "af668c61-a8b3-08e8-06aa-a9fdcf9caae7"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "af668c61-a8b3-08e8-06aa-a9fdcf9caae7",
+        "type": "Heading",
+        "tag": "h2",
+        "classes": [
+          "cf550ac2-a2f0-46c1-f19a-1037036edd68",
+          "37d2b20e-cf62-c7f8-2170-fb4c9a00200f"
+        ],
+        "children": [
+          "f3856991-3ccb-6983-9d1b-139f7bee550a"
+        ],
+        "data": {
+          "tag": "h2",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "f3856991-3ccb-6983-9d1b-139f7bee550a",
+        "text": true,
+        "v": "Ready to track impact with confidence?"
+      },
+      {
+        "_id": "05702e56-a5de-1255-65fd-017991c7d733",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "a4083756-4a2d-f846-9988-48f343c7c9d2"
+        ],
+        "children": [
+          "19bf6cdb-8cda-e241-99c5-a9e59c12e10b"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "19bf6cdb-8cda-e241-99c5-a9e59c12e10b",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "5ccf1946-e80f-c31b-dc17-7bafedcc6275",
+          "47054f60-c289-a77c-5cd2-f0c0b16a9f3e"
+        ],
+        "children": [
+          "c256259b-62af-5d3d-7342-1bd231996e1b"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "c256259b-62af-5d3d-7342-1bd231996e1b",
+        "type": "Paragraph",
+        "tag": "p",
+        "classes": [
+          "cf550ac2-a2f0-46c1-f19a-1037036edd68"
+        ],
+        "children": [
+          "4757116c-cdf5-8f38-a170-0e43e1e0aa10"
+        ],
+        "data": {
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "4757116c-cdf5-8f38-a170-0e43e1e0aa10",
+        "text": true,
+        "v": "See how Evergrid centralizes your data, simplifies reporting, and helps you move faster toward net-zero goals."
+      },
+      {
+        "_id": "844101ad-a63f-d2cb-7bc8-689ad8984b96",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "a4083756-4a2d-f846-9988-48f343c7c9d2"
+        ],
+        "children": [
+          "9b0aaf6a-59d6-d9d4-2be5-c591f65f6122"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "9b0aaf6a-59d6-d9d4-2be5-c591f65f6122",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "fcb413f3-24f4-ea80-7735-2841a732a342",
+          "eb43a3be-31ae-9912-0ed6-cc032e4fe15a"
+        ],
+        "children": [
+          "6bcc8f18-30bf-a60f-463f-3ad9c0810f41",
+          "f59f9696-72af-a3e3-f3d3-fb6ea84ddf3a"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "6bcc8f18-30bf-a60f-463f-3ad9c0810f41",
+        "type": "Link",
+        "tag": "a",
+        "classes": [
+          "dd4d3640-6017-3737-5a70-44dc02306dea",
+          "e0c6f249-26d9-859b-3d6d-d39e6bd7d018"
+        ],
+        "children": [
+          "57010fcc-3c7f-efe9-3f3f-5ffc892cc37d",
+          "e9279e60-b587-7a12-6156-3e16106d7b7b",
+          "819ffc1a-019e-983c-2f5a-cca35857350c"
+        ],
+        "data": {
+          "button": false,
+          "block": "inline",
+          "link": {
+            "mode": "external",
+            "href": "#"
+          },
+          "eventIds": [],
+          "attr": {
+            "id": "",
+            "href": "#"
+          },
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "57010fcc-3c7f-efe9-3f3f-5ffc892cc37d",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "217b1800-b106-d39d-7869-320c9f49de77"
+        ],
+        "children": [
+          "6a338e3b-6c82-8788-66a5-f3de57b24458",
+          "7f27c362-4a1b-7778-c05b-89c5b3221b9f"
+        ],
+        "data": {
+          "text": false,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "6a338e3b-6c82-8788-66a5-f3de57b24458",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dd4d3640-6017-3737-5a70-44dc02306de8",
+          "017116be-a83e-47f5-b24b-33a4197d1d02"
+        ],
+        "children": [
+          "685545d2-7f4a-7482-340b-fdfa4f48f9f8"
+        ],
+        "data": {
+          "text": false,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "685545d2-7f4a-7482-340b-fdfa4f48f9f8",
+        "type": "Image",
+        "tag": "img",
+        "classes": [
+          "dd4d3640-6017-3737-5a70-44dc02306deb"
+        ],
+        "children": [],
+        "data": {
+          "img": {
+            "id": "69a5e88d484cbf5ba1c53627"
+          },
+          "srcsetDisabled": false,
+          "attr": {
+            "width": "auto",
+            "height": "auto",
+            "alt": "__wf_reserved_inherit",
+            "loading": "lazy",
+            "id": ""
+          },
+          "sizes": [],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "7f27c362-4a1b-7778-c05b-89c5b3221b9f",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "18960de0-9bb3-e50d-f78d-87f7d00c8d79",
+          "5f8a8bf3-1bf5-1816-af05-f9df3d34cfc2"
+        ],
+        "children": [],
+        "data": {
+          "text": false,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "e9279e60-b587-7a12-6156-3e16106d7b7b",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "7de50c1a-2851-4459-9d75-58f3d31541d4"
+        ],
+        "children": [
+          "7f3ed9d8-4c10-982d-c749-5047e1588264",
+          "16ef9837-0de7-5387-6741-98e10522b2d0"
+        ],
+        "data": {
+          "text": false,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "7f3ed9d8-4c10-982d-c749-5047e1588264",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dd4d3640-6017-3737-5a70-44dc02306de2",
+          "99dcdce9-70af-678c-5abf-82099592940e"
+        ],
+        "children": [
+          "b0d53200-62d0-793b-a76d-f1b2c02810a3"
+        ],
+        "data": {
+          "text": true,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "b0d53200-62d0-793b-a76d-f1b2c02810a3",
+        "text": true,
+        "v": "Start Tracking Now"
+      },
+      {
+        "_id": "16ef9837-0de7-5387-6741-98e10522b2d0",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dd4d3640-6017-3737-5a70-44dc02306de2",
+          "9a11bb81-ba00-296e-976b-e0b2b6c25336",
+          "4d4dc1a1-6585-acde-c2f4-cc5e78c0f020"
+        ],
+        "children": [
+          "dff0f0cc-d020-9029-f6a3-f18671c1ee81"
+        ],
+        "data": {
+          "text": true,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "dff0f0cc-d020-9029-f6a3-f18671c1ee81",
+        "text": true,
+        "v": "Start Tracking Now"
+      },
+      {
+        "_id": "819ffc1a-019e-983c-2f5a-cca35857350c",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dd4d3640-6017-3737-5a70-44dc02306de8",
+          "dd4d3640-6017-3737-5a70-44dc02306ded",
+          "7e643005-7197-7d6d-b323-51e8f5181dfc"
+        ],
+        "children": [
+          "c7c7614a-dcf5-b5e6-d1cc-15ddd3ef2565"
+        ],
+        "data": {
+          "text": false,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "c7c7614a-dcf5-b5e6-d1cc-15ddd3ef2565",
+        "type": "Image",
+        "tag": "img",
+        "classes": [
+          "dd4d3640-6017-3737-5a70-44dc02306deb"
+        ],
+        "children": [],
+        "data": {
+          "img": {
+            "id": "69a5e88d484cbf5ba1c53627"
+          },
+          "srcsetDisabled": false,
+          "attr": {
+            "width": "auto",
+            "height": "auto",
+            "alt": "__wf_reserved_inherit",
+            "loading": "lazy",
+            "id": ""
+          },
+          "sizes": [],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "f59f9696-72af-a3e3-f3d3-fb6ea84ddf3a",
+        "type": "Paragraph",
+        "tag": "p",
+        "classes": [
+          "cf550ac2-a2f0-46c1-f19a-1037036edd68"
+        ],
+        "children": [
+          "e647d3b0-52c9-d021-d200-7411300175be"
+        ],
+        "data": {
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "e647d3b0-52c9-d021-d200-7411300175be",
+        "text": true,
+        "v": "Start with a clean baseline today"
+      },
+      {
+        "_id": "00795cb3-b282-54c7-2e20-ecf2fde2e315",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dd6616aa-371a-b20f-be4a-09f322486199"
+        ],
+        "children": [
+          "21a45bf9-742c-f614-52a3-d37e55234923",
+          "bdbaea29-dc27-a2e0-7ecc-5efcaf29c89a"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "21a45bf9-742c-f614-52a3-d37e55234923",
+        "type": "Image",
+        "tag": "img",
+        "classes": [
+          "f5660cfc-a2fb-d150-d01e-d408f5f51c38"
+        ],
+        "children": [],
+        "data": {
+          "attr": {
+            "src": "https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5ef950b97c7aac1c679e2_Hero.jpg",
+            "loading": "lazy",
+            "width": "auto",
+            "height": "auto",
+            "alt": "__wf_reserved_inherit"
+          },
+          "img": {
+            "id": "69a5ef950b97c7aac1c679e2"
+          },
+          "srcsetDisabled": false,
+          "sizes": [
+            {
+              "max": 2748,
+              "size": "100vw"
+            },
+            {
+              "max": 10000,
+              "size": "2748px"
+            }
+          ],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "bdbaea29-dc27-a2e0-7ecc-5efcaf29c89a",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "51929f51-8a92-7fe3-b336-166e58b7151f"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      }
+    ],
+    "styles": [
+      {
+        "_id": "9a11bb81-ba00-296e-976b-e0b2b6c25336",
+        "fake": false,
+        "type": "class",
+        "name": "Top",
+        "namespace": "",
+        "comb": "&",
+        "styleLess": "position: absolute; left: 0%; top: 0%; right: 0%; bottom: 0%; z-index: 5; opacity: 0;",
+        "variants": {},
+        "children": [
+          "4d4dc1a1-6585-acde-c2f4-cc5e78c0f020"
+        ],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "5f8a8bf3-1bf5-1816-af05-f9df3d34cfc2",
+        "fake": false,
+        "type": "class",
+        "name": "White Overlay",
+        "namespace": "",
+        "comb": "&",
+        "styleLess": "background-image: linear-gradient(90deg, #f5f4ec 85%, hsla(53.33333333333336, 31.03%, 94.31%, 0.00));",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "e0c6f249-26d9-859b-3d6d-d39e6bd7d018",
+        "fake": false,
+        "type": "class",
+        "name": "White",
+        "namespace": "",
+        "comb": "&",
+        "styleLess": "background-color: #f5f4ec;",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "7e643005-7197-7d6d-b323-51e8f5181dfc",
+        "fake": false,
+        "type": "class",
+        "name": "Inverted",
+        "namespace": "",
+        "comb": "&",
+        "styleLess": "",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "7de50c1a-2851-4459-9d75-58f3d31541d4",
+        "fake": false,
+        "type": "class",
+        "name": "Fancy Text",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "position: relative;",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "b96ae85d-3494-0aa0-0991-8c9d15821f6c",
+        "fake": false,
+        "type": "class",
+        "name": "CTA Content",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "display: flex; margin-top: -30px; padding-left: 20px; flex-direction: column; justify-content: space-between; flex-wrap: nowrap; align-items: center; grid-column-gap: 12px; grid-row-gap: 12px;",
+        "variants": {
+          "small": {
+            "styleLess": "margin-top: 0px; padding-left: 0px; grid-column-gap: 12px; grid-row-gap: 12px;"
+          }
+        },
+        "children": [
+          "1da1ce0f-8039-93c1-21f0-b1172a0a889d"
+        ],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "dd4d3640-6017-3737-5a70-44dc02306ded",
+        "fake": false,
+        "type": "class",
+        "name": "Second",
+        "namespace": "",
+        "comb": "&",
+        "styleLess": "position: absolute; left: 6px; top: auto; right: auto; z-index: 4; opacity: 0;",
+        "variants": {},
+        "children": [
+          "7e643005-7197-7d6d-b323-51e8f5181dfc"
+        ],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "fcb413f3-24f4-ea80-7735-2841a732a342",
+        "fake": false,
+        "type": "class",
+        "name": "Button Holder",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "display: flex; width: 100%; justify-content: center; align-items: center; grid-column-gap: 14px; grid-row-gap: 14px;",
+        "variants": {
+          "tiny": {
+            "styleLess": "width: 100%; flex-direction: column; flex-wrap: nowrap; align-items: stretch;"
+          }
+        },
+        "children": [
+          "eb43a3be-31ae-9912-0ed6-cc032e4fe15a"
+        ],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "a4083756-4a2d-f846-9988-48f343c7c9d0",
+        "fake": false,
+        "type": "class",
+        "name": "Container",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "position: relative; z-index: 3; max-width: 1440px; margin-right: auto; margin-left: auto; padding-top: 3em; padding-right: 3em; padding-bottom: 3em; padding-left: 3em;",
+        "variants": {},
+        "children": [
+          "f90f4f90-f729-3523-ef67-f5cbc8cf4aab",
+          "b6f5b02d-b839-60ed-05d5-05532cc55e52",
+          "124e5381-cd08-77de-afe4-66b304481c92",
+          "bffb3d83-c2e7-0a1d-cb7c-c143b43deff3",
+          "c548dc2d-f636-3063-78de-297b1d40591c",
+          "6c4301b3-bcff-2cfd-f06d-eb6f91fe63ec",
+          "99379f23-6789-a48a-3c82-3e0cba4a8bb9"
+        ],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "f5660cfc-a2fb-d150-d01e-d408f5f51c38",
+        "fake": false,
+        "type": "class",
+        "name": "CTA BG",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "z-index: 1; width: 100%; height: 100%; object-fit: cover;",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "a4083756-4a2d-f846-9988-48f343c7c9d8",
+        "fake": false,
+        "type": "class",
+        "name": "Section",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "",
+        "variants": {},
+        "children": [
+          "e127c0cb-66cf-73dd-1fa6-18e298aa2e74",
+          "a099acfc-f819-4189-80a7-9efb32136afa",
+          "064515b1-6399-cb29-1721-5ecfec82e8eb",
+          "1c6ca3ca-3019-b0ca-bf4b-6f45c734e738",
+          "dd1f84b8-3d80-ddf1-a40a-1ca96fddd21c",
+          "643974e5-ee6a-5043-7e94-99bb316220d5",
+          "47c2a0bb-5822-5e1a-e8b8-99e1c8f5054b"
+        ],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "18960de0-9bb3-e50d-f78d-87f7d00c8d79",
+        "fake": false,
+        "type": "class",
+        "name": "Overlay",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "position: absolute; left: 0%; top: 0%; right: 0%; bottom: 0%; z-index: 1; width: 150%; background-image: linear-gradient(90deg, #24483a 85%, hsla(221.21212121212122, 83.19%, 53.33%, 0.00)); opacity: 1; transform: translate(-77%, 0px);",
+        "variants": {},
+        "children": [
+          "5f8a8bf3-1bf5-1816-af05-f9df3d34cfc2"
+        ],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "cf550ac2-a2f0-46c1-f19a-1037036edd68",
+        "fake": false,
+        "type": "class",
+        "name": "White Text",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "margin-bottom: 0px; color: hsla(0, 0.00%, 100.00%, 1.00); font-weight: 400;",
+        "variants": {
+          "tiny": {
+            "styleLess": "margin-top: 0px; font-weight: 300; letter-spacing: -0.2px;"
+          },
+          "small": {
+            "styleLess": "font-weight: 400; letter-spacing: -0.3px;"
+          }
+        },
+        "children": [
+          "37d2b20e-cf62-c7f8-2170-fb4c9a00200f",
+          "12fa4f39-4cb9-861a-a585-fc7e7ccda641",
+          "08c64daa-3706-a47f-a92b-32c40cbdb554"
+        ],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "99dcdce9-70af-678c-5abf-82099592940e",
+        "fake": false,
+        "type": "class",
+        "name": "Dark Text",
+        "namespace": "",
+        "comb": "&",
+        "styleLess": "color: #173529;",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "dd4d3640-6017-3737-5a70-44dc02306deb",
+        "fake": false,
+        "type": "class",
+        "name": "Button Icon Small",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "dd4d3640-6017-3737-5a70-44dc02306dea",
+        "fake": false,
+        "type": "class",
+        "name": "Fancy Button ",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "position: relative; display: flex; overflow: hidden; height: 65px; padding-top: 23px; padding-right: 20px; padding-bottom: 23px; padding-left: 67px; justify-content: center; align-items: center; grid-column-gap: 12px; grid-row-gap: 12px; border-top-style: solid; border-top-width: 1px; border-top-color: rgba(49, 43, 36, 0.14); border-right-style: solid; border-right-width: 1px; border-right-color: rgba(49, 43, 36, 0.14); border-bottom-style: solid; border-bottom-width: 1px; border-bottom-color: rgba(49, 43, 36, 0.14); border-left-style: solid; border-left-width: 1px; border-left-color: rgba(49, 43, 36, 0.14); border-top-left-radius: 300px; border-top-right-radius: 300px; border-bottom-left-radius: 300px; border-bottom-right-radius: 300px; background-color: #24483a; color: hsla(0, 0.00%, 0.00%, 1.00); font-size: 16px; font-weight: 400; text-align: center; letter-spacing: -0.1px;",
+        "variants": {},
+        "children": [
+          "a0ad04e4-76d2-9b8c-bab9-60660df1d4ab",
+          "e0c6f249-26d9-859b-3d6d-d39e6bd7d018"
+        ],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "4d4dc1a1-6585-acde-c2f4-cc5e78c0f020",
+        "fake": false,
+        "type": "class",
+        "name": "Dark Text",
+        "namespace": "",
+        "comb": "&",
+        "styleLess": "",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "5ccf1946-e80f-c31b-dc17-7bafedcc6275",
+        "fake": false,
+        "type": "class",
+        "name": "Paragraph Holder",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "display: flex; max-width: 90%; flex-direction: column; justify-content: flex-end; flex-wrap: nowrap; align-items: flex-start; grid-column-gap: 12px; grid-row-gap: 12px;",
+        "variants": {},
+        "children": [
+          "47054f60-c289-a77c-5cd2-f0c0b16a9f3e",
+          "dc97286d-908a-7753-bf5c-32a21445bfc1"
+        ],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "a4083756-4a2d-f846-9988-48f343c7c9d2",
+        "fake": false,
+        "type": "class",
+        "name": "Fade In On Scroll",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "",
+        "variants": {},
+        "children": [
+          "2d4361de-2eb7-3937-af85-62a9703213ea"
+        ],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "217b1800-b106-d39d-7869-320c9f49de77",
+        "fake": false,
+        "type": "class",
+        "name": "Button Wrap Arrows",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "position: absolute; left: 0%; top: 0%; right: 0%; bottom: 0%; z-index: 3; display: flex; overflow: visible; padding-left: 5px; justify-content: flex-start; align-items: center; border-top-left-radius: 300px; border-top-right-radius: 300px; border-bottom-left-radius: 300px; border-bottom-right-radius: 300px;",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "37d2b20e-cf62-c7f8-2170-fb4c9a00200f",
+        "fake": false,
+        "type": "class",
+        "name": "No Margins",
+        "namespace": "",
+        "comb": "&",
+        "styleLess": "",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "47c2a0bb-5822-5e1a-e8b8-99e1c8f5054b",
+        "fake": false,
+        "type": "class",
+        "name": "Dark Section",
+        "namespace": "",
+        "comb": "&",
+        "styleLess": "position: relative; z-index: 4; background-color: #173529;",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "47054f60-c289-a77c-5cd2-f0c0b16a9f3e",
+        "fake": false,
+        "type": "class",
+        "name": "Medium",
+        "namespace": "",
+        "comb": "&",
+        "styleLess": "max-width: 500px;",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "017116be-a83e-47f5-b24b-33a4197d1d02",
+        "fake": false,
+        "type": "class",
+        "name": "Inverted",
+        "namespace": "",
+        "comb": "&",
+        "styleLess": "background-color: #24483a;",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "eb43a3be-31ae-9912-0ed6-cc032e4fe15a",
+        "fake": false,
+        "type": "class",
+        "name": "CTA Buttons",
+        "namespace": "",
+        "comb": "&",
+        "styleLess": "width: auto; flex-direction: column; justify-content: flex-start; flex-wrap: nowrap; align-items: center; grid-column-gap: NaNpx; grid-row-gap: NaNpx;",
+        "variants": {
+          "tiny": {
+            "styleLess": "align-items: stretch;"
+          }
+        },
+        "children": [
+          "27fb3a79-a5ce-8417-4ccf-c7140d99cd87"
+        ],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "dd4d3640-6017-3737-5a70-44dc02306de2",
+        "fake": false,
+        "type": "class",
+        "name": "Fancy Button Text",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "color: hsla(0, 0.00%, 100.00%, 1.00); font-size: 16px; line-height: 110%; font-weight: 500;",
+        "variants": {},
+        "children": [
+          "9a11bb81-ba00-296e-976b-e0b2b6c25336",
+          "99dcdce9-70af-678c-5abf-82099592940e"
+        ],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "dd6616aa-371a-b20f-be4a-09f322486199",
+        "fake": false,
+        "type": "class",
+        "name": "CTA BG Holder",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "position: absolute; left: 0%; top: 0%; right: 0%; bottom: 0%;",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "43e125cd-3c4a-921b-168a-e14e847743d3",
+        "fake": false,
+        "type": "class",
+        "name": "CTA Holder",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "position: relative; display: flex; overflow: hidden; margin-top: 60px; padding-top: 300px; padding-right: 90px; padding-bottom: 20px; padding-left: 90px; flex-direction: column; justify-content: center; justify-items: center; flex-wrap: nowrap; align-items: center; grid-auto-columns: 1fr; grid-column-gap: 40px; grid-row-gap: 40px; grid-template-columns: 1fr 1fr; grid-template-rows: auto; text-align: center;",
+        "variants": {
+          "medium": {
+            "styleLess": "padding-top: 75px; padding-right: 22px; padding-left: 22px;"
+          },
+          "small": {
+            "styleLess": "display: flex; padding-top: 100px; padding-right: 40px; padding-left: 40px; flex-direction: column; flex-wrap: nowrap; grid-column-gap: 80px; grid-row-gap: 80px;"
+          },
+          "tiny": {
+            "styleLess": "padding-top: 100px; padding-right: 27px; padding-bottom: 100px; padding-left: 27px;"
+          }
+        },
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "51929f51-8a92-7fe3-b336-166e58b7151f",
+        "fake": false,
+        "type": "class",
+        "name": "CTA Dashboard Overlay ",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "position: absolute; left: 0%; top: 0%; right: 0%; bottom: 0%; z-index: 2; background-color: hsla(0, 0.00%, 0.00%, 0.30); background-image: linear-gradient(180deg, #f5f4ec, hsla(53.33333333333336, 31.03%, 94.31%, 0.00) 27%), linear-gradient(to bottom, hsla(156.66666666666666, 33.33%, 21.18%, 0.00),hsla(156.66666666666666, 33.33%, 21.18%, 0.00)), linear-gradient(0deg, #173529 9%, hsla(156, 39.47%, 14.90%, 0.00) 40%); pointer-events: none;",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "dd4d3640-6017-3737-5a70-44dc02306de8",
+        "fake": false,
+        "type": "class",
+        "name": "Button Icon Holder",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "position: relative; z-index: 2; display: flex; width: 55px; height: 55px; justify-content: center; align-items: center; border-top-left-radius: 300px; border-top-right-radius: 300px; border-bottom-left-radius: 300px; border-bottom-right-radius: 300px; background-color: white;",
+        "variants": {},
+        "children": [
+          "dd4d3640-6017-3737-5a70-44dc02306ded",
+          "017116be-a83e-47f5-b24b-33a4197d1d02"
+        ],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      }
+    ],
+    "assets": [
+      {
+        "cdnUrl": "https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5e88d484cbf5ba1c53627_Right%20Arrow.svg",
+        "siteId": "69a5e88d484cbf5ba1c535db",
+        "isHD": false,
+        "fileName": "69a5e88d484cbf5ba1c53627_Right Arrow.svg",
+        "createdOn": "2023-02-03T22:54:24.211Z",
+        "origFileName": "Right Arrow.svg",
+        "alt": "",
+        "fileHash": "837ea687bcbf7871aa897b4eba47c8ac",
+        "translationLoading": false,
+        "variants": [],
+        "mimeType": "image/svg+xml",
+        "isFromWellKnownFolder": false,
+        "s3Url": "https://s3.amazonaws.com/webflow-prod-assets/69a5e88d484cbf5ba1c535db/69a5e88d484cbf5ba1c53627_Right%20Arrow.svg",
+        "thumbUrl": "https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5e88d484cbf5ba1c53627_Right%20Arrow.svg",
+        "_id": "69a5e88d484cbf5ba1c53627",
+        "updatedOn": "2026-03-02T19:44:15.059Z",
+        "fileSize": 260,
+        "localizedSettings": {}
+      },
+      {
+        "cdnUrl": "https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5ef950b97c7aac1c679e2_Hero.jpg",
+        "siteId": "69a5e88d484cbf5ba1c535db",
+        "width": 2748,
+        "isHD": false,
+        "height": 1178,
+        "fileName": "69a5ef950b97c7aac1c679e2_Hero.jpg",
+        "createdOn": "2026-03-02T20:14:13.125Z",
+        "origFileName": "Hero.jpg",
+        "alt": "",
+        "fileHash": "8701075603c556e664824cbf9d4d1ab1",
+        "translationLoading": false,
+        "variants": [
+          {
+            "s3Url": "https://s3.amazonaws.com/webflow-prod-assets/69a5e88d484cbf5ba1c535db/69a5ef950b97c7aac1c679e2_Hero-p-500.jpg",
+            "origFileName": "Hero-p-500.jpg",
+            "fileName": "69a5ef950b97c7aac1c679e2_Hero-p-500.jpg",
+            "format": "jpg",
+            "width": 500,
+            "size": 23548,
+            "quality": 100,
+            "cdnUrl": "https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5ef950b97c7aac1c679e2_Hero-p-500.jpg",
+            "_id": "69a5ef9a2e4ea8a0d877d40d"
+          },
+          {
+            "s3Url": "https://s3.amazonaws.com/webflow-prod-assets/69a5e88d484cbf5ba1c535db/69a5ef950b97c7aac1c679e2_Hero-p-800.jpg",
+            "origFileName": "Hero-p-800.jpg",
+            "fileName": "69a5ef950b97c7aac1c679e2_Hero-p-800.jpg",
+            "format": "jpg",
+            "width": 800,
+            "size": 62372,
+            "quality": 100,
+            "cdnUrl": "https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5ef950b97c7aac1c679e2_Hero-p-800.jpg",
+            "_id": "69a5ef9a2e4ea8a0d877d40e"
+          },
+          {
+            "s3Url": "https://s3.amazonaws.com/webflow-prod-assets/69a5e88d484cbf5ba1c535db/69a5ef950b97c7aac1c679e2_Hero-p-1080.jpg",
+            "origFileName": "Hero-p-1080.jpg",
+            "fileName": "69a5ef950b97c7aac1c679e2_Hero-p-1080.jpg",
+            "format": "jpg",
+            "width": 1080,
+            "size": 113671,
+            "quality": 100,
+            "cdnUrl": "https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5ef950b97c7aac1c679e2_Hero-p-1080.jpg",
+            "_id": "69a5ef9a2e4ea8a0d877d40f"
+          },
+          {
+            "s3Url": "https://s3.amazonaws.com/webflow-prod-assets/69a5e88d484cbf5ba1c535db/69a5ef950b97c7aac1c679e2_Hero-p-1600.jpg",
+            "origFileName": "Hero-p-1600.jpg",
+            "fileName": "69a5ef950b97c7aac1c679e2_Hero-p-1600.jpg",
+            "format": "jpg",
+            "width": 1600,
+            "size": 228579,
+            "quality": 100,
+            "cdnUrl": "https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5ef950b97c7aac1c679e2_Hero-p-1600.jpg",
+            "_id": "69a5ef9a2e4ea8a0d877d410"
+          },
+          {
+            "s3Url": "https://s3.amazonaws.com/webflow-prod-assets/69a5e88d484cbf5ba1c535db/69a5ef950b97c7aac1c679e2_Hero-p-2000.jpg",
+            "origFileName": "Hero-p-2000.jpg",
+            "fileName": "69a5ef950b97c7aac1c679e2_Hero-p-2000.jpg",
+            "format": "jpg",
+            "width": 2000,
+            "size": 326421,
+            "quality": 100,
+            "cdnUrl": "https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5ef950b97c7aac1c679e2_Hero-p-2000.jpg",
+            "_id": "69a5ef9a2e4ea8a0d877d411"
+          },
+          {
+            "s3Url": "https://s3.amazonaws.com/webflow-prod-assets/69a5e88d484cbf5ba1c535db/69a5ef950b97c7aac1c679e2_Hero-p-2600.jpg",
+            "origFileName": "Hero-p-2600.jpg",
+            "fileName": "69a5ef950b97c7aac1c679e2_Hero-p-2600.jpg",
+            "format": "jpg",
+            "width": 2600,
+            "size": 476847,
+            "quality": 100,
+            "cdnUrl": "https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5ef950b97c7aac1c679e2_Hero-p-2600.jpg",
+            "_id": "69a5ef9a2e4ea8a0d877d412"
+          }
+        ],
+        "mimeType": "image/jpeg",
+        "isFromWellKnownFolder": false,
+        "s3Url": "https://s3.amazonaws.com/webflow-prod-assets/69a5e88d484cbf5ba1c535db/69a5ef950b97c7aac1c679e2_Hero.jpg",
+        "thumbUrl": "https://daks2k3a4ib2z.cloudfront.net/69a5e88d484cbf5ba1c535db/69a5ef950b97c7aac1c679e2_Hero-p-130x130q80.jpg",
+        "_id": "69a5ef950b97c7aac1c679e2",
+        "updatedOn": "2026-03-03T01:15:04.347Z",
+        "fileSize": 2184373,
+        "localizedSettings": {}
+      }
+    ],
+    "ix1": [],
+    "ix2": {
+      "interactions": [
+        {
+          "id": "i-354",
+          "interactionTypeId": "SCROLL_INTO_VIEW_INTERACTION",
+          "eventIds": [
+            "e-694",
+            "e-695"
+          ],
+          "target": "77d18a97-103f-ebc1-9fff-5d58fb41f6ed",
+          "createdOn": 1770916872213
+        },
+        {
+          "id": "i-321",
+          "interactionTypeId": "SCROLL_INTO_VIEW_INTERACTION",
+          "eventIds": [
+            "e-625",
+            "e-626"
+          ],
+          "target": "dd677402-925f-e436-e39e-14f90412b8df",
+          "createdOn": 1763590680129
+        },
+        {
+          "id": "i-393",
+          "interactionTypeId": "MOUSE_HOVER_INTERACTION",
+          "eventIds": [
+            "e-767",
+            "e-768"
+          ],
+          "target": "c71d18a7-e3bf-0546-52ad-12968880be59",
+          "createdOn": 1772636252769
+        }
+      ],
+      "events": [
+        {
+          "id": "e-694",
+          "name": "",
+          "animationType": "custom",
+          "eventTypeId": "SCROLL_INTO_VIEW",
+          "action": {
+            "id": "",
+            "actionTypeId": "GENERAL_START_ACTION",
+            "instant": true,
+            "config": {
+              "delay": 0,
+              "easing": "",
+              "duration": 0,
+              "actionListId": "a-76",
+              "affectedElements": {},
+              "playInReverse": false,
+              "autoStopEventId": "e-695"
+            }
+          },
+          "mediaQueries": [
+            "main",
+            "medium",
+            "small",
+            "tiny"
+          ],
+          "target": {
+            "id": "77d18a97-103f-ebc1-9fff-5d58fb41f6ed",
+            "appliesTo": "CLASS",
+            "styleBlockIds": [
+              "a4083756-4a2d-f846-9988-48f343c7c9d2"
+            ]
+          },
+          "targets": [
+            {
+              "id": "77d18a97-103f-ebc1-9fff-5d58fb41f6ed",
+              "appliesTo": "CLASS",
+              "styleBlockIds": [
+                "a4083756-4a2d-f846-9988-48f343c7c9d2"
+              ]
+            }
+          ],
+          "config": {
+            "loop": false,
+            "playInReverse": false,
+            "scrollOffsetValue": 10,
+            "scrollOffsetUnit": "%",
+            "delay": null,
+            "direction": null,
+            "effectIn": null
+          },
+          "createdOn": 1770916872214
+        },
+        {
+          "id": "e-695",
+          "name": "",
+          "animationType": "preset",
+          "eventTypeId": "SCROLL_OUT_OF_VIEW",
+          "action": null,
+          "mediaQueries": [
+            "main",
+            "medium",
+            "small",
+            "tiny"
+          ],
+          "target": {
+            "id": "77d18a97-103f-ebc1-9fff-5d58fb41f6ed",
+            "appliesTo": "CLASS",
+            "styleBlockIds": [
+              "a4083756-4a2d-f846-9988-48f343c7c9d2"
+            ]
+          },
+          "targets": [
+            {
+              "id": "77d18a97-103f-ebc1-9fff-5d58fb41f6ed",
+              "appliesTo": "CLASS",
+              "styleBlockIds": [
+                "a4083756-4a2d-f846-9988-48f343c7c9d2"
+              ]
+            }
+          ],
+          "config": {
+            "loop": false,
+            "playInReverse": false,
+            "scrollOffsetValue": 0,
+            "scrollOffsetUnit": "%",
+            "delay": null,
+            "direction": null,
+            "effectIn": null
+          },
+          "createdOn": 1770916872215
+        },
+        {
+          "id": "e-625",
+          "name": "",
+          "animationType": "custom",
+          "eventTypeId": "SCROLL_INTO_VIEW",
+          "action": {
+            "id": "",
+            "actionTypeId": "GENERAL_START_ACTION",
+            "instant": true,
+            "config": {
+              "delay": 0,
+              "easing": "",
+              "duration": 0,
+              "actionListId": "a-76",
+              "affectedElements": {},
+              "playInReverse": false,
+              "autoStopEventId": "e-626"
+            }
+          },
+          "mediaQueries": [
+            "main",
+            "medium",
+            "small",
+            "tiny"
+          ],
+          "target": {
+            "id": "dd677402-925f-e436-e39e-14f90412b8df",
+            "appliesTo": "CLASS",
+            "styleBlockIds": [
+              "5ccf1946-e80f-c31b-dc17-7bafedcc6275"
+            ]
+          },
+          "targets": [
+            {
+              "id": "dd677402-925f-e436-e39e-14f90412b8df",
+              "appliesTo": "CLASS",
+              "styleBlockIds": [
+                "5ccf1946-e80f-c31b-dc17-7bafedcc6275"
+              ]
+            }
+          ],
+          "config": {
+            "loop": false,
+            "playInReverse": false,
+            "scrollOffsetValue": 15,
+            "scrollOffsetUnit": "%",
+            "delay": null,
+            "direction": null,
+            "effectIn": null
+          },
+          "createdOn": 1763590680130
+        },
+        {
+          "id": "e-626",
+          "name": "",
+          "animationType": "preset",
+          "eventTypeId": "SCROLL_OUT_OF_VIEW",
+          "action": null,
+          "mediaQueries": [
+            "main",
+            "medium",
+            "small",
+            "tiny"
+          ],
+          "target": {
+            "id": "dd677402-925f-e436-e39e-14f90412b8df",
+            "appliesTo": "CLASS",
+            "styleBlockIds": [
+              "5ccf1946-e80f-c31b-dc17-7bafedcc6275"
+            ]
+          },
+          "targets": [
+            {
+              "id": "dd677402-925f-e436-e39e-14f90412b8df",
+              "appliesTo": "CLASS",
+              "styleBlockIds": [
+                "5ccf1946-e80f-c31b-dc17-7bafedcc6275"
+              ]
+            }
+          ],
+          "config": {
+            "loop": false,
+            "playInReverse": false,
+            "scrollOffsetValue": 0,
+            "scrollOffsetUnit": "%",
+            "delay": null,
+            "direction": null,
+            "effectIn": null
+          },
+          "createdOn": 1763590680130
+        },
+        {
+          "id": "e-767",
+          "name": "",
+          "animationType": "preset",
+          "eventTypeId": "MOUSE_OVER",
+          "action": {
+            "id": "",
+            "actionTypeId": "GENERAL_START_ACTION",
+            "instant": true,
+            "config": {
+              "delay": 0,
+              "easing": "",
+              "duration": 0,
+              "actionListId": "a-84",
+              "affectedElements": {},
+              "playInReverse": false,
+              "autoStopEventId": "e-768"
+            }
+          },
+          "mediaQueries": [
+            "main",
+            "medium",
+            "small",
+            "tiny"
+          ],
+          "target": {
+            "id": "c71d18a7-e3bf-0546-52ad-12968880be59",
+            "appliesTo": "CLASS",
+            "styleBlockIds": [
+              "dd4d3640-6017-3737-5a70-44dc02306dea",
+              "e0c6f249-26d9-859b-3d6d-d39e6bd7d018"
+            ]
+          },
+          "targets": [
+            {
+              "id": "c71d18a7-e3bf-0546-52ad-12968880be59",
+              "appliesTo": "CLASS",
+              "styleBlockIds": [
+                "dd4d3640-6017-3737-5a70-44dc02306dea",
+                "e0c6f249-26d9-859b-3d6d-d39e6bd7d018"
+              ]
+            }
+          ],
+          "config": {
+            "loop": false,
+            "playInReverse": false,
+            "scrollOffsetValue": null,
+            "scrollOffsetUnit": null,
+            "delay": null,
+            "direction": null,
+            "effectIn": null
+          },
+          "createdOn": 1772636252769
+        },
+        {
+          "id": "e-768",
+          "name": "",
+          "animationType": "preset",
+          "eventTypeId": "MOUSE_OUT",
+          "action": {
+            "id": "",
+            "actionTypeId": "GENERAL_START_ACTION",
+            "instant": true,
+            "config": {
+              "delay": 0,
+              "easing": "",
+              "duration": 0,
+              "actionListId": "a-113",
+              "affectedElements": {},
+              "playInReverse": false,
+              "autoStopEventId": "e-767"
+            }
+          },
+          "mediaQueries": [
+            "main",
+            "medium",
+            "small",
+            "tiny"
+          ],
+          "target": {
+            "id": "c71d18a7-e3bf-0546-52ad-12968880be59",
+            "appliesTo": "CLASS",
+            "styleBlockIds": [
+              "dd4d3640-6017-3737-5a70-44dc02306dea",
+              "e0c6f249-26d9-859b-3d6d-d39e6bd7d018"
+            ]
+          },
+          "targets": [
+            {
+              "id": "c71d18a7-e3bf-0546-52ad-12968880be59",
+              "appliesTo": "CLASS",
+              "styleBlockIds": [
+                "dd4d3640-6017-3737-5a70-44dc02306dea",
+                "e0c6f249-26d9-859b-3d6d-d39e6bd7d018"
+              ]
+            }
+          ],
+          "config": {
+            "loop": false,
+            "playInReverse": false,
+            "scrollOffsetValue": null,
+            "scrollOffsetUnit": null,
+            "delay": null,
+            "direction": null,
+            "effectIn": null
+          },
+          "createdOn": 1772636252769
+        }
+      ],
+      "actionLists": [
+        {
+          "id": "a-76",
+          "title": "👁 Fade In On Scroll",
+          "actionItemGroups": [
+            {
+              "actionItems": [
+                {
+                  "id": "a-76-n",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "",
+                    "duration": 500,
+                    "target": {
+                      "nodeId": "628f30d838105f7cb3ae8e71|454f8225-bb8a-57f8-70b9-84f4d3b4544e",
+                      "appliesTo": "TRIGGER_ELEMENT",
+                      "styleBlockIds": [
+                        "a4083756-4a2d-f846-9988-48f343c7c9d2"
+                      ],
+                      "boundaryMode": false
+                    },
+                    "yValue": 45,
+                    "xUnit": "PX",
+                    "yUnit": "px",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-76-n-2",
+                  "actionTypeId": "STYLE_FILTER",
+                  "config": {
+                    "delay": 0,
+                    "easing": "",
+                    "duration": 500,
+                    "target": {
+                      "nodeId": "68c48dcf8a82f445b610f5af|1ae191e2-c1aa-9138-35ad-86683ba5b50f",
+                      "appliesTo": "TRIGGER_ELEMENT",
+                      "styleBlockIds": [
+                        "075bce64-cb6f-014a-1874-0281367202a9"
+                      ],
+                      "boundaryMode": false
+                    },
+                    "filters": [
+                      {
+                        "type": "blur",
+                        "filterId": "5d7e",
+                        "value": 10,
+                        "unit": "px"
+                      }
+                    ]
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-76-n-3",
+                  "actionTypeId": "STYLE_OPACITY",
+                  "config": {
+                    "delay": 0,
+                    "easing": "",
+                    "duration": 500,
+                    "target": {
+                      "nodeId": "628f30d838105f7cb3ae8e71|454f8225-bb8a-57f8-70b9-84f4d3b4544e",
+                      "appliesTo": "TRIGGER_ELEMENT",
+                      "styleBlockIds": [
+                        "a4083756-4a2d-f846-9988-48f343c7c9d2"
+                      ],
+                      "boundaryMode": false
+                    },
+                    "value": 0,
+                    "unit": "%"
+                  },
+                  "instant": false
+                }
+              ]
+            },
+            {
+              "actionItems": [
+                {
+                  "id": "a-76-n-4",
+                  "actionTypeId": "STYLE_FILTER",
+                  "config": {
+                    "delay": 150,
+                    "easing": "outExpo",
+                    "duration": 800,
+                    "target": {
+                      "nodeId": "68c48dcf8a82f445b610f5af|1ae191e2-c1aa-9138-35ad-86683ba5b50f",
+                      "appliesTo": "TRIGGER_ELEMENT",
+                      "styleBlockIds": [
+                        "075bce64-cb6f-014a-1874-0281367202a9"
+                      ],
+                      "boundaryMode": false
+                    },
+                    "filters": [
+                      {
+                        "type": "blur",
+                        "filterId": "5d7e",
+                        "value": 0,
+                        "unit": "px"
+                      }
+                    ]
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-76-n-5",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 150,
+                    "easing": "outExpo",
+                    "duration": 800,
+                    "target": {
+                      "nodeId": "628f30d838105f7cb3ae8e71|454f8225-bb8a-57f8-70b9-84f4d3b4544e",
+                      "appliesTo": "TRIGGER_ELEMENT",
+                      "styleBlockIds": [
+                        "a4083756-4a2d-f846-9988-48f343c7c9d2"
+                      ],
+                      "boundaryMode": false
+                    },
+                    "yValue": 0,
+                    "xUnit": "PX",
+                    "yUnit": "px",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-76-n-6",
+                  "actionTypeId": "STYLE_OPACITY",
+                  "config": {
+                    "delay": 150,
+                    "easing": "outExpo",
+                    "duration": 800,
+                    "target": {
+                      "nodeId": "628f30d838105f7cb3ae8e71|454f8225-bb8a-57f8-70b9-84f4d3b4544e",
+                      "appliesTo": "TRIGGER_ELEMENT",
+                      "styleBlockIds": [
+                        "a4083756-4a2d-f846-9988-48f343c7c9d2"
+                      ],
+                      "boundaryMode": false
+                    },
+                    "value": 100,
+                    "unit": "%"
+                  },
+                  "instant": false
+                }
+              ]
+            }
+          ],
+          "useFirstGroupAsInitialState": true,
+          "createdOn": 1659003970898
+        },
+        {
+          "id": "a-84",
+          "title": "Button -> Hover On",
+          "actionItemGroups": [
+            {
+              "actionItems": [
+                {
+                  "id": "a-84-n",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "",
+                    "duration": 500,
+                    "target": {
+                      "nodeId": "c604bdca-4812-430b-9cea-1772ef872e87",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "217b1800-b106-d39d-7869-320c9f49de77"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "xValue": 0,
+                    "xUnit": "%",
+                    "yUnit": "PX",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-84-n-6",
+                  "actionTypeId": "STYLE_OPACITY",
+                  "config": {
+                    "delay": 0,
+                    "easing": "",
+                    "duration": 500,
+                    "target": {
+                      "nodeId": "bb91e199-a5a8-ec43-45ba-157c8aae0301",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dd4d3640-6017-3737-5a70-44dc02306de8",
+                        "dd4d3640-6017-3737-5a70-44dc02306ded"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "value": 0,
+                    "unit": "%"
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-84-n-5",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "",
+                    "duration": 500,
+                    "target": {
+                      "nodeId": "bb91e199-a5a8-ec43-45ba-157c8aae0301",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dd4d3640-6017-3737-5a70-44dc02306de8",
+                        "dd4d3640-6017-3737-5a70-44dc02306ded"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "xValue": -70,
+                    "xUnit": "px",
+                    "yUnit": "PX",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-84-n-3",
+                  "actionTypeId": "STYLE_OPACITY",
+                  "config": {
+                    "delay": 0,
+                    "easing": "",
+                    "duration": 500,
+                    "target": {
+                      "nodeId": "4707b4ff-b535-4274-f07b-41ff38eb5e8b",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dd4d3640-6017-3737-5a70-44dc02306de2",
+                        "9a11bb81-ba00-296e-976b-e0b2b6c25336"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "value": 0,
+                    "unit": "%"
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-84-n-9",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "",
+                    "duration": 500,
+                    "target": {
+                      "nodeId": "4707b4ff-b535-4274-f07b-41ff38eb5e8b",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dd4d3640-6017-3737-5a70-44dc02306de2",
+                        "9a11bb81-ba00-296e-976b-e0b2b6c25336"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "xValue": -30,
+                    "xUnit": "px",
+                    "yUnit": "PX",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                }
+              ]
+            },
+            {
+              "actionItems": [
+                {
+                  "id": "a-84-n-2",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "outExpo",
+                    "duration": 1200,
+                    "target": {
+                      "nodeId": "c604bdca-4812-430b-9cea-1772ef872e87",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "217b1800-b106-d39d-7869-320c9f49de77"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "xValue": 100,
+                    "xUnit": "%",
+                    "yUnit": "PX",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-84-n-4",
+                  "actionTypeId": "STYLE_OPACITY",
+                  "config": {
+                    "delay": 250,
+                    "easing": "outExpo",
+                    "duration": 1200,
+                    "target": {
+                      "nodeId": "4707b4ff-b535-4274-f07b-41ff38eb5e8b",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dd4d3640-6017-3737-5a70-44dc02306de2",
+                        "9a11bb81-ba00-296e-976b-e0b2b6c25336"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "value": 100,
+                    "unit": "%"
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-84-n-10",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 250,
+                    "easing": "outExpo",
+                    "duration": 1200,
+                    "target": {
+                      "nodeId": "4707b4ff-b535-4274-f07b-41ff38eb5e8b",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dd4d3640-6017-3737-5a70-44dc02306de2",
+                        "9a11bb81-ba00-296e-976b-e0b2b6c25336"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "xValue": 0,
+                    "xUnit": "px",
+                    "yUnit": "PX",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-84-n-8",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 400,
+                    "easing": "outExpo",
+                    "duration": 1200,
+                    "target": {
+                      "nodeId": "bb91e199-a5a8-ec43-45ba-157c8aae0301",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dd4d3640-6017-3737-5a70-44dc02306de8",
+                        "dd4d3640-6017-3737-5a70-44dc02306ded"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "xValue": 0,
+                    "xUnit": "px",
+                    "yUnit": "PX",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-84-n-7",
+                  "actionTypeId": "STYLE_OPACITY",
+                  "config": {
+                    "delay": 400,
+                    "easing": "outExpo",
+                    "duration": 1200,
+                    "target": {
+                      "nodeId": "bb91e199-a5a8-ec43-45ba-157c8aae0301",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dd4d3640-6017-3737-5a70-44dc02306de8",
+                        "dd4d3640-6017-3737-5a70-44dc02306ded"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "value": 100,
+                    "unit": "%"
+                  },
+                  "instant": false
+                }
+              ]
+            }
+          ],
+          "useFirstGroupAsInitialState": true,
+          "createdOn": 1759506838267
+        },
+        {
+          "id": "a-113",
+          "title": "Button -> Hover Out",
+          "actionItemGroups": [
+            {
+              "actionItems": [
+                {
+                  "id": "a-113-n",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "outExpo",
+                    "duration": 600,
+                    "target": {
+                      "nodeId": "c604bdca-4812-430b-9cea-1772ef872e87",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "217b1800-b106-d39d-7869-320c9f49de77"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "xValue": 0,
+                    "xUnit": "%",
+                    "yUnit": "PX",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-113-n-2",
+                  "actionTypeId": "STYLE_OPACITY",
+                  "config": {
+                    "delay": 0,
+                    "easing": "outExpo",
+                    "duration": 600,
+                    "target": {
+                      "nodeId": "bb91e199-a5a8-ec43-45ba-157c8aae0301",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dd4d3640-6017-3737-5a70-44dc02306de8",
+                        "dd4d3640-6017-3737-5a70-44dc02306ded"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "value": 0,
+                    "unit": "%"
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-113-n-3",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "outExpo",
+                    "duration": 600,
+                    "target": {
+                      "nodeId": "bb91e199-a5a8-ec43-45ba-157c8aae0301",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dd4d3640-6017-3737-5a70-44dc02306de8",
+                        "dd4d3640-6017-3737-5a70-44dc02306ded"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "xValue": -70,
+                    "xUnit": "px",
+                    "yUnit": "PX",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-113-n-4",
+                  "actionTypeId": "STYLE_OPACITY",
+                  "config": {
+                    "delay": 0,
+                    "easing": "outExpo",
+                    "duration": 600,
+                    "target": {
+                      "nodeId": "4707b4ff-b535-4274-f07b-41ff38eb5e8b",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dd4d3640-6017-3737-5a70-44dc02306de2",
+                        "9a11bb81-ba00-296e-976b-e0b2b6c25336"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "value": 0,
+                    "unit": "%"
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-113-n-5",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "outExpo",
+                    "duration": 600,
+                    "target": {
+                      "nodeId": "4707b4ff-b535-4274-f07b-41ff38eb5e8b",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dd4d3640-6017-3737-5a70-44dc02306de2",
+                        "9a11bb81-ba00-296e-976b-e0b2b6c25336"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "xValue": -30,
+                    "xUnit": "px",
+                    "yUnit": "PX",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                }
+              ]
+            }
+          ],
+          "useFirstGroupAsInitialState": false,
+          "createdOn": 1759506838267
+        }
+      ]
+    }
+  },
+  "meta": {
+    "droppedLinks": 1,
+    "dynBindRemovedCount": 0,
+    "dynListBindRemovedCount": 0,
+    "paginationRemovedCount": 0,
+    "universalBindingsRemovedCount": 0,
+    "unlinkedSymbolCount": 1,
+    "codeComponentsRemovedCount": 0,
+    "richTextComponentsStripped": false
+  }
+}
+```
+
+## Assets
+
+These files are already hosted. Use the URL. Do not download replacements and do not swap the art.
+
+- `Right Arrow.svg` — size unknown — https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5e88d484cbf5ba1c53627_Right%20Arrow.svg
+- `Hero.jpg` — 2748×1178 — https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5ef950b97c7aac1c679e2_Hero.jpg
+
+## Build / run
+
+The payload is `@webflow/XscpData`. In Webflow Designer it is the clipboard format of a copied section. An agent that can paste that format should paste `webflow.json` unchanged onto a blank page, as the only section, unless the page already has the shared navbar or footer this component belongs to.
+
+`meta.json` in the same folder is the library record (name, category, page, sort order). It is not part of the Designer paste.
+
+## Limitations
+
+- Shared Call to action component. Also on Product, Pricing, About, Contact, Case Studies.
+- The capture meta records removed bindings: droppedLinks 1, unlinkedSymbolCount 1. Live CMS or component bindings that were stripped are not in `webflow.json`.
+- Images and icons resolve from `cdn.prod.website-files.com`. If a URL 404s, that asset is gone; do not substitute a different picture.
+- Site-wide body type, color variables, and classes that are not in this payload are not included. Only the classes listed above ship with the paste.
+
+
+## Image assets
+IMPORTANT: Do NOT hotlink these URLs in the final site. Download every image below into
+the project's own assets folder (e.g. /public/images/<section-name>/) and reference the
+local copies. These links are only for fetching the files and may stop working.
+
+- hero.webp: hero image. https://nemqzqjyhpanframrepw.supabase.co/storage/v1/object/public/prompt-assets/evergrid-home-cta-01/hero.webp

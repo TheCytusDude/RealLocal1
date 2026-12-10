@@ -70,7 +70,7 @@ test('needsAutoCoordinateImage detects blank, default, and custom URLs accuratel
   assert.equal(needsAutoCoordinateImage('', '/assets/default.jpg'), true);
   assert.equal(needsAutoCoordinateImage('/assets/default.jpg', '/assets/default.jpg'), true);
   assert.equal(
-    needsAutoCoordinateImage('/assets/regenerated_image_1793059706528.jpg'),
+    needsAutoCoordinateImage('/assets/placeholder-spot.jpg'),
     true
   );
   assert.equal(

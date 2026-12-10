@@ -195,7 +195,7 @@ export default function AspectRatioPicker({
                 data-testid={`aspect-ratio-option-${opt}`}
                 aria-pressed={active}
                 onClick={() => pick(opt)}
-                className="min-h-[34px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer"
+                className="min-h-[34px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition-colors duration-150 cursor-pointer"
                 style={{
                   ...NUM,
                   backgroundColor: active ? mix(accent, theme === 'dark' ? 20 : 12, k.bg) : k.sub,
@@ -219,7 +219,7 @@ export default function AspectRatioPicker({
                 aria-expanded={menu}
                 aria-controls={`aspect-menu-${uid}`}
                 onClick={() => setMenu((m) => !m)}
-                className="min-h-[34px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1 transition-all cursor-pointer"
+                className="min-h-[34px] px-2.5 py-1 rounded-xl border text-xs font-bold inline-flex items-center gap-1 transition-colors duration-150 cursor-pointer"
                 style={{
                   ...NUM,
                   backgroundColor: isMoreActive
@@ -303,7 +303,7 @@ export default function AspectRatioPicker({
           {/* Animated Morphing Crop Frame */}
           <div
             data-testid="aspect-ratio-morph-frame"
-            className="relative rounded-lg overflow-hidden border-2 transition-all duration-300 ease-out shadow-md flex items-center justify-center"
+            className="relative rounded-lg overflow-hidden border-2 transition-[width,height,border-color] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] shadow-md flex items-center justify-center"
             style={{
               width: Math.round(frameW),
               height: Math.round(frameH),

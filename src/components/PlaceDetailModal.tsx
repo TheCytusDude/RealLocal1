@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
+import { Eye, Maximize2, Star } from 'lucide-react';
 import { Language, Place, Review } from '../types';
+import { formatViewCount } from '../utils/views';
 import {
   getRatingBubbles,
   formatRating,
@@ -9,14 +11,10 @@ import {
   buildGoogleMapsPlaceUrl,
   buildGoogleMapsDirectionsUrl,
   getSimpleDishMacrosForPlace,
-  extractCleanFoodName,
-  extractCoordsFromGoogleMapsLink
+  extractCleanFoodName
 } from '../utils/directory';
 import {
-  renderVectorMapFallbackDataUrl,
-  resolveCoordinateImage
-} from '../utils/coordinateImage';
-import {
+  classifyReviewLanguage,
   ReviewSortOrder,
   sortAndFilterReviews
 } from '../utils/scraplingGmaps';
@@ -32,67 +30,35 @@ interface PlaceDetailModalProps {
   lang: Language;
   place: Place | null;
   reviews: Review[];
+  viewsCount?: number;
   onClose: () => void;
   onWriteReview: (placeId: string) => void;
-  onEditPlace: (place: Place, focusSection?: 'details' | 'image') => void;
+  onFillSlot: (place: Place) => void;
+  onOpenReviewPopout: (opts: { mode: 'single' | 'place'; placeId: string; reviewId?: string }) => void;
 }
 
 export function PlaceDetailModal({
   lang,
   place,
   reviews,
+  viewsCount,
   onClose,
   onWriteReview,
-  onEditPlace
+  onFillSlot,
+  onOpenReviewPopout
 }: PlaceDetailModalProps) {
   const t = getTranslations(lang).placeDetail;
   const tRev = getTranslations(lang).reviews;
   const tDir = getTranslations(lang).directory;
   const [selectedDishIdx, setSelectedDishIdx] = useState<number>(0);
   const [activePhotoUrl, setActivePhotoUrl] = useState<string>(place?.imageUrl || '');
-  const [mapViewMode, setMapViewMode] = useState<'static' | 'embed'>('static');
-  const [staticMapDataUrl, setStaticMapDataUrl] = useState<string>('');
   const [spotReviewSort, setSpotReviewSort] = useState<ReviewSortOrder>('recent');
-
-  const linkCoords = place
-    ? extractCoordsFromGoogleMapsLink(place.googleMapsUrl) || place.geoCoordinates
-    : null;
 
   useEffect(() => {
     setSelectedDishIdx(0);
     setActivePhotoUrl(place?.imageUrl || '');
-    setMapViewMode('static');
     setSpotReviewSort('recent');
   }, [place?.id, place?.imageUrl]);
-
-  useEffect(() => {
-    if (!place || place.isPlaceholder || !linkCoords) {
-      setStaticMapDataUrl('');
-      return;
-    }
-    let cancelled = false;
-    const instantFallback = renderVectorMapFallbackDataUrl(
-      linkCoords.lat,
-      linkCoords.lng,
-      place.zone
-    );
-    if (instantFallback) {
-      setStaticMapDataUrl(instantFallback);
-    }
-    resolveCoordinateImage({
-      lat: linkCoords.lat,
-      lng: linkCoords.lng,
-      zone: place.zone,
-      mode: 'street-map'
-    }).then((resolved) => {
-      if (!cancelled && resolved) {
-        setStaticMapDataUrl(resolved);
-      }
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [place?.id, place?.isPlaceholder, place?.zone, linkCoords?.lat, linkCoords?.lng]);
 
   useEffect(() => {
     if (!place) return;
@@ -168,11 +134,11 @@ export function PlaceDetailModal({
               type="button"
               onClick={() => {
                 onClose();
-                onEditPlace(place);
+                onFillSlot(place);
               }}
               className="btn-tactile min-h-[44px] px-5 py-2 rounded-xl bg-[#00aa6c] hover:bg-[#006d43] text-white font-bold text-sm flex items-center gap-1.5 cursor-pointer shadow-sm"
             >
-              <span className="material-symbols-outlined text-[18px]">edit</span>
+              <span className="material-symbols-outlined text-[18px]">add_circle</span>
               <span>{t.addPlaceAndFood}</span>
             </button>
           </div>
@@ -188,7 +154,11 @@ export function PlaceDetailModal({
   const googleMapsUrl = buildGoogleMapsPlaceUrl(place);
   const directionsUrl = buildGoogleMapsDirectionsUrl(place);
   const allSpotReviews = reviews.filter((r) => r.placeId === place.id);
-  const spotReviews = sortAndFilterReviews(allSpotReviews, { sortBy: spotReviewSort }).slice(0, 6);
+  const langScopedSpotReviews = sortAndFilterReviews(allSpotReviews, {
+    sortBy: spotReviewSort,
+    languageFilter: lang
+  });
+  const spotReviews = langScopedSpotReviews.slice(0, 6);
   const simpleDishes = getSimpleDishMacrosForPlace(place);
   const activeDish = simpleDishes[selectedDishIdx] || simpleDishes[0];
   const galleryImages = Array.from(
@@ -226,7 +196,7 @@ export function PlaceDetailModal({
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#1e1b19]/90 via-[#1e1b19]/50 to-[#1e1b19]/30" />
 
-          {/* Top Bar: Clean Single Location Kicker & Close Button */}
+          {/* Top Bar */}
           <div className="relative z-10 flex items-start justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-black/55 backdrop-blur-sm text-white font-semibold text-xs">
@@ -262,7 +232,7 @@ export function PlaceDetailModal({
           {/* Bottom Title Overlay */}
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-3 text-white pt-1">
             <div>
-              <div className="text-[#77fbb5] font-extrabold text-[11px] sm:text-xs uppercase tracking-wider mb-1 leading-snug">
+              <div className="text-[#77fbb5] font-extrabold text-xs mb-1 leading-snug">
                 {extractCleanFoodName(place.featuredDish || place.vietnameseDish)}
               </div>
               <h3
@@ -294,6 +264,15 @@ export function PlaceDetailModal({
               <span className="text-xs text-white/85">
                 ({place.googleReviewsText || `${place.reviewsCount.toLocaleString()} ${t.reviewsWord}`})
               </span>
+              {typeof viewsCount === 'number' && viewsCount > 0 && (
+                <span
+                  data-testid="modal-live-views"
+                  className="inline-flex items-center gap-1 pl-2 ml-1 border-l border-white/25 text-xs font-bold text-[#77fbb5] tabular-nums"
+                >
+                  <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{formatViewCount(viewsCount)}</span>
+                </span>
+              )}
             </div>
           </div>
         </div>
@@ -313,7 +292,7 @@ export function PlaceDetailModal({
                   onClick={() => setActivePhotoUrl(imgUrl)}
                   aria-label={`${place.name} (${idx + 1}/${galleryImages.length})`}
                   aria-pressed={isSelected}
-                  className={`relative w-14 h-10 rounded-lg overflow-hidden shrink-0 cursor-pointer transition-all border-2 ${
+                  className={`relative w-14 h-10 rounded-lg overflow-hidden shrink-0 cursor-pointer transition-[opacity,transform,border-color] duration-150 border-2 ${
                     isSelected
                       ? 'border-[#00aa6c] ring-2 ring-[#77fbb5]/40 opacity-100 scale-[1.03]'
                       : 'border-transparent opacity-70 hover:opacity-100'
@@ -322,6 +301,7 @@ export function PlaceDetailModal({
                   <img
                     src={imgUrl}
                     alt={`${place.name} photo ${idx + 1}`}
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
                   />
@@ -335,40 +315,14 @@ export function PlaceDetailModal({
         <div className="p-5 sm:p-7 overflow-y-auto flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left Column */}
           <div className="lg:col-span-6 flex flex-col gap-4">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#006d43] flex items-center gap-1.5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-extrabold text-[#006d43] flex items-center gap-1.5">
                 <span aria-hidden="true" className="material-symbols-outlined text-[16px]">info</span>
                 {t.placeDetails}
               </span>
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  data-testid="detail-edit-photo-btn"
-                  onClick={() => {
-                    onClose();
-                    onEditPlace(place, 'image');
-                  }}
-                  className="text-xs font-bold text-[#006d43] hover:underline flex items-center gap-1 cursor-pointer"
-                >
-                  <span aria-hidden="true" className="material-symbols-outlined text-[15px]">photo_camera</span>
-                  <span>{t.editPhoto}</span>
-                </button>
-                <button
-                  type="button"
-                  data-testid="detail-edit-spot-btn"
-                  onClick={() => {
-                    onClose();
-                    onEditPlace(place, 'details');
-                  }}
-                  className="text-xs font-bold text-[#3d4a41] hover:text-[#006d43] flex items-center gap-1 cursor-pointer"
-                >
-                  <span aria-hidden="true" className="material-symbols-outlined text-[15px]">edit</span>
-                  <span>{t.edit}</span>
-                </button>
-              </div>
             </div>
 
-            {/* Key Facts Grid (Clean flat surface, no double-nested borders) */}
+            {/* Key Facts Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="p-3.5 rounded-xl bg-[#faf2ee] flex flex-col gap-1">
                 <span className="text-xs font-bold text-[#525e55] flex items-center gap-1">
@@ -421,7 +375,7 @@ export function PlaceDetailModal({
               </div>
             </div>
 
-            {/* Simple Food Macros Section (Divider-separated rather than nested bordered cards) */}
+            {/* Simple Food Macros Section */}
             {activeDish && (
               <div
                 data-testid="modal-vdd-nutrition-card"
@@ -505,13 +459,14 @@ export function PlaceDetailModal({
               ].join(' · ')}
             </p>
 
-            {/* Recent Spot Reviews with Variable Worst-to-Best Sort */}
+            {/* Spot Reviews (Auto-synced to EN/VN, every review & Show more opens in pop-out modal) */}
             {allSpotReviews.length > 0 && (
               <div className="flex flex-col gap-2.5 pt-2 border-t border-[#f4ece8]">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <span className="text-xs font-bold text-[#1e1b19]">
-                    {t.communityReviews} ({allSpotReviews.length})
+                    {lang === 'vn' ? tRev.vnSectionTitle : tRev.enSectionTitle} ({langScopedSpotReviews.length})
                   </span>
+
                   <div className="flex items-center gap-1" role="group" aria-label={tRev.sortLabel}>
                     {(
                       [
@@ -526,9 +481,9 @@ export function PlaceDetailModal({
                         data-testid={`spot-review-sort-${opt.id}`}
                         aria-pressed={spotReviewSort === opt.id}
                         onClick={() => setSpotReviewSort(opt.id)}
-                        className={`min-h-[28px] px-2 py-0.5 rounded-lg text-[11px] font-bold cursor-pointer border transition-colors ${
+                        className={`min-h-[30px] px-2.5 py-0.5 rounded-lg text-[11px] font-bold cursor-pointer border transition-colors ${
                           spotReviewSort === opt.id
-                            ? 'bg-[#007a4b] text-white border-[#007a4b]'
+                            ? 'bg-[#1e1b19] text-white border-[#1e1b19]'
                             : 'bg-[#faf2ee] text-[#3d4a41] border-[#e9e1dd] hover:border-[#007a4b]/40'
                         }`}
                       >
@@ -537,140 +492,117 @@ export function PlaceDetailModal({
                     ))}
                   </div>
                 </div>
-                {spotReviews.map((rev) => (
-                  <div
-                    key={rev.id}
-                    className="p-3 rounded-xl bg-[#faf2ee] border border-[#e9e1dd] text-xs flex flex-col gap-1"
+
+                {spotReviews.length === 0 ? (
+                  <p className="text-xs text-[#525e55] p-3 rounded-xl bg-[#faf2ee] border border-[#e9e1dd]">
+                    {tRev.noLangMatches}
+                  </p>
+                ) : (
+                  spotReviews.map((rev) => {
+                    const revLang = classifyReviewLanguage(rev.comment);
+                    return (
+                      <button
+                        key={rev.id}
+                        type="button"
+                        onClick={() =>
+                          onOpenReviewPopout({
+                            mode: 'single',
+                            placeId: place.id,
+                            reviewId: rev.id
+                          })
+                        }
+                        data-testid={`spot-review-popout-${rev.id}`}
+                        className="w-full text-left p-3 rounded-xl bg-[#faf2ee] hover:bg-[#f4ece8] border border-[#e9e1dd] hover:border-[#007a4b]/40 transition-colors text-xs flex flex-col gap-1 group cursor-pointer"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-bold text-[#1e1b19] truncate flex items-center gap-1.5">
+                            <span
+                              className={`px-1.5 py-0.2 rounded text-[10px] font-extrabold ${
+                                revLang === 'vn'
+                                  ? 'bg-[#ffe8e3] text-[#9b2c1a]'
+                                  : 'bg-[#e6f4ee] text-[#006d43]'
+                              }`}
+                            >
+                              {revLang.toUpperCase()}
+                            </span>
+                            <span className="truncate group-hover:text-[#006d43]">{rev.authorName}</span>
+                            <span className="text-[10px] font-semibold text-[#006d43] shrink-0">
+                              • {translateRoleLabel(rev.role, lang)}
+                            </span>
+                          </span>
+                          <span className="font-extrabold text-[#007a4b] shrink-0 tabular-nums inline-flex items-center gap-1">
+                            <Star className="w-3 h-3 text-[#e08e00] fill-[#f59e0b]" aria-hidden="true" />
+                            <span>{formatRating(rev.rating)} / 5.0</span>
+                            <Maximize2 className="w-3 h-3 opacity-60 group-hover:opacity-100" aria-hidden="true" />
+                          </span>
+                        </div>
+                        <p className="text-[#3d4a41] line-clamp-3">{rev.comment}</p>
+                        {rev.time && (
+                          <span className="text-[10px] font-medium text-[#525e55]">{rev.time}</span>
+                        )}
+                      </button>
+                    );
+                  })
+                )}
+
+                {langScopedSpotReviews.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onOpenReviewPopout({
+                        mode: 'place',
+                        placeId: place.id
+                      })
+                    }
+                    data-testid="spot-reviews-show-more-btn"
+                    className="btn-tactile min-h-[36px] px-3 py-1.5 rounded-xl bg-[#faf2ee] hover:bg-[#f4ece8] text-[#006d43] border border-[#e9e1dd] text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-[#1e1b19] truncate">
-                        {rev.authorName}{' '}
-                        <span className="text-[10px] font-semibold text-[#006d43]">
-                          • {translateRoleLabel(rev.role, lang)}
-                        </span>
-                      </span>
-                      <span className="font-extrabold text-[#007a4b] shrink-0 tabular-nums">
-                        {formatRating(rev.rating)} / 5.0 ★
-                      </span>
-                    </div>
-                    <p className="text-[#3d4a41] line-clamp-3">{rev.comment}</p>
-                    {rev.time && (
-                      <span className="text-[10px] font-medium text-[#525e55]">{rev.time}</span>
-                    )}
-                  </div>
-                ))}
+                    <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>
+                      {tRev.showMore} ({langScopedSpotReviews.length})
+                    </span>
+                  </button>
+                )}
               </div>
             )}
+
+            <button
+              type="button"
+              data-testid="modal-write-review-btn"
+              onClick={() => {
+                onClose();
+                onWriteReview(place.id);
+              }}
+              className="btn-tactile w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#007a4b]/12 hover:bg-[#007a4b] text-[#006d43] hover:text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <span aria-hidden="true" className="material-symbols-outlined text-[17px]">rate_review</span>
+              <span>{t.writeReview}</span>
+            </button>
           </div>
 
-          {/* Right Column */}
+          {/* Right Column: Minimal Live Google Map + Turn-by-Turn Directions + Open in Google Maps ONLY */}
           <div className="lg:col-span-6 flex flex-col gap-3">
-            <div className="flex items-center justify-between gap-2 flex-wrap">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#006d43] flex items-center gap-1.5 min-w-0">
-                <span aria-hidden="true" className="material-symbols-outlined text-[16px] shrink-0">map</span>
-                <span className="truncate">{t.embeddedMap} — {place.name}</span>
-              </span>
-              <div className="flex items-center gap-2 shrink-0">
-                <div className="inline-flex rounded-lg bg-[#faf2ee] border border-[#e9e1dd] p-0.5">
-                  <button
-                    type="button"
-                    data-testid="modal-map-mode-static"
-                    aria-pressed={mapViewMode === 'static'}
-                    onClick={() => setMapViewMode('static')}
-                    className={`px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition-colors ${
-                      mapViewMode === 'static'
-                        ? 'bg-[#007a4b] text-white'
-                        : 'text-[#3d4a41] hover:text-[#1e1b19]'
-                    }`}
-                  >
-                    {t.staticMapTab}
-                  </button>
-                  <button
-                    type="button"
-                    data-testid="modal-map-mode-embed"
-                    aria-pressed={mapViewMode === 'embed'}
-                    onClick={() => setMapViewMode('embed')}
-                    className={`px-2.5 py-1 rounded-md text-[11px] font-bold cursor-pointer transition-colors ${
-                      mapViewMode === 'embed'
-                        ? 'bg-[#007a4b] text-white'
-                        : 'text-[#3d4a41] hover:text-[#1e1b19]'
-                    }`}
-                  >
-                    {t.liveEmbedTab}
-                  </button>
-                </div>
-                <a
-                  href={googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-testid="modal-popout-gg-map-link"
-                  className="text-xs font-extrabold text-[#006d43] hover:text-[#00aa6c] underline flex items-center gap-1 whitespace-nowrap"
-                >
-                  <span>{t.openGoogleMaps}</span>
-                  <span aria-hidden="true" className="material-symbols-outlined text-[14px]">open_in_new</span>
-                </a>
-              </div>
-            </div>
+            <span className="text-xs font-extrabold text-[#006d43] flex items-center gap-1.5 min-w-0">
+              <span aria-hidden="true" className="material-symbols-outlined text-[16px] shrink-0">map</span>
+              <span className="truncate">{t.embeddedMap} — {place.name}</span>
+            </span>
 
-            <div className="w-full aspect-[16/10] min-h-[240px] rounded-2xl overflow-hidden border-2 border-[#e9e1dd] bg-[#faf2ee] shadow-inner relative">
-              {mapViewMode === 'static' ? (
-                <a
-                  href={googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-testid={`modal-static-map-${place.id}`}
-                  className="group relative block w-full h-full focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
-                >
-                  {staticMapDataUrl ? (
-                    <img
-                      src={staticMapDataUrl}
-                      alt={`${place.name} static map (${linkCoords?.lat.toFixed(4)}, ${linkCoords?.lng.toFixed(4)})`}
-                      className="w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.02]"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-xs font-bold text-[#525e55]">
-                      {place.address}
-                    </div>
-                  )}
-                  <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur-sm border border-[#e9e1dd] text-[11px] font-bold text-[#1e1b19] shadow-sm">
-                    <span aria-hidden="true" className="material-symbols-outlined text-[14px] text-[#007a4b]">
-                      pin_drop
-                    </span>
-                    <span>{t.staticMapBadge}</span>
-                  </div>
-                  <div className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#007a4b]/95 text-white text-[11px] font-bold shadow-sm opacity-95 group-hover:bg-[#006d43]">
-                    <span>{t.openGoogleMaps}</span>
-                    <span aria-hidden="true" className="material-symbols-outlined text-[13px]">open_in_new</span>
-                  </div>
-                </a>
-              ) : (
-                <iframe
-                  key={`${place.id}-${embedMapUrl}`}
-                  src={embedMapUrl}
-                  title={`Google Map Embed - ${place.name}`}
-                  data-testid={`modal-embed-iframe-${place.id}`}
-                  width="100%"
-                  height="100%"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  loading="lazy"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                />
-              )}
+            <div className="w-full aspect-[16/10] min-h-[260px] rounded-2xl overflow-hidden border border-[#e9e1dd] bg-[#faf2ee]">
+              <iframe
+                key={`${place.id}-${embedMapUrl}`}
+                src={embedMapUrl}
+                title={`Google Map - ${place.name}`}
+                data-testid={`modal-embed-iframe-${place.id}`}
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="eager"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-              <a
-                href={googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-testid="modal-open-google-maps-btn"
-                className="btn-tactile min-h-[44px] px-4 py-2.5 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-sm cursor-pointer"
-              >
-                <span aria-hidden="true" className="material-symbols-outlined text-[17px]">open_in_new</span>
-                <span>{t.popoutGoogleMaps}</span>
-              </a>
-
               <a
                 href={directionsUrl}
                 target="_blank"
@@ -683,19 +615,18 @@ export function PlaceDetailModal({
                 </span>
                 <span>{t.directions}</span>
               </a>
-            </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                onWriteReview(place.id);
-              }}
-              className="btn-tactile w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#007a4b]/12 hover:bg-[#007a4b] text-[#006d43] hover:text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
-            >
-              <span aria-hidden="true" className="material-symbols-outlined text-[17px]">rate_review</span>
-              <span>{t.writeReview}</span>
-            </button>
+              <a
+                href={googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="modal-open-google-maps-btn"
+                className="btn-tactile min-h-[44px] px-4 py-2.5 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span aria-hidden="true" className="material-symbols-outlined text-[17px]">open_in_new</span>
+                <span>{t.popoutGoogleMaps}</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>

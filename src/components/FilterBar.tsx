@@ -1,5 +1,28 @@
 import { useState } from 'react';
-import { FilterState, Zone, MealType, SortOption, SlotStatusFilter, Language } from '../types';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import {
+  ArrowUpDown,
+  ChevronDown,
+  Flame,
+  MapPin,
+  RotateCcw,
+  SlidersHorizontal,
+  Sparkles,
+  Star,
+  Utensils,
+  Wallet,
+  X
+} from 'lucide-react';
+import {
+  FilterState,
+  Zone,
+  MealType,
+  SortOption,
+  SlotStatusFilter,
+  Language,
+  PriceLevel,
+  MacroFocusFilter
+} from '../types';
 import { ALL_ZONES, BASE_SIGNATURE_DISHES, countActiveFilters } from '../utils/directory';
 import {
   getTranslations,
@@ -22,8 +45,37 @@ interface FilterBarProps {
 }
 
 const MEAL_OPTIONS: MealType[] = ['Breakfast', 'Lunch', 'Dinner'];
-const CUISINE_OPTIONS = ['Vietnamese', 'Street Food', 'Cafe', 'Soups', 'Dessert'];
-const DIETARY_OPTIONS = ['Vegetarian Friendly', 'Halal', 'Gluten Free Options'];
+const CUISINE_OPTIONS = [
+  'Vietnamese',
+  'Street Food',
+  'Cafe',
+  'Soups',
+  'Dessert',
+  'Specialty',
+  'Snacks',
+  'Seafood',
+  'Bakery',
+  'Indian',
+  'Asian',
+  'Fine Dining',
+  'Healthy',
+  'Heritage Beverage'
+];
+const DIETARY_OPTIONS = [
+  'Vegetarian Friendly',
+  'Vegan Options',
+  'Halal',
+  'Gluten Free Options'
+];
+const BADGE_OPTIONS = [
+  "Travelers' Choice",
+  'Local Favorite',
+  'Heritage Legend',
+  'Best of the Best',
+  'Lake Legend'
+];
+const PRICE_LEVELS: PriceLevel[] = [1, 2, 3];
+const MACRO_FOCUS_OPTIONS: MacroFocusFilter[] = ['light-kcal', 'high-protein', 'hearty-feast'];
 
 export function FilterBar({
   lang,
@@ -37,6 +89,7 @@ export function FilterBar({
   onResetFilters
 }: FilterBarProps) {
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
+  const shouldReduceMotion = useReducedMotion();
   const t = getTranslations(lang).filters;
   const activeCount = countActiveFilters(filters);
   const currentStatus: SlotStatusFilter = filters.status ?? 'all';
@@ -45,9 +98,34 @@ export function FilterBar({
     (filters.meal ? 1 : 0) +
     (filters.cuisine ? 1 : 0) +
     (filters.dietary ? 1 : 0) +
+    (filters.priceLevel != null ? 1 : 0) +
+    (filters.macroFocus != null ? 1 : 0) +
     (filters.minRating > 0 ? 1 : 0) +
     (filters.dish ? 1 : 0) +
     (filters.badge ? 1 : 0);
+
+  const hasFoodFilter = advancedActiveCount > 0;
+
+  const getPriceLabel = (level: PriceLevel): string => {
+    if (level === 1) return t.priceLevel1;
+    if (level === 2) return t.priceLevel2;
+    return t.priceLevel3;
+  };
+
+  const getMacroLabel = (focus: MacroFocusFilter): string => {
+    if (focus === 'light-kcal') return t.macroLight;
+    if (focus === 'high-protein') return t.macroHighProtein;
+    return t.macroHearty;
+  };
+
+  const getBadgeLabel = (badge: string): string => {
+    if (badge === "Travelers' Choice") return t.travelersChoice;
+    if (badge === 'Local Favorite') return t.badgeLocalFavorite;
+    if (badge === 'Heritage Legend') return t.badgeHeritageLegend;
+    if (badge === 'Best of the Best') return t.badgeBestOfBest;
+    if (badge === 'Lake Legend') return t.badgeLakeLegend;
+    return badge;
+  };
 
   const handleStatusChange = (status: SlotStatusFilter) => {
     onFilterChange({ ...filters, status });
@@ -82,6 +160,20 @@ export function FilterBar({
     });
   };
 
+  const handlePriceToggle = (priceLevel: PriceLevel) => {
+    onFilterChange({
+      ...filters,
+      priceLevel: filters.priceLevel === priceLevel ? null : priceLevel
+    });
+  };
+
+  const handleMacroToggle = (macroFocus: MacroFocusFilter) => {
+    onFilterChange({
+      ...filters,
+      macroFocus: filters.macroFocus === macroFocus ? null : macroFocus
+    });
+  };
+
   const handleDishToggle = (dish: string) => {
     onFilterChange({
       ...filters,
@@ -96,11 +188,26 @@ export function FilterBar({
     });
   };
 
+  const handleClearFoodFilters = () => {
+    onFilterChange({
+      ...filters,
+      meal: null,
+      cuisine: null,
+      dietary: null,
+      priceLevel: null,
+      macroFocus: null,
+      minRating: 0,
+      dish: null,
+      badge: null
+    });
+  };
+
   const ratingOptions = [
     { label: t.anyRating, val: 0 },
     { label: '3.9+ ★', val: 3.9 },
     { label: '4.3+ ★', val: 4.3 },
-    { label: '4.5+ ★', val: 4.5 }
+    { label: '4.5+ ★', val: 4.5 },
+    { label: t.rating48MustTry, val: 4.8 }
   ];
 
   // Build removable active filter pills for quick clearing
@@ -140,6 +247,20 @@ export function FilterBar({
       onClear: () => onFilterChange({ ...filters, dish: null })
     });
   }
+  if (filters.priceLevel != null) {
+    activePills.push({
+      key: 'priceLevel',
+      label: getPriceLabel(filters.priceLevel),
+      onClear: () => onFilterChange({ ...filters, priceLevel: null })
+    });
+  }
+  if (filters.macroFocus) {
+    activePills.push({
+      key: 'macroFocus',
+      label: getMacroLabel(filters.macroFocus),
+      onClear: () => onFilterChange({ ...filters, macroFocus: null })
+    });
+  }
   if (filters.minRating > 0) {
     activePills.push({
       key: 'rating',
@@ -157,7 +278,7 @@ export function FilterBar({
   if (filters.badge) {
     activePills.push({
       key: 'badge',
-      label: filters.badge,
+      label: getBadgeLabel(filters.badge),
       onClear: () => onFilterChange({ ...filters, badge: null })
     });
   }
@@ -172,11 +293,11 @@ export function FilterBar({
   return (
     <section
       id="filter-section"
-      className="w-full bg-white border-y border-[#e9e1dd] shadow-[0_1px_6px_rgba(30,27,25,0.03)]"
+      className="w-full bg-white border-b border-[#e9e1dd]"
     >
-      <div className="max-w-7xl mx-auto px-4 md:px-6 py-3.5 flex flex-col gap-3">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 py-2.5 flex flex-col gap-2.5">
         {/* Primary Filter Row */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
           {/* Status Segmented Control */}
           <div
             role="group"
@@ -220,9 +341,7 @@ export function FilterBar({
           {/* Zone Dropdown + Sort Dropdown + More Filters Button */}
           <div className="grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-nowrap items-center gap-2 flex-1 lg:justify-end">
             <div className="col-span-2 sm:col-span-1 sm:min-w-[210px] flex items-center gap-2 bg-[#faf2ee] border border-[#e9e1dd] rounded-xl px-3 min-h-[44px] focus-within:border-[#007a4b]">
-              <span aria-hidden="true" className="material-symbols-outlined text-[18px] text-[#006d43] shrink-0">
-                location_on
-              </span>
+              <MapPin aria-hidden="true" className="w-4 h-4 text-[#006d43] shrink-0" />
               <label htmlFor="zone-filter-select" className="sr-only">
                 {t.allZones}
               </label>
@@ -244,9 +363,7 @@ export function FilterBar({
             </div>
 
             <div className="flex items-center gap-1.5 bg-[#faf2ee] border border-[#e9e1dd] rounded-xl px-3 min-h-[44px] focus-within:border-[#007a4b]">
-              <span aria-hidden="true" className="material-symbols-outlined text-[18px] text-[#006d43] shrink-0">
-                swap_vert
-              </span>
+              <ArrowUpDown aria-hidden="true" className="w-4 h-4 text-[#006d43] shrink-0" />
               <label htmlFor="directory-sort-select" className="sr-only">
                 {t.sortFeatured}
               </label>
@@ -276,21 +393,19 @@ export function FilterBar({
                   : 'bg-white border-[#e9e1dd] text-[#1e1b19] hover:bg-[#faf2ee]'
               }`}
             >
-              <span aria-hidden="true" className="material-symbols-outlined text-[18px]">tune</span>
+              <SlidersHorizontal aria-hidden="true" className="w-4 h-4" />
               <span>{t.moreFilters}</span>
               {advancedActiveCount > 0 && (
-                <span className="px-1.5 py-0.5 rounded-full bg-[#006d43] text-white text-[11px] font-extrabold tabular-nums">
+                <span className="px-1.5 py-0.5 rounded-md bg-[#006d43] text-white text-[11px] font-extrabold tabular-nums">
                   {advancedActiveCount}
                 </span>
               )}
-              <span
+              <ChevronDown
                 aria-hidden="true"
-                className={`material-symbols-outlined text-[18px] transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                className={`w-4 h-4 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   drawerOpen ? 'rotate-180' : ''
                 }`}
-              >
-                expand_more
-              </span>
+              />
             </button>
 
             {activeCount > 0 && (
@@ -300,7 +415,7 @@ export function FilterBar({
                 onClick={onResetFilters}
                 className="btn-tactile col-span-2 sm:col-span-1 min-h-[44px] px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#006d43] hover:bg-[#faf2ee] flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer"
               >
-                <span aria-hidden="true" className="material-symbols-outlined text-[16px]">restart_alt</span>
+                <RotateCcw aria-hidden="true" className="w-3.5 h-3.5" />
                 <span>
                   {t.clear} ({activeCount})
                 </span>
@@ -309,9 +424,141 @@ export function FilterBar({
           </div>
         </div>
 
+        {/* Instant Food Quick-Filter Strip */}
+        <div
+          data-testid="quick-food-strip"
+          role="group"
+          aria-label={t.signatureDish}
+          className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5 pb-0.5"
+        >
+          <button
+            type="button"
+            data-testid="quick-food-all"
+            aria-pressed={!hasFoodFilter}
+            onClick={handleClearFoodFilters}
+            className={`btn-tactile shrink-0 min-h-[34px] px-2.5 py-1 rounded-lg border text-xs font-bold whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer ${
+              !hasFoodFilter
+                ? 'bg-[#006d43] border-[#006d43] text-white shadow-xs'
+                : 'bg-[#faf2ee] border-[#e9e1dd] text-[#3d4a41] hover:bg-[#eee7e3]'
+            }`}
+          >
+            <Utensils aria-hidden="true" className="w-3.5 h-3.5" />
+            <span>{t.quickFoodAll}</span>
+          </button>
+
+          {(['Phở', 'Bún chả', 'Bánh mì', 'Cà phê trứng', 'Nộm'] as const).map((dish) => {
+            const isActive = filters.dish === dish;
+            return (
+              <button
+                key={dish}
+                type="button"
+                data-testid={`quick-dish-${dish}`}
+                aria-pressed={isActive}
+                onClick={() => handleDishToggle(dish)}
+                className={`btn-tactile shrink-0 min-h-[34px] px-2.5 py-1 rounded-lg border text-xs font-bold whitespace-nowrap cursor-pointer ${
+                  isActive
+                    ? 'bg-[#006d43] border-[#006d43] text-white shadow-xs'
+                    : 'bg-white border-[#e9e1dd] text-[#3d4a41] hover:bg-[#faf2ee]'
+                }`}
+              >
+                {dish}
+              </button>
+            );
+          })}
+
+          <span aria-hidden="true" className="h-4 w-px bg-[#e9e1dd] mx-0.5 shrink-0" />
+
+          {(['Seafood', 'Dessert', 'Bakery', 'Healthy'] as const).map((cuisine) => {
+            const isActive = filters.cuisine === cuisine;
+            return (
+              <button
+                key={cuisine}
+                type="button"
+                data-testid={`quick-cuisine-${cuisine}`}
+                aria-pressed={isActive}
+                onClick={() => handleCuisineToggle(cuisine)}
+                className={`btn-tactile shrink-0 min-h-[34px] px-2.5 py-1 rounded-lg border text-xs font-bold whitespace-nowrap cursor-pointer ${
+                  isActive
+                    ? 'bg-[#006d43] border-[#006d43] text-white shadow-xs'
+                    : 'bg-white border-[#e9e1dd] text-[#3d4a41] hover:bg-[#faf2ee]'
+                }`}
+              >
+                {translateCuisineLabel(cuisine, lang)}
+              </button>
+            );
+          })}
+
+          {(['Vegetarian Friendly', 'Halal'] as const).map((dietary) => {
+            const isActive = filters.dietary === dietary;
+            return (
+              <button
+                key={dietary}
+                type="button"
+                data-testid={`quick-dietary-${dietary}`}
+                aria-pressed={isActive}
+                onClick={() => handleDietaryToggle(dietary)}
+                className={`btn-tactile shrink-0 min-h-[34px] px-2.5 py-1 rounded-lg border text-xs font-bold whitespace-nowrap cursor-pointer ${
+                  isActive
+                    ? 'bg-[#006d43] border-[#006d43] text-white shadow-xs'
+                    : 'bg-white border-[#e9e1dd] text-[#3d4a41] hover:bg-[#faf2ee]'
+                }`}
+              >
+                {translateDietaryLabel(dietary, lang)}
+              </button>
+            );
+          })}
+
+          <span aria-hidden="true" className="h-4 w-px bg-[#e9e1dd] mx-0.5 shrink-0" />
+
+          <button
+            type="button"
+            data-testid="quick-price-1"
+            aria-pressed={filters.priceLevel === 1}
+            onClick={() => handlePriceToggle(1)}
+            className={`btn-tactile shrink-0 min-h-[34px] px-2.5 py-1 rounded-lg border text-xs font-bold whitespace-nowrap inline-flex items-center gap-1 cursor-pointer ${
+              filters.priceLevel === 1
+                ? 'bg-[#006d43] border-[#006d43] text-white shadow-xs'
+                : 'bg-white border-[#e9e1dd] text-[#3d4a41] hover:bg-[#faf2ee]'
+            }`}
+          >
+            <Wallet aria-hidden="true" className="w-3.5 h-3.5" />
+            <span>{t.priceLevel1}</span>
+          </button>
+
+          <button
+            type="button"
+            data-testid="quick-macro-high-protein"
+            aria-pressed={filters.macroFocus === 'high-protein'}
+            onClick={() => handleMacroToggle('high-protein')}
+            className={`btn-tactile shrink-0 min-h-[34px] px-2.5 py-1 rounded-lg border text-xs font-bold whitespace-nowrap inline-flex items-center gap-1 cursor-pointer ${
+              filters.macroFocus === 'high-protein'
+                ? 'bg-[#006d43] border-[#006d43] text-white shadow-xs'
+                : 'bg-white border-[#e9e1dd] text-[#3d4a41] hover:bg-[#faf2ee]'
+            }`}
+          >
+            <Flame aria-hidden="true" className="w-3.5 h-3.5" />
+            <span>{t.macroHighProtein}</span>
+          </button>
+
+          <button
+            type="button"
+            data-testid="quick-macro-light-kcal"
+            aria-pressed={filters.macroFocus === 'light-kcal'}
+            onClick={() => handleMacroToggle('light-kcal')}
+            className={`btn-tactile shrink-0 min-h-[34px] px-2.5 py-1 rounded-lg border text-xs font-bold whitespace-nowrap inline-flex items-center gap-1 cursor-pointer ${
+              filters.macroFocus === 'light-kcal'
+                ? 'bg-[#006d43] border-[#006d43] text-white shadow-xs'
+                : 'bg-white border-[#e9e1dd] text-[#3d4a41] hover:bg-[#faf2ee]'
+            }`}
+          >
+            <Sparkles aria-hidden="true" className="w-3.5 h-3.5" />
+            <span>{t.macroLight}</span>
+          </button>
+        </div>
+
         {/* Active Filter Summary Strip */}
         {activePills.length > 0 && (
-          <div className="drawer-enter flex items-center justify-between gap-3 flex-wrap pt-1 border-t border-[#f4ece8]">
+          <div className="drawer-enter flex items-center justify-between gap-3 flex-wrap pt-1.5 border-t border-[#f4ece8]">
             <div className="flex items-center gap-1.5 flex-wrap">
               <span className="text-xs font-bold text-[#525e55] mr-1 tabular-nums">
                 {matchingCount} {matchingCount === 1 ? t.resultSingular : t.resultPlural}:
@@ -324,156 +571,225 @@ export function FilterBar({
                   className="btn-tactile inline-flex items-center gap-1 min-h-[32px] px-2.5 py-1 rounded-lg bg-[#e8f6ef] text-[#006d43] hover:bg-[#d5efe2] text-xs font-bold whitespace-nowrap cursor-pointer"
                 >
                   <span>{pill.label}</span>
-                  <span aria-hidden="true" className="material-symbols-outlined text-[14px]">close</span>
+                  <X aria-hidden="true" className="w-3.5 h-3.5" />
                 </button>
               ))}
             </div>
           </div>
         )}
 
-        {/* Expandable Secondary Filter Drawer */}
-        {drawerOpen && (
-          <div
-            data-testid="filter-drawer"
-            className="drawer-enter pt-3 border-t border-[#eee7e3] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"
-          >
-            {/* Dish Filter Group */}
-            <div className="flex flex-col gap-2">
-              <span className="text-xs font-bold text-[#525e55]">
-                {t.signatureDish}
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {dishOptions.map((d) => (
-                  <button
-                    key={d.val}
-                    type="button"
-                    data-testid={`dish-filter-${d.val}`}
-                    aria-pressed={filters.dish === d.val}
-                    onClick={() => handleDishToggle(d.val)}
-                    className={`btn-tactile min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
-                      filters.dish === d.val
-                        ? 'bg-[#006d43] text-white shadow-xs'
-                        : 'bg-[#faf2ee] text-[#3d4a41] hover:bg-[#eee7e3]'
-                    }`}
-                  >
-                    {d.label}
-                  </button>
-                ))}
-              </div>
-            </div>
+        {/* Expandable Secondary Food Filter Drawer */}
+        <AnimatePresence initial={false}>
+          {drawerOpen && (
+            <motion.div
+              key="filter-drawer"
+              data-testid="filter-drawer"
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="pt-3 pb-1 border-t border-[#eee7e3] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+            >
+              {/* Column 1: Signature Dishes & Meal Periods */}
+              <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-2">
+                  <span className="text-xs font-bold text-[#525e55]">{t.signatureDish}</span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {dishOptions.map((d) => (
+                      <button
+                        key={d.val}
+                        type="button"
+                        data-testid={`dish-filter-${d.val}`}
+                        aria-pressed={filters.dish === d.val}
+                        onClick={() => handleDishToggle(d.val)}
+                        className={`btn-tactile min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
+                          filters.dish === d.val
+                            ? 'bg-[#006d43] text-white shadow-xs'
+                            : 'bg-[#faf2ee] text-[#3d4a41] hover:bg-[#eee7e3]'
+                        }`}
+                      >
+                        {d.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
 
-            {/* Meal & Cuisine Group */}
-            <div className="flex flex-col gap-2">
-              <span className="text-xs font-bold text-[#525e55]">
-                {t.mealAndCuisine}
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {MEAL_OPTIONS.map((meal) => (
-                  <button
-                    key={meal}
-                    type="button"
-                    aria-pressed={filters.meal === meal}
-                    onClick={() => handleMealToggle(meal)}
-                    className={`btn-tactile min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
-                      filters.meal === meal
-                        ? 'bg-[#006d43] text-white shadow-xs'
-                        : 'bg-[#faf2ee] text-[#3d4a41] hover:bg-[#eee7e3]'
-                    }`}
-                  >
-                    {translateMealLabel(meal, lang)}
-                  </button>
-                ))}
-                {CUISINE_OPTIONS.map((cuisine) => (
-                  <button
-                    key={cuisine}
-                    type="button"
-                    data-testid={`cuisine-filter-${cuisine}`}
-                    aria-pressed={filters.cuisine === cuisine}
-                    onClick={() => handleCuisineToggle(cuisine)}
-                    className={`btn-tactile min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
-                      filters.cuisine === cuisine
-                        ? 'bg-[#006d43] text-white shadow-xs'
-                        : 'bg-[#faf2ee] text-[#3d4a41] hover:bg-[#eee7e3]'
-                    }`}
-                  >
-                    {translateCuisineLabel(cuisine, lang)}
-                  </button>
-                ))}
+                <div className="flex flex-col gap-2">
+                  <span className="text-xs font-bold text-[#525e55]">{t.mealPeriodsGroup}</span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {MEAL_OPTIONS.map((meal) => (
+                      <button
+                        key={meal}
+                        type="button"
+                        data-testid={`meal-filter-${meal}`}
+                        aria-pressed={filters.meal === meal}
+                        onClick={() => handleMealToggle(meal)}
+                        className={`btn-tactile min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
+                          filters.meal === meal
+                            ? 'bg-[#006d43] text-white shadow-xs'
+                            : 'bg-[#faf2ee] text-[#3d4a41] hover:bg-[#eee7e3]'
+                        }`}
+                      >
+                        {translateMealLabel(meal, lang)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
-            </div>
 
-            {/* Rating & Highlights Group */}
-            <div className="flex flex-col gap-2">
-              <span className="text-xs font-bold text-[#525e55]">
-                {t.ratingAndPick}
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {ratingOptions.map((rOpt) => (
-                  <button
-                    key={rOpt.label}
-                    type="button"
-                    aria-pressed={filters.minRating === rOpt.val}
-                    onClick={() =>
-                      onFilterChange({
-                        ...filters,
-                        minRating:
-                          rOpt.val === 0
-                            ? 0
-                            : filters.minRating === rOpt.val
-                            ? 0
-                            : rOpt.val
-                      })
-                    }
-                    className={`btn-tactile min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer tabular-nums ${
-                      filters.minRating === rOpt.val
-                        ? 'bg-[#006d43] text-white shadow-xs'
-                        : 'bg-[#faf2ee] text-[#3d4a41] hover:bg-[#eee7e3]'
-                    }`}
-                  >
-                    {rOpt.label}
-                  </button>
-                ))}
-                <button
-                  type="button"
-                  aria-pressed={filters.badge === "Travelers' Choice"}
-                  onClick={() => handleBadgeToggle("Travelers' Choice")}
-                  className={`btn-tactile min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center gap-1 cursor-pointer ${
-                    filters.badge === "Travelers' Choice"
-                      ? 'bg-[#855300] text-white shadow-xs'
-                      : 'bg-[#ffddb8] text-[#2a1700] hover:bg-[#ffb95f]'
-                  }`}
-                >
-                  <span aria-hidden="true" className="material-symbols-outlined text-[15px]">stars</span>
-                  <span>{t.travelersChoice}</span>
-                </button>
-              </div>
-            </div>
+              {/* Column 2: Expanded Cuisines & Dietary */}
+              <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-2">
+                  <span className="text-xs font-bold text-[#525e55]">{t.cuisineGroup}</span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {CUISINE_OPTIONS.map((cuisine) => (
+                      <button
+                        key={cuisine}
+                        type="button"
+                        data-testid={`cuisine-filter-${cuisine}`}
+                        aria-pressed={filters.cuisine === cuisine}
+                        onClick={() => handleCuisineToggle(cuisine)}
+                        className={`btn-tactile min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
+                          filters.cuisine === cuisine
+                            ? 'bg-[#006d43] text-white shadow-xs'
+                            : 'bg-[#faf2ee] text-[#3d4a41] hover:bg-[#eee7e3]'
+                        }`}
+                      >
+                        {translateCuisineLabel(cuisine, lang)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
 
-            {/* Dietary Group */}
-            <div className="flex flex-col gap-2">
-              <span className="text-xs font-bold text-[#525e55]">
-                {t.dietary}
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {DIETARY_OPTIONS.map((dietary) => (
-                  <button
-                    key={dietary}
-                    type="button"
-                    aria-pressed={filters.dietary === dietary}
-                    onClick={() => handleDietaryToggle(dietary)}
-                    className={`btn-tactile min-h-[38px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
-                      filters.dietary === dietary
-                        ? 'bg-[#006d43] text-white shadow-xs'
-                        : 'bg-[#faf2ee] text-[#3d4a41] hover:bg-[#eee7e3]'
-                    }`}
-                  >
-                    {translateDietaryLabel(dietary, lang)}
-                  </button>
-                ))}
+                <div className="flex flex-col gap-2">
+                  <span className="text-xs font-bold text-[#525e55]">{t.dietary}</span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {DIETARY_OPTIONS.map((dietary) => (
+                      <button
+                        key={dietary}
+                        type="button"
+                        data-testid={`dietary-filter-${dietary}`}
+                        aria-pressed={filters.dietary === dietary}
+                        onClick={() => handleDietaryToggle(dietary)}
+                        className={`btn-tactile min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
+                          filters.dietary === dietary
+                            ? 'bg-[#006d43] text-white shadow-xs'
+                            : 'bg-[#faf2ee] text-[#3d4a41] hover:bg-[#eee7e3]'
+                        }`}
+                      >
+                        {translateDietaryLabel(dietary, lang)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
-        )}
+
+              {/* Column 3: Price Tier, Food Macros & Rating/Badges */}
+              <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-2">
+                  <span className="text-xs font-bold text-[#525e55]">{t.priceBudget}</span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {PRICE_LEVELS.map((level) => (
+                      <button
+                        key={level}
+                        type="button"
+                        data-testid={`price-filter-${level}`}
+                        aria-pressed={filters.priceLevel === level}
+                        onClick={() => handlePriceToggle(level)}
+                        className={`btn-tactile min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
+                          filters.priceLevel === level
+                            ? 'bg-[#006d43] text-white shadow-xs'
+                            : 'bg-[#faf2ee] text-[#3d4a41] hover:bg-[#eee7e3]'
+                        }`}
+                      >
+                        {getPriceLabel(level)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <span className="text-xs font-bold text-[#525e55]">{t.macroFocus}</span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {MACRO_FOCUS_OPTIONS.map((focus) => (
+                      <button
+                        key={focus}
+                        type="button"
+                        data-testid={`macro-filter-${focus}`}
+                        aria-pressed={filters.macroFocus === focus}
+                        onClick={() => handleMacroToggle(focus)}
+                        className={`btn-tactile min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
+                          filters.macroFocus === focus
+                            ? 'bg-[#006d43] text-white shadow-xs'
+                            : 'bg-[#faf2ee] text-[#3d4a41] hover:bg-[#eee7e3]'
+                        }`}
+                      >
+                        {getMacroLabel(focus)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <span className="text-xs font-bold text-[#525e55]">{t.ratingAndPick}</span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {ratingOptions.map((rOpt) => (
+                      <button
+                        key={rOpt.val}
+                        type="button"
+                        data-testid={`rating-filter-${rOpt.val}`}
+                        aria-pressed={filters.minRating === rOpt.val}
+                        onClick={() =>
+                          onFilterChange({
+                            ...filters,
+                            minRating:
+                              rOpt.val === 0
+                                ? 0
+                                : filters.minRating === rOpt.val
+                                ? 0
+                                : rOpt.val
+                          })
+                        }
+                        className={`btn-tactile min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer tabular-nums ${
+                          filters.minRating === rOpt.val
+                            ? 'bg-[#006d43] text-white shadow-xs'
+                            : 'bg-[#faf2ee] text-[#3d4a41] hover:bg-[#eee7e3]'
+                        }`}
+                      >
+                        {rOpt.label}
+                      </button>
+                    ))}
+                    {BADGE_OPTIONS.map((badge) => {
+                      const isTravelers = badge === "Travelers' Choice";
+                      const isActive = filters.badge === badge;
+                      return (
+                        <button
+                          key={badge}
+                          type="button"
+                          data-testid={`badge-filter-${badge}`}
+                          aria-pressed={isActive}
+                          onClick={() => handleBadgeToggle(badge)}
+                          className={`btn-tactile min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap inline-flex items-center gap-1 cursor-pointer ${
+                            isActive
+                              ? isTravelers
+                                ? 'bg-[#855300] text-white shadow-xs'
+                                : 'bg-[#006d43] text-white shadow-xs'
+                              : isTravelers
+                              ? 'bg-[#ffddb8] text-[#2a1700] hover:bg-[#ffb95f]'
+                              : 'bg-[#faf2ee] text-[#3d4a41] hover:bg-[#eee7e3]'
+                          }`}
+                        >
+                          {isTravelers && <Star aria-hidden="true" className="w-3.5 h-3.5" />}
+                          <span>{getBadgeLabel(badge)}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );

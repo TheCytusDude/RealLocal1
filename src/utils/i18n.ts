@@ -32,8 +32,8 @@ export interface TranslationBundle {
   header: {
     edition: string;
     places: string;
+    curators: string;
     reviews: string;
-    trails: string;
     guidelines: string;
     addSpot: string;
     signInGoogle: string;
@@ -52,6 +52,11 @@ export interface TranslationBundle {
     openSlotsLabel: string;
     zonesLabel: string;
     liveReviewsLabel: string;
+    zoneEyebrow: string;
+    quickHintLabel: string;
+    suggestionsLabel: string;
+    popularSearchesLabel: string;
+    noSearchMatches: string;
   };
   filters: {
     all: string;
@@ -75,6 +80,23 @@ export interface TranslationBundle {
     dietary: string;
     anyRating: string;
     travelersChoice: string;
+    quickFoodAll: string;
+    priceBudget: string;
+    priceLevel1: string;
+    priceLevel2: string;
+    priceLevel3: string;
+    macroFocus: string;
+    macroLight: string;
+    macroHighProtein: string;
+    macroHearty: string;
+    cuisineGroup: string;
+    mealPeriodsGroup: string;
+    badgesGroup: string;
+    rating48MustTry: string;
+    badgeLocalFavorite: string;
+    badgeHeritageLegend: string;
+    badgeBestOfBest: string;
+    badgeLakeLegend: string;
   };
   directory: {
     heading: string;
@@ -125,6 +147,37 @@ export interface TranslationBundle {
     tierMid: string;
     tierHigh: string;
     noTierMatches: string;
+    langAll: string;
+    langVn: string;
+    langEn: string;
+    vnSectionTitle: string;
+    enSectionTitle: string;
+    noLangMatches: string;
+    popoutReview: string;
+    popoutAllReviews: string;
+    backToDirectory: string;
+    closePopout: string;
+    allPlacesLabel: string;
+  };
+  starRating: {
+    tier0: string;
+    tier1: string;
+    tier2: string;
+    tier3: string;
+    tier4: string;
+    tier5: string;
+    rateStarAria: string;
+  };
+  popoutModal: {
+    badge: string;
+    focusBadge: string;
+    clearFocus: string;
+    searchPlaceholder: string;
+    allSpots: string;
+    close: string;
+    totalCountLabel: string;
+    noMatches: string;
+    resetFilters: string;
   };
   tasteForm: {
     heading: string;
@@ -260,6 +313,10 @@ export interface TranslationBundle {
     signInPrompt: string;
     googleSignIn: string;
     errPermission: string;
+    googleMapsLinkLabel: string;
+    googleMapsLinkPlaceholder: string;
+    googleMapsLinkHint: string;
+    errGoogleMapsUrl: string;
   };
   reviewModal: {
     badge: string;
@@ -288,25 +345,11 @@ export interface TranslationBundle {
     errSave: string;
     errPermission: string;
   };
-  trailsModal: {
-    trailsTitle: string;
+  guideModal: {
     streetFoodTitle: string;
     curatorTitle: string;
     guidelinesTitle: string;
     closeGuide: string;
-    trailsIntro: string;
-    morningTag: string;
-    morningStats: string;
-    morningName: string;
-    morningDesc: string;
-    locatePho: string;
-    locateCafe: string;
-    afternoonTag: string;
-    afternoonStats: string;
-    afternoonName: string;
-    afternoonDesc: string;
-    locateBunCha: string;
-    locateNom: string;
     stoolTitle: string;
     stoolDesc: string;
     garlicTitle: string;
@@ -328,10 +371,42 @@ export interface TranslationBundle {
     pledgeBullet3Title: string;
     pledgeBullet3Desc: string;
   };
+  curators: {
+    badge: string;
+    heading: string;
+    subheading: string;
+    registerBtn: string;
+    verifiedReviewsLabel: string;
+    emptyTitle: string;
+    emptyBody: string;
+  };
+  cta: {
+    badge: string;
+    heading: string;
+    lead: string;
+    primaryBtn: string;
+    secondaryBtn: string;
+  };
   footer: {
     tagline: string;
     places: string;
+    curators: string;
     reviews: string;
+    newsletterHeading: string;
+    emailPlaceholder: string;
+    subscribeBtn: string;
+    subscribedNotice: string;
+    invalidEmail: string;
+    privacyNote: string;
+    zonesColTitle: string;
+    directoryColTitle: string;
+    guideColTitle: string;
+    openDirectory: string;
+    writeReview: string;
+    addSpot: string;
+    guidelines: string;
+    etiquette: string;
+    copyright: string;
   };
   toasts: {
     filtersReset: string;
@@ -351,8 +426,8 @@ const EN_BUNDLE: TranslationBundle = {
   header: {
     edition: 'Hoan Kiem Edition',
     places: 'Places',
+    curators: 'Curators',
     reviews: 'Reviews',
-    trails: 'Trails',
     guidelines: 'Guidelines',
     addSpot: 'Add Spot',
     signInGoogle: 'Sign in with Google',
@@ -370,7 +445,12 @@ const EN_BUNDLE: TranslationBundle = {
     placesLabel: 'Places',
     openSlotsLabel: 'Open Slots',
     zonesLabel: '13 Zones',
-    liveReviewsLabel: 'Live Reviews'
+    liveReviewsLabel: 'Live Reviews',
+    zoneEyebrow: 'Hoàn Kiếm · 13 Culinary Zones',
+    quickHintLabel: 'Try:',
+    suggestionsLabel: 'Matching Spots & Dishes',
+    popularSearchesLabel: 'Popular Searches',
+    noSearchMatches: 'Press Find Spot to filter the directory'
   },
   filters: {
     all: 'All',
@@ -393,7 +473,24 @@ const EN_BUNDLE: TranslationBundle = {
     ratingAndPick: 'Rating & Pick',
     dietary: 'Dietary',
     anyRating: 'Any Rating',
-    travelersChoice: "Travelers' Choice"
+    travelersChoice: "Travelers' Choice",
+    quickFoodAll: 'All Food',
+    priceBudget: 'Price Tier',
+    priceLevel1: '₫ Budget (<50k)',
+    priceLevel2: '₫₫ Mid-Range',
+    priceLevel3: '₫₫₫ Specialty',
+    macroFocus: 'Food Macros',
+    macroLight: 'Light ≤ 350 kcal',
+    macroHighProtein: 'High Protein 25g+',
+    macroHearty: 'Hearty 600+ kcal',
+    cuisineGroup: 'Cuisines & Styles',
+    mealPeriodsGroup: 'Meal Times',
+    badgesGroup: 'Community Badges',
+    rating48MustTry: '4.8+ ★ Must Try',
+    badgeLocalFavorite: 'Local Favorite',
+    badgeHeritageLegend: 'Heritage Legend',
+    badgeBestOfBest: 'Best of the Best',
+    badgeLakeLegend: 'Lake Legend'
   },
   directory: {
     heading: 'Swipe & Pick a Spot',
@@ -443,7 +540,38 @@ const EN_BUNDLE: TranslationBundle = {
     tierLow: '1–2★ Critical',
     tierMid: '3★ Mixed',
     tierHigh: '4–5★ Positive',
-    noTierMatches: 'No reviews match this rating range.'
+    noTierMatches: 'No reviews match this rating range.',
+    langAll: 'All Languages',
+    langVn: 'VN Section',
+    langEn: 'EN Section',
+    vnSectionTitle: 'Vietnamese Reviews (VN)',
+    enSectionTitle: 'English & International Reviews (EN)',
+    noLangMatches: 'No reviews in this language section match the selected rating range.',
+    popoutReview: 'Pop-out',
+    popoutAllReviews: 'Pop-out Reviews',
+    backToDirectory: 'Back to Food Guide',
+    closePopout: 'Close pop-out',
+    allPlacesLabel: 'All Hoàn Kiếm Spots'
+  },
+  starRating: {
+    tier0: 'Tap a star to rate',
+    tier1: 'Disappointing',
+    tier2: 'Below average',
+    tier3: 'Good local spot',
+    tier4: 'Very good',
+    tier5: 'Outstanding!',
+    rateStarAria: 'Rate {n} out of 5 stars'
+  },
+  popoutModal: {
+    badge: 'Community Reviews',
+    focusBadge: 'Selected Review',
+    clearFocus: 'Show all reviews',
+    searchPlaceholder: 'Search reviews, dishes, or authors...',
+    allSpots: 'All Hoàn Kiếm Spots',
+    close: 'Close',
+    totalCountLabel: 'reviews',
+    noMatches: 'No reviews match your current filters.',
+    resetFilters: 'Reset Filters'
   },
   tasteForm: {
     heading: 'Write a Review',
@@ -500,7 +628,7 @@ const EN_BUNDLE: TranslationBundle = {
     liveEmbedTab: 'Live Google Map',
     staticMapBadge: 'Static map from place link',
     openGoogleMaps: 'Open in Google Maps',
-    popoutGoogleMaps: 'Pop-out to Google Maps',
+    popoutGoogleMaps: 'Open in Google Maps',
     directions: 'Turn-by-Turn Directions',
     writeReview: 'Write Review'
   },
@@ -576,9 +704,13 @@ const EN_BUNDLE: TranslationBundle = {
     sourceNearbyPhoto: 'Nearby Photo',
     coordAutoNotice: 'Auto-synced from Google Maps coordinates',
     interactivePinHint: 'Click anywhere on the Hoàn Kiếm map below to pin exact GPS coordinates:',
-    signInPrompt: 'Sign in with a verified Google account to save or update directory spots.',
+    signInPrompt: 'Changes save right away in this browser. Sign in with Google to sync publicly.',
     googleSignIn: 'Google Sign-In',
-    errPermission: 'Permission denied. Please sign in with a verified Google account and ensure coordinates are within Hoàn Kiếm.'
+    errPermission: 'Could not sync to cloud. Sign in with Google or try saving again.',
+    googleMapsLinkLabel: 'Google Maps Link *',
+    googleMapsLinkPlaceholder: 'https://www.google.com/maps/place/... or https://maps.app.goo.gl/...',
+    googleMapsLinkHint: 'Paste a Google Maps share or place URL for this Hoàn Kiếm spot.',
+    errGoogleMapsUrl: 'Please enter a valid Google Maps link (e.g. https://maps.app.goo.gl/... or https://www.google.com/maps/...).'
   },
   reviewModal: {
     badge: 'Community Taste Ledger',
@@ -607,25 +739,11 @@ const EN_BUNDLE: TranslationBundle = {
     errSave: 'Unable to save review right now. Please try again.',
     errPermission: 'Permission denied. Please sign in with a verified Google account to publish or edit your review.'
   },
-  trailsModal: {
-    trailsTitle: 'Old Quarter Self-Guided Trails',
+  guideModal: {
     streetFoodTitle: 'Hanoi Street Food Etiquette & Condiments',
     curatorTitle: 'Editorial Curator Picks',
     guidelinesTitle: 'RealLocal Ethics & No-Sponsored Manifesto',
     closeGuide: 'Close Guide',
-    trailsIntro: "Take these authentic, hand-curated walking itineraries through Hanoi's ancient 36 guild streets. Every spot is timed to when the broth and charcoal burners are at their peak freshness.",
-    morningTag: 'Morning Trail • 6:30 AM - 9:00 AM',
-    morningStats: '1.4 km • 3 Stops',
-    morningName: 'The Dawn Broth & Roast Walk',
-    morningDesc: 'Start at Phở Bát Đàn when the marrow stock is golden and clear. Stroll down Hàng Bút to Bánh mì 25 for fresh warm pate baguette, then conclude hidden in the sunlit alley courtyard of Café Giảng with whipped egg coffee.',
-    locatePho: 'Locate Phở Bát Đàn',
-    locateCafe: 'Locate Café Giảng',
-    afternoonTag: 'Afternoon & Dusk • 11:30 AM - 14:00 PM',
-    afternoonStats: '950 m • 2 Stops',
-    afternoonName: 'Charcoal & Sizzling Dill Route',
-    afternoonDesc: 'Lunch at Bún chả Hàng Mành for smoky charcoal grilled pork patties and crispy square crab rolls. Walk around the lake perimeter for afternoon dessert at Nộm Long Vi Dung.',
-    locateBunCha: 'Locate Bún Chả',
-    locateNom: 'Locate Nộm Hồ Gươm',
     stoolTitle: 'The Ghế Nhựa (Low Plastic Stool) Philosophy',
     stoolDesc: "Hanoi's most authentic kitchens operate on sidewalk corners and in narrow tubular house alleys (nhà ống). Do not wait to be seated by a host; nod to the cooking matriarch, find an open plastic stool, and place your order directly.",
     garlicTitle: 'Giấm Tỏi (Garlic Vinegar)',
@@ -647,10 +765,42 @@ const EN_BUNDLE: TranslationBundle = {
     pledgeBullet3Title: 'Community Maintained:',
     pledgeBullet3Desc: "Data is open and freely accessible to preserve Hanoi's UNESCO intangible culinary heritage."
   },
+  curators: {
+    badge: 'Hoàn Kiếm Steward Guild',
+    heading: 'Neighborhood Curators',
+    subheading: 'Three Hoàn Kiếm residents and culinary archivists verifying authentic kitchens without paid placement.',
+    registerBtn: 'Join Curators',
+    verifiedReviewsLabel: 'verified notes',
+    emptyTitle: 'No registered curators yet',
+    emptyBody: 'Join the Hoàn Kiếm community guild as a Local Guide or Food Reviewer.'
+  },
+  cta: {
+    badge: 'Unsponsored Local Ledger',
+    heading: 'Pull up a low stool and leave an honest note.',
+    lead: 'Every bowl rated here comes straight from Google Maps diners and neighborhood residents across Hoàn Kiếm.',
+    primaryBtn: 'Write a Review',
+    secondaryBtn: 'Or add a missing spot'
+  },
   footer: {
-    tagline: '• Hoàn Kiếm Food Guide',
+    tagline: 'Independent Hoàn Kiếm Culinary Index',
     places: 'Places',
-    reviews: 'Reviews'
+    curators: 'Curators',
+    reviews: 'Reviews',
+    newsletterHeading: 'Monthly street-food dispatches',
+    emailPlaceholder: 'you@example.com',
+    subscribeBtn: 'Subscribe',
+    subscribedNotice: 'Subscribed to monthly Hoàn Kiếm neighborhood dispatches.',
+    invalidEmail: 'Please enter a valid email address.',
+    privacyNote: 'Zero spam. Local stall updates and seasonal notes only.',
+    zonesColTitle: 'Key Zones',
+    directoryColTitle: 'Directory',
+    guideColTitle: 'Standards',
+    openDirectory: 'Browse All Spots',
+    writeReview: 'Write a Review',
+    addSpot: 'Add a Food Spot',
+    guidelines: 'Zero-Sponsor Charter',
+    etiquette: 'Street Food Etiquette',
+    copyright: 'RealLocal Hoàn Kiếm · Community-maintained Hanoi guide'
   },
   toasts: {
     filtersReset: 'All filters have been reset.',
@@ -670,8 +820,8 @@ const VN_BUNDLE: TranslationBundle = {
   header: {
     edition: 'Phiên bản Hoàn Kiếm',
     places: 'Địa điểm',
+    curators: 'Đội ngũ',
     reviews: 'Đánh giá',
-    trails: 'Lộ trình',
     guidelines: 'Nguyên tắc',
     addSpot: 'Thêm quán',
     signInGoogle: 'Đăng nhập Google',
@@ -689,7 +839,12 @@ const VN_BUNDLE: TranslationBundle = {
     placesLabel: 'Quán ăn',
     openSlotsLabel: 'Ô trống',
     zonesLabel: '13 Khu vực',
-    liveReviewsLabel: 'Đánh giá trực tiếp'
+    liveReviewsLabel: 'Đánh giá trực tiếp',
+    zoneEyebrow: 'Hoàn Kiếm · 13 Khu Vực Ẩm Thực',
+    quickHintLabel: 'Gợi ý:',
+    suggestionsLabel: 'Quán & Món Gợi Ý',
+    popularSearchesLabel: 'Tìm Kiếm Phổ Biến',
+    noSearchMatches: 'Nhấn Tìm quán để lọc danh bạ'
   },
   filters: {
     all: 'Tất cả',
@@ -712,7 +867,24 @@ const VN_BUNDLE: TranslationBundle = {
     ratingAndPick: 'Điểm & Đề xuất',
     dietary: 'Chế độ ăn',
     anyRating: 'Mọi mức điểm',
-    travelersChoice: "Travelers' Choice"
+    travelersChoice: "Travelers' Choice",
+    quickFoodAll: 'Tất cả món',
+    priceBudget: 'Mức giá',
+    priceLevel1: '₫ Bình dân (<50k)',
+    priceLevel2: '₫₫ Tầm trung',
+    priceLevel3: '₫₫₫ Đặc biệt',
+    macroFocus: 'Dinh dưỡng (Macro)',
+    macroLight: 'Nhẹ bụng ≤ 350 kcal',
+    macroHighProtein: 'Giàu đạm 25g+',
+    macroHearty: 'No lâu 600+ kcal',
+    cuisineGroup: 'Ẩm thực & Loại hình',
+    mealPeriodsGroup: 'Khung giờ ăn',
+    badgesGroup: 'Danh hiệu cộng đồng',
+    rating48MustTry: '4.8+ ★ Nên thử',
+    badgeLocalFavorite: 'Quán quen địa phương',
+    badgeHeritageLegend: 'Di sản lâu đời',
+    badgeBestOfBest: 'Xuất sắc nhất',
+    badgeLakeLegend: 'Huyền thoại Bờ Hồ'
   },
   directory: {
     heading: 'Vuốt & Chọn Địa Điểm',
@@ -762,7 +934,38 @@ const VN_BUNDLE: TranslationBundle = {
     tierLow: '1–2★ Thấp',
     tierMid: '3★ Trung bình',
     tierHigh: '4–5★ Tốt',
-    noTierMatches: 'Chưa có đánh giá nào ở mức sao này.'
+    noTierMatches: 'Chưa có đánh giá nào ở mức sao này.',
+    langAll: 'Tất cả ngôn ngữ',
+    langVn: 'Mục Tiếng Việt (VN)',
+    langEn: 'Mục Tiếng Anh & Khác (EN)',
+    vnSectionTitle: 'Đánh giá Tiếng Việt (VN)',
+    enSectionTitle: 'Đánh giá Tiếng Anh & Quốc tế (EN)',
+    noLangMatches: 'Chưa có đánh giá nào trong mục ngôn ngữ và mức sao này.',
+    popoutReview: 'Mở Pop-out',
+    popoutAllReviews: 'Mở cửa sổ đánh giá',
+    backToDirectory: 'Quay lại Danh bạ',
+    closePopout: 'Đóng cửa sổ',
+    allPlacesLabel: 'Tất cả quán tại Hoàn Kiếm'
+  },
+  starRating: {
+    tier0: 'Chạm vào sao để chấm điểm',
+    tier1: 'Chưa ưng ý',
+    tier2: 'Tạm ổn',
+    tier3: 'Khá ngon',
+    tier4: 'Rất ngon',
+    tier5: 'Xuất sắc!',
+    rateStarAria: 'Chấm {n} trên 5 sao'
+  },
+  popoutModal: {
+    badge: 'Đánh Giá Cộng Đồng',
+    focusBadge: 'Đánh Giá Đang Chọn',
+    clearFocus: 'Xem tất cả đánh giá',
+    searchPlaceholder: 'Tìm nhận xét, món ăn hoặc tác giả...',
+    allSpots: 'Tất cả quán tại Hoàn Kiếm',
+    close: 'Đóng',
+    totalCountLabel: 'đánh giá',
+    noMatches: 'Chưa có đánh giá nào khớp bộ lọc hiện tại.',
+    resetFilters: 'Đặt lại bộ lọc'
   },
   tasteForm: {
     heading: 'Viết Đánh Giá',
@@ -818,8 +1021,8 @@ const VN_BUNDLE: TranslationBundle = {
     staticMapTab: 'Bản đồ tĩnh',
     liveEmbedTab: 'Google Maps trực tiếp',
     staticMapBadge: 'Bản đồ tĩnh từ link quán',
-    openGoogleMaps: 'Mở trên Google Maps',
-    popoutGoogleMaps: 'Mở Google Maps',
+    openGoogleMaps: 'Open in Google Maps',
+    popoutGoogleMaps: 'Mở trên Google Maps',
     directions: 'Chỉ đường chi tiết',
     writeReview: 'Viết đánh giá'
   },
@@ -895,9 +1098,13 @@ const VN_BUNDLE: TranslationBundle = {
     sourceNearbyPhoto: 'Ảnh gần đây',
     coordAutoNotice: 'Tự động tạo từ tọa độ Google Maps',
     interactivePinHint: 'Nhấp lên bản đồ Hoàn Kiếm bên dưới để ghim tọa độ GPS chính xác:',
-    signInPrompt: 'Đăng nhập bằng tài khoản Google đã xác minh để lưu hoặc cập nhật địa điểm.',
+    signInPrompt: 'Thay đổi sẽ được lưu ngay trên trình duyệt. Đăng nhập Google để đồng bộ công khai.',
     googleSignIn: 'Đăng nhập Google',
-    errPermission: 'Không có quyền truy cập. Vui lòng đăng nhập tài khoản Google đã xác minh và kiểm tra tọa độ thuộc Hoàn Kiếm.'
+    errPermission: 'Chưa thể đồng bộ đám mây. Hãy đăng nhập Google hoặc thử lưu lại.',
+    googleMapsLinkLabel: 'Liên kết Google Maps *',
+    googleMapsLinkPlaceholder: 'https://www.google.com/maps/place/... hoặc https://maps.app.goo.gl/...',
+    googleMapsLinkHint: 'Dán liên kết Google Maps hợp lệ cho địa điểm tại Hoàn Kiếm.',
+    errGoogleMapsUrl: 'Vui lòng nhập liên kết Google Maps hợp lệ (VD: https://maps.app.goo.gl/... hoặc https://www.google.com/maps/...).'
   },
   reviewModal: {
     badge: 'Sổ Tay Cộng Đồng',
@@ -926,25 +1133,11 @@ const VN_BUNDLE: TranslationBundle = {
     errSave: 'Chưa thể lưu đánh giá lúc này. Vui lòng thử lại.',
     errPermission: 'Không có quyền truy cập. Vui lòng đăng nhập tài khoản Google đã xác minh để đăng hoặc sửa đánh giá.'
   },
-  trailsModal: {
-    trailsTitle: 'Lộ Trình Tự Khám Phá Phố Cổ',
+  guideModal: {
     streetFoodTitle: 'Văn Hóa Ẩm Thực Vỉa Hè & Gia Vị Hà Nội',
     curatorTitle: 'Lựa Chọn Biên Tập Viên',
     guidelinesTitle: 'Cam Kết Độc Lập & Không Tài Trợ RealLocal',
     closeGuide: 'Đóng hướng dẫn',
-    trailsIntro: 'Khám phá những cung đường đi bộ qua 36 phố phường Hà Nội. Mỗi điểm dừng đều được sắp xếp vào khung giờ nồi nước dùng và bếp than đạt độ ngon nhất.',
-    morningTag: 'Cung Sáng • 6:30 - 9:00',
-    morningStats: '1.4 km • 3 Điểm dừng',
-    morningName: 'Hành Trình Phở Sáng & Cà Phê Phố Cổ',
-    morningDesc: 'Bắt đầu tại Phở Bát Đàn khi nước dùng xương ống trong và ngọt nhất. Đi bộ qua Bánh mì 25 thưởng thức bánh mì pate nóng giòn, rồi kết thúc trong con ngõ nhỏ tại Café Giảng với ly cà phê trứng.',
-    locatePho: 'Xem Phở Bát Đàn',
-    locateCafe: 'Xem Café Giảng',
-    afternoonTag: 'Cung Trưa & Chiều • 11:30 - 14:00',
-    afternoonStats: '950 m • 2 Điểm dừng',
-    afternoonName: 'Cung Bún Chả Than Hoa & Bờ Hồ',
-    afternoonDesc: 'Ăn trưa tại Bún chả Hàng Mành với chả nướng than thơm lừng và nem cua bể giòn rụm, sau đó tản bộ quanh Hồ Gươm thưởng thức nộm bò khô Long Vi Dung.',
-    locateBunCha: 'Xem Bún Chả',
-    locateNom: 'Xem Nộm Hồ Gươm',
     stoolTitle: 'Văn Hóa Ghế Nhựa Vỉa Hè',
     stoolDesc: 'Nhiều hàng ăn lâu đời nhất Hà Nội nằm ở góc phố nhỏ hoặc trong ngõ nhà ống. Bạn chỉ cần gật đầu chào chủ quán, chọn một chiếc ghế nhựa trống và gọi món trực tiếp.',
     garlicTitle: 'Giấm Tỏi',
@@ -966,10 +1159,42 @@ const VN_BUNDLE: TranslationBundle = {
     pledgeBullet3Title: 'Cộng đồng cùng duy trì:',
     pledgeBullet3Desc: 'Dữ liệu mở, dễ tiếp cận nhằm lưu giữ nét đẹp ẩm thực khu vực Hoàn Kiếm.'
   },
+  curators: {
+    badge: 'Hội Đồng Thẩm Định Hoàn Kiếm',
+    heading: 'Đội Ngũ Gìn Giữ Bản Địa',
+    subheading: 'Những người dân Hoàn Kiếm và nhà lưu trữ ẩm thực kiểm chứng quán thật, nói không với tài trợ.',
+    registerBtn: 'Đăng ký đóng góp',
+    verifiedReviewsLabel: 'đánh giá xác thực',
+    emptyTitle: 'Chưa có thành viên đóng góp',
+    emptyBody: 'Tham gia cộng đồng Hoàn Kiếm với vai trò Người địa phương hoặc Thực khách đánh giá.'
+  },
+  cta: {
+    badge: 'Sổ Tay Độc Lập Hoàn Kiếm',
+    heading: 'Chia sẻ cảm nhận thật từ góc phố quen của bạn.',
+    lead: 'Mọi nhận xét đều được đối chiếu trực tiếp từ đánh giá Google Maps và cư dân Hoàn Kiếm.',
+    primaryBtn: 'Viết Đánh Giá',
+    secondaryBtn: 'Hoặc thêm quán mới'
+  },
   footer: {
-    tagline: '• Bản Đồ Ẩm Thực Hoàn Kiếm',
+    tagline: 'Danh Bạ Ẩm Thực Độc Lập Hoàn Kiếm',
     places: 'Địa điểm',
-    reviews: 'Đánh giá'
+    curators: 'Đội ngũ',
+    reviews: 'Đánh giá',
+    newsletterHeading: 'Nhận bản tin ẩm thực phố cổ',
+    emailPlaceholder: 'ban@example.com',
+    subscribeBtn: 'Đăng ký',
+    subscribedNotice: 'Đã đăng ký nhận bản tin ẩm thực Hoàn Kiếm hằng tháng.',
+    invalidEmail: 'Vui lòng nhập địa chỉ email hợp lệ.',
+    privacyNote: 'Không thư rác. Chỉ cập nhật quán mới và ghi chú theo mùa.',
+    zonesColTitle: 'Khu Vực Nổi Bật',
+    directoryColTitle: 'Danh Bạ',
+    guideColTitle: 'Tiêu Chuẩn',
+    openDirectory: 'Xem tất cả quán',
+    writeReview: 'Viết đánh giá',
+    addSpot: 'Thêm quán ăn mới',
+    guidelines: 'Cam kết không tài trợ',
+    etiquette: 'Văn hóa ăn vỉa hè',
+    copyright: 'RealLocal Hoàn Kiếm · Cẩm nang ẩm thực cộng đồng Hà Nội'
   },
   toasts: {
     filtersReset: 'Đã đặt lại tất cả bộ lọc.',
@@ -1020,6 +1245,20 @@ export function translateCuisineLabel(cuisine: string, lang: Language): string {
       return 'Đặc sản';
     case 'Healthy':
       return 'Thanh đạm';
+    case 'Indian':
+      return 'Món Ấn Độ';
+    case 'Asian':
+      return 'Món Á';
+    case 'Seafood':
+      return 'Hải sản & Ốc';
+    case 'Snacks':
+      return 'Ăn vặt';
+    case 'Bakery':
+      return 'Tiệm bánh';
+    case 'Fine Dining':
+      return 'Fine Dining';
+    case 'Heritage Beverage':
+      return 'Đồ uống truyền thống';
     default:
       return cuisine;
   }

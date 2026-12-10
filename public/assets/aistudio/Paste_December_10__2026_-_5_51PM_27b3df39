@@ -1,0 +1,5457 @@
+# Evergrid — Home — Footer 01
+
+Evergrid — Home — Footer 01 is the Footer section on the Home page of the Evergrid Webflow template, sort order 10. It is a shared component. Shared Footer component across marketing pages.
+
+Rebuild this as one section. The element tree, the class CSS, the breakpoint overrides, and the interactions below are taken from the capture. The file in **Full source code** is the Webflow clipboard payload (`@webflow/XscpData`). Create `webflow.json` with those contents exactly. Do not reformat, rename classes, or restyle it. Pasting that payload into Webflow Designer is the section. Rebuilding it in code means following the copy, the classes, and the asset URLs, with the JSON as the source of truth when the prose and the JSON disagree.
+
+## Stack & dependencies
+
+Webflow. There is no React app and no npm install for this section. Layout is Webflow classes. Breakpoints saved on the classes are `main` (desktop), `medium` (tablet, 991px and below), `small` (mobile landscape, 767px and below), and `tiny` (mobile portrait, 479px and below). Motion is Webflow interactions: IX2.
+
+Type named in the classes:
+
+- `42 Dotsans`
+- `IBM Plex Sans Hebrew`
+
+## Layout & content
+
+Capture note: Shared Footer component across marketing pages.
+
+Visible copy, first occurrence in document order. A string that is repeated in the tree is listed once here and still appears everywhere the tree shows it.
+
+- `div` — Join our newsletter
+- `span` — Thank you!
+- `div` — We'll reach out soon
+- `div` — Oops! Something went wrong while submitting the form.
+- `div` — Company
+- `a` — Home
+- `a` — Features
+- `a` — About
+- `a` — Case Studies
+- `a` — Blog
+- `a` — Pricing
+- `a` — Contact
+- `div` — Legal
+- `a` — Privacy Policy
+- `a` — Terms of Service
+- `a` — Cookie Policy
+- `div` — Social media
+- `a` — Instagram
+- `a` — Facebook
+- `a` — Linkedin
+- `a` — Twitter
+- `div` — Webflow stuff
+- `a` — Style Guide
+- `a` — Licensing
+- `a` — Instructions
+- `a` — Change Log
+- `a` — GET TEMPLATE
+- `div` — Created by
+- `a` — OVERSIGHT
+- `div` — Powered by
+- `a` — WEBFLOW
+
+Element tree. Indent is nesting. Class names are the Webflow class names.
+
+```
+Block div .Section
+  Block div .Footer Holder
+    Block div .Footer Container
+      Block div .Container
+        Block div .Footer Wrapper
+          Block div .Footer Signup Holder
+            Block div .Title Small
+              Text: Join our newsletter
+            FormWrapper div .Form Block
+              FormForm form .Form
+                FormTextInput input .Text Field .Dark
+                Block div .Form Button Holder
+                  FormButton input .Button .Pricing Button
+              FormSuccessMessage div .Success Message
+                Block div
+                  Span span
+                    Text: Thank you!
+                  Text: We'll reach out soon
+              FormErrorMessage div .Error Message 
+                Block div
+                  Text: Oops! Something went wrong while submitting the form.
+            Block div .Social Media Holder
+              Link a .Social Media Container — ig.com
+                Image img .Social Media Image — alt "__wf_reserved_inherit" · https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5e88d484cbf5ba1c535e9_Instagram%20Icon.svg · Instagram Icon.svg
+              Link a .Social Media Container — twitter.com
+                Image img .Social Media Image — alt "__wf_reserved_inherit" · https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5e88d484cbf5ba1c5370d_Twitter%20Icon.svg · Twitter Icon.svg
+              Link a .Social Media Container — {"mode":"email","email":"email@dummy.com","subject":""}
+                Image img .Social Media Image — alt "__wf_reserved_inherit" · https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5e88d484cbf5ba1c5364d_Mail%20Icon.svg · Mail Icon.svg
+          Block div .Footer Content
+            Block div .Footer Block
+              Block div .Title Small
+                Text: Company
+              Block div .Nav Link Wrapper
+                Link a .Footer Link — {"mode":"external","href":"#"}
+                  Text: Home
+                Block div .Nav Line
+              Block div .Nav Link Wrapper
+                Link a .Footer Link — {"mode":"external","href":"#"}
+                  Text: Features
+                Block div .Nav Line
+              Block div .Nav Link Wrapper
+                Link a .Footer Link — {"mode":"external","href":"#"}
+                  Text: About
+                Block div .Nav Line
+              Block div .Nav Link Wrapper
+                Link a .Footer Link — {"mode":"external","href":"#"}
+                  Text: Case Studies
+                Block div .Nav Line
+              Block div .Nav Link Wrapper
+                Link a .Footer Link — {"mode":"external","href":"#"}
+                  Text: Blog
+                Block div .Nav Line
+              Block div .Nav Link Wrapper
+                Link a .Footer Link — {"mode":"external","href":"#"}
+                  Text: Pricing
+                Block div .Nav Line
+              Block div .Nav Link Wrapper
+                Link a .Footer Link — {"mode":"external","href":"#"}
+                  Text: Contact
+                Block div .Nav Line
+            Block div .Footer Block
+              Block div .Title Small
+                Text: Legal
+              Block div .Nav Link Wrapper
+                Link a .Footer Link — {"mode":"external","href":"#"}
+                  Text: Privacy Policy
+                Block div .Nav Line
+              Block div .Nav Link Wrapper
+                Link a .Footer Link — {"mode":"external","href":"#"}
+                  Text: Terms of Service
+                Block div .Nav Line
+              Block div .Nav Link Wrapper
+                Link a .Footer Link — {"mode":"external","href":"#"}
+                  Text: Cookie Policy
+                Block div .Nav Line
+            Block div .Footer Block
+              Block div .Title Small
+                Text: Social media
+              Block div .Nav Link Wrapper
+                Link a .Footer Link — instagram.com
+                  Text: Instagram
+                Block div .Nav Line
+              Block div .Nav Link Wrapper
+                Link a .Footer Link — fb.com
+                  Text: Facebook
+                Block div .Nav Line
+              Block div .Nav Link Wrapper
+                Link a .Footer Link — linkedin.com
+                  Text: Linkedin
+                Block div .Nav Line
+              Block div .Nav Link Wrapper
+                Link a .Footer Link — twitter.com
+                  Text: Twitter
+                Block div .Nav Line
+            Block div .Footer Block
+              Block div .Title Small
+                Text: Webflow stuff
+              Block div .Nav Link Wrapper
+                Link a .Footer Link — {"mode":"external","href":"#"}
+                  Text: Style Guide
+                Block div .Nav Line
+              Block div .Nav Link Wrapper
+                Link a .Footer Link — {"mode":"external","href":"#"}
+                  Text: Licensing
+                Block div .Nav Line
+              Block div .Nav Link Wrapper
+                Link a .Footer Link — {"mode":"external","href":"#"}
+                  Text: Instructions
+                Block div .Nav Line
+              Block div .Nav Link Wrapper
+                Link a .Footer Link — {"mode":"external","href":"#"}
+                  Text: Change Log
+                Block div .Nav Line
+              Block div .Nav Link Wrapper
+                Link a .Footer Link .lAST — https://webflow.com/templates/designers/over-sight
+                  Text: GET TEMPLATE
+                Block div .Nav Line
+        Block div .Footer Divider
+          Block div .Footer Copyright Holder
+            Block div .Footer Copyright Center
+              Text: Created by
+              Link a .Dark Link — http://madebyoversight.com/
+                Text: OVERSIGHT
+          Block div .Footer Copyright Holder
+            Block div .Footer Copyright Center
+              Text: Powered by
+              Link a .Dark Link — https://webflow.com/
+                Text: WEBFLOW
+```
+
+Base styles (`main`). Breakpoint overrides are in **Responsive behaviour**, not repeated here.
+
+**Footer Wrapper**
+
+```css
+display: flex; justify-content: space-between; align-items: flex-start;
+```
+
+**Footer Signup Holder**
+
+```css
+display: flex; flex-direction: column; grid-row-gap: 12px;
+```
+
+**Dark Link**
+
+```css
+transition-property: color; transition-duration: 375ms; transition-timing-function: ease; color: hsla(0, 0.00%, 100.00%, 1.00); font-size: 18px; font-weight: 600; text-decoration: underline;
+```
+
+**Footer Container**
+
+```css
+position: relative; z-index: 2; padding-top: 50px; padding-bottom: 30px;
+```
+
+**Container**
+
+```css
+position: relative; z-index: 3; max-width: 1440px; margin-right: auto; margin-left: auto; padding-top: 3em; padding-right: 3em; padding-bottom: 3em; padding-left: 3em;
+```
+
+**Success Message**
+
+```css
+position: relative; z-index: 2; padding-top: 53px; padding-bottom: 53px; background-color: #24483a; color: hsla(0, 0.00%, 100.00%, 1.00); font-size: 26px; line-height: 140%; font-weight: 500;
+```
+
+**Error Message **
+
+```css
+width: 100%; margin-bottom: 0px; border-top-style: solid; border-top-width: 1px; border-top-color: hsla(0, 100.00%, 51.78%, 1.00); border-right-style: solid; border-right-width: 1px; border-right-color: hsla(0, 100.00%, 51.78%, 1.00); border-bottom-style: solid; border-bottom-width: 1px; border-bottom-color: hsla(0, 100.00%, 51.78%, 1.00); border-left-style: solid; border-left-width: 1px; border-left-color: hsla(0, 100.00%, 51.78%, 1.00); background-color: #1e382c; font-family: 42 Dotsans; color: hsla(0, 0.00%, 100.00%, 1.00); font-size: 16px; line-height: 110%; font-weight: 400; text-align: center;
+```
+
+**Nav Line**
+
+```css
+position: absolute; left: 0%; top: auto; right: 0%; bottom: 0%; width: 0%; height: 2px; background-color: #24483a;
+```
+
+**Footer Holder**
+
+```css
+position: relative; z-index: 6; padding-bottom: 70px; background-color: #173529; color: #1e382c;
+```
+
+**lAST** (combo `&`)
+
+```css
+color: white; font-weight: 600;
+```
+
+**Section**
+
+```css
+/* no base declarations */
+```
+
+**Footer Copyright Center**
+
+```css
+font-family: 42 Dotsans; color: hsla(0, 0.00%, 100.00%, 1.00); font-size: 18px; text-transform: uppercase;
+```
+
+**Social Media Container**
+
+```css
+width: 24px;
+```
+
+**Footer Block**
+
+```css
+display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; grid-column-gap: 8px; grid-row-gap: 8px;
+```
+
+**Form Button Holder**
+
+```css
+position: absolute; right: 3px;
+```
+
+**Title Small**
+
+```css
+margin-bottom: 0px; font-family: 42 Dotsans; color: hsla(0, 0.00%, 100.00%, 1.00); font-size: 18px; line-height: 1.2; letter-spacing: 0px; text-transform: none;
+```
+
+**Footer Link**
+
+```css
+opacity: 0.7; transition-property: opacity; transition-duration: 250ms; transition-timing-function: ease; color: hsla(0, 0.00%, 100.00%, 1.00); font-size: 16px; line-height: 140%; font-weight: 400; text-decoration: none;
+```
+
+**Dark** (combo `&`)
+
+```css
+border-top-style: solid; border-top-color: hsla(0, 0.00%, 100.00%, 0.20); border-right-style: solid; border-right-color: hsla(0, 0.00%, 100.00%, 0.20); border-bottom-style: solid; border-bottom-color: hsla(0, 0.00%, 100.00%, 0.20); border-left-style: solid; border-left-color: hsla(0, 0.00%, 100.00%, 0.20); border-top-left-radius: 300px; border-top-right-radius: 300px; border-bottom-left-radius: 300px; border-bottom-right-radius: 300px; background-color: #173529; color: hsla(0, 0.00%, 100.00%, 1.00);
+```
+
+**Form**
+
+```css
+position: relative; display: flex; justify-content: flex-end; align-items: center; grid-column-gap: 5px;
+```
+
+**Social Media Holder**
+
+```css
+display: flex; align-items: center; grid-column-gap: 30px;
+```
+
+**Footer Copyright Holder**
+
+```css
+/* no base declarations */
+```
+
+**Social Media Image**
+
+```css
+width: 100%;
+```
+
+**Text Field**
+
+```css
+width: 100%; height: 52px; margin-bottom: 0px; padding-left: 16px; border-top-style: solid; border-top-width: 1px; border-top-color: hsla(0, 0.00%, 85.20%, 1.00); border-right-style: solid; border-right-width: 1px; border-right-color: hsla(0, 0.00%, 85.20%, 1.00); border-bottom-style: solid; border-bottom-width: 1px; border-bottom-color: hsla(0, 0.00%, 85.20%, 1.00); border-left-style: solid; border-left-width: 1px; border-left-color: hsla(0, 0.00%, 85.20%, 1.00); border-top-left-radius: 8px; border-top-right-radius: 8px; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; background-color: white; backdrop-filter: blur(19px); transition-property: border, border-color, box-shadow; transition-duration: 200ms, 450ms, 425ms; transition-timing-function: ease, ease, ease; font-family: 42 Dotsans; color: #1e382c; font-size: 18px; font-weight: 500;
+```
+
+**Form Block**
+
+```css
+width: 350px; margin-bottom: 4px;
+```
+
+**Nav Link Wrapper**
+
+```css
+position: relative; display: flex; overflow: hidden; flex-direction: column; justify-content: flex-start; flex-wrap: nowrap; align-items: center;
+```
+
+**Footer Content**
+
+```css
+display: flex; grid-auto-columns: 1fr; grid-column-gap: 70px; grid-row-gap: 40px; grid-template-columns: auto auto 1fr; grid-template-rows: auto;
+```
+
+**Footer Divider**
+
+```css
+display: flex; width: 100%; margin-top: 120px; padding-top: 40px; justify-content: space-between; align-items: center; border-top-style: solid; border-top-width: 1px; border-top-color: hsla(0, 0.00%, 100.00%, 0.20);
+```
+
+**Button**
+
+```css
+display: flex; overflow: hidden; padding-top: 14px; padding-right: 34px; padding-bottom: 14px; padding-left: 34px; justify-content: center; align-items: center; grid-column-gap: 12px; grid-row-gap: 12px; border-top-left-radius: 30px; border-top-right-radius: 30px; border-bottom-left-radius: 30px; border-bottom-right-radius: 30px; background-color: #24483a; transition-property: transform, background-position, background-color; transition-duration: 325ms, 250ms, 450ms; transition-timing-function: cubic-bezier(.175, .885, .32, 1.275), ease, ease; font-family: 42 Dotsans; color: hsla(0, 0.00%, 100.00%, 1.00); font-size: 16px; font-weight: 500; text-align: center; letter-spacing: 0.1px;
+```
+
+**Pricing Button** (combo `&`)
+
+```css
+padding-top: 16px; padding-bottom: 16px; border-top-style: solid; border-top-width: 1px; border-top-color: hsla(0, 0.00%, 89.02%, 0.10); border-right-style: solid; border-right-width: 1px; border-right-color: hsla(0, 0.00%, 89.02%, 0.10); border-bottom-style: solid; border-bottom-width: 1px; border-bottom-color: hsla(0, 0.00%, 89.02%, 0.10); border-left-style: solid; border-left-width: 1px; border-left-color: hsla(0, 0.00%, 89.02%, 0.10); border-top-left-radius: 300px; border-top-right-radius: 300px; border-bottom-left-radius: 300px; border-bottom-right-radius: 300px; background-color: #f5f4ec; box-shadow: none /* inset 0 -1px 0 1px hsla(0, 0.00%, 0.00%, 0.37) */; color: #173529;
+```
+
+## Interactions & animation timeline
+
+IX2
+
+- IX2 `MOUSE_OVER` on `Nav Link Wrapper` starts **Nav Link -> Hover On**. Breakpoints: main.
+- IX2 `MOUSE_OUT` on `Nav Link Wrapper` starts **Nav Link -> Hover Out**. Breakpoints: main.
+- IX2 `MOUSE_OVER` on `Nav Link Wrapper` starts **Nav Link -> Hover On 2**. Breakpoints: main.
+- IX2 `MOUSE_OUT` on `Nav Link Wrapper` starts **Nav Link -> Hover Out 2**. Breakpoints: main.
+
+**Nav Link -> Hover On**
+1. STYLE_SIZE · 500ms · on ELEMENT_CLASS; TRANSFORM_MOVE · 500ms · x 0% · on ELEMENT_CLASS
+2. STYLE_SIZE · 700ms · outExpo · on ELEMENT_CLASS; TRANSFORM_MOVE · 700ms · outExpo · x 0% · on ELEMENT_CLASS
+
+**Nav Link -> Hover Out**
+1. STYLE_SIZE · 500ms · outExpo · on ELEMENT_CLASS; TRANSFORM_MOVE · 500ms · outExpo · x 100% · on ELEMENT_CLASS
+2. TRANSFORM_MOVE · x 0% · on ELEMENT_CLASS; STYLE_SIZE · on ELEMENT_CLASS
+
+**Nav Link -> Hover On 2**
+1. STYLE_SIZE · 500ms · on ELEMENT_CLASS; TRANSFORM_MOVE · 500ms · x 0% · on ELEMENT_CLASS
+2. STYLE_SIZE · 700ms · outExpo · on ELEMENT_CLASS; TRANSFORM_MOVE · 700ms · outExpo · x 0% · on ELEMENT_CLASS
+
+**Nav Link -> Hover Out 2**
+1. STYLE_SIZE · 500ms · outExpo · on ELEMENT_CLASS; TRANSFORM_MOVE · 500ms · outExpo · x 100% · on ELEMENT_CLASS
+2. TRANSFORM_MOVE · x 0% · on ELEMENT_CLASS; STYLE_SIZE · on ELEMENT_CLASS
+
+## Responsive behaviour
+
+Only classes that store an override are listed. A width with no entry for a class keeps the base styles. Webflow’s cascade is desktop, then tablet, then mobile landscape, then mobile portrait: a `tiny` override does not apply on tablet.
+
+**Footer Wrapper**
+- mobile landscape (small, 767px and below): `padding-right: 0px; flex-direction: column; align-items: flex-start; grid-row-gap: 30px; text-align: left;`
+- tablet (medium, 991px and below): `flex-direction: column; grid-row-gap: 60px;`
+- mobile portrait (tiny, 479px and below): `grid-row-gap: 10px;`
+
+**Footer Signup Holder**
+- mobile portrait (tiny, 479px and below): `width: 100%;`
+- mobile landscape (small, 767px and below): `width: auto;`
+
+**Dark Link**
+- main_hover: `color: hsla(216.28458498023716, 0.00%, 63.33%, 1.00);`
+
+**Footer Container**
+- tablet (medium, 991px and below): `border-top-left-radius: 20px; border-top-right-radius: 20px; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;`
+- mobile portrait (tiny, 479px and below): `padding-top: 30px;`
+
+**Error Message **
+- main_placeholder: `font-family: IBM Plex Sans Hebrew; color: #7d7d7d; font-size: 15px;`
+
+**Footer Block**
+- mobile landscape (small, 767px and below): `align-items: flex-start; text-align: left;`
+- mobile portrait (tiny, 479px and below): `padding-top: 19px; grid-row-gap: 7px;`
+
+**Form Button Holder**
+- mobile portrait (tiny, 479px and below): `position: static; display: flex; flex-direction: column; flex-wrap: nowrap;`
+
+**Title Small**
+- tablet (medium, 991px and below): `font-weight: 600;`
+- mobile portrait (tiny, 479px and below): `margin-bottom: -2px; font-size: 16px; font-weight: 500;`
+
+**Footer Link**
+- small_hover: `color: rgba(26, 27, 31, 0.75);`
+- main_hover: `opacity: 100; color: hsla(0, 0.00%, 100.00%, 1.00);`
+- mobile landscape (small, 767px and below): `text-align: left;`
+
+**Dark**
+- main_placeholder: `color: #ededed;`
+
+**Form**
+- mobile portrait (tiny, 479px and below): `flex-direction: column; justify-content: center; align-items: stretch; grid-row-gap: 5px;`
+
+**Text Field**
+- main_placeholder: `color: hsla(152.3076923076923, 0.00%, 7.87%, 0.80); font-size: 16px; font-weight: 300;`
+- main_focus: `border-top-width: 2px; border-top-color: #24483a; border-right-width: 2px; border-right-color: #24483a; border-bottom-width: 2px; border-bottom-color: #24483a; border-left-width: 2px; border-left-color: #24483a;`
+- main_hover: `border-top-color: hsla(152.3076923076923, 17.96%, 22.49%, 1.00); border-right-color: hsla(152.3076923076923, 17.96%, 22.49%, 1.00); border-bottom-color: hsla(152.3076923076923, 17.96%, 22.49%, 1.00); border-left-color: hsla(152.3076923076923, 17.96%, 22.49%, 1.00);`
+
+**Form Block**
+- mobile portrait (tiny, 479px and below): `width: 100%;`
+
+**Footer Content**
+- tablet (medium, 991px and below): `grid-column-gap: 60px;`
+- mobile landscape (small, 767px and below): `margin-top: 40px; flex-direction: column; flex-wrap: nowrap; grid-template-columns: 1fr; text-align: left;`
+- mobile portrait (tiny, 479px and below): `margin-top: 0px; grid-row-gap: 20px;`
+
+**Footer Divider**
+- mobile landscape (small, 767px and below): `margin-top: 60px;`
+- mobile portrait (tiny, 479px and below): `margin-top: 20px; padding-top: 20px; flex-direction: column; align-items: flex-start; grid-row-gap: 20px;`
+- tablet (medium, 991px and below): `margin-top: 60px; padding-top: 20px;`
+
+**Button**
+- main_hover: `transform: scale(1.05);`
+- mobile portrait (tiny, 479px and below): `backdrop-filter: blur(5px); text-align: center;`
+
+## Accessibility & robustness
+
+Images in this capture use Webflow reserved alt values (`__wf_reserved_inherit` or `__wf_reserved_decorative`) or have no alt stored on the node. Do not invent descriptive alt text that the capture does not have.
+
+Heading text, in document order:
+
+No heading tags.
+
+## Full source code
+
+Create this file exactly. Do not reformat it.
+
+### `webflow.json`
+
+```json
+{
+  "type": "@webflow/XscpData",
+  "payload": {
+    "nodes": [
+      {
+        "_id": "90e4ecf2-4e0b-2a4a-1cd1-746549a1e187",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "a4083756-4a2d-f846-9988-48f343c7c9d8"
+        ],
+        "children": [
+          "74cc0a28-838e-5cc2-332d-4a7e6b1ed5b0"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "74cc0a28-838e-5cc2-332d-4a7e6b1ed5b0",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "c142c6f6-b7c3-326c-5fac-bc1c1fd44055"
+        ],
+        "children": [
+          "7d3d113b-e44c-3aaa-ca8b-a33b64c9a674"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "7d3d113b-e44c-3aaa-ca8b-a33b64c9a674",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "a4127bfc-f3e9-cdb5-e951-458dfc420056"
+        ],
+        "children": [
+          "ec19f144-4808-e622-d91d-39ef02fd3f64"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "ec19f144-4808-e622-d91d-39ef02fd3f64",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "a4083756-4a2d-f846-9988-48f343c7c9d0"
+        ],
+        "children": [
+          "4faeb0b5-f13b-6f48-0a62-7ccfc5dd47e0",
+          "4e0497fe-8b5f-3657-e6ad-466871b284a8"
+        ],
+        "data": {
+          "text": false,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "4faeb0b5-f13b-6f48-0a62-7ccfc5dd47e0",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda0"
+        ],
+        "children": [
+          "fb70ab0f-ed8c-f885-7a1f-8d70bd57ca55",
+          "15848ae4-ce03-4363-d9ee-4d3f769ba407"
+        ],
+        "data": {
+          "text": false,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "fb70ab0f-ed8c-f885-7a1f-8d70bd57ca55",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "aa80c6c0-8fdc-0362-1527-57a4c2ba2fcd"
+        ],
+        "children": [
+          "5766e565-63e8-08b1-dc1b-2b79b1c312f4",
+          "0b328752-8448-253b-0476-a2b6251f8362",
+          "a5d1622b-da37-38d5-bd72-3971352f7c13"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "5766e565-63e8-08b1-dc1b-2b79b1c312f4",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda4"
+        ],
+        "children": [
+          "863ed772-5e89-9d25-81f0-bf9f4cee8db8"
+        ],
+        "data": {
+          "text": true,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "863ed772-5e89-9d25-81f0-bf9f4cee8db8",
+        "text": true,
+        "v": "Join our newsletter"
+      },
+      {
+        "_id": "0b328752-8448-253b-0476-a2b6251f8362",
+        "type": "FormWrapper",
+        "tag": "div",
+        "classes": [
+          "61ea1a43-6b1c-224d-c55b-48753c130162"
+        ],
+        "children": [
+          "c6e2fe22-e13d-bbe2-1f33-154a9b18412d",
+          "4894659d-4216-9d4c-a618-4a241ec91d6b",
+          "6b2b5dd0-fbff-8bbc-4b34-1d3e2900b4f2"
+        ],
+        "data": {
+          "form": {
+            "type": "wrapper"
+          },
+          "search": {
+            "exclude": true
+          },
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "c6e2fe22-e13d-bbe2-1f33-154a9b18412d",
+        "type": "FormForm",
+        "tag": "form",
+        "classes": [
+          "61b71161-0400-ffc9-29b5-09bbe6fc0291"
+        ],
+        "children": [
+          "7099fe2f-e338-ea9e-d7ed-35c76b02978f",
+          "d993da73-5e06-a8db-834f-8df76566a2f9"
+        ],
+        "data": {
+          "attr": {
+            "id": "wf-form-Career-Tips",
+            "name": "wf-form-Career-Tips",
+            "data-name": "Career Tips",
+            "redirect": "",
+            "data-redirect": "",
+            "action": "",
+            "method": "get"
+          },
+          "Source": {
+            "tag": "Default form",
+            "val": {}
+          },
+          "form": {
+            "type": "form",
+            "name": "Career Tips"
+          },
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "7099fe2f-e338-ea9e-d7ed-35c76b02978f",
+        "type": "FormTextInput",
+        "tag": "input",
+        "classes": [
+          "89874ccf-7b84-0d66-8cfa-965c63ffdb0c",
+          "046873b5-9a47-43f1-742a-48e43238683f"
+        ],
+        "children": [],
+        "data": {
+          "attr": {
+            "id": "email",
+            "name": "email",
+            "maxlength": 256,
+            "data-name": "Email",
+            "placeholder": "Email@example.com",
+            "disabled": false,
+            "type": "email",
+            "required": true,
+            "autofocus": false
+          },
+          "form": {
+            "name": "Email",
+            "type": "input",
+            "passwordPage": false
+          },
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "d993da73-5e06-a8db-834f-8df76566a2f9",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "97e16a29-b0bb-c798-3549-475ec6c4945a"
+        ],
+        "children": [
+          "b23f49ba-6048-1390-6801-e430747b3c4c"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "b23f49ba-6048-1390-6801-e430747b3c4c",
+        "type": "FormButton",
+        "tag": "input",
+        "classes": [
+          "a4083756-4a2d-f846-9988-48f343c7c9d4",
+          "914c9457-13f2-ff8b-73de-70cea1c8c3a8"
+        ],
+        "children": [],
+        "data": {
+          "form": {
+            "type": "button"
+          },
+          "eventIds": [],
+          "attr": {
+            "type": "submit",
+            "value": "Subscribe",
+            "data-wait": "Please wait...",
+            "id": ""
+          },
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "4894659d-4216-9d4c-a618-4a241ec91d6b",
+        "type": "FormSuccessMessage",
+        "tag": "div",
+        "classes": [
+          "1bc86d57-09bf-6a41-c9ad-fffcda3c9080"
+        ],
+        "children": [
+          "1c153c10-e97e-a767-f2c7-6f3023fc96ab"
+        ],
+        "data": {
+          "form": {
+            "type": "msg-done"
+          },
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "1c153c10-e97e-a767-f2c7-6f3023fc96ab",
+        "type": "Block",
+        "tag": "div",
+        "classes": [],
+        "children": [
+          "0f004960-d6ca-bc6a-8246-839051476fd8",
+          "9301bdcc-bf6d-f508-c3c8-c5f9fc94fa58"
+        ],
+        "data": {
+          "tag": "div",
+          "text": true,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "0f004960-d6ca-bc6a-8246-839051476fd8",
+        "type": "Span",
+        "tag": "span",
+        "classes": [],
+        "children": [
+          "5941714d-b633-2328-98bd-a83b6919a28b"
+        ],
+        "data": {
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "5941714d-b633-2328-98bd-a83b6919a28b",
+        "text": true,
+        "v": "Thank you!"
+      },
+      {
+        "_id": "9301bdcc-bf6d-f508-c3c8-c5f9fc94fa58",
+        "text": true,
+        "v": " We'll reach out soon"
+      },
+      {
+        "_id": "6b2b5dd0-fbff-8bbc-4b34-1d3e2900b4f2",
+        "type": "FormErrorMessage",
+        "tag": "div",
+        "classes": [
+          "c3463967-f4dd-f86f-6772-a9a3c23db77c"
+        ],
+        "children": [
+          "4afb360c-4a45-6f45-88dc-1744afb1b7fb"
+        ],
+        "data": {
+          "form": {
+            "type": "msg-fail"
+          },
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "4afb360c-4a45-6f45-88dc-1744afb1b7fb",
+        "type": "Block",
+        "tag": "div",
+        "classes": [],
+        "children": [
+          "9afcb085-fae6-dc68-a735-76f121cbde1d"
+        ],
+        "data": {
+          "tag": "div",
+          "text": true,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "9afcb085-fae6-dc68-a735-76f121cbde1d",
+        "text": true,
+        "v": "Oops! Something went wrong while submitting the form."
+      },
+      {
+        "_id": "a5d1622b-da37-38d5-bd72-3971352f7c13",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "ae5d39c8-9670-5dde-20f2-e073bb9c86cf"
+        ],
+        "children": [
+          "cb1dced7-c533-a89e-0c6c-fcfd29b06c2a",
+          "892904b5-c477-0940-508c-97f459017c61",
+          "84c4f33a-4d89-f6bc-cdc3-84d8d5a4e96b"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "cb1dced7-c533-a89e-0c6c-fcfd29b06c2a",
+        "type": "Link",
+        "tag": "a",
+        "classes": [
+          "e6170935-94d8-3a02-e587-aaa1d35f828f"
+        ],
+        "children": [
+          "80ec038d-5a59-3436-e727-0c54efcb4f97"
+        ],
+        "data": {
+          "button": false,
+          "block": "inline",
+          "link": {
+            "mode": "external",
+            "url": "ig.com",
+            "target": "_blank"
+          },
+          "eventIds": [],
+          "attr": {
+            "id": ""
+          },
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "80ec038d-5a59-3436-e727-0c54efcb4f97",
+        "type": "Image",
+        "tag": "img",
+        "classes": [
+          "a81b10df-6175-96f4-1c8a-1332ff6f0eee"
+        ],
+        "children": [],
+        "data": {
+          "attr": {
+            "src": "https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5e88d484cbf5ba1c535e9_Instagram%20Icon.svg",
+            "loading": "lazy",
+            "width": "auto",
+            "height": "auto",
+            "alt": "__wf_reserved_inherit"
+          },
+          "img": {
+            "id": "69a5e88d484cbf5ba1c535e9"
+          },
+          "srcsetDisabled": false,
+          "sizes": [],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "892904b5-c477-0940-508c-97f459017c61",
+        "type": "Link",
+        "tag": "a",
+        "classes": [
+          "e6170935-94d8-3a02-e587-aaa1d35f828f"
+        ],
+        "children": [
+          "dea37c70-4256-8598-baaa-88a01a9386d8"
+        ],
+        "data": {
+          "button": false,
+          "block": "inline",
+          "link": {
+            "mode": "external",
+            "url": "twitter.com",
+            "target": "_blank"
+          },
+          "eventIds": [],
+          "attr": {
+            "id": ""
+          },
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "dea37c70-4256-8598-baaa-88a01a9386d8",
+        "type": "Image",
+        "tag": "img",
+        "classes": [
+          "a81b10df-6175-96f4-1c8a-1332ff6f0eee"
+        ],
+        "children": [],
+        "data": {
+          "attr": {
+            "src": "https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5e88d484cbf5ba1c5370d_Twitter%20Icon.svg",
+            "loading": "lazy",
+            "width": "auto",
+            "height": "auto",
+            "alt": "__wf_reserved_inherit"
+          },
+          "img": {
+            "id": "69a5e88d484cbf5ba1c5370d"
+          },
+          "srcsetDisabled": false,
+          "sizes": [],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "84c4f33a-4d89-f6bc-cdc3-84d8d5a4e96b",
+        "type": "Link",
+        "tag": "a",
+        "classes": [
+          "e6170935-94d8-3a02-e587-aaa1d35f828f"
+        ],
+        "children": [
+          "20662bca-006b-307d-69a3-51b0ede19949"
+        ],
+        "data": {
+          "button": false,
+          "block": "inline",
+          "link": {
+            "mode": "email",
+            "email": "email@dummy.com",
+            "subject": ""
+          },
+          "eventIds": [],
+          "attr": {
+            "id": ""
+          },
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "20662bca-006b-307d-69a3-51b0ede19949",
+        "type": "Image",
+        "tag": "img",
+        "classes": [
+          "a81b10df-6175-96f4-1c8a-1332ff6f0eee"
+        ],
+        "children": [],
+        "data": {
+          "attr": {
+            "src": "https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5e88d484cbf5ba1c5364d_Mail%20Icon.svg",
+            "loading": "lazy",
+            "width": "auto",
+            "height": "auto",
+            "alt": "__wf_reserved_inherit"
+          },
+          "img": {
+            "id": "69a5e88d484cbf5ba1c5364d"
+          },
+          "srcsetDisabled": false,
+          "sizes": [],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "15848ae4-ce03-4363-d9ee-4d3f769ba407",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda2"
+        ],
+        "children": [
+          "66601eb7-dcfe-c262-b6f4-1ff18098cfdd",
+          "241e877a-9c38-9d8c-e653-51fccc5ffac5",
+          "2c3efddc-2ee5-ca67-a682-80c41278cf94",
+          "036de4c0-2e66-caac-8104-045b3c224132"
+        ],
+        "data": {
+          "text": false,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "66601eb7-dcfe-c262-b6f4-1ff18098cfdd",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda3"
+        ],
+        "children": [
+          "8621730b-b9f3-dc46-e900-3b03ac03ae81",
+          "437870c0-5b23-f101-0062-ba9af1b9d76f",
+          "f974a887-2ce0-3f21-4971-f0f926e66a99",
+          "3a2a0c6b-9005-b142-667c-384545ce4e81",
+          "1b514953-0a75-b1f5-2b89-a5f5680e7348",
+          "a7c13d00-c6b7-b826-fce9-b0437ebdcb77",
+          "e6114883-e9b6-1ec8-e6df-0ad58ac695b5",
+          "c59edc19-6464-8501-c933-28d49b9604a1"
+        ],
+        "data": {
+          "text": false,
+          "style": {
+            "base": {
+              "main": {
+                "noPseudo": {
+                  "gridColumnStart": "span 1",
+                  "gridColumnEnd": "span 1",
+                  "gridRowStart": "span 1",
+                  "gridRowEnd": "span 1"
+                }
+              }
+            }
+          },
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "8621730b-b9f3-dc46-e900-3b03ac03ae81",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda4"
+        ],
+        "children": [
+          "a10fdc64-1912-801d-b91b-87124a7eb324"
+        ],
+        "data": {
+          "text": true,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "a10fdc64-1912-801d-b91b-87124a7eb324",
+        "text": true,
+        "v": "Company"
+      },
+      {
+        "_id": "437870c0-5b23-f101-0062-ba9af1b9d76f",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+        ],
+        "children": [
+          "3eae6a88-f911-4bfa-8740-902e142fb53e",
+          "3df9998a-418a-a1a7-60f7-ffa4d95d9423"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "3eae6a88-f911-4bfa-8740-902e142fb53e",
+        "type": "Link",
+        "tag": "a",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda5"
+        ],
+        "children": [
+          "377a0ea8-d23f-6915-4767-63d71d31fca1"
+        ],
+        "data": {
+          "block": "",
+          "attr": {
+            "href": "#",
+            "id": ""
+          },
+          "button": false,
+          "link": {
+            "mode": "external",
+            "href": "#"
+          },
+          "eventIds": [],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "377a0ea8-d23f-6915-4767-63d71d31fca1",
+        "text": true,
+        "v": "Home"
+      },
+      {
+        "_id": "3df9998a-418a-a1a7-60f7-ffa4d95d9423",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "f974a887-2ce0-3f21-4971-f0f926e66a99",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+        ],
+        "children": [
+          "8a1faae7-6e94-ad75-dfe5-9550e5aedec0",
+          "23e2d0f1-dce9-539c-8ff9-4ce663f0bf93"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "8a1faae7-6e94-ad75-dfe5-9550e5aedec0",
+        "type": "Link",
+        "tag": "a",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda5"
+        ],
+        "children": [
+          "935f6a50-f897-5210-f843-8b5c148d9948"
+        ],
+        "data": {
+          "block": "",
+          "attr": {
+            "href": "#",
+            "id": ""
+          },
+          "button": false,
+          "link": {
+            "mode": "external",
+            "href": "#"
+          },
+          "eventIds": [],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "935f6a50-f897-5210-f843-8b5c148d9948",
+        "text": true,
+        "v": "Features"
+      },
+      {
+        "_id": "23e2d0f1-dce9-539c-8ff9-4ce663f0bf93",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "3a2a0c6b-9005-b142-667c-384545ce4e81",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+        ],
+        "children": [
+          "51ea2c48-582d-8b7f-5780-cb14f9c7a278",
+          "cbf6ead6-8b66-2304-d3d7-a93d476ddfa8"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "51ea2c48-582d-8b7f-5780-cb14f9c7a278",
+        "type": "Link",
+        "tag": "a",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda5"
+        ],
+        "children": [
+          "b1c46bb7-785b-3287-a884-ddfacaf5c543"
+        ],
+        "data": {
+          "block": "",
+          "attr": {
+            "href": "#",
+            "id": ""
+          },
+          "button": false,
+          "link": {
+            "mode": "external",
+            "href": "#"
+          },
+          "eventIds": [],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "b1c46bb7-785b-3287-a884-ddfacaf5c543",
+        "text": true,
+        "v": "About"
+      },
+      {
+        "_id": "cbf6ead6-8b66-2304-d3d7-a93d476ddfa8",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "1b514953-0a75-b1f5-2b89-a5f5680e7348",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+        ],
+        "children": [
+          "8882c351-e7e6-ba21-f317-fdaa8909a52a",
+          "907a1785-cf1d-75c4-9b73-e834435ba548"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "8882c351-e7e6-ba21-f317-fdaa8909a52a",
+        "type": "Link",
+        "tag": "a",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda5"
+        ],
+        "children": [
+          "711bee93-90bd-aeda-6b7c-a3ddb0547c50"
+        ],
+        "data": {
+          "block": "",
+          "attr": {
+            "href": "#",
+            "id": ""
+          },
+          "button": false,
+          "link": {
+            "mode": "external",
+            "href": "#"
+          },
+          "eventIds": [],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "711bee93-90bd-aeda-6b7c-a3ddb0547c50",
+        "text": true,
+        "v": "Case Studies"
+      },
+      {
+        "_id": "907a1785-cf1d-75c4-9b73-e834435ba548",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "a7c13d00-c6b7-b826-fce9-b0437ebdcb77",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+        ],
+        "children": [
+          "2802a7c2-8060-4e38-33a8-39940e49e8fe",
+          "9050d65c-4362-f403-d00e-5c8c4d6b6713"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "2802a7c2-8060-4e38-33a8-39940e49e8fe",
+        "type": "Link",
+        "tag": "a",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda5"
+        ],
+        "children": [
+          "d594c561-b7d1-48d4-84c8-5d1659c770f9"
+        ],
+        "data": {
+          "block": "",
+          "attr": {
+            "href": "#",
+            "id": ""
+          },
+          "button": false,
+          "link": {
+            "mode": "external",
+            "href": "#"
+          },
+          "eventIds": [],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "d594c561-b7d1-48d4-84c8-5d1659c770f9",
+        "text": true,
+        "v": "Blog"
+      },
+      {
+        "_id": "9050d65c-4362-f403-d00e-5c8c4d6b6713",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "e6114883-e9b6-1ec8-e6df-0ad58ac695b5",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+        ],
+        "children": [
+          "05bc73b2-05ff-4cfc-4843-4634b841f199",
+          "f84d4578-0b8f-3432-b5c6-42eea91a601e"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "05bc73b2-05ff-4cfc-4843-4634b841f199",
+        "type": "Link",
+        "tag": "a",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda5"
+        ],
+        "children": [
+          "6ac2a8eb-6b75-527b-f71f-e43eac907b59"
+        ],
+        "data": {
+          "block": "",
+          "attr": {
+            "href": "#",
+            "id": ""
+          },
+          "button": false,
+          "link": {
+            "mode": "external",
+            "href": "#"
+          },
+          "eventIds": [],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "6ac2a8eb-6b75-527b-f71f-e43eac907b59",
+        "text": true,
+        "v": "Pricing"
+      },
+      {
+        "_id": "f84d4578-0b8f-3432-b5c6-42eea91a601e",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "c59edc19-6464-8501-c933-28d49b9604a1",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+        ],
+        "children": [
+          "768f9ebe-9094-f72a-823c-4815ebf2ca83",
+          "ca0bd8b0-6be9-76e9-b89c-ee66db110cf7"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "768f9ebe-9094-f72a-823c-4815ebf2ca83",
+        "type": "Link",
+        "tag": "a",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda5"
+        ],
+        "children": [
+          "4acee08a-eea2-1235-33a6-7c6cb6b0531f"
+        ],
+        "data": {
+          "block": "",
+          "attr": {
+            "href": "#",
+            "id": ""
+          },
+          "button": false,
+          "link": {
+            "mode": "external",
+            "href": "#"
+          },
+          "eventIds": [],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "4acee08a-eea2-1235-33a6-7c6cb6b0531f",
+        "text": true,
+        "v": "Contact"
+      },
+      {
+        "_id": "ca0bd8b0-6be9-76e9-b89c-ee66db110cf7",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "241e877a-9c38-9d8c-e653-51fccc5ffac5",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda3"
+        ],
+        "children": [
+          "51270a06-5c4d-a3e2-4e94-9458f27e1b5f",
+          "9fc753df-193c-faa2-3911-a2ce640af1ae",
+          "58811963-5762-1811-17d1-824dcd4e9d31",
+          "97c550af-7b5b-5076-5e3c-d2a3c27cc883"
+        ],
+        "data": {
+          "text": false,
+          "style": {
+            "base": {
+              "main": {
+                "noPseudo": {
+                  "gridColumnStart": "span 1",
+                  "gridColumnEnd": "span 1",
+                  "gridRowStart": "span 1",
+                  "gridRowEnd": "span 1"
+                }
+              }
+            }
+          },
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "51270a06-5c4d-a3e2-4e94-9458f27e1b5f",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda4"
+        ],
+        "children": [
+          "f449bc4e-dbaa-97ef-1012-d883857e519e"
+        ],
+        "data": {
+          "text": true,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "f449bc4e-dbaa-97ef-1012-d883857e519e",
+        "text": true,
+        "v": "Legal"
+      },
+      {
+        "_id": "9fc753df-193c-faa2-3911-a2ce640af1ae",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+        ],
+        "children": [
+          "1283263c-6c9d-68c3-6969-9f64e2e0252e",
+          "6a59b0ea-11b4-4037-5cda-0d1db884a1d9"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "1283263c-6c9d-68c3-6969-9f64e2e0252e",
+        "type": "Link",
+        "tag": "a",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda5"
+        ],
+        "children": [
+          "4f0b92d8-787a-f0d7-8e25-37c355299499"
+        ],
+        "data": {
+          "block": "",
+          "attr": {
+            "href": "#",
+            "id": ""
+          },
+          "button": false,
+          "link": {
+            "mode": "external",
+            "href": "#"
+          },
+          "eventIds": [],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "4f0b92d8-787a-f0d7-8e25-37c355299499",
+        "text": true,
+        "v": "Privacy Policy"
+      },
+      {
+        "_id": "6a59b0ea-11b4-4037-5cda-0d1db884a1d9",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "58811963-5762-1811-17d1-824dcd4e9d31",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+        ],
+        "children": [
+          "00de6af0-e68f-333e-d81a-aded879688e9",
+          "86263c55-1a7c-6a02-4ba3-75a74fa21285"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "00de6af0-e68f-333e-d81a-aded879688e9",
+        "type": "Link",
+        "tag": "a",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda5"
+        ],
+        "children": [
+          "56fbc758-02b4-6f67-9786-296f1d5d4fa6"
+        ],
+        "data": {
+          "block": "",
+          "attr": {
+            "href": "#",
+            "id": ""
+          },
+          "button": false,
+          "link": {
+            "mode": "external",
+            "href": "#"
+          },
+          "eventIds": [],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "56fbc758-02b4-6f67-9786-296f1d5d4fa6",
+        "text": true,
+        "v": "Terms of Service"
+      },
+      {
+        "_id": "86263c55-1a7c-6a02-4ba3-75a74fa21285",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "97c550af-7b5b-5076-5e3c-d2a3c27cc883",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+        ],
+        "children": [
+          "6f9480f1-c073-fab8-06f8-6b732f20bbec",
+          "c778be8a-7019-3d71-685c-a2a48ddca250"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "6f9480f1-c073-fab8-06f8-6b732f20bbec",
+        "type": "Link",
+        "tag": "a",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda5"
+        ],
+        "children": [
+          "6409bc01-c712-b08e-995a-17cbd9ddd6bd"
+        ],
+        "data": {
+          "block": "",
+          "attr": {
+            "href": "#",
+            "id": ""
+          },
+          "button": false,
+          "link": {
+            "mode": "external",
+            "href": "#"
+          },
+          "eventIds": [],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "6409bc01-c712-b08e-995a-17cbd9ddd6bd",
+        "text": true,
+        "v": "Cookie Policy"
+      },
+      {
+        "_id": "c778be8a-7019-3d71-685c-a2a48ddca250",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "2c3efddc-2ee5-ca67-a682-80c41278cf94",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda3"
+        ],
+        "children": [
+          "3466170a-9433-6d6d-cc5c-aa2860cbf5ae",
+          "ae2926a8-3c13-7da2-a5c3-20e3ffc4c43f",
+          "088bbe96-d555-35d8-f3b9-c062ad6e4289",
+          "28bd24dd-5d47-4267-0dcd-eb774b669ff6",
+          "c9b29adc-8a88-a6a7-87fb-763de4218160"
+        ],
+        "data": {
+          "text": false,
+          "style": {
+            "base": {
+              "main": {
+                "noPseudo": {
+                  "gridColumnStart": "span 1",
+                  "gridColumnEnd": "span 1",
+                  "gridRowStart": "span 1",
+                  "gridRowEnd": "span 1"
+                }
+              }
+            }
+          },
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "3466170a-9433-6d6d-cc5c-aa2860cbf5ae",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda4"
+        ],
+        "children": [
+          "06516061-91cf-4c04-f652-78c3b45972ea"
+        ],
+        "data": {
+          "text": true,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "06516061-91cf-4c04-f652-78c3b45972ea",
+        "text": true,
+        "v": "Social media"
+      },
+      {
+        "_id": "ae2926a8-3c13-7da2-a5c3-20e3ffc4c43f",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+        ],
+        "children": [
+          "072ecc56-7647-180f-9cc3-c8ac1e6a79c4",
+          "8d606689-31fb-07b3-09b3-776836860387"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "072ecc56-7647-180f-9cc3-c8ac1e6a79c4",
+        "type": "Link",
+        "tag": "a",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda5"
+        ],
+        "children": [
+          "e8a3e8c3-1e64-a33c-ab15-8b45cb82d0c5"
+        ],
+        "data": {
+          "block": "",
+          "button": false,
+          "link": {
+            "mode": "external",
+            "url": "instagram.com",
+            "target": "_blank"
+          },
+          "eventIds": [],
+          "attr": {
+            "id": ""
+          },
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "e8a3e8c3-1e64-a33c-ab15-8b45cb82d0c5",
+        "text": true,
+        "v": "Instagram"
+      },
+      {
+        "_id": "8d606689-31fb-07b3-09b3-776836860387",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "088bbe96-d555-35d8-f3b9-c062ad6e4289",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+        ],
+        "children": [
+          "e6acde49-37b9-a4da-c630-5203ee6f82a5",
+          "57e8b7b1-3adb-4f5c-eee9-301d1e45800e"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "e6acde49-37b9-a4da-c630-5203ee6f82a5",
+        "type": "Link",
+        "tag": "a",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda5"
+        ],
+        "children": [
+          "a6cb5191-31fa-ab59-bc74-60ecdca3eb28"
+        ],
+        "data": {
+          "block": "",
+          "button": false,
+          "link": {
+            "mode": "external",
+            "url": "fb.com",
+            "target": "_blank"
+          },
+          "eventIds": [],
+          "attr": {
+            "id": ""
+          },
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "a6cb5191-31fa-ab59-bc74-60ecdca3eb28",
+        "text": true,
+        "v": "Facebook"
+      },
+      {
+        "_id": "57e8b7b1-3adb-4f5c-eee9-301d1e45800e",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "28bd24dd-5d47-4267-0dcd-eb774b669ff6",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+        ],
+        "children": [
+          "b77d7a8a-0044-15f1-5ce0-925082eb13e6",
+          "f2a0ae34-3cbb-2248-9dfb-6925ce0fef91"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "b77d7a8a-0044-15f1-5ce0-925082eb13e6",
+        "type": "Link",
+        "tag": "a",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda5"
+        ],
+        "children": [
+          "0dbc3b85-5c95-b4bf-3976-85fda82b8c19"
+        ],
+        "data": {
+          "block": "",
+          "button": false,
+          "link": {
+            "mode": "external",
+            "url": "linkedin.com",
+            "target": "_blank"
+          },
+          "eventIds": [],
+          "attr": {
+            "id": ""
+          },
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "0dbc3b85-5c95-b4bf-3976-85fda82b8c19",
+        "text": true,
+        "v": "Linkedin"
+      },
+      {
+        "_id": "f2a0ae34-3cbb-2248-9dfb-6925ce0fef91",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "c9b29adc-8a88-a6a7-87fb-763de4218160",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+        ],
+        "children": [
+          "62072777-85c2-5956-423e-8226acb34b52",
+          "c3eb337c-c962-c057-b4f5-5c5eb07c75f0"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "62072777-85c2-5956-423e-8226acb34b52",
+        "type": "Link",
+        "tag": "a",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda5"
+        ],
+        "children": [
+          "8b460607-7e04-2a34-ed03-4d779217d7a5"
+        ],
+        "data": {
+          "block": "",
+          "button": false,
+          "link": {
+            "mode": "external",
+            "url": "twitter.com",
+            "target": "_blank"
+          },
+          "eventIds": [],
+          "attr": {
+            "id": ""
+          },
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "8b460607-7e04-2a34-ed03-4d779217d7a5",
+        "text": true,
+        "v": "Twitter"
+      },
+      {
+        "_id": "c3eb337c-c962-c057-b4f5-5c5eb07c75f0",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "036de4c0-2e66-caac-8104-045b3c224132",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda3"
+        ],
+        "children": [
+          "aa7a4afd-c060-612b-2648-d6ecf66687c2",
+          "47d9f4f4-3a92-54a4-26a3-6d8c4738c579",
+          "92eb2fa6-696a-001a-733e-797714a177ef",
+          "c86eaa9f-4489-6111-c4f0-d65097e3f7fa",
+          "a6bff15d-c292-2531-9b50-153de1e18626",
+          "8ab093af-73b6-ce5e-40a7-e23717347a6d"
+        ],
+        "data": {
+          "text": false,
+          "style": {
+            "base": {
+              "main": {
+                "noPseudo": {
+                  "gridColumnStart": "span 1",
+                  "gridColumnEnd": "span 1",
+                  "gridRowStart": "span 1",
+                  "gridRowEnd": "span 1"
+                }
+              }
+            }
+          },
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "aa7a4afd-c060-612b-2648-d6ecf66687c2",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda4"
+        ],
+        "children": [
+          "46bd3109-c61f-9c2b-9fbc-2aec70813f67"
+        ],
+        "data": {
+          "text": true,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "46bd3109-c61f-9c2b-9fbc-2aec70813f67",
+        "text": true,
+        "v": "Webflow stuff"
+      },
+      {
+        "_id": "47d9f4f4-3a92-54a4-26a3-6d8c4738c579",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+        ],
+        "children": [
+          "17b5aed4-c621-9d0f-3c91-543fab0bb5f8",
+          "8c2550ff-26d4-3de8-ab35-55c2f1db6b90"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "17b5aed4-c621-9d0f-3c91-543fab0bb5f8",
+        "type": "Link",
+        "tag": "a",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda5"
+        ],
+        "children": [
+          "f64dbfc7-d9be-db02-8945-549c1f03209f"
+        ],
+        "data": {
+          "block": "",
+          "button": false,
+          "link": {
+            "mode": "external",
+            "href": "#"
+          },
+          "eventIds": [],
+          "attr": {
+            "id": "",
+            "href": "#"
+          },
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "f64dbfc7-d9be-db02-8945-549c1f03209f",
+        "text": true,
+        "v": "Style Guide"
+      },
+      {
+        "_id": "8c2550ff-26d4-3de8-ab35-55c2f1db6b90",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "92eb2fa6-696a-001a-733e-797714a177ef",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+        ],
+        "children": [
+          "0ab04990-d4cd-1494-c6f4-24fc1808ff57",
+          "fb3f6ec4-4199-d10b-3534-5e37413b85a2"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "0ab04990-d4cd-1494-c6f4-24fc1808ff57",
+        "type": "Link",
+        "tag": "a",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda5"
+        ],
+        "children": [
+          "4a7f4e4b-b23c-8b77-29f2-cfc869601e1a"
+        ],
+        "data": {
+          "block": "",
+          "button": false,
+          "link": {
+            "mode": "external",
+            "href": "#"
+          },
+          "eventIds": [],
+          "attr": {
+            "id": "",
+            "href": "#"
+          },
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "4a7f4e4b-b23c-8b77-29f2-cfc869601e1a",
+        "text": true,
+        "v": "Licensing"
+      },
+      {
+        "_id": "fb3f6ec4-4199-d10b-3534-5e37413b85a2",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "c86eaa9f-4489-6111-c4f0-d65097e3f7fa",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+        ],
+        "children": [
+          "ea490e08-ab16-c394-9c9b-3252e9201185",
+          "53a77a69-b581-f7f4-8d8e-fb0264d179d6"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "ea490e08-ab16-c394-9c9b-3252e9201185",
+        "type": "Link",
+        "tag": "a",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda5"
+        ],
+        "children": [
+          "09ce89b8-4db4-4a07-1643-16f9205cc61a"
+        ],
+        "data": {
+          "block": "",
+          "button": false,
+          "link": {
+            "mode": "external",
+            "href": "#"
+          },
+          "eventIds": [],
+          "attr": {
+            "id": "",
+            "href": "#"
+          },
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "09ce89b8-4db4-4a07-1643-16f9205cc61a",
+        "text": true,
+        "v": "Instructions"
+      },
+      {
+        "_id": "53a77a69-b581-f7f4-8d8e-fb0264d179d6",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "a6bff15d-c292-2531-9b50-153de1e18626",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+        ],
+        "children": [
+          "0107e84e-86d5-cee7-ac51-656b0c7d747a",
+          "02785f9b-3846-2162-77e3-40b150c4ae23"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "0107e84e-86d5-cee7-ac51-656b0c7d747a",
+        "type": "Link",
+        "tag": "a",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda5"
+        ],
+        "children": [
+          "6972aa01-378d-2e3d-eb2b-ac4724100545"
+        ],
+        "data": {
+          "block": "",
+          "button": false,
+          "link": {
+            "mode": "external",
+            "href": "#"
+          },
+          "eventIds": [],
+          "attr": {
+            "id": "",
+            "href": "#"
+          },
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "6972aa01-378d-2e3d-eb2b-ac4724100545",
+        "text": true,
+        "v": "Change Log"
+      },
+      {
+        "_id": "02785f9b-3846-2162-77e3-40b150c4ae23",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "8ab093af-73b6-ce5e-40a7-e23717347a6d",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+        ],
+        "children": [
+          "646e4b55-73dc-64fb-ab51-86e23d3b822c",
+          "8197b029-2a9f-52fc-55d9-6c90819d2934"
+        ],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "646e4b55-73dc-64fb-ab51-86e23d3b822c",
+        "type": "Link",
+        "tag": "a",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda5",
+          "9b49c2a4-7789-3594-4d01-f2f4c9a48ff5"
+        ],
+        "children": [
+          "c666d13a-5acf-b4b5-4d49-2b0100df01b6"
+        ],
+        "data": {
+          "block": "",
+          "button": false,
+          "link": {
+            "mode": "external",
+            "target": "_blank",
+            "url": "https://webflow.com/templates/designers/over-sight"
+          },
+          "eventIds": [],
+          "attr": {
+            "id": ""
+          },
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "c666d13a-5acf-b4b5-4d49-2b0100df01b6",
+        "text": true,
+        "v": "GET TEMPLATE"
+      },
+      {
+        "_id": "8197b029-2a9f-52fc-55d9-6c90819d2934",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+        ],
+        "children": [],
+        "data": {
+          "tag": "div",
+          "text": false,
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "4e0497fe-8b5f-3657-e6ad-466871b284a8",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda8"
+        ],
+        "children": [
+          "f2904965-de93-d715-3cd6-abc4e2316f6b",
+          "1e00ba14-9f39-bd07-7841-0fb84a8d79a3"
+        ],
+        "data": {
+          "text": false,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "f2904965-de93-d715-3cd6-abc4e2316f6b",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "c05a4660-8819-8364-76a4-1ef26fc23da0"
+        ],
+        "children": [
+          "63b21df1-a068-b1bd-cc97-69b0280a44e4"
+        ],
+        "data": {
+          "text": false,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "63b21df1-a068-b1bd-cc97-69b0280a44e4",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda9"
+        ],
+        "children": [
+          "6cd55fa6-57ba-5bd2-cbc4-f5fc722cc79d",
+          "d9f336d9-36ad-d045-53d2-d7811ea0ed70"
+        ],
+        "data": {
+          "text": true,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "6cd55fa6-57ba-5bd2-cbc4-f5fc722cc79d",
+        "text": true,
+        "v": "Created by "
+      },
+      {
+        "_id": "d9f336d9-36ad-d045-53d2-d7811ea0ed70",
+        "type": "Link",
+        "tag": "a",
+        "classes": [
+          "f31f878a-7289-b5bb-0a73-5f745464a54d"
+        ],
+        "children": [
+          "8eb317e7-5e0e-a5df-9d38-e7d93d27798b"
+        ],
+        "data": {
+          "block": "",
+          "attr": {
+            "href": "#"
+          },
+          "button": false,
+          "link": {
+            "url": "http://madebyoversight.com/",
+            "mode": "external",
+            "target": "_blank"
+          },
+          "eventIds": [],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "8eb317e7-5e0e-a5df-9d38-e7d93d27798b",
+        "text": true,
+        "v": "OVERSIGHT"
+      },
+      {
+        "_id": "1e00ba14-9f39-bd07-7841-0fb84a8d79a3",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "c05a4660-8819-8364-76a4-1ef26fc23da0"
+        ],
+        "children": [
+          "d5be21cc-27dc-bfb1-68e9-e45c4b16b64a"
+        ],
+        "data": {
+          "text": false,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "d5be21cc-27dc-bfb1-68e9-e45c4b16b64a",
+        "type": "Block",
+        "tag": "div",
+        "classes": [
+          "4efbd5bc-0f0d-96dc-743b-9c4a48bccda9"
+        ],
+        "children": [
+          "c370c117-7165-a256-c70d-27c38412c2be",
+          "913d41bc-0e80-3d59-0cdc-117531926731"
+        ],
+        "data": {
+          "text": true,
+          "tag": "div",
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "attr": {
+            "id": ""
+          },
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "c370c117-7165-a256-c70d-27c38412c2be",
+        "text": true,
+        "v": "Powered by "
+      },
+      {
+        "_id": "913d41bc-0e80-3d59-0cdc-117531926731",
+        "type": "Link",
+        "tag": "a",
+        "classes": [
+          "f31f878a-7289-b5bb-0a73-5f745464a54d"
+        ],
+        "children": [
+          "1f03746c-abbb-0660-6bb9-ecf12bfc2696"
+        ],
+        "data": {
+          "block": "",
+          "attr": {
+            "href": "#"
+          },
+          "button": false,
+          "link": {
+            "url": "https://webflow.com/",
+            "mode": "external",
+            "target": "_blank"
+          },
+          "eventIds": [],
+          "devlink": {
+            "runtimeProps": {},
+            "slot": ""
+          },
+          "displayName": "",
+          "xattr": [],
+          "search": {
+            "exclude": false
+          },
+          "visibility": {
+            "conditions": [],
+            "keepInHtml": {
+              "tag": "False",
+              "val": {}
+            }
+          }
+        }
+      },
+      {
+        "_id": "1f03746c-abbb-0660-6bb9-ecf12bfc2696",
+        "text": true,
+        "v": "WEBFLOW"
+      }
+    ],
+    "styles": [
+      {
+        "_id": "4efbd5bc-0f0d-96dc-743b-9c4a48bccda0",
+        "fake": false,
+        "type": "class",
+        "name": "Footer Wrapper",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "display: flex; justify-content: space-between; align-items: flex-start;",
+        "variants": {
+          "small": {
+            "styleLess": "padding-right: 0px; flex-direction: column; align-items: flex-start; grid-row-gap: 30px; text-align: left;"
+          },
+          "medium": {
+            "styleLess": "flex-direction: column; grid-row-gap: 60px;"
+          },
+          "tiny": {
+            "styleLess": "grid-row-gap: 10px;"
+          }
+        },
+        "children": [],
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "aa80c6c0-8fdc-0362-1527-57a4c2ba2fcd",
+        "fake": false,
+        "type": "class",
+        "name": "Footer Signup Holder",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "display: flex; flex-direction: column; grid-row-gap: 12px;",
+        "variants": {
+          "tiny": {
+            "styleLess": "width: 100%;"
+          },
+          "small": {
+            "styleLess": "width: auto;"
+          }
+        },
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "f31f878a-7289-b5bb-0a73-5f745464a54d",
+        "fake": false,
+        "type": "class",
+        "name": "Dark Link",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "transition-property: color; transition-duration: 375ms; transition-timing-function: ease; color: hsla(0, 0.00%, 100.00%, 1.00); font-size: 18px; font-weight: 600; text-decoration: underline;",
+        "variants": {
+          "main_hover": {
+            "styleLess": "color: hsla(216.28458498023716, 0.00%, 63.33%, 1.00);"
+          }
+        },
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "a4127bfc-f3e9-cdb5-e951-458dfc420056",
+        "fake": false,
+        "type": "class",
+        "name": "Footer Container",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "position: relative; z-index: 2; padding-top: 50px; padding-bottom: 30px;",
+        "variants": {
+          "medium": {
+            "styleLess": "border-top-left-radius: 20px; border-top-right-radius: 20px; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;"
+          },
+          "tiny": {
+            "styleLess": "padding-top: 30px;"
+          }
+        },
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "a4083756-4a2d-f846-9988-48f343c7c9d0",
+        "fake": false,
+        "type": "class",
+        "name": "Container",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "position: relative; z-index: 3; max-width: 1440px; margin-right: auto; margin-left: auto; padding-top: 3em; padding-right: 3em; padding-bottom: 3em; padding-left: 3em;",
+        "variants": {},
+        "children": [
+          "f90f4f90-f729-3523-ef67-f5cbc8cf4aab",
+          "b6f5b02d-b839-60ed-05d5-05532cc55e52",
+          "124e5381-cd08-77de-afe4-66b304481c92",
+          "bffb3d83-c2e7-0a1d-cb7c-c143b43deff3",
+          "c548dc2d-f636-3063-78de-297b1d40591c",
+          "6c4301b3-bcff-2cfd-f06d-eb6f91fe63ec",
+          "99379f23-6789-a48a-3c82-3e0cba4a8bb9"
+        ],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "1bc86d57-09bf-6a41-c9ad-fffcda3c9080",
+        "fake": false,
+        "type": "class",
+        "name": "Success Message",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "position: relative; z-index: 2; padding-top: 53px; padding-bottom: 53px; background-color: #24483a; color: hsla(0, 0.00%, 100.00%, 1.00); font-size: 26px; line-height: 140%; font-weight: 500;",
+        "variants": {},
+        "children": [
+          "74e7227c-cefb-fa33-e0c8-259fce0990a4"
+        ],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "c3463967-f4dd-f86f-6772-a9a3c23db77c",
+        "fake": false,
+        "type": "class",
+        "name": "Error Message ",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "width: 100%; margin-bottom: 0px; border-top-style: solid; border-top-width: 1px; border-top-color: hsla(0, 100.00%, 51.78%, 1.00); border-right-style: solid; border-right-width: 1px; border-right-color: hsla(0, 100.00%, 51.78%, 1.00); border-bottom-style: solid; border-bottom-width: 1px; border-bottom-color: hsla(0, 100.00%, 51.78%, 1.00); border-left-style: solid; border-left-width: 1px; border-left-color: hsla(0, 100.00%, 51.78%, 1.00); background-color: #1e382c; font-family: 42 Dotsans; color: hsla(0, 0.00%, 100.00%, 1.00); font-size: 16px; line-height: 110%; font-weight: 400; text-align: center;",
+        "variants": {
+          "main_placeholder": {
+            "styleLess": "font-family: IBM Plex Sans Hebrew; color: #7d7d7d; font-size: 15px;"
+          }
+        },
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "dadaace4-3b23-4134-1c1b-c18ff48d6322",
+        "fake": false,
+        "type": "class",
+        "name": "Nav Line",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "position: absolute; left: 0%; top: auto; right: 0%; bottom: 0%; width: 0%; height: 2px; background-color: #24483a;",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "c142c6f6-b7c3-326c-5fac-bc1c1fd44055",
+        "fake": false,
+        "type": "class",
+        "name": "Footer Holder",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "position: relative; z-index: 6; padding-bottom: 70px; background-color: #173529; color: #1e382c;",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "9b49c2a4-7789-3594-4d01-f2f4c9a48ff5",
+        "fake": false,
+        "type": "class",
+        "name": "lAST",
+        "namespace": "",
+        "comb": "&",
+        "styleLess": "color: white; font-weight: 600;",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "a4083756-4a2d-f846-9988-48f343c7c9d8",
+        "fake": false,
+        "type": "class",
+        "name": "Section",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "",
+        "variants": {},
+        "children": [
+          "e127c0cb-66cf-73dd-1fa6-18e298aa2e74",
+          "a099acfc-f819-4189-80a7-9efb32136afa",
+          "064515b1-6399-cb29-1721-5ecfec82e8eb",
+          "1c6ca3ca-3019-b0ca-bf4b-6f45c734e738",
+          "dd1f84b8-3d80-ddf1-a40a-1ca96fddd21c",
+          "643974e5-ee6a-5043-7e94-99bb316220d5",
+          "47c2a0bb-5822-5e1a-e8b8-99e1c8f5054b"
+        ],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "4efbd5bc-0f0d-96dc-743b-9c4a48bccda9",
+        "fake": false,
+        "type": "class",
+        "name": "Footer Copyright Center",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "font-family: 42 Dotsans; color: hsla(0, 0.00%, 100.00%, 1.00); font-size: 18px; text-transform: uppercase;",
+        "variants": {},
+        "children": [],
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "e6170935-94d8-3a02-e587-aaa1d35f828f",
+        "fake": false,
+        "type": "class",
+        "name": "Social Media Container",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "width: 24px;",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "4efbd5bc-0f0d-96dc-743b-9c4a48bccda3",
+        "fake": false,
+        "type": "class",
+        "name": "Footer Block",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; grid-column-gap: 8px; grid-row-gap: 8px;",
+        "variants": {
+          "small": {
+            "styleLess": "align-items: flex-start; text-align: left;"
+          },
+          "tiny": {
+            "styleLess": "padding-top: 19px; grid-row-gap: 7px;"
+          }
+        },
+        "children": [],
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "97e16a29-b0bb-c798-3549-475ec6c4945a",
+        "fake": false,
+        "type": "class",
+        "name": "Form Button Holder",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "position: absolute; right: 3px;",
+        "variants": {
+          "tiny": {
+            "styleLess": "position: static; display: flex; flex-direction: column; flex-wrap: nowrap;"
+          }
+        },
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "4efbd5bc-0f0d-96dc-743b-9c4a48bccda4",
+        "fake": false,
+        "type": "class",
+        "name": "Title Small",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "margin-bottom: 0px; font-family: 42 Dotsans; color: hsla(0, 0.00%, 100.00%, 1.00); font-size: 18px; line-height: 1.2; letter-spacing: 0px; text-transform: none;",
+        "variants": {
+          "medium": {
+            "styleLess": "font-weight: 600;"
+          },
+          "tiny": {
+            "styleLess": "margin-bottom: -2px; font-size: 16px; font-weight: 500;"
+          }
+        },
+        "children": [],
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "4efbd5bc-0f0d-96dc-743b-9c4a48bccda5",
+        "fake": false,
+        "type": "class",
+        "name": "Footer Link",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "opacity: 0.7; transition-property: opacity; transition-duration: 250ms; transition-timing-function: ease; color: hsla(0, 0.00%, 100.00%, 1.00); font-size: 16px; line-height: 140%; font-weight: 400; text-decoration: none;",
+        "variants": {
+          "small_hover": {
+            "styleLess": "color: rgba(26, 27, 31, 0.75);"
+          },
+          "main_hover": {
+            "styleLess": "opacity: 100; color: hsla(0, 0.00%, 100.00%, 1.00);"
+          },
+          "small": {
+            "styleLess": "text-align: left;"
+          }
+        },
+        "children": [
+          "9b49c2a4-7789-3594-4d01-f2f4c9a48ff5"
+        ],
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "046873b5-9a47-43f1-742a-48e43238683f",
+        "fake": false,
+        "type": "class",
+        "name": "Dark",
+        "namespace": "",
+        "comb": "&",
+        "styleLess": "border-top-style: solid; border-top-color: hsla(0, 0.00%, 100.00%, 0.20); border-right-style: solid; border-right-color: hsla(0, 0.00%, 100.00%, 0.20); border-bottom-style: solid; border-bottom-color: hsla(0, 0.00%, 100.00%, 0.20); border-left-style: solid; border-left-color: hsla(0, 0.00%, 100.00%, 0.20); border-top-left-radius: 300px; border-top-right-radius: 300px; border-bottom-left-radius: 300px; border-bottom-right-radius: 300px; background-color: #173529; color: hsla(0, 0.00%, 100.00%, 1.00);",
+        "variants": {
+          "main_placeholder": {
+            "styleLess": "color: #ededed;"
+          }
+        },
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "61b71161-0400-ffc9-29b5-09bbe6fc0291",
+        "fake": false,
+        "type": "class",
+        "name": "Form",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "position: relative; display: flex; justify-content: flex-end; align-items: center; grid-column-gap: 5px;",
+        "variants": {
+          "tiny": {
+            "styleLess": "flex-direction: column; justify-content: center; align-items: stretch; grid-row-gap: 5px;"
+          }
+        },
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "ae5d39c8-9670-5dde-20f2-e073bb9c86cf",
+        "fake": false,
+        "type": "class",
+        "name": "Social Media Holder",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "display: flex; align-items: center; grid-column-gap: 30px;",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "c05a4660-8819-8364-76a4-1ef26fc23da0",
+        "fake": false,
+        "type": "class",
+        "name": "Footer Copyright Holder",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "a81b10df-6175-96f4-1c8a-1332ff6f0eee",
+        "fake": false,
+        "type": "class",
+        "name": "Social Media Image",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "width: 100%;",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "89874ccf-7b84-0d66-8cfa-965c63ffdb0c",
+        "fake": false,
+        "type": "class",
+        "name": "Text Field",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "width: 100%; height: 52px; margin-bottom: 0px; padding-left: 16px; border-top-style: solid; border-top-width: 1px; border-top-color: hsla(0, 0.00%, 85.20%, 1.00); border-right-style: solid; border-right-width: 1px; border-right-color: hsla(0, 0.00%, 85.20%, 1.00); border-bottom-style: solid; border-bottom-width: 1px; border-bottom-color: hsla(0, 0.00%, 85.20%, 1.00); border-left-style: solid; border-left-width: 1px; border-left-color: hsla(0, 0.00%, 85.20%, 1.00); border-top-left-radius: 8px; border-top-right-radius: 8px; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px; background-color: white; backdrop-filter: blur(19px); transition-property: border, border-color, box-shadow; transition-duration: 200ms, 450ms, 425ms; transition-timing-function: ease, ease, ease; font-family: 42 Dotsans; color: #1e382c; font-size: 18px; font-weight: 500;",
+        "variants": {
+          "main_placeholder": {
+            "styleLess": "color: hsla(152.3076923076923, 0.00%, 7.87%, 0.80); font-size: 16px; font-weight: 300;"
+          },
+          "main_focus": {
+            "styleLess": "border-top-width: 2px; border-top-color: #24483a; border-right-width: 2px; border-right-color: #24483a; border-bottom-width: 2px; border-bottom-color: #24483a; border-left-width: 2px; border-left-color: #24483a;"
+          },
+          "main_hover": {
+            "styleLess": "border-top-color: hsla(152.3076923076923, 17.96%, 22.49%, 1.00); border-right-color: hsla(152.3076923076923, 17.96%, 22.49%, 1.00); border-bottom-color: hsla(152.3076923076923, 17.96%, 22.49%, 1.00); border-left-color: hsla(152.3076923076923, 17.96%, 22.49%, 1.00);"
+          }
+        },
+        "children": [
+          "861ed642-62cf-0244-b20d-8ececc3c1d12",
+          "a98c1fce-906c-66f7-52ea-2b16bd1d35c6",
+          "046873b5-9a47-43f1-742a-48e43238683f"
+        ],
+        "createdBy": null,
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "61ea1a43-6b1c-224d-c55b-48753c130162",
+        "fake": false,
+        "type": "class",
+        "name": "Form Block",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "width: 350px; margin-bottom: 4px;",
+        "variants": {
+          "tiny": {
+            "styleLess": "width: 100%;"
+          }
+        },
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "e6d750e3-a1f7-4bc7-0009-650cd8920037",
+        "fake": false,
+        "type": "class",
+        "name": "Nav Link Wrapper",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "position: relative; display: flex; overflow: hidden; flex-direction: column; justify-content: flex-start; flex-wrap: nowrap; align-items: center;",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "4efbd5bc-0f0d-96dc-743b-9c4a48bccda2",
+        "fake": false,
+        "type": "class",
+        "name": "Footer Content",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "display: flex; grid-auto-columns: 1fr; grid-column-gap: 70px; grid-row-gap: 40px; grid-template-columns: auto auto 1fr; grid-template-rows: auto;",
+        "variants": {
+          "medium": {
+            "styleLess": "grid-column-gap: 60px;"
+          },
+          "small": {
+            "styleLess": "margin-top: 40px; flex-direction: column; flex-wrap: nowrap; grid-template-columns: 1fr; text-align: left;"
+          },
+          "tiny": {
+            "styleLess": "margin-top: 0px; grid-row-gap: 20px;"
+          }
+        },
+        "children": [],
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "4efbd5bc-0f0d-96dc-743b-9c4a48bccda8",
+        "fake": false,
+        "type": "class",
+        "name": "Footer Divider",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "display: flex; width: 100%; margin-top: 120px; padding-top: 40px; justify-content: space-between; align-items: center; border-top-style: solid; border-top-width: 1px; border-top-color: hsla(0, 0.00%, 100.00%, 0.20);",
+        "variants": {
+          "small": {
+            "styleLess": "margin-top: 60px;"
+          },
+          "tiny": {
+            "styleLess": "margin-top: 20px; padding-top: 20px; flex-direction: column; align-items: flex-start; grid-row-gap: 20px;"
+          },
+          "medium": {
+            "styleLess": "margin-top: 60px; padding-top: 20px;"
+          }
+        },
+        "children": [],
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "a4083756-4a2d-f846-9988-48f343c7c9d4",
+        "fake": false,
+        "type": "class",
+        "name": "Button",
+        "namespace": "",
+        "comb": "",
+        "styleLess": "display: flex; overflow: hidden; padding-top: 14px; padding-right: 34px; padding-bottom: 14px; padding-left: 34px; justify-content: center; align-items: center; grid-column-gap: 12px; grid-row-gap: 12px; border-top-left-radius: 30px; border-top-right-radius: 30px; border-bottom-left-radius: 30px; border-bottom-right-radius: 30px; background-color: #24483a; transition-property: transform, background-position, background-color; transition-duration: 325ms, 250ms, 450ms; transition-timing-function: cubic-bezier(.175, .885, .32, 1.275), ease, ease; font-family: 42 Dotsans; color: hsla(0, 0.00%, 100.00%, 1.00); font-size: 16px; font-weight: 500; text-align: center; letter-spacing: 0.1px;",
+        "variants": {
+          "main_hover": {
+            "styleLess": "transform: scale(1.05);"
+          },
+          "tiny": {
+            "styleLess": "backdrop-filter: blur(5px); text-align: center;"
+          }
+        },
+        "children": [
+          "009a6a4b-8f39-c4af-3177-ab5eb4cc56be",
+          "53992433-a876-9e41-deef-2f58292dc99a",
+          "99a94e48-a735-8089-203f-754811b16bc9",
+          "914c9457-13f2-ff8b-73de-70cea1c8c3a8"
+        ],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      },
+      {
+        "_id": "914c9457-13f2-ff8b-73de-70cea1c8c3a8",
+        "fake": false,
+        "type": "class",
+        "name": "Pricing Button",
+        "namespace": "",
+        "comb": "&",
+        "styleLess": "padding-top: 16px; padding-bottom: 16px; border-top-style: solid; border-top-width: 1px; border-top-color: hsla(0, 0.00%, 89.02%, 0.10); border-right-style: solid; border-right-width: 1px; border-right-color: hsla(0, 0.00%, 89.02%, 0.10); border-bottom-style: solid; border-bottom-width: 1px; border-bottom-color: hsla(0, 0.00%, 89.02%, 0.10); border-left-style: solid; border-left-width: 1px; border-left-color: hsla(0, 0.00%, 89.02%, 0.10); border-top-left-radius: 300px; border-top-right-radius: 300px; border-bottom-left-radius: 300px; border-bottom-right-radius: 300px; background-color: #f5f4ec; box-shadow: none /* inset 0 -1px 0 1px hsla(0, 0.00%, 0.00%, 0.37) */; color: #173529;",
+        "variants": {},
+        "children": [],
+        "createdBy": "615cc527672e40307e04bd36",
+        "origin": null,
+        "selector": null
+      }
+    ],
+    "assets": [
+      {
+        "cdnUrl": "https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5e88d484cbf5ba1c535e9_Instagram%20Icon.svg",
+        "siteId": "69a5e88d484cbf5ba1c535db",
+        "width": 25,
+        "isHD": false,
+        "height": 26,
+        "fileName": "69a5e88d484cbf5ba1c535e9_Instagram Icon.svg",
+        "createdOn": "2023-04-24T21:47:50.813Z",
+        "origFileName": "Instagram Icon.svg",
+        "alt": "Social Media Icon",
+        "fileHash": "7d3290313fe33c353249f194bcd0ad7e",
+        "translationLoading": false,
+        "variants": [],
+        "mimeType": "image/svg+xml",
+        "isFromWellKnownFolder": false,
+        "s3Url": "https://s3.amazonaws.com/webflow-prod-assets/69a5e88d484cbf5ba1c535db/69a5e88d484cbf5ba1c535e9_Instagram%20Icon.svg",
+        "thumbUrl": "https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5e88d484cbf5ba1c535e9_Instagram%20Icon.svg",
+        "_id": "69a5e88d484cbf5ba1c535e9",
+        "updatedOn": "2026-03-02T19:44:15.015Z",
+        "markedAsDeleted": false,
+        "fileSize": 1691,
+        "localizedSettings": {}
+      },
+      {
+        "cdnUrl": "https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5e88d484cbf5ba1c5370d_Twitter%20Icon.svg",
+        "siteId": "69a5e88d484cbf5ba1c535db",
+        "width": 25,
+        "isHD": false,
+        "height": 20,
+        "fileName": "69a5e88d484cbf5ba1c5370d_Twitter Icon.svg",
+        "createdOn": "2023-04-24T21:47:50.039Z",
+        "origFileName": "Twitter Icon.svg",
+        "alt": "Social Media Icon",
+        "fileHash": "ad84c489222ef1be473d41212eb76f81",
+        "translationLoading": false,
+        "variants": [],
+        "mimeType": "image/svg+xml",
+        "isFromWellKnownFolder": false,
+        "s3Url": "https://s3.amazonaws.com/webflow-prod-assets/69a5e88d484cbf5ba1c535db/69a5e88d484cbf5ba1c5370d_Twitter%20Icon.svg",
+        "thumbUrl": "https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5e88d484cbf5ba1c5370d_Twitter%20Icon.svg",
+        "_id": "69a5e88d484cbf5ba1c5370d",
+        "updatedOn": "2026-03-02T19:44:16.391Z",
+        "markedAsDeleted": false,
+        "fileSize": 873,
+        "localizedSettings": {}
+      },
+      {
+        "cdnUrl": "https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5e88d484cbf5ba1c5364d_Mail%20Icon.svg",
+        "siteId": "69a5e88d484cbf5ba1c535db",
+        "width": 24,
+        "isHD": false,
+        "height": 19,
+        "fileName": "69a5e88d484cbf5ba1c5364d_Mail Icon.svg",
+        "createdOn": "2023-04-24T21:47:50.821Z",
+        "origFileName": "Mail Icon.svg",
+        "alt": "Mail Icon",
+        "fileHash": "ff6675124cf41503514daf07cd5f60af",
+        "translationLoading": false,
+        "variants": [],
+        "mimeType": "image/svg+xml",
+        "isFromWellKnownFolder": false,
+        "s3Url": "https://s3.amazonaws.com/webflow-prod-assets/69a5e88d484cbf5ba1c535db/69a5e88d484cbf5ba1c5364d_Mail%20Icon.svg",
+        "thumbUrl": "https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5e88d484cbf5ba1c5364d_Mail%20Icon.svg",
+        "_id": "69a5e88d484cbf5ba1c5364d",
+        "updatedOn": "2026-03-02T19:44:15.185Z",
+        "markedAsDeleted": false,
+        "fileSize": 797,
+        "localizedSettings": {}
+      }
+    ],
+    "ix1": [],
+    "ix2": {
+      "interactions": [
+        {
+          "id": "i-263",
+          "interactionTypeId": "MOUSE_HOVER_INTERACTION",
+          "eventIds": [
+            "e-524",
+            "e-525"
+          ],
+          "target": "7c0598a5-ee0f-6552-ecb2-96125ccd5ce2",
+          "createdOn": 1759507442617
+        },
+        {
+          "id": "i-408",
+          "interactionTypeId": "MOUSE_HOVER_INTERACTION",
+          "eventIds": [
+            "e-797",
+            "e-798"
+          ],
+          "target": "69a5e88d484cbf5ba1c535c7|c9eca8f5-adb3-6d46-525b-33970ec34456",
+          "createdOn": 1786400289920
+        }
+      ],
+      "events": [
+        {
+          "id": "e-524",
+          "name": "",
+          "animationType": "custom",
+          "eventTypeId": "MOUSE_OVER",
+          "action": {
+            "id": "",
+            "actionTypeId": "GENERAL_START_ACTION",
+            "instant": true,
+            "config": {
+              "delay": 0,
+              "easing": "",
+              "duration": 0,
+              "actionListId": "a-88",
+              "affectedElements": {},
+              "playInReverse": false,
+              "autoStopEventId": "e-525"
+            }
+          },
+          "mediaQueries": [
+            "main"
+          ],
+          "target": {
+            "id": "7c0598a5-ee0f-6552-ecb2-96125ccd5ce2",
+            "appliesTo": "CLASS",
+            "styleBlockIds": [
+              "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+            ]
+          },
+          "targets": [
+            {
+              "id": "7c0598a5-ee0f-6552-ecb2-96125ccd5ce2",
+              "appliesTo": "CLASS",
+              "styleBlockIds": [
+                "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+              ]
+            }
+          ],
+          "config": {
+            "loop": false,
+            "playInReverse": false,
+            "scrollOffsetValue": null,
+            "scrollOffsetUnit": null,
+            "delay": null,
+            "direction": null,
+            "effectIn": null
+          },
+          "createdOn": 1759507442617
+        },
+        {
+          "id": "e-525",
+          "name": "",
+          "animationType": "custom",
+          "eventTypeId": "MOUSE_OUT",
+          "action": {
+            "id": "",
+            "actionTypeId": "GENERAL_START_ACTION",
+            "instant": true,
+            "config": {
+              "delay": 0,
+              "easing": "",
+              "duration": 0,
+              "actionListId": "a-89",
+              "affectedElements": {},
+              "playInReverse": false,
+              "autoStopEventId": "e-524"
+            }
+          },
+          "mediaQueries": [
+            "main"
+          ],
+          "target": {
+            "id": "7c0598a5-ee0f-6552-ecb2-96125ccd5ce2",
+            "appliesTo": "CLASS",
+            "styleBlockIds": [
+              "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+            ]
+          },
+          "targets": [
+            {
+              "id": "7c0598a5-ee0f-6552-ecb2-96125ccd5ce2",
+              "appliesTo": "CLASS",
+              "styleBlockIds": [
+                "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+              ]
+            }
+          ],
+          "config": {
+            "loop": false,
+            "playInReverse": false,
+            "scrollOffsetValue": null,
+            "scrollOffsetUnit": null,
+            "delay": null,
+            "direction": null,
+            "effectIn": null
+          },
+          "createdOn": 1759507442618
+        },
+        {
+          "id": "e-797",
+          "name": "",
+          "animationType": "preset",
+          "eventTypeId": "MOUSE_OVER",
+          "action": {
+            "id": "",
+            "actionTypeId": "GENERAL_START_ACTION",
+            "instant": true,
+            "config": {
+              "delay": 0,
+              "easing": "",
+              "duration": 0,
+              "actionListId": "a-136",
+              "affectedElements": {},
+              "playInReverse": false,
+              "autoStopEventId": "e-798"
+            }
+          },
+          "mediaQueries": [
+            "main"
+          ],
+          "target": {
+            "id": "69a5e88d484cbf5ba1c535c7|c9eca8f5-adb3-6d46-525b-33970ec34456",
+            "appliesTo": "CLASS",
+            "styleBlockIds": [
+              "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+            ]
+          },
+          "targets": [],
+          "config": {
+            "loop": false,
+            "playInReverse": false,
+            "scrollOffsetValue": null,
+            "scrollOffsetUnit": null,
+            "delay": null,
+            "direction": null,
+            "effectIn": null
+          },
+          "createdOn": 1786400289920
+        },
+        {
+          "id": "e-798",
+          "name": "",
+          "animationType": "preset",
+          "eventTypeId": "MOUSE_OUT",
+          "action": {
+            "id": "",
+            "actionTypeId": "GENERAL_START_ACTION",
+            "instant": true,
+            "config": {
+              "delay": 0,
+              "easing": "",
+              "duration": 0,
+              "actionListId": "a-137",
+              "affectedElements": {},
+              "playInReverse": false,
+              "autoStopEventId": "e-797"
+            }
+          },
+          "mediaQueries": [
+            "main"
+          ],
+          "target": {
+            "id": "69a5e88d484cbf5ba1c535c7|c9eca8f5-adb3-6d46-525b-33970ec34456",
+            "appliesTo": "CLASS",
+            "styleBlockIds": [
+              "e6d750e3-a1f7-4bc7-0009-650cd8920037"
+            ]
+          },
+          "targets": [],
+          "config": {
+            "loop": false,
+            "playInReverse": false,
+            "scrollOffsetValue": null,
+            "scrollOffsetUnit": null,
+            "delay": null,
+            "direction": null,
+            "effectIn": null
+          },
+          "createdOn": 1786400289920
+        }
+      ],
+      "actionLists": [
+        {
+          "id": "a-88",
+          "title": "Nav Link -> Hover On",
+          "actionItemGroups": [
+            {
+              "actionItems": [
+                {
+                  "id": "a-88-n",
+                  "actionTypeId": "STYLE_SIZE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "",
+                    "duration": 500,
+                    "target": {
+                      "nodeId": "cab5436a-b5a3-45cf-91ac-341addd93f79",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "widthValue": 0,
+                    "widthUnit": "%",
+                    "heightUnit": "PX",
+                    "locked": false
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-88-n-3",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "",
+                    "duration": 500,
+                    "target": {
+                      "nodeId": "cab5436a-b5a3-45cf-91ac-341addd93f79",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "xValue": 0,
+                    "xUnit": "%",
+                    "yUnit": "PX",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                }
+              ]
+            },
+            {
+              "actionItems": [
+                {
+                  "id": "a-88-n-2",
+                  "actionTypeId": "STYLE_SIZE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "outExpo",
+                    "duration": 700,
+                    "target": {
+                      "nodeId": "cab5436a-b5a3-45cf-91ac-341addd93f79",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "widthValue": 100,
+                    "widthUnit": "%",
+                    "heightUnit": "PX",
+                    "locked": false
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-88-n-4",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "outExpo",
+                    "duration": 700,
+                    "target": {
+                      "nodeId": "cab5436a-b5a3-45cf-91ac-341addd93f79",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "xValue": 0,
+                    "xUnit": "%",
+                    "yUnit": "PX",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                }
+              ]
+            }
+          ],
+          "useFirstGroupAsInitialState": true,
+          "createdOn": 1759507444501
+        },
+        {
+          "id": "a-89",
+          "title": "Nav Link -> Hover Out",
+          "actionItemGroups": [
+            {
+              "actionItems": [
+                {
+                  "id": "a-89-n",
+                  "actionTypeId": "STYLE_SIZE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "outExpo",
+                    "duration": 500,
+                    "target": {
+                      "nodeId": "cab5436a-b5a3-45cf-91ac-341addd93f79",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "widthValue": 100,
+                    "widthUnit": "%",
+                    "heightUnit": "PX",
+                    "locked": false
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-89-n-2",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "outExpo",
+                    "duration": 500,
+                    "target": {
+                      "nodeId": "cab5436a-b5a3-45cf-91ac-341addd93f79",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "xValue": 100,
+                    "xUnit": "%",
+                    "yUnit": "PX",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                }
+              ]
+            },
+            {
+              "actionItems": [
+                {
+                  "id": "a-89-n-3",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "",
+                    "duration": 0,
+                    "target": {
+                      "nodeId": "cab5436a-b5a3-45cf-91ac-341addd93f79",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "xValue": 0,
+                    "xUnit": "%",
+                    "yUnit": "PX",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-89-n-4",
+                  "actionTypeId": "STYLE_SIZE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "",
+                    "duration": 0,
+                    "target": {
+                      "nodeId": "cab5436a-b5a3-45cf-91ac-341addd93f79",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "widthValue": 0,
+                    "widthUnit": "%",
+                    "heightUnit": "PX",
+                    "locked": false
+                  },
+                  "instant": false
+                }
+              ]
+            }
+          ],
+          "useFirstGroupAsInitialState": false,
+          "createdOn": 1759507444501
+        },
+        {
+          "id": "a-136",
+          "title": "Nav Link -> Hover On 2",
+          "actionItemGroups": [
+            {
+              "actionItems": [
+                {
+                  "id": "a-136-n",
+                  "actionTypeId": "STYLE_SIZE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "",
+                    "duration": 500,
+                    "target": {
+                      "nodeId": "69a5e88d484cbf5ba1c535c7|c9eca8f5-adb3-6d46-525b-33970ec34459",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "widthValue": 0,
+                    "widthUnit": "%",
+                    "heightUnit": "PX",
+                    "locked": false
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-136-n-2",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "",
+                    "duration": 500,
+                    "target": {
+                      "nodeId": "69a5e88d484cbf5ba1c535c7|c9eca8f5-adb3-6d46-525b-33970ec34459",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "xValue": 0,
+                    "xUnit": "%",
+                    "yUnit": "PX",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                }
+              ]
+            },
+            {
+              "actionItems": [
+                {
+                  "id": "a-136-n-3",
+                  "actionTypeId": "STYLE_SIZE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "outExpo",
+                    "duration": 700,
+                    "target": {
+                      "nodeId": "69a5e88d484cbf5ba1c535c7|c9eca8f5-adb3-6d46-525b-33970ec34459",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "widthValue": 100,
+                    "widthUnit": "%",
+                    "heightUnit": "PX",
+                    "locked": false
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-136-n-4",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "outExpo",
+                    "duration": 700,
+                    "target": {
+                      "nodeId": "69a5e88d484cbf5ba1c535c7|c9eca8f5-adb3-6d46-525b-33970ec34459",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "xValue": 0,
+                    "xUnit": "%",
+                    "yUnit": "PX",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                }
+              ]
+            }
+          ],
+          "useFirstGroupAsInitialState": true,
+          "createdOn": 1759507444501
+        },
+        {
+          "id": "a-137",
+          "title": "Nav Link -> Hover Out 2",
+          "actionItemGroups": [
+            {
+              "actionItems": [
+                {
+                  "id": "a-137-n",
+                  "actionTypeId": "STYLE_SIZE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "outExpo",
+                    "duration": 500,
+                    "target": {
+                      "nodeId": "69a5e88d484cbf5ba1c535c7|c9eca8f5-adb3-6d46-525b-33970ec34459",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "widthValue": 100,
+                    "widthUnit": "%",
+                    "heightUnit": "PX",
+                    "locked": false
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-137-n-2",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "outExpo",
+                    "duration": 500,
+                    "target": {
+                      "nodeId": "69a5e88d484cbf5ba1c535c7|c9eca8f5-adb3-6d46-525b-33970ec34459",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "xValue": 100,
+                    "xUnit": "%",
+                    "yUnit": "PX",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                }
+              ]
+            },
+            {
+              "actionItems": [
+                {
+                  "id": "a-137-n-3",
+                  "actionTypeId": "TRANSFORM_MOVE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "",
+                    "duration": 0,
+                    "target": {
+                      "nodeId": "69a5e88d484cbf5ba1c535c7|c9eca8f5-adb3-6d46-525b-33970ec34459",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "xValue": 0,
+                    "xUnit": "%",
+                    "yUnit": "PX",
+                    "zUnit": "PX"
+                  },
+                  "instant": false
+                },
+                {
+                  "id": "a-137-n-4",
+                  "actionTypeId": "STYLE_SIZE",
+                  "config": {
+                    "delay": 0,
+                    "easing": "",
+                    "duration": 0,
+                    "target": {
+                      "nodeId": "69a5e88d484cbf5ba1c535c7|c9eca8f5-adb3-6d46-525b-33970ec34459",
+                      "appliesTo": "ELEMENT_CLASS",
+                      "styleBlockIds": [
+                        "dadaace4-3b23-4134-1c1b-c18ff48d6322"
+                      ],
+                      "useEventTarget": "CHILDREN",
+                      "boundaryMode": false
+                    },
+                    "widthValue": 0,
+                    "widthUnit": "%",
+                    "heightUnit": "PX",
+                    "locked": false
+                  },
+                  "instant": false
+                }
+              ]
+            }
+          ],
+          "useFirstGroupAsInitialState": false,
+          "createdOn": 1759507444501
+        }
+      ]
+    }
+  },
+  "meta": {
+    "droppedLinks": 14,
+    "dynBindRemovedCount": 0,
+    "dynListBindRemovedCount": 0,
+    "paginationRemovedCount": 0,
+    "universalBindingsRemovedCount": 0,
+    "unlinkedSymbolCount": 1,
+    "codeComponentsRemovedCount": 0,
+    "richTextComponentsStripped": false
+  }
+}
+```
+
+## Assets
+
+These files are already hosted. Use the URL. Do not download replacements and do not swap the art.
+
+- `Instagram Icon.svg` — 25×26 alt "Social Media Icon" — https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5e88d484cbf5ba1c535e9_Instagram%20Icon.svg
+- `Twitter Icon.svg` — 25×20 alt "Social Media Icon" — https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5e88d484cbf5ba1c5370d_Twitter%20Icon.svg
+- `Mail Icon.svg` — 24×19 alt "Mail Icon" — https://cdn.prod.website-files.com/69a5e88d484cbf5ba1c535db/69a5e88d484cbf5ba1c5364d_Mail%20Icon.svg
+
+## Build / run
+
+The payload is `@webflow/XscpData`. In Webflow Designer it is the clipboard format of a copied section. An agent that can paste that format should paste `webflow.json` unchanged onto a blank page, as the only section, unless the page already has the shared navbar or footer this component belongs to.
+
+`meta.json` in the same folder is the library record (name, category, page, sort order). It is not part of the Designer paste.
+
+## Limitations
+
+- Shared Footer component across marketing pages.
+- The capture meta records removed bindings: droppedLinks 14, unlinkedSymbolCount 1. Live CMS or component bindings that were stripped are not in `webflow.json`.
+- Images and icons resolve from `cdn.prod.website-files.com`. If a URL 404s, that asset is gone; do not substitute a different picture.
+- Site-wide body type, color variables, and classes that are not in this payload are not included. Only the classes listed above ship with the paste.

@@ -131,12 +131,16 @@ export type SortOption = 'default' | 'rating-desc' | 'reviews-desc' | 'price-asc
 
 export type SlotStatusFilter = 'all' | 'filled' | 'open';
 
+export type MacroFocusFilter = 'light-kcal' | 'high-protein' | 'hearty-feast';
+
 export interface FilterState {
   zone: 'all' | Zone;
   status?: SlotStatusFilter;
   meal: MealType | null;
   cuisine?: string | null;
   dietary?: string | null;
+  priceLevel?: PriceLevel | null;
+  macroFocus?: MacroFocusFilter | null;
   minRating: number;
   dish: string | null;
   badge: string | null;
@@ -144,7 +148,7 @@ export interface FilterState {
   sortBy?: SortOption;
 }
 
-export type ActiveModal = 'trails' | 'street-food' | 'curator-picks' | 'guidelines' | null;
+export type ActiveModal = 'street-food' | 'curator-picks' | 'guidelines' | null;
 
 export type PortionMultiplier = 0.5 | 1 | 1.5;
 
