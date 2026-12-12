@@ -52,7 +52,6 @@ import {
   ReviewLanguageFilter,
   ScrapedGmapsPlace
 } from './utils/scraplingGmaps';
-import { useScrollReveal } from './utils/motion';
 import {
   auth,
   db,
@@ -171,7 +170,6 @@ export default function App() {
     placeViews: {},
     updatedAt: ''
   });
-  const reviewsReveal = useScrollReveal(0.06);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -1105,6 +1103,14 @@ export default function App() {
       {/* Dynamic Toast Container */}
       <ToastContainer toasts={toasts} onDismiss={handleDismissToast} />
 
+      {/* Top Stepped Progressive Blur behind fixed header (`progressive-blur`) */}
+      <div aria-hidden="true" className="top-progressive-blur">
+        <div />
+        <div />
+        <div />
+        <div />
+      </div>
+
       {/* Main Global Header */}
       <Header
         lang={lang}
@@ -1137,51 +1143,50 @@ export default function App() {
           }}
         />
 
-        {/* Filter Bar */}
-        <FilterBar
-          lang={lang}
-          filters={filters}
-          dishOptions={dynamicDishOptions}
-          totalCount={places.length}
-          filledCount={filledStallCount}
-          openSlotCount={places.length - filledStallCount}
-          matchingCount={filteredPlaces.length}
-          onFilterChange={handleFilterChange}
-          onResetFilters={handleResetFilters}
-        />
+        <div className="editorial-container-lines">
+          {/* Filter Bar */}
+          <FilterBar
+            lang={lang}
+            filters={filters}
+            dishOptions={dynamicDishOptions}
+            totalCount={places.length}
+            filledCount={filledStallCount}
+            openSlotCount={places.length - filledStallCount}
+            matchingCount={filteredPlaces.length}
+            onFilterChange={handleFilterChange}
+            onResetFilters={handleResetFilters}
+          />
 
-        {/* Swipeable / Grid Places with Live Prices, Views & Food Macros */}
-        <DirectoryGrid
-          lang={lang}
-          places={filteredPlaces}
-          placeViewsMap={liveViews.placeViews}
-          isLoading={placesLoading && places.length === 0}
-          selectedPlaceId={selectedPlaceId}
-          onSelectPlace={handleSelectPlace}
-          onOpenPlaceDetail={(place) => {
-            setSelectedPlaceId(place.id);
-            setDetailModalPlaceId(place.id);
-            recordPlaceView(place);
-          }}
-          onWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
-          onOpenAddPlace={() => {
-            setEditingPlace(null);
-            setPlaceModalOpen(true);
-          }}
-          onFillSlot={(place) => {
-            setEditingPlace(place);
-            setPlaceModalOpen(true);
-          }}
-          onResetFilters={handleResetFilters}
-        />
+          {/* Swipeable / Grid Places with Live Prices, Views & Food Macros */}
+          <DirectoryGrid
+            lang={lang}
+            places={filteredPlaces}
+            placeViewsMap={liveViews.placeViews}
+            isLoading={placesLoading && places.length === 0}
+            selectedPlaceId={selectedPlaceId}
+            onSelectPlace={handleSelectPlace}
+            onOpenPlaceDetail={(place) => {
+              setSelectedPlaceId(place.id);
+              setDetailModalPlaceId(place.id);
+              recordPlaceView(place);
+            }}
+            onWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
+            onOpenAddPlace={() => {
+              setEditingPlace(null);
+              setPlaceModalOpen(true);
+            }}
+            onFillSlot={(place) => {
+              setEditingPlace(place);
+              setPlaceModalOpen(true);
+            }}
+            onResetFilters={handleResetFilters}
+          />
 
-        {/* Real-Time Community Reviews & Live Views */}
-        <section className="w-full py-8 md:py-12 border-t border-[#e9e1dd]" id="reviews-section">
-          <div
-            ref={reviewsReveal.ref}
-            data-visible={reviewsReveal.isVisible ? 'true' : 'false'}
-            className="max-w-7xl mx-auto px-4 md:px-6 scroll-reveal"
-          >
+          {/* Real-Time Community Reviews & Live Views */}
+          <section className="section-corner-marks w-full py-8 md:py-12 border-t border-[#e9e1dd]" id="reviews-section">
+            <span aria-hidden="true" className="section-corner-mark tl" />
+            <span aria-hidden="true" className="section-corner-mark tr" />
+            <div className="max-w-7xl mx-auto px-4 md:px-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               {/* Ledger Feed (7 cols) */}
               <div className="lg:col-span-7">
@@ -1231,6 +1236,7 @@ export default function App() {
             </div>
           </div>
         </section>
+        </div>
       </main>
 
       {/* Global Forest Footer (Evergrid Footer 01) */}

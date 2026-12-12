@@ -17,6 +17,7 @@ import {
   SPRING_SNAPPY
 } from '../utils/motion';
 import { formatMacroInline, formatViewCount, resolvePlaceViews } from '../utils/views';
+import { useFlashlightGroup } from '../utils/useFlashlightGroup';
 
 const LOADED_IMAGE_URLS = new Set<string>();
 
@@ -101,8 +102,11 @@ export function DirectoryGrid({
   const [isDragging, setIsDragging] = useState<boolean>(false);
 
   const trackRef = useRef<HTMLDivElement | null>(null);
+  const cardsContainerRef = useRef<HTMLDivElement | null>(null);
   const carouselProgressRef = useRef<HTMLDivElement | null>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  useFlashlightGroup(cardsContainerRef, !isLoading && places.length > 0);
   const programmaticScrollUntilRef = useRef<number>(0);
   const targetIndexRef = useRef<number>(0);
   const wheelAccumRef = useRef<number>(0);
@@ -415,10 +419,11 @@ export function DirectoryGrid({
             onOpenPlaceDetail(place);
           }
         }}
-        className={`${cardWidthClass} group card-interactive bg-white rounded-2xl overflow-hidden flex flex-col cursor-pointer border ${
+        className={`${cardWidthClass} group card-interactive flashlight-card shadow-beautiful-md bg-white rounded-2xl overflow-hidden flex flex-col cursor-pointer border ${
           isSelected ? 'ring-2 ring-[#007a4b] border-[#007a4b]' : 'border-[#eae2dd]'
         }`}
       >
+        <span aria-hidden="true" className="flashlight-overlay" />
         {/* Clean Photo Header with Optical Inset Hairline */}
         <div className="photo-frame-inset relative w-full aspect-[16/10] overflow-hidden bg-[#f4ece8] flex items-start justify-between p-2.5">
           <PlaceCardImage
@@ -535,12 +540,15 @@ export function DirectoryGrid({
   };
 
   return (
-    <section className="w-full py-6 md:py-9" id="directory-grid">
+    <section className="section-corner-marks w-full py-6 md:py-9" id="directory-grid">
+      <span aria-hidden="true" className="section-corner-mark tl" />
+      <span aria-hidden="true" className="section-corner-mark tr" />
       <div className="max-w-7xl mx-auto px-4 md:px-6">
         {/* Clean Section Header */}
         <div className="flex items-center justify-between gap-3 mb-4">
           <div className="flex items-baseline gap-2 min-w-0">
-            <h2 className="font-extrabold text-xl md:text-2xl text-[#1e1b19] tracking-tight truncate">
+            <span aria-hidden="true" className="chapter-index shrink-0">01</span>
+            <h2 className="font-extrabold text-lg sm:text-xl md:text-2xl text-[#1e1b19] tracking-tight leading-snug">
               {t.heading}
             </h2>
             <span className="text-xs font-bold text-[#525e55] tabular-nums shrink-0">
@@ -660,60 +668,64 @@ export function DirectoryGrid({
               {t.resetAll}
             </button>
           </div>
-        ) : viewMode === 'swipe' ? (
-          <motion.div
-            key="directory-swipe-view"
-            initial={shouldReduceMotion ? false : { y: 4 }}
-            animate={{ y: 0 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.16, ease: MOTION_CURVE_OUT_EXPO }}
-            className="flex flex-col gap-3"
-          >
-            {/* Subtle Carousel Progress Hairline */}
-            <div className="w-full h-0.5 rounded-full bg-[#eee7e3] overflow-hidden" aria-hidden="true">
-              <div
-                ref={carouselProgressRef}
-                data-testid="carousel-progress-bar"
-                className="h-full w-full bg-[#007a4b] rounded-full origin-left will-change-transform"
-                style={{ transform: 'scaleX(0.04)' }}
-              />
-            </div>
-
-            <div className="md:scroll-edge-fade-x">
-              <div
-                ref={trackRef}
-                data-testid="swipe-carousel-track"
-                onScroll={handleTrackScroll}
-                onMouseDown={handleTrackMouseDown}
-                onKeyDown={(e) => {
-                  if (e.key === 'ArrowRight') {
-                    e.preventDefault();
-                    scrollToIndex(activeIndex + 1);
-                  } else if (e.key === 'ArrowLeft') {
-                    e.preventDefault();
-                    scrollToIndex(activeIndex - 1);
-                  }
-                }}
-                className={`relative flex gap-4 overflow-x-auto no-scrollbar pb-2 -mx-4 px-4 md:mx-0 md:px-0 md:pr-6 select-none ${
-                  isDragging
-                    ? 'snap-none scroll-auto cursor-grabbing'
-                    : 'snap-x snap-mandatory scroll-smooth cursor-grab'
-                }`}
-              >
-                {places.map((place, idx) => renderPlaceCard(place, idx, true))}
-              </div>
-            </div>
-          </motion.div>
         ) : (
-          <motion.div
-            key="directory-grid-view"
-            data-testid="directory-grid-view"
-            initial={shouldReduceMotion ? false : { y: 4 }}
-            animate={{ y: 0 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.16, ease: MOTION_CURVE_OUT_EXPO }}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
-          >
-            {places.map((place, idx) => renderPlaceCard(place, idx, false))}
-          </motion.div>
+          <div ref={cardsContainerRef}>
+            {viewMode === 'swipe' ? (
+              <motion.div
+                key="directory-swipe-view"
+                initial={shouldReduceMotion ? false : { y: 4 }}
+                animate={{ y: 0 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.16, ease: MOTION_CURVE_OUT_EXPO }}
+                className="flex flex-col gap-3"
+              >
+                {/* Subtle Carousel Progress Hairline */}
+                <div className="w-full h-0.5 rounded-full bg-[#eee7e3] overflow-hidden" aria-hidden="true">
+                  <div
+                    ref={carouselProgressRef}
+                    data-testid="carousel-progress-bar"
+                    className="h-full w-full bg-[#007a4b] rounded-full origin-left will-change-transform"
+                    style={{ transform: 'scaleX(0.04)' }}
+                  />
+                </div>
+
+                <div className="md:scroll-edge-fade-x">
+                  <div
+                    ref={trackRef}
+                    data-testid="swipe-carousel-track"
+                    onScroll={handleTrackScroll}
+                    onMouseDown={handleTrackMouseDown}
+                    onKeyDown={(e) => {
+                      if (e.key === 'ArrowRight') {
+                        e.preventDefault();
+                        scrollToIndex(activeIndex + 1);
+                      } else if (e.key === 'ArrowLeft') {
+                        e.preventDefault();
+                        scrollToIndex(activeIndex - 1);
+                      }
+                    }}
+                    className={`relative flex gap-4 overflow-x-auto no-scrollbar pb-2 -mx-4 px-4 md:mx-0 md:px-0 md:pr-6 select-none ${
+                      isDragging
+                        ? 'snap-none scroll-auto cursor-grabbing'
+                        : 'snap-x snap-mandatory scroll-smooth cursor-grab'
+                    }`}
+                  >
+                    {places.map((place, idx) => renderPlaceCard(place, idx, true))}
+                  </div>
+                </div>
+              </motion.div>
+            ) : (
+              <motion.div
+                key="directory-grid-view"
+                data-testid="directory-grid-view"
+                initial={shouldReduceMotion ? false : { y: 4 }}
+                animate={{ y: 0 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.16, ease: MOTION_CURVE_OUT_EXPO }}
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+              >
+                {places.map((place, idx) => renderPlaceCard(place, idx, false))}
+              </motion.div>
+            )}
+          </div>
         )}
       </div>
     </section>

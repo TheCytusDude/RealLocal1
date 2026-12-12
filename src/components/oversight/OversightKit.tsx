@@ -11,7 +11,8 @@ export const KIT = {
     muted: '#525e55',
     line: '#e9e1dd',
     lineStrong: '#d6ccc6',
-    shadow: '0 1px 2px rgba(30, 27, 25, 0.04), 0 8px 24px -12px rgba(30, 27, 25, 0.08)'
+    shadow:
+      '0px 0px 0px 1px rgba(30, 27, 25, 0.055), 0px 1px 1px -0.5px rgba(30, 27, 25, 0.05), 0px 3px 3px -1.5px rgba(30, 27, 25, 0.05), 0px 6px 6px -3px rgba(30, 27, 25, 0.05), 0px 12px 12px -6px rgba(30, 27, 25, 0.05), 0px 24px 24px -12px rgba(30, 27, 25, 0.045)'
   },
   dark: {
     bg: '#14171c',
@@ -83,12 +84,14 @@ export function Head({
   accent = '#007a4b',
   icon,
   title,
+  chapterIndex,
   right
 }: {
   theme?: OversightTheme;
   accent?: string;
   icon?: ReactNode;
   title: string;
+  chapterIndex?: string;
   right?: ReactNode;
 }) {
   const k = KIT[theme];
@@ -105,6 +108,11 @@ export function Head({
             }}
           >
             {icon}
+          </span>
+        )}
+        {chapterIndex && (
+          <span aria-hidden="true" className="chapter-index shrink-0">
+            {chapterIndex}
           </span>
         )}
         <span

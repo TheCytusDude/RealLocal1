@@ -120,7 +120,7 @@ export function TasteNoteForm({
     <div
       id="cta-section"
       data-testid="cta-section"
-      className="relative overflow-hidden bg-white rounded-2xl border border-[#e9e1dd] shadow-[0_12px_32px_-12px_rgba(23,53,41,0.18)] lg:sticky lg:top-24 flex flex-col"
+      className="relative overflow-hidden bg-white rounded-2xl border border-[#e9e1dd] shadow-beautiful-md lg:sticky lg:top-24 flex flex-col"
     >
       {isSubmitting && (
         <div
@@ -152,7 +152,7 @@ export function TasteNoteForm({
 
         <div className="relative z-10 flex flex-col gap-2">
           <div className="flex items-center justify-between gap-2">
-            <span className="hz-eyebrow text-[11px] font-semibold uppercase tracking-wider text-[#9bf0bc]">
+            <span className="hz-eyebrow cut-corner-chip inline-flex items-center px-2.5 py-1 bg-[#24483a] text-[#9bf0bc] text-[10px] font-bold uppercase tracking-wider">
               {tCta.badge}
             </span>
             <span aria-hidden="true" className="material-symbols-outlined text-[#9bf0bc] text-[20px]">

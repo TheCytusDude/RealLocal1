@@ -6,7 +6,9 @@ import {
   computeParallaxOffset,
   computeHeroScrollTransform,
   computeCardSpotlight,
-  runViewTransition
+  runViewTransition,
+  splitWordsForReveal,
+  computeFlashlightSample
 } from './motion';
 
 test('computeScrollProgress: clamps between 0 and 1 and handles non-scrollable pages', () => {
@@ -69,3 +71,30 @@ test('runViewTransition: executes update callback synchronously when reducedMoti
   }, false);
   assert.equal(called, 2);
 });
+
+test('splitWordsForReveal: splits phrases cleanly and ignores extra whitespace', () => {
+  assert.deepEqual(splitWordsForReveal('  Hoàn Kiếm   Food Guide '), [
+    'Hoàn',
+    'Kiếm',
+    'Food',
+    'Guide'
+  ]);
+  assert.deepEqual(splitWordsForReveal('   '), []);
+});
+
+test('computeFlashlightSample: tracks unclamped coordinates across card gutters', () => {
+  const card = { left: 100, top: 100, width: 200, height: 150 };
+  // Inside card
+  assert.deepEqual(computeFlashlightSample(150, 140, card, 255), { x: 50, y: 40, lit: true });
+  // Nearby outside left edge (gutter illumination)
+  assert.deepEqual(computeFlashlightSample(80, 140, card, 255), { x: -20, y: 40, lit: true });
+  // Far outside radius
+  assert.deepEqual(computeFlashlightSample(700, 800, card, 255), { x: 600, y: 700, lit: false });
+  // Degenerate rect
+  assert.deepEqual(computeFlashlightSample(100, 100, { left: 0, top: 0, width: 0, height: 100 }, 255), {
+    x: 0,
+    y: 0,
+    lit: false
+  });
+});
+

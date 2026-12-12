@@ -60,6 +60,7 @@ export default function LiveVisitors({
           theme={theme}
           accent={accent}
           icon={<Users className="w-3.5 h-3.5" strokeWidth={2.3} />}
+          chapterIndex="03"
           title={heading}
           right={
             onTogglePause ? (

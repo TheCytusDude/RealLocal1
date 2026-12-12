@@ -5,7 +5,7 @@ import heroDuskBg from '../assets/images/hero_hoankiem_dusk_1796900377233.jpg';
 import { Language, Place } from '../types';
 import { extractCleanFoodName } from '../utils/directory';
 import { getTranslations } from '../utils/i18n';
-import { computeHeroScrollTransform } from '../utils/motion';
+import { computeHeroScrollTransform, splitWordsForReveal } from '../utils/motion';
 import { formatViewCount, LiveSyncSummary } from '../utils/views';
 
 interface HeroSectionProps {
@@ -292,8 +292,27 @@ export function HeroSection({
           {t.zoneEyebrow}
         </p>
 
-        <h1 className="hero-stagger-2 font-extrabold text-3xl sm:text-5xl md:text-[56px] text-[#f6f1ea] tracking-tight leading-[1.06] max-w-2xl">
-          {t.title}
+        <h1
+          aria-label={t.title}
+          className="font-extrabold text-3xl sm:text-5xl md:text-[56px] text-[#f6f1ea] tracking-tight leading-[1.06] max-w-2xl"
+        >
+          {shouldReduceMotion ? (
+            t.title
+          ) : (
+            <span key={lang} aria-hidden="true">
+              {splitWordsForReveal(t.title).map((word, wordIdx, words) => (
+                <span key={`${lang}-${wordIdx}`} className="word-reveal-mask">
+                  <span
+                    className="word-reveal-word"
+                    style={{ '--word-index': wordIdx } as React.CSSProperties}
+                  >
+                    {word}
+                  </span>
+                  {wordIdx < words.length - 1 ? '\u00A0' : ''}
+                </span>
+              ))}
+            </span>
+          )}
         </h1>
 
         <p className="hero-stagger-3 text-[#d8cfc4] text-sm sm:text-base max-w-xl leading-relaxed">
@@ -309,7 +328,7 @@ export function HeroSection({
         >
           <div
             data-focused={isFocused ? 'true' : 'false'}
-            className="hz-panel p-2 sm:p-2.5"
+            className="hz-panel shadow-beautiful-lg p-2 sm:p-2.5"
           >
             {/* 4 Corner Brackets */}
             <span aria-hidden="true" className="hz-c hz-c1" />
@@ -420,7 +439,7 @@ export function HeroSection({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.99 }}
                 transition={{ duration: shouldReduceMotion ? 0 : 0.18, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 rounded-2xl bg-[#fffdf8] text-[#1e1b19] border border-[#e2dcd1] shadow-2xl p-2.5 text-left"
+                className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 rounded-2xl bg-[#fffdf8] text-[#1e1b19] border border-[#e2dcd1] shadow-beautiful-lg p-2.5 text-left"
               >
                 <div className="flex items-center justify-between px-2 pb-1.5 border-b border-[#efe9df]">
                   <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#5a7165]">

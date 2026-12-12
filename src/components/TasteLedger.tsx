@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
   Globe,
@@ -24,6 +24,7 @@ import {
   ReviewSortOrder,
   sortAndFilterReviews
 } from '../utils/scraplingGmaps';
+import { useFlashlightGroup } from '../utils/useFlashlightGroup';
 
 interface TasteLedgerProps {
   lang: Language;
@@ -83,12 +84,15 @@ export function TasteLedger({
   const remainingCount = Math.max(0, filteredReviews.length - visibleReviews.length);
 
   const allCount = langScopedReviews.length;
+  const ledgerStreamRef = useRef<HTMLDivElement | null>(null);
+  useFlashlightGroup(ledgerStreamRef, !isLoading && visibleReviews.length > 0);
 
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5 flex-wrap">
-          <h2 className="font-extrabold text-xl md:text-2xl text-[#1e382c]">
+        <div className="flex items-baseline gap-2.5 flex-wrap">
+          <span aria-hidden="true" className="chapter-index shrink-0">02</span>
+          <h2 className="font-extrabold text-lg sm:text-xl md:text-2xl text-[#1e382c] leading-snug">
             {t.heading}
           </h2>
           <span
@@ -190,7 +194,7 @@ export function TasteLedger({
       </div>
 
       {/* Reviews Cards List */}
-      <div className="flex flex-col gap-3" id="reviews-stream">
+      <div ref={ledgerStreamRef} className="flex flex-col gap-3" id="reviews-stream">
         {isLoading ? (
           <div className="flex flex-col gap-3">
             {[1, 2, 3].map((n) => (
@@ -253,8 +257,9 @@ export function TasteLedger({
                 }}
                 onPointerMove={handleCardPointerMove}
                 data-testid={`review-card-${rev.id}`}
-                className="card-interactive p-4 rounded-2xl bg-white border border-[#1e382c]/12 hover:border-[#24483a]/40 flex flex-col gap-2.5"
+                className="card-interactive flashlight-card shadow-beautiful-md overflow-hidden p-4 rounded-2xl bg-white border border-[#1e382c]/12 hover:border-[#24483a]/40 flex flex-col gap-2.5"
               >
+                <span aria-hidden="true" className="flashlight-overlay" />
                 <button
                   type="button"
                   onClick={() =>

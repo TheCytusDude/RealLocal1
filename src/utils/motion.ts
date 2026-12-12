@@ -183,3 +183,60 @@ export function useScrollReveal(threshold = 0.08): {
 
   return { ref, isVisible };
 }
+
+/**
+ * Splits a headline into words while preserving whitespace boundaries for
+ * staggered masked word-reveal animations without breaking screen-reader text.
+ */
+export function splitWordsForReveal(text: string): string[] {
+  const normalized = text.trim().replace(/\s+/g, ' ');
+  if (!normalized) return [];
+  return normalized.split(' ');
+}
+
+export interface FlashlightRect {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+export interface FlashlightSample {
+  x: number;
+  y: number;
+  lit: boolean;
+}
+
+/**
+ * Computes unclamped local pointer coordinates and proximity illumination for
+ * a card rect so neighboring cards across gutters catch the exact same rim light.
+ */
+export function computeFlashlightSample(
+  pointerX: number,
+  pointerY: number,
+  rect: FlashlightRect,
+  radius = 255
+): FlashlightSample {
+  if (
+    !Number.isFinite(pointerX) ||
+    !Number.isFinite(pointerY) ||
+    !Number.isFinite(rect.left) ||
+    !Number.isFinite(rect.top) ||
+    !Number.isFinite(rect.width) ||
+    !Number.isFinite(rect.height) ||
+    rect.width <= 0 ||
+    rect.height <= 0 ||
+    !Number.isFinite(radius) ||
+    radius <= 0
+  ) {
+    return { x: 0, y: 0, lit: false };
+  }
+
+  const x = Math.round(pointerX - rect.left);
+  const y = Math.round(pointerY - rect.top);
+  const dx = Math.max(0, -x, x - rect.width);
+  const dy = Math.max(0, -y, y - rect.height);
+  const lit = Math.hypot(dx, dy) < radius;
+  return { x, y, lit };
+}
+
