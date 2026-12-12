@@ -1,8 +1,12 @@
 import { useState, useEffect, useMemo } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { MapPinPlus } from 'lucide-react';
+import ctaEveningBg from '../assets/images/cta_hanoi_evening_1796900376582.jpg';
 import { Language, Place, ReviewerRole, Review } from '../types';
 import { REVIEW_CONSTRAINTS, formatFirestoreUserError } from '../firebase';
 import { clampRating, extractCleanFoodName, formatRating } from '../utils/directory';
 import { getTranslations } from '../utils/i18n';
+import { MOTION_CURVE_OUT_EXPO } from '../utils/motion';
 import { InteractiveStarRating } from './InteractiveStarRating';
 
 interface TasteNoteFormProps {
@@ -15,6 +19,7 @@ interface TasteNoteFormProps {
   onSubmitReview: (
     newReview: Omit<Review, 'id' | 'time' | 'isCurrentUser' | 'authorName'>
   ) => Promise<void> | void;
+  onOpenAddPlace?: () => void;
 }
 
 export function TasteNoteForm({
@@ -24,9 +29,12 @@ export function TasteNoteForm({
   isGoogleAuth,
   userDisplayName,
   onGoogleSignIn,
-  onSubmitReview
+  onSubmitReview,
+  onOpenAddPlace
 }: TasteNoteFormProps) {
   const t = getTranslations(lang).tasteForm;
+  const tCta = getTranslations(lang).cta;
+  const shouldReduceMotion = Boolean(useReducedMotion());
   const reviewablePlaces = useMemo(() => {
     const active = places.filter((p) => !p.isPlaceholder && p.name.trim().length > 0);
     return active.length > 0 ? active : places;
@@ -109,26 +117,63 @@ export function TasteNoteForm({
   };
 
   return (
-    <div className="relative overflow-hidden bg-white p-5 rounded-2xl border border-[#e9e1dd] sticky top-20">
+    <div
+      id="cta-section"
+      data-testid="cta-section"
+      className="relative overflow-hidden bg-white rounded-2xl border border-[#e9e1dd] shadow-[0_12px_32px_-12px_rgba(23,53,41,0.18)] lg:sticky lg:top-24 flex flex-col"
+    >
       {isSubmitting && (
         <div
           data-testid="taste-form-progress"
-          className="absolute top-0 left-0 right-0 h-1 bg-[#e9e1dd] overflow-hidden"
+          className="absolute top-0 left-0 right-0 h-1 bg-[#e9e1dd] overflow-hidden z-20"
           aria-hidden="true"
         >
           <div className="h-full w-full bg-[#00aa6c] progress-indeterminate" />
         </div>
       )}
-      <div className="flex items-center justify-between mb-3.5">
-        <h3 className="font-extrabold text-lg text-[#1e1b19]">{t.heading}</h3>
-        <span aria-hidden="true" className="material-symbols-outlined text-[#007a4b] text-[20px]">rate_review</span>
+
+      {/* Atmospheric Evening CTA Header (merged from CtaSection) */}
+      <div className="photo-frame-inset relative overflow-hidden bg-[#173529] px-5 pt-5 pb-4 text-white">
+        <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+          <img
+            src={ctaEveningBg}
+            alt={
+              lang === 'vn'
+                ? 'Ban công buổi tối nhìn ra Hồ Hoàn Kiếm, Hà Nội'
+                : 'Evening tea table overlooking Hoàn Kiếm Lake, Hanoi'
+            }
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            className="w-full h-full object-cover object-center opacity-60"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#173529]/75 via-[#173529]/85 to-[#173529]/95" />
+        </div>
+
+        <div className="relative z-10 flex flex-col gap-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="hz-eyebrow text-[11px] font-semibold uppercase tracking-wider text-[#9bf0bc]">
+              {tCta.badge}
+            </span>
+            <span aria-hidden="true" className="material-symbols-outlined text-[#9bf0bc] text-[20px]">
+              rate_review
+            </span>
+          </div>
+          <h3 className="font-extrabold text-xl text-white tracking-tight leading-snug">
+            {tCta.heading}
+          </h3>
+          <p className="text-xs text-[#f5f4ec]/90 leading-relaxed">
+            {tCta.lead}
+          </p>
+        </div>
       </div>
 
-      {!isGoogleAuth && (
-        <div
-          data-testid="taste-note-auth-gate"
-          className="mb-5 p-4 rounded-xl bg-[#faf2ee] border border-[#e9e1dd] flex flex-col gap-3"
-        >
+      <div className="p-5 flex flex-col">
+        {!isGoogleAuth && (
+          <div
+            data-testid="taste-note-auth-gate"
+            className="mb-5 p-4 rounded-xl bg-[#faf2ee] border border-[#e9e1dd] flex flex-col gap-3"
+          >
           <div className="text-xs font-bold text-[#1e1b19] flex items-center gap-1.5">
             <span aria-hidden="true" className="material-symbols-outlined text-[18px] text-[#006d43]">
               verified_user
@@ -146,11 +191,21 @@ export function TasteNoteForm({
         </div>
       )}
 
-      {errorMessage && (
-        <div role="alert" className="mb-4 p-3 rounded-lg bg-[#ffdad6] text-[#ba1a1a] text-xs font-semibold">
-          {errorMessage}
-        </div>
-      )}
+      <AnimatePresence>
+        {errorMessage && (
+          <motion.div
+            key="taste-form-error"
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.16, ease: MOTION_CURVE_OUT_EXPO }}
+            role="alert"
+            className="mb-4 p-3 rounded-lg bg-[#ffdad6] text-[#ba1a1a] text-xs font-semibold"
+          >
+            {errorMessage}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         {/* Target Spot Select */}
@@ -224,8 +279,8 @@ export function TasteNoteForm({
           </div>
         </div>
 
-        {/* Rating Score Selector (0.0 to 5.0) */}
-        <div className="flex flex-col gap-2">
+        {/* Rating Score Selector (0.0 to 5.0) — Single Combined Star Scrub Control */}
+        <div className="flex flex-col gap-1.5">
           <div className="flex items-center justify-between">
             <label htmlFor="inline-rating-slider" className="text-xs font-bold text-[#1e1b19]">
               {t.ratingLabel}
@@ -241,38 +296,9 @@ export function TasteNoteForm({
             disabled={!isGoogleAuth}
             size="sm"
             testId="inline-star-rating"
+            sliderId="inline-rating-slider"
+            showScore={false}
           />
-          <input
-            id="inline-rating-slider"
-            type="range"
-            min="0"
-            max="5"
-            step="0.1"
-            value={rating}
-            disabled={!isGoogleAuth}
-            onChange={(e) => setRating(clampRating(Number(e.target.value)))}
-            className="w-full accent-[#007a4b] cursor-pointer h-2 rounded-lg"
-            aria-label={t.ratingLabel}
-          />
-          <div className="flex flex-wrap items-center gap-1.5 py-0.5">
-            {[0.0, 1.0, 2.0, 3.0, 4.0, 4.5, 5.0].map((val) => (
-              <button
-                key={val}
-                type="button"
-                disabled={!isGoogleAuth}
-                aria-pressed={Math.abs(rating - val) < 0.05}
-                onClick={() => setRating(val)}
-                className={`btn-tactile min-w-[40px] min-h-[36px] px-2 rounded-xl flex items-center justify-center cursor-pointer text-xs font-bold disabled:opacity-60 tabular-nums ${
-                  Math.abs(rating - val) < 0.05
-                    ? 'bg-[#007a4b] text-white shadow-xs'
-                    : 'bg-[#e9e1dd] text-[#3d4a41]'
-                }`}
-                aria-label={`${val.toFixed(1)} / 5.0`}
-              >
-                {val.toFixed(1)}
-              </button>
-            ))}
-          </div>
         </div>
 
         {/* Display Name */}
@@ -324,7 +350,28 @@ export function TasteNoteForm({
           )}
           <span>{isSubmitting ? t.publishing : t.publish}</span>
         </button>
+
+        {/* Secondary Action from CtaSection */}
+        {onOpenAddPlace && (
+          <div className="pt-3 border-t border-[#e9e1dd] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <span className="text-[#5a7165] font-medium">
+              {lang === 'vn'
+                ? 'Quán ngon chưa có trên bản đồ?'
+                : 'Missing a local culinary gem?'}
+            </span>
+            <button
+              type="button"
+              onClick={onOpenAddPlace}
+              data-testid="cta-add-spot-btn"
+              className="inline-flex items-center gap-1.5 font-bold text-[#007a4b] hover:text-[#005c36] cursor-pointer hover:underline underline-offset-2 transition-colors self-start sm:self-auto"
+            >
+              <MapPinPlus aria-hidden="true" className="w-3.5 h-3.5 text-[#00aa6c]" />
+              <span>{tCta.secondaryBtn}</span>
+            </button>
+          </div>
+        )}
       </form>
+      </div>
     </div>
   );
 }

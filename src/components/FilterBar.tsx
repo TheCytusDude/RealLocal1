@@ -31,6 +31,7 @@ import {
   translateDietaryLabel,
   formatZoneOptionLabel
 } from '../utils/i18n';
+import { MOTION_CURVE_OUT_EXPO, SPRING_SNAPPY } from '../utils/motion';
 
 interface FilterBarProps {
   lang: Language;
@@ -319,15 +320,23 @@ export function FilterBar({
                   data-testid={`status-filter-${opt.value}`}
                   aria-pressed={isActive}
                   onClick={() => handleStatusChange(opt.value)}
-                  className={`btn-tactile min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer tabular-nums ${
+                  className={`relative btn-tactile min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer tabular-nums ${
                     isActive
-                      ? 'bg-[#006d43] text-white shadow-xs'
+                      ? 'text-white'
                       : 'text-[#3d4a41] hover:text-[#1e1b19] hover:bg-white/70'
                   }`}
                 >
-                  <span>{opt.label}</span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="status-filter-pill"
+                      transition={shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY}
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-lg bg-[#006d43] shadow-xs"
+                    />
+                  )}
+                  <span className="relative z-10">{opt.label}</span>
                   <span
-                    className={`text-[11px] font-semibold ${
+                    className={`relative z-10 text-[11px] font-semibold ${
                       isActive ? 'text-white/90' : 'text-[#525e55]'
                     }`}
                   >
@@ -429,7 +438,7 @@ export function FilterBar({
           data-testid="quick-food-strip"
           role="group"
           aria-label={t.signatureDish}
-          className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5 pb-0.5"
+          className="scroll-edge-fade-x flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5 pb-0.5 pr-7"
         >
           <button
             type="button"
@@ -557,26 +566,37 @@ export function FilterBar({
         </div>
 
         {/* Active Filter Summary Strip */}
-        {activePills.length > 0 && (
-          <div className="drawer-enter flex items-center justify-between gap-3 flex-wrap pt-1.5 border-t border-[#f4ece8]">
-            <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-xs font-bold text-[#525e55] mr-1 tabular-nums">
-                {matchingCount} {matchingCount === 1 ? t.resultSingular : t.resultPlural}:
-              </span>
-              {activePills.map((pill) => (
-                <button
-                  key={pill.key}
-                  type="button"
-                  onClick={pill.onClear}
-                  className="btn-tactile inline-flex items-center gap-1 min-h-[32px] px-2.5 py-1 rounded-lg bg-[#e8f6ef] text-[#006d43] hover:bg-[#d5efe2] text-xs font-bold whitespace-nowrap cursor-pointer"
-                >
-                  <span>{pill.label}</span>
-                  <X aria-hidden="true" className="w-3.5 h-3.5" />
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
+        <AnimatePresence initial={false}>
+          {activePills.length > 0 && (
+            <motion.div
+              key="active-filters-summary"
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: MOTION_CURVE_OUT_EXPO }}
+              className="overflow-hidden"
+            >
+              <div className="flex items-center justify-between gap-3 flex-wrap pt-1.5 border-t border-[#f4ece8]">
+                <div className="flex items-center gap-1.5 flex-wrap">
+                  <span className="text-xs font-bold text-[#525e55] mr-1 tabular-nums">
+                    {matchingCount} {matchingCount === 1 ? t.resultSingular : t.resultPlural}:
+                  </span>
+                  {activePills.map((pill) => (
+                    <button
+                      key={pill.key}
+                      type="button"
+                      onClick={pill.onClear}
+                      className="btn-tactile inline-flex items-center gap-1 min-h-[32px] px-2.5 py-1 rounded-lg bg-[#e8f6ef] text-[#006d43] hover:bg-[#d5efe2] text-xs font-bold whitespace-nowrap cursor-pointer"
+                    >
+                      <span>{pill.label}</span>
+                      <X aria-hidden="true" className="w-3.5 h-3.5" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Expandable Secondary Food Filter Drawer */}
         <AnimatePresence initial={false}>
@@ -584,12 +604,13 @@ export function FilterBar({
             <motion.div
               key="filter-drawer"
               data-testid="filter-drawer"
-              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="pt-3 pb-1 border-t border-[#eee7e3] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, height: 0, y: -6 }}
+              animate={{ opacity: 1, height: 'auto', y: 0 }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, height: 0, y: -6 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.24, ease: MOTION_CURVE_OUT_EXPO }}
+              className="overflow-hidden"
             >
+              <div className="pt-3 pb-1 border-t border-[#eee7e3] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {/* Column 1: Signature Dishes & Meal Periods */}
               <div className="flex flex-col gap-4">
                 <div className="flex flex-col gap-2">
@@ -786,6 +807,7 @@ export function FilterBar({
                     })}
                   </div>
                 </div>
+              </div>
               </div>
             </motion.div>
           )}

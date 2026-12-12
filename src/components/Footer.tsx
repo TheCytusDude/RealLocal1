@@ -113,14 +113,14 @@ export function Footer({
               <a
                 href="#directory-grid"
                 aria-label={t.places}
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-[#f5f4ec] flex items-center justify-center transition-colors"
+                className="btn-tactile w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-[#f5f4ec] flex items-center justify-center transition-colors"
               >
                 <MapPin aria-hidden="true" className="w-4 h-4" />
               </a>
               <a
                 href="#reviews-section"
                 aria-label={t.reviews}
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-[#f5f4ec] flex items-center justify-center transition-colors"
+                className="btn-tactile w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-[#f5f4ec] flex items-center justify-center transition-colors"
               >
                 <Mail aria-hidden="true" className="w-4 h-4" />
               </a>

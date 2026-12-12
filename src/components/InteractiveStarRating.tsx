@@ -12,6 +12,9 @@ interface InteractiveStarRatingProps {
   disabled?: boolean;
   size?: 'sm' | 'md';
   testId?: string;
+  embedded?: boolean;
+  showScore?: boolean;
+  sliderId?: string;
 }
 
 const WIDTH_PERCENT_CLASSES = [
@@ -40,7 +43,10 @@ export function InteractiveStarRating({
   lang,
   disabled = false,
   size = 'md',
-  testId = 'interactive-star-rating'
+  testId = 'interactive-star-rating',
+  embedded = false,
+  showScore = true,
+  sliderId
 }: InteractiveStarRatingProps) {
   const [hoverRating, setHoverRating] = useState<number | null>(null);
   const [lastClickedStar, setLastClickedStar] = useState<number | null>(null);
@@ -61,51 +67,42 @@ export function InteractiveStarRating({
     onChange(starIndex);
   };
 
+  const handleSliderPointerMove = (e: React.PointerEvent<HTMLInputElement>) => {
+    if (disabled) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const stepped = Math.round(ratio * 50) / 10;
+    setHoverRating(stepped);
+  };
+
   return (
     <div
       data-testid={testId}
-      className="flex flex-wrap items-center justify-between gap-2.5 p-2.5 rounded-xl bg-[#faf2ee] border border-[#e9e1dd]"
+      className={
+        embedded
+          ? 'flex flex-wrap items-center justify-between gap-2'
+          : 'flex flex-wrap items-center justify-between gap-2.5 p-2.5 rounded-xl bg-[#faf2ee] border border-[#e9e1dd]'
+      }
       onMouseLeave={() => setHoverRating(null)}
     >
-      <div className="flex items-center gap-0.5" role="group" aria-label={activeTierLabel}>
-        {[1, 2, 3, 4, 5].map((starIndex) => {
-          const fillRatio = Math.max(0, Math.min(1, displayScore - (starIndex - 1)));
-          const widthClass = getFillWidthClass(fillRatio);
-          const isHoveredOrActive = displayScore >= starIndex - 0.5;
-          const shouldBounce = !shouldReduceMotion && lastClickedStar === starIndex;
-
-          return (
-            <motion.button
-              key={starIndex}
-              type="button"
-              disabled={disabled}
-              data-testid={`${testId}-star-${starIndex}`}
-              aria-label={t.rateStarAria.replace('{n}', String(starIndex))}
-              aria-pressed={Math.abs(value - starIndex) < 0.05}
-              onMouseEnter={() => {
-                if (!disabled) setHoverRating(starIndex);
-              }}
-              onFocus={() => {
-                if (!disabled) setHoverRating(starIndex);
-              }}
-              onBlur={() => setHoverRating(null)}
-              onClick={() => handleSelectStar(starIndex)}
-              whileHover={disabled || shouldReduceMotion ? undefined : { scale: 1.16 }}
-              whileTap={disabled || shouldReduceMotion ? undefined : { scale: 0.88 }}
-              animate={shouldBounce ? { scale: [1, 1.24, 1] } : { scale: 1 }}
-              transition={{ type: 'spring', stiffness: 460, damping: 20 }}
-              className={`${btnDims} relative inline-flex items-center justify-center rounded-lg cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00aa6c]`}
-            >
-              <span className={`relative inline-block ${iconDims}`}>
-                <Star
-                  aria-hidden="true"
-                  className={`${iconDims} text-[#d6ccc6] fill-[#eee7e3] transition-colors duration-150`}
-                />
+      {sliderId ? (
+        <div
+          className={`relative inline-flex items-center gap-1.5 py-1 px-1 rounded-lg focus-within:ring-2 focus-within:ring-[#00aa6c] ${
+            disabled ? 'opacity-60' : ''
+          }`}
+        >
+          {[1, 2, 3, 4, 5].map((starIndex) => {
+            const fillRatio = Math.max(0, Math.min(1, displayScore - (starIndex - 1)));
+            const widthClass = getFillWidthClass(fillRatio);
+            const isHoveredOrActive = displayScore >= starIndex - 0.5;
+            return (
+              <span key={starIndex} className="relative inline-block w-6 h-6 shrink-0" aria-hidden="true">
+                <Star className="w-6 h-6 text-[#d6ccc6] fill-[#eee7e3] transition-colors duration-150" />
                 {fillRatio > 0 && (
                   <span className={`absolute inset-y-0 left-0 overflow-hidden ${widthClass}`}>
                     <Star
-                      aria-hidden="true"
-                      className={`${iconDims} shrink-0 transition-colors duration-150 ${
+                      className={`w-6 h-6 shrink-0 transition-colors duration-150 ${
                         isHoveredOrActive
                           ? 'text-[#e08e00] fill-[#f59e0b]'
                           : 'text-[#d97706] fill-[#fbbf24]'
@@ -114,10 +111,80 @@ export function InteractiveStarRating({
                   </span>
                 )}
               </span>
-            </motion.button>
-          );
-        })}
-      </div>
+            );
+          })}
+          <input
+            id={sliderId}
+            type="range"
+            min="0"
+            max="5"
+            step="0.1"
+            value={value}
+            disabled={disabled}
+            onPointerMove={handleSliderPointerMove}
+            onPointerLeave={() => setHoverRating(null)}
+            onChange={(e) => {
+              setHoverRating(null);
+              onChange(Number(e.target.value));
+            }}
+            aria-label={activeTierLabel}
+            aria-valuetext={`${formatRating(value)} / 5.0`}
+            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed z-10"
+          />
+        </div>
+      ) : (
+        <div className="flex items-center gap-0.5" role="group" aria-label={activeTierLabel}>
+          {[1, 2, 3, 4, 5].map((starIndex) => {
+            const fillRatio = Math.max(0, Math.min(1, displayScore - (starIndex - 1)));
+            const widthClass = getFillWidthClass(fillRatio);
+            const isHoveredOrActive = displayScore >= starIndex - 0.5;
+            const shouldBounce = !shouldReduceMotion && lastClickedStar === starIndex;
+
+            return (
+              <motion.button
+                key={starIndex}
+                type="button"
+                disabled={disabled}
+                data-testid={`${testId}-star-${starIndex}`}
+                aria-label={t.rateStarAria.replace('{n}', String(starIndex))}
+                aria-pressed={Math.abs(value - starIndex) < 0.05}
+                onMouseEnter={() => {
+                  if (!disabled) setHoverRating(starIndex);
+                }}
+                onFocus={() => {
+                  if (!disabled) setHoverRating(starIndex);
+                }}
+                onBlur={() => setHoverRating(null)}
+                onClick={() => handleSelectStar(starIndex)}
+                whileHover={disabled || shouldReduceMotion ? undefined : { scale: 1.16 }}
+                whileTap={disabled || shouldReduceMotion ? undefined : { scale: 0.88 }}
+                animate={shouldBounce ? { scale: [1, 1.24, 1] } : { scale: 1 }}
+                transition={{ type: 'spring', stiffness: 460, damping: 20 }}
+                className={`${btnDims} relative inline-flex items-center justify-center rounded-lg cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00aa6c]`}
+              >
+                <span className={`relative inline-block ${iconDims}`}>
+                  <Star
+                    aria-hidden="true"
+                    className={`${iconDims} text-[#d6ccc6] fill-[#eee7e3] transition-colors duration-150`}
+                  />
+                  {fillRatio > 0 && (
+                    <span className={`absolute inset-y-0 left-0 overflow-hidden ${widthClass}`}>
+                      <Star
+                        aria-hidden="true"
+                        className={`${iconDims} shrink-0 transition-colors duration-150 ${
+                          isHoveredOrActive
+                            ? 'text-[#e08e00] fill-[#f59e0b]'
+                            : 'text-[#d97706] fill-[#fbbf24]'
+                        }`}
+                      />
+                    </span>
+                  )}
+                </span>
+              </motion.button>
+            );
+          })}
+        </div>
+      )}
 
       <div className="flex items-center gap-2 ml-auto">
         <AnimatePresence mode="wait">
@@ -142,9 +209,11 @@ export function InteractiveStarRating({
           </motion.span>
         </AnimatePresence>
 
-        <span className="text-xs font-extrabold text-[#1e1b19] tabular-nums px-2 py-1 rounded-lg bg-white border border-[#e9e1dd]">
-          {formatRating(displayScore)} / 5.0
-        </span>
+        {showScore && (
+          <span className="text-xs font-extrabold text-[#1e1b19] tabular-nums px-2 py-1 rounded-lg bg-white border border-[#e9e1dd]">
+            {formatRating(displayScore)} / 5.0
+          </span>
+        )}
       </div>
     </div>
   );

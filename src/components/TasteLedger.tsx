@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import {
   Globe,
   Maximize2,
@@ -11,6 +12,11 @@ import {
 import { Language, Review, ReviewerRole } from '../types';
 import { getRatingBubbles, formatRating } from '../utils/directory';
 import { getTranslations, translateRoleLabel } from '../utils/i18n';
+import {
+  computeCardSpotlight,
+  MOTION_CURVE_OUT_EXPO,
+  SPRING_SNAPPY
+} from '../utils/motion';
 import {
   classifyReviewLanguage,
   computeReviewTierCounts,
@@ -44,8 +50,17 @@ export function TasteLedger({
   onDeleteReview
 }: TasteLedgerProps) {
   const t = getTranslations(lang).reviews;
+  const shouldReduceMotion = Boolean(useReducedMotion());
   const [sortBy, setSortBy] = useState<ReviewSortOrder>('recent');
   const [ratingFilter, setRatingFilter] = useState<ReviewRatingFilter>('all');
+
+  const handleCardPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (shouldReduceMotion || e.pointerType === 'touch') return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const { xPct, yPct } = computeCardSpotlight(e.clientX, e.clientY, rect);
+    e.currentTarget.style.setProperty('--spot-x', `${xPct}%`);
+    e.currentTarget.style.setProperty('--spot-y', `${yPct}%`);
+  };
 
   // Automatically sync review comment language with active site toggle (EN -> English, VN -> Vietnamese)
   const langScopedReviews = reviews.filter(
@@ -129,15 +144,27 @@ export function TasteLedger({
                 data-testid={`review-tier-${tier.id}`}
                 aria-pressed={active}
                 onClick={() => setRatingFilter(tier.id)}
-                className={`min-h-[30px] px-2.5 py-0.5 rounded-lg text-xs font-bold tabular-nums transition-colors cursor-pointer border ${
+                className={`relative btn-tactile min-h-[30px] px-2.5 py-0.5 rounded-lg text-xs font-bold tabular-nums transition-colors cursor-pointer border ${
                   active
                     ? tier.id === 'low'
-                      ? 'bg-[#8c2d19] text-white border-[#8c2d19]'
-                      : 'bg-[#24483a] text-[#f5f4ec] border-[#24483a]'
+                      ? 'text-white border-[#8c2d19]'
+                      : 'text-[#f5f4ec] border-[#24483a]'
                     : 'bg-[#f5f4ec] text-[#1e382c] border-[#1e382c]/15 hover:border-[#24483a]/40'
                 }`}
               >
-                {tier.label} ({tier.count})
+                {active && (
+                  <motion.span
+                    layoutId="review-tier-pill"
+                    transition={shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY}
+                    aria-hidden="true"
+                    className={`absolute inset-0 rounded-[7px] ${
+                      tier.id === 'low' ? 'bg-[#8c2d19]' : 'bg-[#24483a]'
+                    }`}
+                  />
+                )}
+                <span className="relative z-10">
+                  {tier.label} ({tier.count})
+                </span>
               </button>
             );
           })}
@@ -206,7 +233,7 @@ export function TasteLedger({
             )}
           </div>
         ) : (
-          visibleReviews.map((rev) => {
+          visibleReviews.map((rev, idx) => {
             const isLocal = rev.role === 'Local resident';
             const bubbles = getRatingBubbles(rev.rating);
             const displayAuthor = rev.authorName || rev.author || t.verifiedDiner;
@@ -215,10 +242,18 @@ export function TasteLedger({
             );
 
             return (
-              <div
+              <motion.div
                 key={rev.id}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: shouldReduceMotion ? 0 : 0.28,
+                  delay: shouldReduceMotion ? 0 : Math.min(idx * 0.035, 0.18),
+                  ease: MOTION_CURVE_OUT_EXPO
+                }}
+                onPointerMove={handleCardPointerMove}
                 data-testid={`review-card-${rev.id}`}
-                className="p-4 rounded-2xl bg-white border border-[#1e382c]/12 hover:border-[#24483a]/40 transition-colors flex flex-col gap-2.5"
+                className="card-interactive p-4 rounded-2xl bg-white border border-[#1e382c]/12 hover:border-[#24483a]/40 flex flex-col gap-2.5"
               >
                 <button
                   type="button"
@@ -332,7 +367,7 @@ export function TasteLedger({
                     </div>
                   )}
                 </div>
-              </div>
+              </motion.div>
             );
           })
         )}

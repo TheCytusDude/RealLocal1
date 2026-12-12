@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import { Eye, MapPin, ExternalLink, MessageSquarePlus, Star } from 'lucide-react';
 import { Language, Place } from '../types';
 import {
@@ -9,8 +10,62 @@ import {
   extractCleanFoodName
 } from '../utils/directory';
 import { getTranslations } from '../utils/i18n';
-import { computeCarouselProgress } from '../utils/motion';
+import {
+  computeCardSpotlight,
+  computeCarouselProgress,
+  MOTION_CURVE_OUT_EXPO,
+  SPRING_SNAPPY
+} from '../utils/motion';
 import { formatMacroInline, formatViewCount, resolvePlaceViews } from '../utils/views';
+
+const LOADED_IMAGE_URLS = new Set<string>();
+
+function PlaceCardImage({
+  src,
+  alt,
+  eager
+}: {
+  src: string;
+  alt: string;
+  eager: boolean;
+}) {
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const [loaded, setLoaded] = useState<boolean>(() => LOADED_IMAGE_URLS.has(src));
+  const [hidden, setHidden] = useState<boolean>(false);
+
+  useEffect(() => {
+    setHidden(false);
+    if (LOADED_IMAGE_URLS.has(src) || (imgRef.current?.complete && imgRef.current.naturalWidth > 0)) {
+      LOADED_IMAGE_URLS.add(src);
+      setLoaded(true);
+    } else {
+      setLoaded(false);
+    }
+  }, [src]);
+
+  if (hidden) return null;
+
+  return (
+    <img
+      ref={imgRef}
+      key={src}
+      src={src}
+      alt={alt}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      referrerPolicy="no-referrer"
+      draggable={false}
+      data-loaded={loaded ? 'true' : 'false'}
+      className="img-reveal absolute inset-0 w-full h-full object-cover [@media(hover:hover)]:group-hover:scale-[1.03] transition-transform duration-200 ease-[var(--ease-out-expo)]"
+      onLoad={() => {
+        LOADED_IMAGE_URLS.add(src);
+        setHidden(false);
+        setLoaded(true);
+      }}
+      onError={() => setHidden(true)}
+    />
+  );
+}
 
 interface DirectoryGridProps {
   lang: Language;
@@ -40,6 +95,7 @@ export function DirectoryGrid({
   onResetFilters
 }: DirectoryGridProps) {
   const t = getTranslations(lang).directory;
+  const shouldReduceMotion = Boolean(useReducedMotion());
   const [viewMode, setViewMode] = useState<'swipe' | 'grid'>('swipe');
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [isDragging, setIsDragging] = useState<boolean>(false);
@@ -247,6 +303,14 @@ export function DirectoryGrid({
     };
   };
 
+  const handleCardPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (shouldReduceMotion || e.pointerType === 'touch') return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const { xPct, yPct } = computeCardSpotlight(e.clientX, e.clientY, rect);
+    e.currentTarget.style.setProperty('--spot-x', `${xPct}%`);
+    e.currentTarget.style.setProperty('--spot-y', `${yPct}%`);
+  };
+
   const renderPlaceCard = (place: Place, index: number, isCarouselCard: boolean) => {
     const cardWidthClass = isCarouselCard
       ? 'w-[84vw] max-w-[340px] sm:w-[325px] md:w-[345px] shrink-0 snap-center sm:snap-start'
@@ -316,13 +380,28 @@ export function DirectoryGrid({
     const viewsCount = resolvePlaceViews(place, placeViewsMap);
 
     return (
-      <div
+      <motion.div
         key={place.id}
+        initial={
+          shouldReduceMotion || isCarouselCard || index >= 12
+            ? false
+            : { y: 8 }
+        }
+        animate={{ y: 0 }}
+        transition={{
+          duration: shouldReduceMotion || isCarouselCard || index >= 12 ? 0 : 0.18,
+          delay:
+            shouldReduceMotion || isCarouselCard || index >= 12
+              ? 0
+              : Math.min(index * 0.015, 0.09),
+          ease: MOTION_CURVE_OUT_EXPO
+        }}
         ref={(el) => {
           if (isCarouselCard) cardRefs.current[index] = el;
         }}
         tabIndex={0}
         data-testid={`place-card-${place.id}`}
+        onPointerMove={handleCardPointerMove}
         onClick={() => {
           if (suppressCardClickRef.current) return;
           onSelectPlace(place.id, false);
@@ -340,23 +419,12 @@ export function DirectoryGrid({
           isSelected ? 'ring-2 ring-[#007a4b] border-[#007a4b]' : 'border-[#eae2dd]'
         }`}
       >
-        {/* Clean Photo Header */}
-        <div className="relative w-full aspect-[16/10] overflow-hidden bg-[#f4ece8] flex items-start justify-between p-2.5">
-          <img
-            key={place.imageUrl}
+        {/* Clean Photo Header with Optical Inset Hairline */}
+        <div className="photo-frame-inset relative w-full aspect-[16/10] overflow-hidden bg-[#f4ece8] flex items-start justify-between p-2.5">
+          <PlaceCardImage
             src={place.imageUrl}
             alt={place.imagePrompt || place.name}
-            loading={index < 3 ? 'eager' : 'lazy'}
-            decoding="async"
-            referrerPolicy="no-referrer"
-            draggable={false}
-            className="absolute inset-0 w-full h-full object-cover [@media(hover:hover)]:group-hover:scale-[1.03] transition-transform duration-200 ease-[var(--ease-out-expo)]"
-            onLoad={(e) => {
-              (e.target as HTMLElement).style.display = '';
-            }}
-            onError={(e) => {
-              (e.target as HTMLElement).style.display = 'none';
-            }}
+            eager={index < 9}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#1e1b19]/35 via-transparent to-[#1e1b19]/20 pointer-events-none" />
 
@@ -462,7 +530,7 @@ export function DirectoryGrid({
             </div>
           </div>
         </div>
-      </div>
+      </motion.div>
     );
   };
 
@@ -522,26 +590,42 @@ export function DirectoryGrid({
                 data-testid="view-mode-swipe"
                 aria-pressed={viewMode === 'swipe'}
                 onClick={() => setViewMode('swipe')}
-                className={`min-h-[32px] px-2.5 py-1 rounded-md text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                className={`relative min-h-[32px] px-2.5 py-1 rounded-md text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   viewMode === 'swipe'
-                    ? 'bg-white text-[#1e1b19] shadow-xs'
+                    ? 'text-[#1e1b19]'
                     : 'text-[#525e55] hover:text-[#1e1b19]'
                 }`}
               >
-                {t.swipeMode}
+                {viewMode === 'swipe' && (
+                  <motion.span
+                    layoutId="directory-view-pill"
+                    transition={shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-md bg-white shadow-xs"
+                  />
+                )}
+                <span className="relative z-10">{t.swipeMode}</span>
               </button>
               <button
                 type="button"
                 data-testid="view-mode-grid"
                 aria-pressed={viewMode === 'grid'}
                 onClick={() => setViewMode('grid')}
-                className={`min-h-[32px] px-2.5 py-1 rounded-md text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                className={`relative min-h-[32px] px-2.5 py-1 rounded-md text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   viewMode === 'grid'
-                    ? 'bg-white text-[#1e1b19] shadow-xs'
+                    ? 'text-[#1e1b19]'
                     : 'text-[#525e55] hover:text-[#1e1b19]'
                 }`}
               >
-                {t.gridMode}
+                {viewMode === 'grid' && (
+                  <motion.span
+                    layoutId="directory-view-pill"
+                    transition={shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-md bg-white shadow-xs"
+                  />
+                )}
+                <span className="relative z-10">{t.gridMode}</span>
               </button>
             </div>
           </div>
@@ -577,7 +661,13 @@ export function DirectoryGrid({
             </button>
           </div>
         ) : viewMode === 'swipe' ? (
-          <div className="flex flex-col gap-3">
+          <motion.div
+            key="directory-swipe-view"
+            initial={shouldReduceMotion ? false : { y: 4 }}
+            animate={{ y: 0 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.16, ease: MOTION_CURVE_OUT_EXPO }}
+            className="flex flex-col gap-3"
+          >
             {/* Subtle Carousel Progress Hairline */}
             <div className="w-full h-0.5 rounded-full bg-[#eee7e3] overflow-hidden" aria-hidden="true">
               <div
@@ -588,33 +678,42 @@ export function DirectoryGrid({
               />
             </div>
 
-            <div
-              ref={trackRef}
-              data-testid="swipe-carousel-track"
-              onScroll={handleTrackScroll}
-              onMouseDown={handleTrackMouseDown}
-              onKeyDown={(e) => {
-                if (e.key === 'ArrowRight') {
-                  e.preventDefault();
-                  scrollToIndex(activeIndex + 1);
-                } else if (e.key === 'ArrowLeft') {
-                  e.preventDefault();
-                  scrollToIndex(activeIndex - 1);
-                }
-              }}
-              className={`relative flex gap-4 overflow-x-auto no-scrollbar pb-2 -mx-4 px-4 md:mx-0 md:px-0 select-none ${
-                isDragging
-                  ? 'snap-none scroll-auto cursor-grabbing'
-                  : 'snap-x snap-mandatory scroll-smooth cursor-grab'
-              }`}
-            >
-              {places.map((place, idx) => renderPlaceCard(place, idx, true))}
+            <div className="md:scroll-edge-fade-x">
+              <div
+                ref={trackRef}
+                data-testid="swipe-carousel-track"
+                onScroll={handleTrackScroll}
+                onMouseDown={handleTrackMouseDown}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    scrollToIndex(activeIndex + 1);
+                  } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    scrollToIndex(activeIndex - 1);
+                  }
+                }}
+                className={`relative flex gap-4 overflow-x-auto no-scrollbar pb-2 -mx-4 px-4 md:mx-0 md:px-0 md:pr-6 select-none ${
+                  isDragging
+                    ? 'snap-none scroll-auto cursor-grabbing'
+                    : 'snap-x snap-mandatory scroll-smooth cursor-grab'
+                }`}
+              >
+                {places.map((place, idx) => renderPlaceCard(place, idx, true))}
+              </div>
             </div>
-          </div>
+          </motion.div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <motion.div
+            key="directory-grid-view"
+            data-testid="directory-grid-view"
+            initial={shouldReduceMotion ? false : { y: 4 }}
+            animate={{ y: 0 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.16, ease: MOTION_CURVE_OUT_EXPO }}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
+          >
             {places.map((place, idx) => renderPlaceCard(place, idx, false))}
-          </div>
+          </motion.div>
         )}
       </div>
     </section>

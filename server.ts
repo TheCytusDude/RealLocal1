@@ -8,12 +8,29 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PORT = Number(process.env.PORT || 3000) || 3000;
+function resolvePort(): number {
+  const args = process.argv.slice(2);
+  for (let i = 0; i < args.length; i += 1) {
+    const arg = args[i];
+    if (arg === '--port' && args[i + 1]) {
+      const parsed = Number(args[i + 1]);
+      if (Number.isInteger(parsed) && parsed > 0 && parsed <= 65535) return parsed;
+    } else if (arg.startsWith('--port=')) {
+      const parsed = Number(arg.slice('--port='.length));
+      if (Number.isInteger(parsed) && parsed > 0 && parsed <= 65535) return parsed;
+    }
+  }
+  const envPort = Number(process.env.PORT || 3000);
+  return Number.isInteger(envPort) && envPort > 0 && envPort <= 65535 ? envPort : 3000;
+}
+
+const PORT = resolvePort();
 const distDir = path.join(__dirname, 'dist');
 const distIndexFile = path.join(distDir, 'index.html');
+const isStartScript = process.env.npm_lifecycle_event === 'start';
 const isProduction =
   process.env.NODE_ENV === 'production' ||
-  (process.env.NODE_ENV !== 'development' && fs.existsSync(distIndexFile));
+  ((isStartScript || process.env.NODE_ENV !== 'development') && fs.existsSync(distIndexFile));
 
 const SCRAPER_SCRIPT = path.join(__dirname, 'scripts', 'scrape_gmaps_scrapling.py');
 const VENV_PYTHON = '/tmp/scrapling_venv/bin/python';

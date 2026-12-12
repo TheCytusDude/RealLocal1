@@ -11,6 +11,7 @@ import {
   User
 } from 'firebase/auth';
 import {
+  initializeFirestore,
   getFirestore,
   doc,
   getDocFromServer,
@@ -30,7 +31,13 @@ import {
 import firebaseAppletConfig from '../firebase-applet-config.json';
 
 const app = initializeApp(firebaseAppletConfig);
-export const db = getFirestore(app, firebaseAppletConfig.firestoreDatabaseId);
+export const db = initializeFirestore(
+  app,
+  {
+    experimentalForceLongPolling: true
+  },
+  firebaseAppletConfig.firestoreDatabaseId
+);
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 
@@ -130,10 +137,14 @@ async function testConnection() {
   }
 }
 
-testConnection();
+if (typeof window !== 'undefined') {
+  testConnection();
+}
 
 export {
   app,
+  initializeFirestore,
+  getFirestore,
   GoogleAuthProvider,
   signInWithPopup,
   signInWithEmailAndPassword,

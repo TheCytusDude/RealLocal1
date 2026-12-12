@@ -9,6 +9,22 @@ export const MOTION_EASING = {
   spring: 'cubic-bezier(0.34, 1.56, 0.64, 1)'
 } as const;
 
+export const MOTION_CURVE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
+
+export const SPRING_SNAPPY = {
+  type: 'spring' as const,
+  stiffness: 460,
+  damping: 34,
+  mass: 0.75
+};
+
+export const SPRING_GENTLE = {
+  type: 'spring' as const,
+  stiffness: 320,
+  damping: 28,
+  mass: 0.9
+};
+
 /**
  * Computes normalized vertical page scroll progress in [0, 1].
  * Handles iOS rubber-band negative scroll and zero-scrollable-height pages safely.
@@ -46,6 +62,82 @@ export function computeCarouselProgress(
 export function computeParallaxOffset(scrollY: number, factor = 0.14, maxPx = 48): number {
   if (!Number.isFinite(scrollY) || scrollY <= 0) return 0;
   return Math.min(maxPx, Number((scrollY * factor).toFixed(2)));
+}
+
+/**
+ * Computes bounded scroll-triggered depth translation (px) and subtle optical zoom
+ * for the hero backdrop photo, keeping the top edge sealed and respecting max bounds.
+ */
+export function computeHeroScrollTransform(
+  scrollY: number,
+  options?: { factor?: number; maxTranslatePx?: number; baseScale?: number; maxScale?: number }
+): { translateY: number; scale: number } {
+  const factor = options?.factor ?? 0.12;
+  const maxTranslatePx = options?.maxTranslatePx ?? 46;
+  const baseScale = options?.baseScale ?? 1.03;
+  const maxScale = options?.maxScale ?? 1.08;
+
+  if (!Number.isFinite(scrollY) || scrollY <= 0) {
+    return { translateY: 0, scale: baseScale };
+  }
+
+  const translateY = computeParallaxOffset(scrollY, factor, maxTranslatePx);
+  const progress = maxTranslatePx > 0 ? translateY / maxTranslatePx : 0;
+  const scale = Number((baseScale + (maxScale - baseScale) * progress).toFixed(4));
+  return { translateY, scale };
+}
+
+/**
+ * Computes normalized card pointer coordinates in [0, 100]% for pointer-tracked
+ * radial spotlight sheens, clamping safely against edge or zero-size bounds.
+ */
+export function computeCardSpotlight(
+  clientX: number,
+  clientY: number,
+  rect: { left: number; top: number; width: number; height: number }
+): { xPct: number; yPct: number } {
+  if (
+    !Number.isFinite(clientX) ||
+    !Number.isFinite(clientY) ||
+    !Number.isFinite(rect.width) ||
+    !Number.isFinite(rect.height) ||
+    rect.width <= 0 ||
+    rect.height <= 0
+  ) {
+    return { xPct: 50, yPct: 50 };
+  }
+  const rawX = ((clientX - rect.left) / rect.width) * 100;
+  const rawY = ((clientY - rect.top) / rect.height) * 100;
+  return {
+    xPct: Math.max(0, Math.min(100, Number(rawX.toFixed(1)))),
+    yPct: Math.max(0, Math.min(100, Number(rawY.toFixed(1))))
+  };
+}
+
+/**
+ * Progressively enhances discrete UI mode switches (Swipe/Grid, EN/VN) using the
+ * native View Transitions API when supported and motion is allowed.
+ */
+export function runViewTransition(update: () => void, reducedMotion = false): void {
+  if (
+    reducedMotion ||
+    typeof document === 'undefined' ||
+    typeof (document as Document & { startViewTransition?: (cb: () => void) => unknown })
+      .startViewTransition !== 'function'
+  ) {
+    update();
+    return;
+  }
+
+  try {
+    (
+      document as Document & { startViewTransition: (cb: () => void) => unknown }
+    ).startViewTransition(() => {
+      update();
+    });
+  } catch {
+    update();
+  }
 }
 
 /**

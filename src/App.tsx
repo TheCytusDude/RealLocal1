@@ -4,6 +4,7 @@
  */
 
 import { useState, useMemo, useEffect } from 'react';
+import { MotionConfig } from 'motion/react';
 import {
   Place,
   Review,
@@ -79,7 +80,6 @@ import { FilterBar } from './components/FilterBar';
 import { DirectoryGrid } from './components/DirectoryGrid';
 import { TasteLedger } from './components/TasteLedger';
 import { TasteNoteForm } from './components/TasteNoteForm';
-import { CtaSection } from './components/CtaSection';
 import { Footer } from './components/Footer';
 import { TrailsModal } from './components/TrailsModal';
 import { PlaceModal, PlaceFormPayload } from './components/PlaceModal';
@@ -214,6 +214,7 @@ export default function App() {
   }, [lang]);
 
   const handleChangeLang = (nextLang: Language) => {
+    if (nextLang === lang) return;
     setLang(nextLang);
     saveLanguagePreference(nextLang);
   };
@@ -1099,6 +1100,7 @@ export default function App() {
   }
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-dvh flex flex-col bg-[#fff8f5] text-[#1e1b19]">
       {/* Dynamic Toast Container */}
       <ToastContainer toasts={toasts} onDismiss={handleDismissToast} />
@@ -1112,7 +1114,6 @@ export default function App() {
         userEmail={currentUser?.email}
         onGoogleSignIn={handleGoogleSignIn}
         onLogout={handleLogout}
-        onOpenModal={(modal) => setActiveModal(modal)}
         onOpenAddPlace={() => {
           setEditingPlace(null);
           setPlaceModalOpen(true);
@@ -1221,21 +1222,15 @@ export default function App() {
                   userDisplayName={currentUser?.displayName || currentUser?.email}
                   onGoogleSignIn={handleGoogleSignIn}
                   onSubmitReview={handleInlineSubmitReview}
+                  onOpenAddPlace={() => {
+                    setEditingPlace(null);
+                    setPlaceModalOpen(true);
+                  }}
                 />
               </div>
             </div>
           </div>
         </section>
-
-        {/* Atmospheric Call-to-Action (Evergrid CTA 01) */}
-        <CtaSection
-          lang={lang}
-          onOpenWriteReview={() => handleOpenWriteReviewModal()}
-          onOpenAddPlace={() => {
-            setEditingPlace(null);
-            setPlaceModalOpen(true);
-          }}
-        />
       </main>
 
       {/* Global Forest Footer (Evergrid Footer 01) */}
@@ -1337,5 +1332,6 @@ export default function App() {
         onSave={handleSaveReview}
       />
     </div>
+    </MotionConfig>
   );
 }

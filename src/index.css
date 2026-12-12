@@ -114,6 +114,7 @@
 /* Base Body Setup */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
 body {
@@ -126,9 +127,18 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+::selection {
+  background-color: rgba(0, 122, 75, 0.18);
+  color: #173529;
+}
+
 h1, h2, h3 {
   font-family: var(--font-display);
   text-wrap: balance;
+}
+
+p, blockquote {
+  text-wrap: pretty;
 }
 
 /* Keyboard-visible focus rings across all interactive controls */
@@ -179,12 +189,33 @@ h1, h2, h3 {
   transform: scaleX(1);
 }
 
-/* Interactive Card Elevation (Compositor-only transform + ::after opacity shadow, <= 200ms) */
+/* Interactive Card Elevation + Pointer Spotlight (Compositor-only, <= 200ms) */
 .card-interactive {
   position: relative;
+  --spot-x: 50%;
+  --spot-y: 50%;
+  box-shadow:
+    0 1px 2px rgba(30, 27, 25, 0.04),
+    0 4px 12px -8px rgba(30, 27, 25, 0.07);
   transition:
-    transform 190ms var(--ease-out-expo),
+    transform 200ms var(--ease-out-expo),
     border-color 180ms var(--ease-out-expo);
+}
+
+.card-interactive::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    280px circle at var(--spot-x) var(--spot-y),
+    rgba(0, 122, 75, 0.075),
+    transparent 65%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 220ms var(--ease-out-expo);
 }
 
 .card-interactive::after {
@@ -192,14 +223,62 @@ h1, h2, h3 {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: 0 12px 26px -10px rgba(30, 27, 25, 0.16);
+  box-shadow:
+    0 14px 30px -12px rgba(23, 53, 41, 0.16),
+    0 4px 10px -6px rgba(30, 27, 25, 0.06);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 190ms var(--ease-out-expo);
+  transition: opacity 200ms var(--ease-out-expo);
 }
 
 .card-interactive:active {
   transform: translate3d(0, -1px, 0) scale(0.994);
+}
+
+/* Optical Inner Photo Hairline (prevents bright images bleeding into light card edges) */
+.photo-frame-inset {
+  position: relative;
+}
+
+.photo-frame-inset::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(30, 27, 25, 0.09);
+  pointer-events: none;
+  z-index: 12;
+}
+
+/* Crisp Image Blur-to-Sharp Settle */
+.img-reveal {
+  transition:
+    opacity 180ms var(--ease-out-expo),
+    transform 240ms var(--ease-out-expo);
+}
+
+.img-reveal[data-loaded="false"] {
+  opacity: 0.25;
+}
+
+.img-reveal[data-loaded="true"] {
+  opacity: 1;
+}
+
+/* Horizontal Edge-Fade Scroll Masks (avoids hard-clipped chips/cards) */
+.scroll-edge-fade-x {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 calc(100% - 28px),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    #000 0%,
+    #000 calc(100% - 28px),
+    transparent 100%
+  );
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -215,6 +294,7 @@ h1, h2, h3 {
     transform: translate3d(0, -3px, 0);
   }
 
+  .card-interactive:hover::before,
   .card-interactive:hover::after {
     opacity: 1;
   }
@@ -472,6 +552,8 @@ h1, h2, h3 {
   color: var(--hz-ink);
   --px: 0;
   --py: 0;
+  --sy: 0px;
+  --sscale: 1.03;
 }
 
 .hz-bg {
@@ -484,14 +566,14 @@ h1, h2, h3 {
 
 .hz-photo {
   position: absolute;
-  inset: -4%;
-  width: 108%;
-  height: 108%;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
   object-fit: cover;
   object-position: center 46%;
   opacity: 0.44;
-  transform: translate3d(calc(var(--px) * -10px), calc(var(--py) * -8px), 0) scale(1.03);
-  transition: transform 240ms ease-out;
+  transform: translate3d(calc(var(--px) * -10px), calc(var(--py) * -8px + var(--sy)), 0) scale(var(--sscale));
+  transition: transform 200ms ease-out;
   will-change: transform;
 }
 
@@ -874,6 +956,54 @@ h1, h2, h3 {
   }
 }
 
+/* --- Smooth Editorial Marquee Ribbon --- */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-viewport {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 6%,
+    #000 94%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 6%,
+    #000 94%,
+    transparent 100%
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeScroll 38s linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Native View Transition crossfade (when supported) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 190ms;
+  animation-timing-function: var(--ease-out-expo);
+}
+
 /* Accessibility: Respect user reduced motion settings */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -894,8 +1024,14 @@ h1, h2, h3 {
   .cta-primary-accent::after,
   .hz-rays,
   .hz-grid,
-  .hz-cursor {
+  .hz-cursor,
+  .marquee-track {
     animation: none !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.01ms !important;
   }
 
   .hero-stagger-1,
@@ -922,7 +1058,9 @@ h1, h2, h3 {
 
   .btn-tactile,
   .card-interactive,
+  .card-interactive::before,
   .card-interactive::after,
+  .img-reveal,
   .nav-link-underline::after,
   .ev-nav-line,
   .ev-btn-text-holder > span,

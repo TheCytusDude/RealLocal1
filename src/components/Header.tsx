@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { LogOut, MapPinPlus, Menu, X } from 'lucide-react';
-import { ActiveModal, Language } from '../types';
+import { Language } from '../types';
 import { getTranslations } from '../utils/i18n';
-import { computeScrollProgress } from '../utils/motion';
+import { computeScrollProgress, MOTION_CURVE_OUT_EXPO, SPRING_SNAPPY } from '../utils/motion';
 import { BrandLogo } from './BrandLogo';
 
 interface HeaderProps {
@@ -13,7 +14,6 @@ interface HeaderProps {
   isBusy?: boolean;
   onGoogleSignIn: () => void;
   onLogout: () => void;
-  onOpenModal: (modal: ActiveModal) => void;
   onOpenAddPlace: () => void;
 }
 
@@ -25,12 +25,12 @@ export function Header({
   isBusy = false,
   onGoogleSignIn,
   onLogout,
-  onOpenModal,
   onOpenAddPlace
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
+  const shouldReduceMotion = Boolean(useReducedMotion());
   const t = getTranslations(lang).header;
 
   useEffect(() => {
@@ -92,14 +92,6 @@ export function Header({
             <span>{t.reviews}</span>
             <span aria-hidden="true" className="ev-nav-line" />
           </a>
-          <button
-            type="button"
-            onClick={() => onOpenModal('guidelines')}
-            className="ev-nav-link text-sm whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <span>{t.guidelines}</span>
-            <span aria-hidden="true" className="ev-nav-line" />
-          </button>
         </nav>
 
         {/* Zone 3: Language Switcher + Rolling Add Spot Pill + Google Auth */}
@@ -114,22 +106,38 @@ export function Header({
               data-testid="lang-toggle-en"
               onClick={() => onChangeLang('en')}
               aria-pressed={lang === 'en'}
-              className={`min-h-[28px] px-2.5 py-0.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors ${
-                lang === 'en' ? 'bg-[#24483a] text-[#f5f4ec]' : 'text-[#1e382c] hover:text-[#24483a]'
+              className={`relative min-h-[28px] px-2.5 py-0.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors ${
+                lang === 'en' ? 'text-[#f5f4ec]' : 'text-[#1e382c] hover:text-[#24483a]'
               }`}
             >
-              EN
+              {lang === 'en' && (
+                <motion.span
+                  layoutId="header-lang-pill"
+                  transition={shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY}
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-full bg-[#24483a] shadow-xs"
+                />
+              )}
+              <span className="relative z-10">EN</span>
             </button>
             <button
               type="button"
               data-testid="lang-toggle-vn"
               onClick={() => onChangeLang('vn')}
               aria-pressed={lang === 'vn'}
-              className={`min-h-[28px] px-2.5 py-0.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors ${
-                lang === 'vn' ? 'bg-[#24483a] text-[#f5f4ec]' : 'text-[#1e382c] hover:text-[#24483a]'
+              className={`relative min-h-[28px] px-2.5 py-0.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors ${
+                lang === 'vn' ? 'text-[#f5f4ec]' : 'text-[#1e382c] hover:text-[#24483a]'
               }`}
             >
-              VN
+              {lang === 'vn' && (
+                <motion.span
+                  layoutId="header-lang-pill"
+                  transition={shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY}
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-full bg-[#24483a] shadow-xs"
+                />
+              )}
+              <span className="relative z-10">VN</span>
             </button>
           </div>
 
@@ -215,45 +223,44 @@ export function Header({
       </div>
 
       {/* Compact Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="drawer-enter md:hidden mt-2 max-w-6xl mx-auto rounded-2xl bg-[#f5f4ec]/95 backdrop-blur-md border border-[#1e382c]/15 px-4 py-3 flex flex-col gap-2 shadow-xl pointer-events-auto">
-          <a
-            href="#directory-grid"
-            onClick={() => setMobileMenuOpen(false)}
-            className="py-1.5 text-[#24483a] font-bold text-sm"
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            key="mobile-nav-drawer"
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -8, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.985 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: MOTION_CURVE_OUT_EXPO }}
+            className="md:hidden mt-2 max-w-6xl mx-auto rounded-2xl bg-[#f5f4ec]/95 backdrop-blur-md border border-[#1e382c]/15 px-4 py-3 flex flex-col gap-2 shadow-xl pointer-events-auto origin-top"
           >
-            {t.places}
-          </a>
-          <a
-            href="#reviews-section"
-            onClick={() => setMobileMenuOpen(false)}
-            className="py-1.5 text-[#1e382c] font-semibold text-sm"
-          >
-            {t.reviews}
-          </a>
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onOpenModal('guidelines');
-            }}
-            className="text-left py-1.5 text-[#1e382c] font-semibold text-sm cursor-pointer"
-          >
-            {t.guidelines}
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onOpenAddPlace();
-            }}
-            className="text-left py-1.5 text-[#24483a] font-bold text-sm inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            <MapPinPlus aria-hidden="true" className="w-4 h-4" />
-            <span>{t.addSpot}</span>
-          </button>
-        </div>
-      )}
+            <a
+              href="#directory-grid"
+              onClick={() => setMobileMenuOpen(false)}
+              className="py-1.5 text-[#24483a] font-bold text-sm"
+            >
+              {t.places}
+            </a>
+            <a
+              href="#reviews-section"
+              onClick={() => setMobileMenuOpen(false)}
+              className="py-1.5 text-[#1e382c] font-semibold text-sm"
+            >
+              {t.reviews}
+            </a>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenAddPlace();
+              }}
+              className="text-left py-1.5 text-[#24483a] font-bold text-sm inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <MapPinPlus aria-hidden="true" className="w-4 h-4" />
+              <span>{t.addSpot}</span>
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 }

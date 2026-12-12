@@ -5,6 +5,7 @@ import heroDuskBg from '../assets/images/hero_hoankiem_dusk_1796900377233.jpg';
 import { Language, Place } from '../types';
 import { extractCleanFoodName } from '../utils/directory';
 import { getTranslations } from '../utils/i18n';
+import { computeHeroScrollTransform } from '../utils/motion';
 import { formatViewCount, LiveSyncSummary } from '../utils/views';
 
 interface HeroSectionProps {
@@ -144,6 +145,43 @@ export function HeroSection({
     };
   }, []);
 
+  // Scroll-triggered bounded depth parallax on hero backdrop
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node) return;
+    if (shouldReduceMotion) {
+      node.style.setProperty('--sy', '0px');
+      node.style.setProperty('--sscale', '1.03');
+      return;
+    }
+
+    let rafId = 0;
+    const syncParallax = () => {
+      rafId = 0;
+      const { translateY, scale } = computeHeroScrollTransform(window.scrollY, {
+        factor: 0.12,
+        maxTranslatePx: 44,
+        baseScale: 1.03,
+        maxScale: 1.075
+      });
+      node.style.setProperty('--sy', `${translateY}px`);
+      node.style.setProperty('--sscale', String(scale));
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(syncParallax);
+      }
+    };
+
+    syncParallax();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, [shouldReduceMotion]);
+
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     if (shouldReduceMotion || e.pointerType === 'touch') return;
     const node = sectionRef.current;
@@ -216,13 +254,18 @@ export function HeroSection({
   const activeHeroPlace =
     featuredPlaces.length > 0 ? featuredPlaces[activeSlide % featuredPlaces.length] : undefined;
 
+  const marqueeSpots = useMemo(() => {
+    const active = places.filter((p) => !p.isPlaceholder && Boolean(p.name.trim()));
+    return active.slice(0, 10);
+  }, [places]);
+
   return (
     <section
       ref={sectionRef}
       data-testid="hero-section"
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="hz-hero w-full min-h-[580px] sm:min-h-[640px] lg:min-h-[680px] flex items-center justify-center pt-24 pb-14 sm:pt-28 sm:pb-16 border-b border-[#1e382c]/20"
+      className="hz-hero w-full min-h-[580px] sm:min-h-[640px] lg:min-h-[680px] flex flex-col justify-between pt-24 pb-0 sm:pt-28 border-b border-[#1e382c]/20"
     >
       {/* Clipped Atmospheric Backdrop Layer (never clips dropdown!) */}
       <div className="hz-bg" aria-hidden="true">
@@ -244,7 +287,7 @@ export function HeroSection({
       </div>
 
       {/* Centered Editorial Copy + Horizon Frosted Search Panel */}
-      <div className="relative z-20 max-w-3xl w-full mx-auto px-4 md:px-6 flex flex-col items-center text-center gap-4">
+      <div className="relative z-20 max-w-3xl w-full mx-auto my-auto px-4 md:px-6 pb-8 pt-2 flex flex-col items-center text-center gap-4">
         <p className="hz-eyebrow hero-stagger-1 text-[11px] sm:text-xs font-medium uppercase text-[#ffb257]">
           {t.zoneEyebrow}
         </p>
@@ -479,18 +522,61 @@ export function HeroSection({
         </div>
       </div>
 
-      {/* Subtle Place Attribution Caption */}
-      {activeHeroPlace && (
-        <div className="hidden sm:flex absolute bottom-4 right-6 z-10 items-center gap-2">
-          <button
-            type="button"
-            onClick={() => onSelectSpot?.(activeHeroPlace.id)}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1b1816]/75 hover:bg-[#1b1816]/90 backdrop-blur-sm border border-white/15 text-[11px] font-semibold text-[#f6f1ea] transition-colors cursor-pointer"
-          >
-            <MapPin className="w-3 h-3 text-[#ffb257]" aria-hidden="true" />
-            <span className="max-w-[200px] truncate">{activeHeroPlace.name}</span>
-          </button>
+      {/* Pinned Editorial Street & Zone Marquee Ribbon (pauses on hover, disabled under reduced-motion) */}
+      {marqueeSpots.length > 0 ? (
+        <div
+          data-testid="hero-culinary-marquee"
+          className="relative z-10 w-full border-t border-white/10 bg-[#141110]/70 backdrop-blur-sm py-2.5"
+        >
+          <div className="marquee-viewport max-w-7xl mx-auto px-4">
+            <div className={`marquee-track items-center gap-6 ${shouldReduceMotion ? 'flex-wrap justify-center !w-full !transform-none' : ''}`}>
+              {marqueeSpots.map((spot) => (
+                <button
+                  key={`m1-${spot.id}`}
+                  type="button"
+                  onClick={() => onSelectSpot?.(spot.id)}
+                  className="inline-flex items-center gap-2 text-xs text-[#e6dfd6] hover:text-[#ffb257] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span className="font-bold text-[#f6f1ea]">{spot.name}</span>
+                  <span aria-hidden="true" className="text-white/30">·</span>
+                  <span className="text-[#c2b9ae]">{extractCleanFoodName(spot.featuredDish)}</span>
+                  <span aria-hidden="true" className="text-white/30">·</span>
+                  <span className="text-[#9bf0bc] font-semibold">{spot.zone}</span>
+                </button>
+              ))}
+              {!shouldReduceMotion &&
+                marqueeSpots.map((spot) => (
+                  <button
+                    key={`m2-${spot.id}`}
+                    type="button"
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    onClick={() => onSelectSpot?.(spot.id)}
+                    className="inline-flex items-center gap-2 text-xs text-[#e6dfd6] hover:text-[#ffb257] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <span className="font-bold text-[#f6f1ea]">{spot.name}</span>
+                    <span className="text-white/30">·</span>
+                    <span className="text-[#c2b9ae]">{extractCleanFoodName(spot.featuredDish)}</span>
+                    <span className="text-white/30">·</span>
+                    <span className="text-[#9bf0bc] font-semibold">{spot.zone}</span>
+                  </button>
+                ))}
+            </div>
+          </div>
         </div>
+      ) : (
+        activeHeroPlace && (
+          <div className="hidden sm:flex relative z-10 justify-end pb-4 pr-6 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => onSelectSpot?.(activeHeroPlace.id)}
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1b1816]/75 hover:bg-[#1b1816]/90 backdrop-blur-sm border border-white/15 text-[11px] font-semibold text-[#f6f1ea] transition-colors cursor-pointer"
+            >
+              <MapPin className="w-3 h-3 text-[#ffb257]" aria-hidden="true" />
+              <span className="max-w-[200px] truncate">{activeHeroPlace.name}</span>
+            </button>
+          </div>
+        )
       )}
     </section>
   );

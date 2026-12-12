@@ -292,7 +292,7 @@ export function PlaceDetailModal({
                   onClick={() => setActivePhotoUrl(imgUrl)}
                   aria-label={`${place.name} (${idx + 1}/${galleryImages.length})`}
                   aria-pressed={isSelected}
-                  className={`relative w-14 h-10 rounded-lg overflow-hidden shrink-0 cursor-pointer transition-[opacity,transform,border-color] duration-150 border-2 ${
+                  className={`photo-frame-inset relative w-14 h-10 rounded-lg overflow-hidden shrink-0 cursor-pointer transition-[opacity,transform,border-color] duration-150 border-2 ${
                     isSelected
                       ? 'border-[#00aa6c] ring-2 ring-[#77fbb5]/40 opacity-100 scale-[1.03]'
                       : 'border-transparent opacity-70 hover:opacity-100'
@@ -587,7 +587,7 @@ export function PlaceDetailModal({
               <span className="truncate">{t.embeddedMap} — {place.name}</span>
             </span>
 
-            <div className="w-full aspect-[16/10] min-h-[260px] rounded-2xl overflow-hidden border border-[#e9e1dd] bg-[#faf2ee]">
+            <div className="photo-frame-inset w-full aspect-[16/10] min-h-[260px] rounded-2xl overflow-hidden border border-[#e9e1dd] bg-[#faf2ee]">
               <iframe
                 key={`${place.id}-${embedMapUrl}`}
                 src={embedMapUrl}

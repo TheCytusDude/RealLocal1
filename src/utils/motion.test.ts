@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import {
   computeScrollProgress,
   computeCarouselProgress,
-  computeParallaxOffset
+  computeParallaxOffset,
+  computeHeroScrollTransform,
+  computeCardSpotlight,
+  runViewTransition
 } from './motion';
 
 test('computeScrollProgress: clamps between 0 and 1 and handles non-scrollable pages', () => {
@@ -28,4 +31,41 @@ test('computeParallaxOffset: bounds scroll parallax displacement safely', () => 
   assert.equal(computeParallaxOffset(0), 0);
   assert.equal(computeParallaxOffset(100, 0.14, 48), 14);
   assert.equal(computeParallaxOffset(1000, 0.14, 48), 48);
+});
+
+test('computeHeroScrollTransform: calculates bounded vertical parallax and optical scale', () => {
+  assert.deepEqual(computeHeroScrollTransform(0), { translateY: 0, scale: 1.03 });
+  assert.deepEqual(computeHeroScrollTransform(-50), { translateY: 0, scale: 1.03 });
+  const mid = computeHeroScrollTransform(200, { factor: 0.12, maxTranslatePx: 48, baseScale: 1.03, maxScale: 1.07 });
+  assert.equal(mid.translateY, 24);
+  assert.equal(mid.scale, 1.05);
+  const clamped = computeHeroScrollTransform(1500, { factor: 0.12, maxTranslatePx: 48, baseScale: 1.03, maxScale: 1.07 });
+  assert.equal(clamped.translateY, 48);
+  assert.equal(clamped.scale, 1.07);
+});
+
+test('computeCardSpotlight: clamps pointer percentages inside [0, 100] and handles degenerate rects', () => {
+  assert.deepEqual(computeCardSpotlight(150, 200, { left: 100, top: 100, width: 200, height: 200 }), {
+    xPct: 25,
+    yPct: 50
+  });
+  assert.deepEqual(computeCardSpotlight(50, 500, { left: 100, top: 100, width: 200, height: 200 }), {
+    xPct: 0,
+    yPct: 100
+  });
+  assert.deepEqual(computeCardSpotlight(100, 100, { left: 0, top: 0, width: 0, height: 200 }), {
+    xPct: 50,
+    yPct: 50
+  });
+});
+
+test('runViewTransition: executes update callback synchronously when reducedMotion is true or API unavailable', () => {
+  let called = 0;
+  runViewTransition(() => {
+    called += 1;
+  }, true);
+  runViewTransition(() => {
+    called += 1;
+  }, false);
+  assert.equal(called, 2);
 });
