@@ -109,7 +109,7 @@ export function TasteLedger({
             type="button"
             onClick={onOpenWriteReview}
             data-testid="open-write-review-modal-btn"
-            className="btn-tactile min-h-[38px] px-3.5 py-2 rounded-xl bg-[#24483a] hover:bg-[#173529] text-[#f5f4ec] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+            className="cc-plunger-btn min-h-[38px] px-3.5 py-2 rounded-xl bg-[#24483a] hover:bg-[#173529] text-[#f5f4ec] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
           >
             <MessageSquarePlus aria-hidden="true" className="w-4 h-4" />
             <span>{t.writeReview}</span>

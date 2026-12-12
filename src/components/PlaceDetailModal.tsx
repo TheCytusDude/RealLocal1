@@ -84,7 +84,7 @@ export function PlaceDetailModal({
         data-testid="place-detail-modal"
       >
         <div
-          className="modal-panel-enter bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-[#e9e1dd] flex flex-col gap-5"
+          className="modal-panel-enter bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-beautiful-lg border border-[#e9e1dd] flex flex-col gap-5"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex items-start justify-between gap-4">
@@ -136,7 +136,7 @@ export function PlaceDetailModal({
                 onClose();
                 onFillSlot(place);
               }}
-              className="btn-tactile min-h-[44px] px-5 py-2 rounded-xl bg-[#00aa6c] hover:bg-[#006d43] text-white font-bold text-sm flex items-center gap-1.5 cursor-pointer shadow-sm"
+              className="cc-plunger-btn min-h-[44px] px-5 py-2 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-sm flex items-center gap-1.5 cursor-pointer"
             >
               <span className="material-symbols-outlined text-[18px]">add_circle</span>
               <span>{t.addPlaceAndFood}</span>
@@ -176,7 +176,7 @@ export function PlaceDetailModal({
       data-testid="place-detail-modal"
     >
       <div
-        className="modal-panel-enter bg-white rounded-3xl max-w-5xl w-full shadow-2xl border border-[#e9e1dd] overflow-hidden my-6 max-h-[92vh] flex flex-col"
+        className="modal-panel-enter bg-white rounded-3xl max-w-5xl w-full shadow-beautiful-lg border border-[#e9e1dd] overflow-hidden my-6 max-h-[92vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Hero Image & Badges Header */}
@@ -199,7 +199,7 @@ export function PlaceDetailModal({
           {/* Top Bar */}
           <div className="relative z-10 flex items-start justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-black/55 backdrop-blur-sm text-white font-semibold text-xs">
+              <span className="cut-corner-chip inline-flex items-center gap-1.5 px-3 py-1 bg-black/60 backdrop-blur-sm text-white font-semibold text-xs">
                 <span aria-hidden="true" className="material-symbols-outlined text-[14px] text-[#77fbb5]">
                   location_on
                 </span>
@@ -209,8 +209,8 @@ export function PlaceDetailModal({
                 </span>
               </span>
               {isMustTry && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#006d43] text-white font-bold text-xs shadow-sm">
-                  <span aria-hidden="true" className="material-symbols-outlined text-[13px] text-[#77fbb5]">
+                <span className="cc-holo-badge inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-white font-bold text-xs">
+                  <span aria-hidden="true" className="material-symbols-outlined text-[13px] text-[#9bf0bc]">
                     local_fire_department
                   </span>
                   {t.mustTry}
@@ -621,7 +621,7 @@ export function PlaceDetailModal({
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="modal-open-google-maps-btn"
-                className="btn-tactile min-h-[44px] px-4 py-2.5 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
+                className="cc-plunger-btn min-h-[44px] px-4 py-2.5 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span aria-hidden="true" className="material-symbols-outlined text-[17px]">open_in_new</span>
                 <span>{t.popoutGoogleMaps}</span>

@@ -82,7 +82,7 @@ export function InteractiveStarRating({
       className={
         embedded
           ? 'flex flex-wrap items-center justify-between gap-2'
-          : 'flex flex-wrap items-center justify-between gap-2.5 p-2.5 rounded-xl bg-[#faf2ee] border border-[#e9e1dd]'
+          : 'cc-capsule-track flex flex-wrap items-center justify-between gap-2.5 p-2.5 rounded-xl bg-[#f7efe9] border border-[#e3d9d3]'
       }
       onMouseLeave={() => setHoverRating(null)}
     >
@@ -97,7 +97,13 @@ export function InteractiveStarRating({
             const widthClass = getFillWidthClass(fillRatio);
             const isHoveredOrActive = displayScore >= starIndex - 0.5;
             return (
-              <span key={starIndex} className="relative inline-block w-6 h-6 shrink-0" aria-hidden="true">
+              <span
+                key={starIndex}
+                className={`relative inline-block w-6 h-6 shrink-0 transition-transform duration-200 ease-[var(--ease-pop)] ${
+                  !shouldReduceMotion && isHoveredOrActive ? 'scale-110' : 'scale-100'
+                }`}
+                aria-hidden="true"
+              >
                 <Star className="w-6 h-6 text-[#d6ccc6] fill-[#eee7e3] transition-colors duration-150" />
                 {fillRatio > 0 && (
                   <span className={`absolute inset-y-0 left-0 overflow-hidden ${widthClass}`}>
@@ -190,13 +196,17 @@ export function InteractiveStarRating({
         <AnimatePresence mode="wait">
           <motion.span
             key={`${roundedTier}-${lang}`}
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 4, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -4, scale: 0.96 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.16 }}
             data-testid={`${testId}-tier-label`}
             className={`text-xs font-extrabold px-2.5 py-1 rounded-lg ${
-              roundedTier >= 4
+              !shouldReduceMotion ? 'cc-tier-bump' : ''
+            } ${
+              roundedTier === 5
+                ? 'cc-holo-badge text-white'
+                : roundedTier >= 4
                 ? 'bg-[#e6f4ee] text-[#006d43]'
                 : roundedTier === 3
                 ? 'bg-[#fef3c7] text-[#92400e]'

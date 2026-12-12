@@ -2494,6 +2494,25 @@ export function deriveSignatureDishOptions(
   return options;
 }
 
+/**
+ * Selects a random active (non-placeholder) place, avoiding excludePlaceId when multiple active places exist.
+ */
+export function pickRandomActivePlace(
+  places: Place[],
+  excludePlaceId?: string,
+  rng: () => number = Math.random
+): Place | null {
+  const active = places.filter((p) => !p.isPlaceholder && p.name.trim().length > 0);
+  if (active.length === 0) return null;
 
+  const pool =
+    excludePlaceId && active.length > 1
+      ? active.filter((p) => p.id !== excludePlaceId)
+      : active;
 
-
+  const candidates = pool.length > 0 ? pool : active;
+  const rawRand = rng();
+  const safeRand = Number.isFinite(rawRand) ? Math.min(0.999999, Math.max(0, rawRand)) : 0;
+  const idx = Math.floor(safeRand * candidates.length);
+  return candidates[idx] || candidates[0];
+}

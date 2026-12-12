@@ -29,6 +29,7 @@ export function Header({
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState<'places' | 'reviews' | null>(null);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
   const shouldReduceMotion = Boolean(useReducedMotion());
   const t = getTranslations(lang).header;
@@ -40,6 +41,17 @@ export function Header({
       rafId = 0;
       const nextScrolled = window.scrollY > 24;
       setIsScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
+
+      const reviewsEl = document.getElementById('reviews-section');
+      const placesEl = document.getElementById('directory-grid');
+      let nextSection: 'places' | 'reviews' | null = null;
+      if (reviewsEl && reviewsEl.getBoundingClientRect().top <= 180) {
+        nextSection = 'reviews';
+      } else if (placesEl && placesEl.getBoundingClientRect().top <= 240) {
+        nextSection = 'places';
+      }
+      setActiveSection((prev) => (prev === nextSection ? prev : nextSection));
+
       if (!progressBarRef.current) return;
       const doc = document.documentElement;
       const ratio = computeScrollProgress(window.scrollY, doc.scrollHeight, doc.clientHeight);
@@ -82,13 +94,21 @@ export function Header({
           <BrandLogo variant="light" size="sm" scrolled={isScrolled} />
         </a>
 
-        {/* Zone 2: Primary Links with Sweeping Forest Underline */}
+        {/* Zone 2: Primary Links with Sweeping Forest Underline + Scroll Spy */}
         <nav className="hidden md:flex items-center gap-6" aria-label="Main Navigation">
-          <a href="#directory-grid" className="ev-nav-link text-sm whitespace-nowrap shrink-0">
+          <a
+            href="#directory-grid"
+            data-active={activeSection === 'places' ? 'true' : undefined}
+            className="ev-nav-link text-sm whitespace-nowrap shrink-0"
+          >
             <span>{t.places}</span>
             <span aria-hidden="true" className="ev-nav-line" />
           </a>
-          <a href="#reviews-section" className="ev-nav-link text-sm whitespace-nowrap shrink-0">
+          <a
+            href="#reviews-section"
+            data-active={activeSection === 'reviews' ? 'true' : undefined}
+            className="ev-nav-link text-sm whitespace-nowrap shrink-0"
+          >
             <span>{t.reviews}</span>
             <span aria-hidden="true" className="ev-nav-line" />
           </a>
@@ -99,7 +119,7 @@ export function Header({
           <div
             role="group"
             aria-label="Language mode"
-            className="inline-flex p-0.5 rounded-full bg-[#1e382c]/8 border border-[#1e382c]/12 shrink-0"
+            className="cc-capsule-track inline-flex p-0.5 rounded-full bg-[#1e382c]/8 border border-[#1e382c]/12 shrink-0"
           >
             <button
               type="button"

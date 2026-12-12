@@ -121,6 +121,7 @@ export interface TranslationBundle {
     editPhotoAria: string;
     prevAria: string;
     nextAria: string;
+    pickRandom: string;
   };
   reviews: {
     heading: string;
@@ -514,7 +515,8 @@ const EN_BUNDLE: TranslationBundle = {
     editAria: 'Edit',
     editPhotoAria: 'Edit photo for',
     prevAria: 'Previous place',
-    nextAria: 'Next place'
+    nextAria: 'Next place',
+    pickRandom: 'Pick for me'
   },
   reviews: {
     heading: 'Community Reviews',
@@ -908,7 +910,8 @@ const VN_BUNDLE: TranslationBundle = {
     editAria: 'Chỉnh sửa',
     editPhotoAria: 'Chỉnh sửa ảnh cho',
     prevAria: 'Địa điểm trước',
-    nextAria: 'Địa điểm tiếp theo'
+    nextAria: 'Địa điểm tiếp theo',
+    pickRandom: 'Chọn ngẫu nhiên'
   },
   reviews: {
     heading: 'Đánh Giá Cộng Đồng',

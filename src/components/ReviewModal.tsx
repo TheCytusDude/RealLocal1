@@ -144,7 +144,7 @@ export function ReviewModal({
       data-testid="review-modal"
     >
       <div
-        className="modal-panel-enter relative overflow-hidden bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-[#e9e1dd] my-8"
+        className="modal-panel-enter relative overflow-hidden bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-beautiful-lg border border-[#e9e1dd] my-8"
         onClick={(e) => e.stopPropagation()}
       >
         {isSaving && (
@@ -354,7 +354,7 @@ export function ReviewModal({
             <button
               type="submit"
               disabled={isSaving || !isAuthenticated}
-              className="btn-tactile cta-primary-accent min-h-[44px] px-6 py-2.5 rounded-xl bg-[#007a4b] hover:bg-[#006d43] disabled:opacity-60 text-white font-bold text-sm flex items-center gap-2 shadow-sm cursor-pointer"
+              className="cc-plunger-btn cta-primary-accent min-h-[44px] px-6 py-2.5 rounded-xl bg-[#007a4b] hover:bg-[#006d43] disabled:opacity-60 text-white font-bold text-sm flex items-center gap-2 cursor-pointer"
             >
               {isSaving ? (
                 <>

@@ -152,9 +152,12 @@ export function TasteNoteForm({
 
         <div className="relative z-10 flex flex-col gap-2">
           <div className="flex items-center justify-between gap-2">
-            <span className="hz-eyebrow cut-corner-chip inline-flex items-center px-2.5 py-1 bg-[#24483a] text-[#9bf0bc] text-[10px] font-bold uppercase tracking-wider">
-              {tCta.badge}
-            </span>
+            <div className="flex items-center gap-2">
+              <span aria-hidden="true" className="chapter-index text-[#9bf0bc]">04</span>
+              <span className="hz-eyebrow cut-corner-chip inline-flex items-center px-2.5 py-1 bg-[#24483a] text-[#9bf0bc] text-[10px] font-bold uppercase tracking-wider">
+                {tCta.badge}
+              </span>
+            </div>
             <span aria-hidden="true" className="material-symbols-outlined text-[#9bf0bc] text-[20px]">
               rate_review
             </span>
@@ -184,7 +187,7 @@ export function TasteNoteForm({
             type="button"
             onClick={onGoogleSignIn}
             data-testid="taste-note-google-signin-btn"
-            className="btn-tactile w-full min-h-[44px] px-4 py-2 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-xs flex items-center justify-center gap-2 shadow-xs cursor-pointer"
+            className="cc-plunger-btn w-full min-h-[44px] px-4 py-2 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
           >
             <span>{t.signInBtn}</span>
           </button>
@@ -341,7 +344,7 @@ export function TasteNoteForm({
         <button
           type="submit"
           disabled={!isGoogleAuth || isSubmitting}
-          className="btn-tactile cta-primary-accent w-full min-h-[48px] rounded-xl bg-[#007a4b] hover:bg-[#006d43] disabled:opacity-50 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm cursor-pointer mt-1"
+          className="cc-plunger-btn cta-primary-accent w-full min-h-[48px] rounded-xl bg-[#007a4b] hover:bg-[#006d43] disabled:opacity-50 text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer mt-1"
         >
           {isSubmitting ? (
             <span aria-hidden="true" className="w-4 h-4 rounded-full border-2 border-white border-t-transparent animate-spin" />

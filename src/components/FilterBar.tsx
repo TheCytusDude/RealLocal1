@@ -303,7 +303,7 @@ export function FilterBar({
           <div
             role="group"
             aria-label="Filter by spot status"
-            className="grid grid-cols-3 sm:inline-flex p-1 rounded-xl bg-[#faf2ee] border border-[#e9e1dd] gap-1 shrink-0"
+            className="cc-capsule-track grid grid-cols-3 sm:inline-flex p-1 rounded-xl bg-[#f3eae5] border border-[#e3d9d3] gap-1 shrink-0"
           >
             {(
               [

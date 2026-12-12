@@ -49,7 +49,8 @@ import {
   isValidGoogleMapsUrl,
   resolveCoordsFromGoogleMapsLinkOrZone,
   isRetiredPlace,
-  resolveSafePinNumber
+  resolveSafePinNumber,
+  pickRandomActivePlace
 } from './directory';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -1034,11 +1035,29 @@ test('isRetiredPlace & resolveSafePinNumber: removes #15 and preserves pinNumber
   assert.equal(rawInitial.includes('Kachi Kitchen'), true);
 });
 
+test('pickRandomActivePlace: selects non-placeholder spot while avoiding currently selected spot when possible', () => {
+  assert.equal(pickRandomActivePlace([]), null);
 
+  const placeholderOnly: Place[] = [
+    {
+      ...mockPlaces[0],
+      id: 'slot-99',
+      name: '',
+      isPlaceholder: true
+    }
+  ];
+  assert.equal(pickRandomActivePlace(placeholderOnly), null);
 
+  const single = pickRandomActivePlace([mockPlaces[0]], 'place-1', () => 0.5);
+  assert.equal(single?.id, 'place-1');
 
+  const mixed = [...mockPlaces, ...placeholderOnly];
+  const pickedExcludingFirst = pickRandomActivePlace(mixed, 'place-1', () => 0);
+  assert.equal(pickedExcludingFirst?.id, 'place-2');
 
+  const pickedUpperBoundary = pickRandomActivePlace(mixed, 'place-1', () => 0.999);
+  assert.equal(pickedUpperBoundary?.id, 'place-6');
 
-
-
-
+  const pickedInvalidRng = pickRandomActivePlace(mixed, 'place-2', () => Number.NaN);
+  assert.equal(pickedInvalidRng?.id, 'place-1');
+});

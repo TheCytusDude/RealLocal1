@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Eye, MapPin, ExternalLink, MessageSquarePlus, Star } from 'lucide-react';
+import { Dices, Eye, MapPin, ExternalLink, MessageSquarePlus, Star } from 'lucide-react';
 import { Language, Place } from '../types';
 import {
   formatRating,
   formatPriceLevel,
   isMustTryPlace,
   buildGoogleMapsPlaceUrl,
-  extractCleanFoodName
+  extractCleanFoodName,
+  pickRandomActivePlace
 } from '../utils/directory';
 import { getTranslations } from '../utils/i18n';
 import {
@@ -420,7 +421,7 @@ export function DirectoryGrid({
           }
         }}
         className={`${cardWidthClass} group card-interactive flashlight-card shadow-beautiful-md bg-white rounded-2xl overflow-hidden flex flex-col cursor-pointer border ${
-          isSelected ? 'ring-2 ring-[#007a4b] border-[#007a4b]' : 'border-[#eae2dd]'
+          isSelected ? 'cc-border-gradient-active ring-2 ring-[#007a4b]/25' : 'border-[#eae2dd]'
         }`}
       >
         <span aria-hidden="true" className="flashlight-overlay" />
@@ -437,7 +438,7 @@ export function DirectoryGrid({
             {isMustTry && (
               <span
                 data-testid={`must-try-badge-${place.id}`}
-                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#006d43] text-white font-bold text-[11px]"
+                className="cc-holo-badge inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-white font-bold text-[11px]"
               >
                 {t.mustTry}
               </span>
@@ -588,10 +589,33 @@ export function DirectoryGrid({
               </div>
             )}
 
+            {places.filter((p) => !p.isPlaceholder).length > 1 && (
+              <button
+                type="button"
+                data-testid="pick-random-spot-btn"
+                onClick={() => {
+                  const chosen = pickRandomActivePlace(places, selectedPlaceId);
+                  if (!chosen) return;
+                  const idx = places.findIndex((p) => p.id === chosen.id);
+                  if (idx >= 0 && viewMode === 'swipe') {
+                    scrollToIndex(idx);
+                  }
+                  onSelectPlace(chosen.id, false);
+                  onOpenPlaceDetail(chosen);
+                }}
+                aria-label={t.pickRandom}
+                title={t.pickRandom}
+                className="cc-plunger-btn min-h-[34px] px-2.5 sm:px-3 py-1 rounded-lg bg-[#24483a] hover:bg-[#173529] text-[#f5f4ec] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <Dices aria-hidden="true" className="w-3.5 h-3.5 text-[#ffb257]" />
+                <span className="hidden sm:inline">{t.pickRandom}</span>
+              </button>
+            )}
+
             <div
               role="group"
               aria-label="Browse layout mode"
-              className="inline-flex items-center p-0.5 rounded-lg bg-[#f4ece8] border border-[#e9e1dd]"
+              className="cc-capsule-track inline-flex items-center p-0.5 rounded-lg bg-[#efe5df] border border-[#e3d9d3]"
             >
               <button
                 type="button"
@@ -678,12 +702,12 @@ export function DirectoryGrid({
                 transition={{ duration: shouldReduceMotion ? 0 : 0.16, ease: MOTION_CURVE_OUT_EXPO }}
                 className="flex flex-col gap-3"
               >
-                {/* Subtle Carousel Progress Hairline */}
-                <div className="w-full h-0.5 rounded-full bg-[#eee7e3] overflow-hidden" aria-hidden="true">
+                {/* Tactile Recessed Capsule Progress Rail */}
+                <div className="cc-rail-track w-full" aria-hidden="true">
                   <div
                     ref={carouselProgressRef}
                     data-testid="carousel-progress-bar"
-                    className="h-full w-full bg-[#007a4b] rounded-full origin-left will-change-transform"
+                    className="cc-rail-fill origin-left will-change-transform"
                     style={{ transform: 'scaleX(0.04)' }}
                   />
                 </div>

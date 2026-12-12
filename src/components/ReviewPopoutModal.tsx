@@ -145,7 +145,7 @@ export function ReviewPopoutModal({
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.985 }}
           transition={{ duration: shouldReduceMotion ? 0 : 0.22, ease: [0.16, 1, 0.3, 1] }}
-          className="bg-[#fff8f5] rounded-3xl max-w-4xl w-full shadow-2xl border border-[#e9e1dd] my-4 max-h-[90vh] flex flex-col overflow-hidden"
+          className="bg-[#fff8f5] rounded-3xl max-w-4xl w-full shadow-beautiful-lg border border-[#e9e1dd] my-4 max-h-[90vh] flex flex-col overflow-hidden"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Pop-out Header */}
@@ -172,7 +172,7 @@ export function ReviewPopoutModal({
               <div
                 role="group"
                 aria-label="Language mode"
-                className="inline-flex p-0.5 rounded-lg bg-[#f4ece8] border border-[#e9e1dd]"
+                className="cc-capsule-track inline-flex p-0.5 rounded-lg bg-[#efe5df] border border-[#e3d9d3]"
               >
                 <button
                   type="button"
@@ -202,7 +202,7 @@ export function ReviewPopoutModal({
                   onClose();
                   onOpenWriteReview(placeFilter || activePlaces[0]?.id || 'place-1');
                 }}
-                className="btn-tactile hidden sm:inline-flex min-h-[36px] px-3.5 py-1.5 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-xs items-center gap-1.5 cursor-pointer"
+                className="cc-plunger-btn hidden sm:inline-flex min-h-[36px] px-3.5 py-1.5 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-xs items-center gap-1.5 cursor-pointer"
               >
                 <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{t.writeReview}</span>

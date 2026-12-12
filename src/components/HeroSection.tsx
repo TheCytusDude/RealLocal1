@@ -401,7 +401,7 @@ export function HeroSection({
 
               <button
                 type="submit"
-                className="hz-go btn-tactile h-11 sm:h-12 px-4 sm:px-5 rounded-xl font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
+                className="hz-go cc-plunger-btn cc-plunger-amber h-11 sm:h-12 px-4 sm:px-5 rounded-xl font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
               >
                 <span>{t.findSpot}</span>
                 <ArrowRight aria-hidden="true" className="w-4 h-4" />
