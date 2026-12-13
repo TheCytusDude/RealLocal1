@@ -109,7 +109,7 @@ export function TasteLedger({
             type="button"
             onClick={onOpenWriteReview}
             data-testid="open-write-review-modal-btn"
-            className="cc-plunger-btn min-h-[38px] px-3.5 py-2 rounded-xl bg-[#24483a] hover:bg-[#173529] text-[#f5f4ec] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+            className="cc-plunger-btn min-h-[38px] px-3.5 py-2 rounded-xl bg-[#24483a] hover:bg-[#173529] text-[#eff3f0] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
           >
             <MessageSquarePlus aria-hidden="true" className="w-4 h-4" />
             <span>{t.writeReview}</span>
@@ -121,11 +121,11 @@ export function TasteLedger({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div
           data-testid="active-language-section-label"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#f5f4ec] border border-[#1e382c]/12 text-xs font-extrabold text-[#24483a]"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#eff3f0] border border-[#1e382c]/12 text-xs font-extrabold text-[#24483a]"
         >
           <Globe className="w-3.5 h-3.5" aria-hidden="true" />
           <span>{lang === 'vn' ? t.vnSectionTitle : t.enSectionTitle}</span>
-          <span className="text-[#5a7165] font-bold tabular-nums">({allCount})</span>
+          <span className="text-[#43574c] font-bold tabular-nums">({allCount})</span>
         </div>
       </div>
 
@@ -152,8 +152,8 @@ export function TasteLedger({
                   active
                     ? tier.id === 'low'
                       ? 'text-white border-[#8c2d19]'
-                      : 'text-[#f5f4ec] border-[#24483a]'
-                    : 'bg-[#f5f4ec] text-[#1e382c] border-[#1e382c]/15 hover:border-[#24483a]/40'
+                      : 'text-[#eff3f0] border-[#24483a]'
+                    : 'bg-[#eff3f0] text-[#1e382c] border-[#1e382c]/15 hover:border-[#24483a]/40'
                 }`}
               >
                 {active && (
@@ -203,18 +203,18 @@ export function TasteLedger({
                 className="p-4 rounded-2xl bg-white border border-[#1e382c]/10 space-y-2.5"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-[#e9e1dd] shimmer-surface" />
+                  <div className="w-9 h-9 rounded-full bg-[#dde5e0] shimmer-surface" />
                   <div className="space-y-1.5 flex-1">
-                    <div className="h-3.5 w-32 bg-[#e9e1dd] rounded shimmer-surface" />
-                    <div className="h-3 w-48 bg-[#f5f4ec] rounded shimmer-surface" />
+                    <div className="h-3.5 w-32 bg-[#dde5e0] rounded shimmer-surface" />
+                    <div className="h-3 w-48 bg-[#eff3f0] rounded shimmer-surface" />
                   </div>
                 </div>
-                <div className="h-4 w-full bg-[#f5f4ec] rounded shimmer-surface" />
+                <div className="h-4 w-full bg-[#eff3f0] rounded shimmer-surface" />
               </div>
             ))}
           </div>
         ) : filteredReviews.length === 0 ? (
-          <div className="p-6 rounded-2xl bg-[#f5f4ec] text-center text-[#5a7165] text-sm border border-[#1e382c]/12 flex flex-col items-center gap-2.5">
+          <div className="p-6 rounded-2xl bg-[#eff3f0] text-center text-[#43574c] text-sm border border-[#1e382c]/12 flex flex-col items-center gap-2.5">
             <p className="font-bold text-[#1e382c]">
               {ratingFilter !== 'all' ? t.noTierMatches : t.emptyPrompt}
             </p>
@@ -222,7 +222,7 @@ export function TasteLedger({
               <button
                 type="button"
                 onClick={() => setRatingFilter('all')}
-                className="btn-tactile min-h-[36px] px-4 py-1.5 rounded-xl bg-white hover:bg-[#eceae0] text-[#24483a] border border-[#1e382c]/15 font-bold text-xs cursor-pointer"
+                className="btn-tactile min-h-[36px] px-4 py-1.5 rounded-xl bg-white hover:bg-[#e3eae5] text-[#24483a] border border-[#1e382c]/15 font-bold text-xs cursor-pointer"
               >
                 {t.tierAll}
               </button>
@@ -230,7 +230,7 @@ export function TasteLedger({
               <button
                 type="button"
                 onClick={onOpenWriteReview}
-                className="btn-tactile min-h-[38px] px-4 py-2 rounded-xl bg-[#24483a] hover:bg-[#173529] text-[#f5f4ec] font-bold text-xs cursor-pointer"
+                className="btn-tactile min-h-[38px] px-4 py-2 rounded-xl bg-[#24483a] hover:bg-[#173529] text-[#eff3f0] font-bold text-xs cursor-pointer"
               >
                 {t.writeReview}
               </button>
@@ -276,7 +276,7 @@ export function TasteLedger({
                     <div className="flex items-center gap-3">
                       <div
                         aria-hidden="true"
-                        className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm text-[#f5f4ec] shrink-0 ${
+                        className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm text-[#eff3f0] shrink-0 ${
                           isLocal ? 'bg-[#24483a]' : 'bg-[#3e6454]'
                         }`}
                       >
@@ -290,13 +290,13 @@ export function TasteLedger({
                           <span aria-hidden="true" className="text-[#8a968d]">·</span>
                           <span
                             className={`text-xs font-semibold ${
-                              isLocal ? 'text-[#24483a]' : 'text-[#5a7165]'
+                              isLocal ? 'text-[#24483a]' : 'text-[#43574c]'
                             }`}
                           >
                             {translateRoleLabel(rev.role, lang)}
                           </span>
                         </div>
-                        <span className="text-xs text-[#5a7165]">
+                        <span className="text-xs text-[#43574c]">
                           {t.forPlace} <strong className="text-[#1e382c]">{rev.placeName}</strong>{' '}
                           <span aria-hidden="true">·</span> {rev.time}
                         </span>
@@ -307,7 +307,7 @@ export function TasteLedger({
                       <div className="flex items-center gap-0.5" aria-hidden="true">
                         {bubbles.map((b, i) => (
                           <span key={i} className="relative inline-block w-3.5 h-3.5">
-                            <Star className="w-3.5 h-3.5 text-[#d6ccc6] fill-[#eee7e3]" />
+                            <Star className="w-3.5 h-3.5 text-[#d6ccc6] fill-[#e5ece7]" />
                             {b === 'full' && (
                               <Star className="w-3.5 h-3.5 text-[#e08e00] fill-[#f59e0b] absolute inset-0" />
                             )}
@@ -325,11 +325,11 @@ export function TasteLedger({
                     </div>
                   </div>
 
-                  <p className="text-sm text-[#3d4a41] leading-relaxed">&ldquo;{rev.comment}&rdquo;</p>
+                  <p className="max-w-[65ch] text-sm text-[#3d4a41] leading-relaxed">&ldquo;{rev.comment}&rdquo;</p>
                 </button>
 
-                <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#f0ede3] text-xs flex-wrap">
-                  <div className="flex items-center gap-2.5 text-[#5a7165]">
+                <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#e5ece7] text-xs flex-wrap">
+                  <div className="flex items-center gap-2.5 text-[#43574c]">
                     <span className="font-bold text-[11px] uppercase tracking-wide text-[#24483a]">
                       {lang.toUpperCase()}
                     </span>
@@ -344,7 +344,7 @@ export function TasteLedger({
                         })
                       }
                       data-testid={`review-popout-${rev.id}`}
-                      className="btn-tactile min-h-[30px] px-2.5 py-1 rounded-lg bg-[#f5f4ec] hover:bg-[#e8e6da] text-[#24483a] font-bold inline-flex items-center gap-1 border border-[#1e382c]/12 cursor-pointer"
+                      className="btn-tactile min-h-[30px] px-2.5 py-1 rounded-lg bg-[#eff3f0] hover:bg-[#e3eae5] text-[#24483a] font-bold inline-flex items-center gap-1 border border-[#1e382c]/12 cursor-pointer"
                     >
                       <Maximize2 className="w-3 h-3" aria-hidden="true" />
                       <span>{t.popoutReview}</span>
@@ -356,7 +356,7 @@ export function TasteLedger({
                       <button
                         type="button"
                         onClick={() => onEditReview(rev)}
-                        className="btn-tactile min-h-[34px] px-3 py-1 rounded-lg bg-[#f5f4ec] hover:bg-[#e8e6da] text-[#24483a] font-bold flex items-center gap-1 cursor-pointer border border-[#1e382c]/12"
+                        className="btn-tactile min-h-[34px] px-3 py-1 rounded-lg bg-[#eff3f0] hover:bg-[#e3eae5] text-[#24483a] font-bold flex items-center gap-1 cursor-pointer border border-[#1e382c]/12"
                       >
                         <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
                         <span>{t.edit}</span>
@@ -383,7 +383,7 @@ export function TasteLedger({
               type="button"
               onClick={() => onOpenPopout({ mode: 'all' })}
               data-testid="reviews-show-more-btn"
-              className="btn-tactile min-h-[42px] px-5 py-2 rounded-xl bg-[#f5f4ec] hover:bg-[#e8e6da] border border-[#1e382c]/15 text-[#24483a] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+              className="btn-tactile min-h-[42px] px-5 py-2 rounded-xl bg-[#eff3f0] hover:bg-[#e3eae5] border border-[#1e382c]/15 text-[#24483a] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
               <span>

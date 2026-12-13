@@ -5,8 +5,8 @@ export const MOTION_EASING = {
   outExpo: 'cubic-bezier(0.16, 1, 0.3, 1)',
   /** Smooth decelerating curve for scroll reveals & drawer openings */
   outQuint: 'cubic-bezier(0.22, 1, 0.36, 1)',
-  /** Subtle spring overshoot for toggles and pill selections */
-  spring: 'cubic-bezier(0.34, 1.56, 0.64, 1)'
+  /** Crisp settling curve for toggles and segmented selections */
+  spring: 'cubic-bezier(0.16, 1, 0.3, 1)'
 } as const;
 
 export const MOTION_CURVE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
@@ -239,4 +239,35 @@ export function computeFlashlightSample(
   const lit = Math.hypot(dx, dy) < radius;
   return { x, y, lit };
 }
+
+/**
+ * Computes bounded 3D card tilt angles (degrees) from local pointer coordinates.
+ * Used on fine-pointer desktop cards to create subtle tactile perspective without distorting text.
+ */
+export function computeCardTilt(
+  clientX: number,
+  clientY: number,
+  rect: { left: number; top: number; width: number; height: number },
+  maxDeg = 3.2
+): { rotateX: number; rotateY: number } {
+  if (
+    !Number.isFinite(clientX) ||
+    !Number.isFinite(clientY) ||
+    !Number.isFinite(rect.width) ||
+    !Number.isFinite(rect.height) ||
+    rect.width <= 0 ||
+    rect.height <= 0 ||
+    !Number.isFinite(maxDeg) ||
+    maxDeg <= 0
+  ) {
+    return { rotateX: 0, rotateY: 0 };
+  }
+
+  const nx = Math.max(-1, Math.min(1, ((clientX - rect.left) / rect.width - 0.5) * 2));
+  const ny = Math.max(-1, Math.min(1, ((clientY - rect.top) / rect.height - 0.5) * 2));
+  const rotateX = Number((-ny * maxDeg).toFixed(2));
+  const rotateY = Number((nx * maxDeg).toFixed(2));
+  return { rotateX: Object.is(rotateX, -0) ? 0 : rotateX, rotateY: Object.is(rotateY, -0) ? 0 : rotateY };
+}
+
 

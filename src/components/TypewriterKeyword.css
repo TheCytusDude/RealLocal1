@@ -1,0 +1,337 @@
+/* Lucian UX/UI Prompt #307 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#307 */
+
+.u307 {
+  color-scheme: light;
+  --ux-page: var(--ivory, #f8faf9);
+  --ux-surface: #ffffff;
+  --ux-surface-2: var(--ev-cream, #eff3f0);
+  --ux-surface-3: #dde5e0;
+  --ux-ink: var(--pine, #141a17);
+  --ux-ink-2: var(--muted, #45544c);
+  --ux-ink-3: var(--ev-muted, #45544c);
+  --ux-line: rgba(20, 26, 23, 0.12);
+  --ux-line-2: rgba(20, 26, 23, 0.22);
+  --ux-accent: var(--moss, #007a4b);
+  --ux-accent-2: var(--moss-bright, #00aa6c);
+  --ux-accent-soft: rgba(0, 122, 75, 0.12);
+  --ux-accent-ink: #ffffff;
+  --ux-shadow: rgba(20, 26, 23, 0.1);
+  --ux-shadow-strong: rgba(20, 26, 23, 0.2);
+  --ux-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ux-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+
+  --u307-c0: var(--moss, #007a4b);
+  --u307-c1: #b45309;
+  --u307-c2: #0f766e;
+  --u307-c3: #be123c;
+
+  position: relative;
+  width: 100%;
+  max-width: 672px;
+  min-height: 208px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 26px 22px;
+  border-radius: 28px;
+  background: var(--ux-surface);
+  border: 1px solid var(--ux-line);
+  box-shadow:
+    0 1px 2px var(--ux-shadow),
+    0 18px 42px -22px var(--ux-shadow-strong);
+  color: var(--ux-ink);
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.u307,
+.u307 *,
+.u307 *::before,
+.u307 *::after {
+  box-sizing: border-box;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .u307:not([data-stage="light"]) {
+    color-scheme: dark;
+    --ux-page: var(--hz-ground, #121815);
+    --ux-surface: rgba(18, 24, 21, 0.78);
+    --ux-surface-2: #1c2420;
+    --ux-surface-3: #25302b;
+    --ux-ink: var(--hz-ink, #f8faf9);
+    --ux-ink-2: var(--hz-ink-muted, #aeb9b2);
+    --ux-ink-3: rgba(248, 250, 249, 0.72);
+    --ux-line: rgba(248, 250, 249, 0.14);
+    --ux-line-2: rgba(248, 250, 249, 0.28);
+    --ux-accent: var(--hz-accent, #ffb257);
+    --ux-accent-2: var(--hz-accent-soft, #9bf0bc);
+    --ux-accent-soft: rgba(255, 178, 87, 0.16);
+    --ux-accent-ink: #121815;
+    --ux-shadow: rgba(0, 0, 0, 0.36);
+    --ux-shadow-strong: rgba(0, 0, 0, 0.62);
+
+    --u307-c0: var(--hz-accent-soft, #9bf0bc);
+    --u307-c1: var(--hz-accent, #ffb257);
+    --u307-c2: #5eead4;
+    --u307-c3: #fda4af;
+  }
+}
+
+:root[data-theme="dark"] .u307:not([data-stage="light"]),
+.dark .u307:not([data-stage="light"]),
+.u307[data-stage="dark"] {
+  color-scheme: dark;
+  --ux-page: var(--hz-ground, #121815);
+  --ux-surface: rgba(18, 24, 21, 0.78);
+  --ux-surface-2: #1c2420;
+  --ux-surface-3: #25302b;
+  --ux-ink: var(--hz-ink, #f8faf9);
+  --ux-ink-2: var(--hz-ink-muted, #aeb9b2);
+  --ux-ink-3: rgba(248, 250, 249, 0.72);
+  --ux-line: rgba(248, 250, 249, 0.14);
+  --ux-line-2: rgba(248, 250, 249, 0.28);
+  --ux-accent: var(--hz-accent, #ffb257);
+  --ux-accent-2: var(--hz-accent-soft, #9bf0bc);
+  --ux-accent-soft: rgba(255, 178, 87, 0.16);
+  --ux-accent-ink: #121815;
+  --ux-shadow: rgba(0, 0, 0, 0.36);
+  --ux-shadow-strong: rgba(0, 0, 0, 0.62);
+
+  --u307-c0: var(--hz-accent-soft, #9bf0bc);
+  --u307-c1: var(--hz-accent, #ffb257);
+  --u307-c2: #5eead4;
+  --u307-c3: #fda4af;
+}
+
+.u307[data-stage="dark"] {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.u307[data-stage="light"] {
+  color-scheme: light;
+}
+
+.u307-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.u307-k {
+  margin: 0;
+  font-family: var(--font-ui, inherit);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ux-ink-3);
+  line-height: 1.3;
+}
+
+.u307-line {
+  margin: 0;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(22px, 3.2vw, 29px);
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+  color: var(--ux-ink);
+  min-height: 1.3em;
+}
+
+.u307-a {
+  color: var(--ux-ink);
+}
+
+.u307-w {
+  --c: var(--u307-c0);
+  position: relative;
+  display: inline;
+  padding-bottom: 0.08em;
+  color: var(--ux-ink);
+  background: linear-gradient(var(--c), var(--c)) 0 100% / 100% 0.14em no-repeat;
+  transition:
+    background 0.6s var(--ux-ease),
+    background-size 0.3s var(--ux-ease),
+    color 0.3s var(--ux-ease);
+}
+
+.u307-w::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: -3px;
+  height: 10px;
+  border-radius: 999px;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 80%,
+    color-mix(in srgb, var(--c) 32%, transparent),
+    transparent 74%
+  );
+  opacity: 0.9;
+  transition: background 0.6s var(--ux-ease), opacity 0.3s var(--ux-ease);
+}
+
+.u307-caret {
+  --c: var(--u307-c0);
+  display: inline-block;
+  width: 2px;
+  height: 0.96em;
+  margin-left: 3px;
+  vertical-align: -0.12em;
+  border-radius: 1px;
+  background: var(--c);
+  animation: u307-blink 1s steps(1) infinite;
+  transition: background-color 0.45s var(--ux-ease);
+}
+
+.u307.is-typing .u307-caret {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes u307-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.u307-sub {
+  margin: 0;
+  font-family: var(--font-body, inherit);
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: var(--ux-ink-2);
+}
+
+.u307-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.u307-chip {
+  --c: var(--u307-c0);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--ux-line);
+  background: var(--ux-surface-2);
+  color: var(--ux-ink-2);
+  font-family: var(--font-ui, inherit);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 0.32s var(--ux-spring),
+    background-color 0.22s var(--ux-ease),
+    border-color 0.22s var(--ux-ease),
+    color 0.22s var(--ux-ease),
+    box-shadow 0.22s var(--ux-ease);
+}
+
+.u307-chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--c);
+  flex: none;
+  transition: transform 0.25s var(--ux-spring), background-color 0.25s var(--ux-ease);
+}
+
+.u307-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--ux-line-2);
+  color: var(--ux-ink);
+}
+
+.u307-chip:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.u307-chip[aria-pressed="true"] {
+  background: var(--ux-ink);
+  border-color: var(--ux-ink);
+  color: var(--ux-page);
+  box-shadow: 0 4px 12px -6px var(--ux-shadow-strong);
+}
+
+.u307-chip[aria-pressed="true"] .u307-chip-dot {
+  transform: scale(1.18);
+}
+
+.u307-chip:focus-visible {
+  outline: 2px solid var(--ux-accent);
+  outline-offset: 2px;
+}
+
+.u307-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 639px) {
+  .u307 {
+    padding: 20px 18px 18px;
+    border-radius: 24px;
+    min-height: 224px;
+    gap: 14px;
+  }
+
+  .u307-line {
+    font-size: 22px;
+    min-height: 2.65em;
+  }
+
+  .u307-sub {
+    font-size: 13px;
+  }
+
+  .u307-chip {
+    min-height: 30px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u307,
+  .u307 *,
+  .u307 *::before,
+  .u307 *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .u307-caret {
+    animation: none !important;
+  }
+}

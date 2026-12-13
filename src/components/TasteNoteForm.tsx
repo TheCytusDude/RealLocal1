@@ -8,6 +8,7 @@ import { clampRating, extractCleanFoodName, formatRating } from '../utils/direct
 import { getTranslations } from '../utils/i18n';
 import { MOTION_CURVE_OUT_EXPO } from '../utils/motion';
 import { InteractiveStarRating } from './InteractiveStarRating';
+import { GoogleSignInButton } from './GoogleSignInButton';
 
 interface TasteNoteFormProps {
   lang: Language;
@@ -15,7 +16,7 @@ interface TasteNoteFormProps {
   selectedPlaceId: string;
   isGoogleAuth: boolean;
   userDisplayName?: string | null;
-  onGoogleSignIn: () => void;
+  onGoogleSignIn: () => Promise<boolean | void> | boolean | void;
   onSubmitReview: (
     newReview: Omit<Review, 'id' | 'time' | 'isCurrentUser' | 'authorName'>
   ) => Promise<void> | void;
@@ -120,12 +121,12 @@ export function TasteNoteForm({
     <div
       id="cta-section"
       data-testid="cta-section"
-      className="relative overflow-hidden bg-white rounded-2xl border border-[#e9e1dd] shadow-beautiful-md lg:sticky lg:top-24 flex flex-col"
+      className="relative overflow-hidden bg-white rounded-2xl border border-[#dde5e0] shadow-beautiful-md lg:sticky lg:top-24 flex flex-col"
     >
       {isSubmitting && (
         <div
           data-testid="taste-form-progress"
-          className="absolute top-0 left-0 right-0 h-1 bg-[#e9e1dd] overflow-hidden z-20"
+          className="absolute top-0 left-0 right-0 h-1 bg-[#dde5e0] overflow-hidden z-20"
           aria-hidden="true"
         >
           <div className="h-full w-full bg-[#00aa6c] progress-indeterminate" />
@@ -154,7 +155,7 @@ export function TasteNoteForm({
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span aria-hidden="true" className="chapter-index text-[#9bf0bc]">04</span>
-              <span className="hz-eyebrow cut-corner-chip inline-flex items-center px-2.5 py-1 bg-[#24483a] text-[#9bf0bc] text-[10px] font-bold uppercase tracking-wider">
+              <span className="hz-eyebrow cut-corner-chip inline-flex items-center px-2.5 py-1 bg-[#24483a] text-[#9bf0bc] text-[11px] font-bold uppercase tracking-wider">
                 {tCta.badge}
               </span>
             </div>
@@ -165,7 +166,7 @@ export function TasteNoteForm({
           <h3 className="font-extrabold text-xl text-white tracking-tight leading-snug">
             {tCta.heading}
           </h3>
-          <p className="text-xs text-[#f5f4ec]/90 leading-relaxed">
+          <p className="text-xs text-[#eff3f0]/90 leading-relaxed">
             {tCta.lead}
           </p>
         </div>
@@ -175,22 +176,21 @@ export function TasteNoteForm({
         {!isGoogleAuth && (
           <div
             data-testid="taste-note-auth-gate"
-            className="mb-5 p-4 rounded-xl bg-[#faf2ee] border border-[#e9e1dd] flex flex-col gap-3"
+            className="pb-5 mb-5 border-b border-[#dde5e0] flex flex-col gap-3"
           >
-          <div className="text-xs font-bold text-[#1e1b19] flex items-center gap-1.5">
-            <span aria-hidden="true" className="material-symbols-outlined text-[18px] text-[#006d43]">
+          <div className="text-xs font-bold text-[#141a17] flex items-center gap-1.5">
+            <span aria-hidden="true" className="material-symbols-outlined text-[18px] text-[#005c36]">
               verified_user
             </span>
             <span>{t.signInPrompt}</span>
           </div>
-          <button
-            type="button"
-            onClick={onGoogleSignIn}
-            data-testid="taste-note-google-signin-btn"
-            className="cc-plunger-btn w-full min-h-[44px] px-4 py-2 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <span>{t.signInBtn}</span>
-          </button>
+          <GoogleSignInButton
+            dataTestId="taste-note-google-signin-btn"
+            lang={lang}
+            idleLabel={t.signInBtn}
+            onSignIn={onGoogleSignIn}
+            fullWidth
+          />
         </div>
       )}
 
@@ -213,7 +213,7 @@ export function TasteNoteForm({
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         {/* Target Spot Select */}
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="review-place-select" className="text-xs font-bold text-[#1e1b19]">
+          <label htmlFor="review-place-select" className="text-xs font-bold text-[#141a17]">
             {t.targetRestaurant}
           </label>
           <select
@@ -221,7 +221,7 @@ export function TasteNoteForm({
             value={placeId}
             onChange={(e) => setPlaceId(e.target.value)}
             disabled={!isGoogleAuth}
-            className="min-h-[44px] px-3 rounded-xl bg-[#faf2ee] text-[#1e1b19] text-xs md:text-sm border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] cursor-pointer disabled:opacity-60"
+            className="min-h-[44px] px-3 rounded-xl bg-[#f2f5f3] text-[#141a17] text-xs md:text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] cursor-pointer disabled:opacity-60"
             required
           >
             {reviewablePlaces.map((p) => (
@@ -234,13 +234,13 @@ export function TasteNoteForm({
 
         {/* Self-Declared Role Radio */}
         <div className="flex flex-col gap-1.5">
-          <span className="text-xs font-bold text-[#1e1b19]">{t.perspective}</span>
+          <span className="text-xs font-bold text-[#141a17]">{t.perspective}</span>
           <div className="grid grid-cols-2 gap-3">
             <label
               className={`flex items-center gap-2 p-3 rounded-xl cursor-pointer transition-colors border ${
                 role === 'Local resident'
-                  ? 'bg-[#faf2ee] border-[#00aa6c] ring-1 ring-[#00aa6c]'
-                  : 'bg-[#faf2ee] border-[#e9e1dd] hover:bg-[#f4ece8]'
+                  ? 'bg-[#f2f5f3] border-[#00aa6c] ring-1 ring-[#00aa6c]'
+                  : 'bg-[#f2f5f3] border-[#dde5e0] hover:bg-[#eaf0ec]'
               }`}
             >
               <input
@@ -253,7 +253,7 @@ export function TasteNoteForm({
                 className="accent-[#00aa6c] w-4 h-4 cursor-pointer"
               />
               <div className="flex flex-col">
-                <span className="text-xs font-bold text-[#1e1b19]">{t.localTitle}</span>
+                <span className="text-xs font-bold text-[#141a17]">{t.localTitle}</span>
                 <span className="text-[11px] text-[#525e55]">{t.localSub}</span>
               </div>
             </label>
@@ -261,8 +261,8 @@ export function TasteNoteForm({
             <label
               className={`flex items-center gap-2 p-3 rounded-xl cursor-pointer transition-colors border ${
                 role === 'Visitor'
-                  ? 'bg-[#faf2ee] border-[#007a4b] ring-1 ring-[#007a4b]'
-                  : 'bg-[#faf2ee] border-[#e9e1dd] hover:bg-[#f4ece8]'
+                  ? 'bg-[#f2f5f3] border-[#007a4b] ring-1 ring-[#007a4b]'
+                  : 'bg-[#f2f5f3] border-[#dde5e0] hover:bg-[#eaf0ec]'
               }`}
             >
               <input
@@ -275,7 +275,7 @@ export function TasteNoteForm({
                 className="accent-[#007a4b] w-4 h-4 cursor-pointer"
               />
               <div className="flex flex-col">
-                <span className="text-xs font-bold text-[#1e1b19]">{t.visitorTitle}</span>
+                <span className="text-xs font-bold text-[#141a17]">{t.visitorTitle}</span>
                 <span className="text-[11px] text-[#525e55]">{t.visitorSub}</span>
               </div>
             </label>
@@ -285,7 +285,7 @@ export function TasteNoteForm({
         {/* Rating Score Selector (0.0 to 5.0) — Single Combined Star Scrub Control */}
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center justify-between">
-            <label htmlFor="inline-rating-slider" className="text-xs font-bold text-[#1e1b19]">
+            <label htmlFor="inline-rating-slider" className="text-xs font-bold text-[#141a17]">
               {t.ratingLabel}
             </label>
             <span className="text-xs font-extrabold text-[#006d43] tabular-nums" id="form-rating-text">
@@ -306,7 +306,7 @@ export function TasteNoteForm({
 
         {/* Display Name */}
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="review-author-name" className="text-xs font-bold text-[#1e1b19]">
+          <label htmlFor="review-author-name" className="text-xs font-bold text-[#141a17]">
             {t.displayName}
           </label>
           <input
@@ -317,14 +317,14 @@ export function TasteNoteForm({
             disabled={!isGoogleAuth}
             onChange={(e) => setAuthorName(e.target.value)}
             placeholder={t.displayNamePlaceholder}
-            className="min-h-[44px] px-3 rounded-xl bg-[#faf2ee] text-[#1e1b19] text-xs md:text-sm border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] disabled:opacity-60"
+            className="min-h-[44px] px-3 rounded-xl bg-[#f2f5f3] text-[#141a17] text-xs md:text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] disabled:opacity-60"
             required
           />
         </div>
 
         {/* Comment Box */}
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="review-comment" className="text-xs font-bold text-[#1e1b19]">
+          <label htmlFor="review-comment" className="text-xs font-bold text-[#141a17]">
             {t.reviewNotes}
           </label>
           <textarea
@@ -335,7 +335,7 @@ export function TasteNoteForm({
             disabled={!isGoogleAuth}
             onChange={(e) => setComment(e.target.value)}
             placeholder={t.reviewNotesPlaceholder}
-            className="p-3 rounded-xl bg-[#faf2ee] text-[#1e1b19] text-xs md:text-sm border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] resize-none disabled:opacity-60"
+            className="p-3 rounded-xl bg-[#f2f5f3] text-[#141a17] text-xs md:text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] resize-none disabled:opacity-60"
             required
           />
         </div>
@@ -356,8 +356,8 @@ export function TasteNoteForm({
 
         {/* Secondary Action from CtaSection */}
         {onOpenAddPlace && (
-          <div className="pt-3 border-t border-[#e9e1dd] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-            <span className="text-[#5a7165] font-medium">
+          <div className="pt-3 border-t border-[#dde5e0] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <span className="text-[#43574c] font-medium">
               {lang === 'vn'
                 ? 'Quán ngon chưa có trên bản đồ?'
                 : 'Missing a local culinary gem?'}

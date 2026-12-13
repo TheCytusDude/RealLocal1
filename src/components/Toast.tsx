@@ -1,7 +1,15 @@
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { CheckCircle2, Info, Undo2, X } from 'lucide-react';
+import { MOTION_CURVE_OUT_EXPO } from '../utils/motion';
+
 export interface ToastMessage {
   id: string;
   text: string;
   type?: 'success' | 'info';
+  durationMs?: number;
+  actionLabel?: string;
+  onAction?: () => void;
 }
 
 interface ToastProps {
@@ -9,33 +17,128 @@ interface ToastProps {
   onDismiss: (id: string) => void;
 }
 
-export function ToastContainer({ toasts, onDismiss }: ToastProps) {
-  if (toasts.length === 0) return null;
+const RING_RADIUS = 8;
+const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+
+function UndoCountdownRing({ durationMs }: { durationMs: number }) {
+  const shouldReduceMotion = Boolean(useReducedMotion());
+  const [progress, setProgress] = useState(1);
+
+  useEffect(() => {
+    if (shouldReduceMotion || durationMs <= 0) return;
+    const start = performance.now();
+    let rafId = 0;
+
+    const tick = (now: number) => {
+      const elapsed = now - start;
+      const remaining = Math.max(0, 1 - elapsed / durationMs);
+      setProgress(remaining);
+      if (remaining > 0) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [durationMs, shouldReduceMotion]);
+
+  const offset = RING_CIRCUMFERENCE * (1 - progress);
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none" aria-live="polite">
-      {toasts.map((toast) => (
-        <div
-          key={toast.id}
-          className={`toast-enter pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-white font-medium text-sm flex items-center gap-2 ${
-            toast.type === 'info' ? 'bg-[#33302d]' : 'bg-[#006d43]'
-          }`}
-          role="status"
-        >
-          <span className="material-symbols-outlined text-[18px]">
-            {toast.type === 'info' ? 'info' : 'check_circle'}
-          </span>
-          <span>{toast.text}</span>
-          <button
-            type="button"
-            onClick={() => onDismiss(toast.id)}
-            className="btn-tactile ml-2 text-white/75 hover:text-white cursor-pointer"
-            aria-label="Dismiss toast"
-          >
-            <span className="material-symbols-outlined text-[16px]">close</span>
-          </button>
-        </div>
-      ))}
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 22 22"
+      aria-hidden="true"
+      className="-rotate-90 shrink-0"
+    >
+      <circle
+        cx="11"
+        cy="11"
+        r={RING_RADIUS}
+        fill="none"
+        stroke="rgba(255,255,255,0.22)"
+        strokeWidth="2.2"
+      />
+      <circle
+        cx="11"
+        cy="11"
+        r={RING_RADIUS}
+        fill="none"
+        stroke="#ffb257"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeDasharray={RING_CIRCUMFERENCE}
+        strokeDashoffset={offset}
+      />
+    </svg>
+  );
+}
+
+export function ToastContainer({ toasts, onDismiss }: ToastProps) {
+  const shouldReduceMotion = Boolean(useReducedMotion());
+
+  return (
+    <div
+      className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-2 pointer-events-none max-w-[calc(100vw-2rem)]"
+      aria-live="polite"
+    >
+      <AnimatePresence initial={false}>
+        {toasts.map((toast, idx) => {
+          const depthFromFront = Math.max(0, toasts.length - 1 - idx);
+          const scale = shouldReduceMotion ? 1 : Math.max(0.94, 1 - depthFromFront * 0.025);
+          const durationMs = toast.durationMs ?? (toast.onAction ? 4500 : 3500);
+
+          return (
+            <motion.div
+              key={toast.id}
+              layout={!shouldReduceMotion}
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.95 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: MOTION_CURVE_OUT_EXPO }}
+              data-testid={toast.onAction ? 'undo-toast-card' : 'toast-card'}
+              className={`pointer-events-auto px-4 py-3 rounded-xl shadow-beautiful-lg text-white font-medium text-sm flex items-center gap-2.5 border border-white/10 ${
+                toast.type === 'info' ? 'bg-[#141a17]' : 'bg-[#006d43]'
+              }`}
+              role="status"
+            >
+              {toast.type === 'info' ? (
+                <Info aria-hidden="true" className="w-4 h-4 text-[#ffb257] shrink-0" />
+              ) : (
+                <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-[#9bf0bc] shrink-0" />
+              )}
+
+              <span className="leading-snug">{toast.text}</span>
+
+              {toast.actionLabel && toast.onAction && (
+                <button
+                  type="button"
+                  data-testid="toast-undo-btn"
+                  onClick={() => {
+                    toast.onAction?.();
+                    onDismiss(toast.id);
+                  }}
+                  className="btn-tactile ml-1 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+                >
+                  <UndoCountdownRing durationMs={durationMs} />
+                  <Undo2 aria-hidden="true" className="w-3.5 h-3.5 text-[#ffb257]" />
+                  <span>{toast.actionLabel}</span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={() => onDismiss(toast.id)}
+                className="btn-tactile ml-1 text-white/75 hover:text-white cursor-pointer shrink-0"
+                aria-label="Dismiss toast"
+              >
+                <X aria-hidden="true" className="w-4 h-4" />
+              </button>
+            </motion.div>
+          );
+        })}
+      </AnimatePresence>
     </div>
   );
 }

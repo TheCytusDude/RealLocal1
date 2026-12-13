@@ -1,6 +1,15 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Dices, Eye, MapPin, ExternalLink, MessageSquarePlus, Star } from 'lucide-react';
+import {
+  Command,
+  Dices,
+  Eye,
+  MapPin,
+  ExternalLink,
+  MessageSquarePlus,
+  PlusCircle,
+  Star
+} from 'lucide-react';
 import { Language, Place } from '../types';
 import {
   formatRating,
@@ -8,17 +17,21 @@ import {
   isMustTryPlace,
   buildGoogleMapsPlaceUrl,
   extractCleanFoodName,
-  pickRandomActivePlace
+  pickRandomActivePlace,
+  groupPlacesAlphabetically
 } from '../utils/directory';
 import { getTranslations } from '../utils/i18n';
 import {
   computeCardSpotlight,
+  computeCardTilt,
   computeCarouselProgress,
   MOTION_CURVE_OUT_EXPO,
   SPRING_SNAPPY
 } from '../utils/motion';
 import { formatMacroInline, formatViewCount, resolvePlaceViews } from '../utils/views';
 import { useFlashlightGroup } from '../utils/useFlashlightGroup';
+import { selectStickyStackPlaces } from '../utils/stickyCardStack';
+import { StickyCardStack } from './StickyCardStack';
 
 const LOADED_IMAGE_URLS = new Set<string>();
 
@@ -80,6 +93,7 @@ interface DirectoryGridProps {
   onWriteReview: (placeId: string) => void;
   onOpenAddPlace: () => void;
   onFillSlot: (place: Place) => void;
+  onOpenCommandPalette?: () => void;
   onResetFilters: () => void;
 }
 
@@ -94,13 +108,23 @@ export function DirectoryGrid({
   onWriteReview,
   onOpenAddPlace: _onOpenAddPlace,
   onFillSlot,
+  onOpenCommandPalette,
   onResetFilters
 }: DirectoryGridProps) {
   const t = getTranslations(lang).directory;
   const shouldReduceMotion = Boolean(useReducedMotion());
-  const [viewMode, setViewMode] = useState<'swipe' | 'grid'>('swipe');
+  const [viewMode, setViewMode] = useState<'swipe' | 'grid' | 'az'>('swipe');
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [isDragging, setIsDragging] = useState<boolean>(false);
+  const [activeAzLetter, setActiveAzLetter] = useState<string>('');
+
+  const azGroups = useMemo(() => groupPlacesAlphabetically(places), [places]);
+
+  useEffect(() => {
+    if (azGroups.length > 0 && !azGroups.some((g) => g.letter === activeAzLetter)) {
+      setActiveAzLetter(azGroups[0].letter);
+    }
+  }, [azGroups, activeAzLetter]);
 
   const trackRef = useRef<HTMLDivElement | null>(null);
   const cardsContainerRef = useRef<HTMLDivElement | null>(null);
@@ -312,8 +336,16 @@ export function DirectoryGrid({
     if (shouldReduceMotion || e.pointerType === 'touch') return;
     const rect = e.currentTarget.getBoundingClientRect();
     const { xPct, yPct } = computeCardSpotlight(e.clientX, e.clientY, rect);
+    const { rotateX, rotateY } = computeCardTilt(e.clientX, e.clientY, rect, 3.0);
     e.currentTarget.style.setProperty('--spot-x', `${xPct}%`);
     e.currentTarget.style.setProperty('--spot-y', `${yPct}%`);
+    e.currentTarget.style.setProperty('--tilt-x', `${rotateX}deg`);
+    e.currentTarget.style.setProperty('--tilt-y', `${rotateY}deg`);
+  };
+
+  const handleCardPointerLeave = (e: React.PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.style.setProperty('--tilt-x', '0deg');
+    e.currentTarget.style.setProperty('--tilt-y', '0deg');
   };
 
   const renderPlaceCard = (place: Place, index: number, isCarouselCard: boolean) => {
@@ -342,7 +374,7 @@ export function DirectoryGrid({
               onFillSlot(place);
             }
           }}
-          className={`${cardWidthClass} group bg-[#faf2ee]/80 hover:bg-white rounded-2xl border border-dashed border-[#bccabe] hover:border-[#007a4b] p-5 flex flex-col justify-between gap-4 cursor-pointer min-h-[290px] transition-colors`}
+          className={`${cardWidthClass} group bg-[#f2f5f3]/80 hover:bg-white rounded-2xl border border-dashed border-[#bccabe] hover:border-[#007a4b] p-5 flex flex-col justify-between gap-4 cursor-pointer min-h-[290px] transition-colors`}
         >
           <div className="flex items-center justify-between text-xs font-bold text-[#525e55]">
             <span className="text-[#006d43]">{place.zone}</span>
@@ -353,7 +385,7 @@ export function DirectoryGrid({
             <span aria-hidden="true" className="material-symbols-outlined text-[28px] text-[#007a4b]">
               add_business
             </span>
-            <h3 className="font-bold text-lg text-[#1e1b19] group-hover:text-[#006d43]">
+            <h3 className="font-bold text-lg text-[#141a17] group-hover:text-[#006d43]">
               {t.openSlotTitle} #{place.pinNumber}
             </h3>
             <p className="text-xs text-[#525e55] max-w-[220px]">
@@ -368,7 +400,7 @@ export function DirectoryGrid({
               e.stopPropagation();
               onFillSlot(place);
             }}
-            className="btn-tactile w-full min-h-[40px] px-3 py-2 rounded-xl bg-white group-hover:bg-[#007a4b] text-[#006d43] group-hover:text-white border border-[#e9e1dd] group-hover:border-[#007a4b] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+            className="btn-tactile w-full min-h-[40px] px-3 py-2 rounded-xl bg-white group-hover:bg-[#007a4b] text-[#006d43] group-hover:text-white border border-[#dde5e0] group-hover:border-[#007a4b] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <span aria-hidden="true" className="material-symbols-outlined text-[16px]">add_circle</span>
             <span>{t.addPlaceAndFood}</span>
@@ -407,6 +439,7 @@ export function DirectoryGrid({
         tabIndex={0}
         data-testid={`place-card-${place.id}`}
         onPointerMove={handleCardPointerMove}
+        onPointerLeave={handleCardPointerLeave}
         onClick={() => {
           if (suppressCardClickRef.current) return;
           onSelectPlace(place.id, false);
@@ -421,18 +454,18 @@ export function DirectoryGrid({
           }
         }}
         className={`${cardWidthClass} group card-interactive flashlight-card shadow-beautiful-md bg-white rounded-2xl overflow-hidden flex flex-col cursor-pointer border ${
-          isSelected ? 'cc-border-gradient-active ring-2 ring-[#007a4b]/25' : 'border-[#eae2dd]'
+          isSelected ? 'cc-border-gradient-active ring-2 ring-[#007a4b]/25' : 'border-[#dde5e0]'
         }`}
       >
         <span aria-hidden="true" className="flashlight-overlay" />
         {/* Clean Photo Header with Optical Inset Hairline */}
-        <div className="photo-frame-inset relative w-full aspect-[16/10] overflow-hidden bg-[#f4ece8] flex items-start justify-between p-2.5">
+        <div className="photo-frame-inset relative w-full aspect-[16/10] overflow-hidden bg-[#eaf0ec] flex items-start justify-between p-2.5">
           <PlaceCardImage
             src={place.imageUrl}
             alt={place.imagePrompt || place.name}
             eager={index < 9}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1e1b19]/35 via-transparent to-[#1e1b19]/20 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#141a17]/35 via-transparent to-[#141a17]/20 pointer-events-none" />
 
           <div className="relative z-10">
             {isMustTry && (
@@ -465,7 +498,7 @@ export function DirectoryGrid({
               <span
                 data-testid={`place-views-${place.id}`}
                 title={lang === 'vn' ? 'Lượt xem trực tiếp' : 'Live views'}
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#525e55] tabular-nums shrink-0"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#45544c] tabular-nums shrink-0"
               >
                 <Eye className="w-3.5 h-3.5 text-[#007a4b]" aria-hidden="true" />
                 <span>{formatViewCount(viewsCount)}</span>
@@ -473,19 +506,19 @@ export function DirectoryGrid({
             </div>
 
             {/* Name & Signature Food */}
-            <h3 className="font-bold text-base sm:text-lg text-[#1e1b19] group-hover:text-[#006d43] transition-colors line-clamp-1">
+            <h3 className="font-bold text-base sm:text-lg text-[#141a17] group-hover:text-[#005c36] transition-colors line-clamp-1">
               {place.name}
             </h3>
 
             <div
               data-testid={`place-food-name-${place.id}`}
-              className="text-[#006d43] font-semibold text-xs line-clamp-1"
+              className="text-[#005c36] font-semibold text-xs line-clamp-1"
             >
               {extractCleanFoodName(place.featuredDish || place.vietnameseDish)}
             </div>
 
-            <p className="text-xs text-[#525e55] flex items-center gap-1">
-              <MapPin className="w-3.5 h-3.5 shrink-0 text-[#768279]" aria-hidden="true" />
+            <p className="text-xs text-[#45544c] flex items-center gap-1">
+              <MapPin className="w-3.5 h-3.5 shrink-0 text-[#5c6d64]" aria-hidden="true" />
               <span className="truncate">{place.address}</span>
             </p>
           </div>
@@ -494,17 +527,17 @@ export function DirectoryGrid({
           {macroInline && (
             <div
               data-testid={`place-macros-${place.id}`}
-              className="px-2.5 py-1.5 rounded-lg bg-[#faf2ee] text-[11px] font-semibold text-[#3d4a41] tabular-nums truncate"
+              className="px-2.5 py-1.5 rounded-lg bg-[#f2f5f3] text-xs font-semibold text-[#334139] tabular-nums truncate"
             >
               {macroInline}
             </div>
           )}
 
           {/* Minimal Footer: Rating/Comments · Map · Review */}
-          <div className="pt-2 border-t border-[#f4ece8] flex items-center justify-between gap-2 text-xs">
+          <div className="pt-2 border-t border-[#eaf0ec] flex items-center justify-between gap-2 text-xs">
             <div className="flex items-center gap-1 tabular-nums">
               <Star className="w-3.5 h-3.5 fill-[#007a4b] text-[#007a4b]" aria-hidden="true" />
-              <span className="font-extrabold text-[#1e1b19]">{formatRating(place.rating)}</span>
+              <span className="font-extrabold text-[#141a17]">{formatRating(place.rating)}</span>
               <span className="text-[#525e55]">({place.reviewsCount.toLocaleString()})</span>
             </div>
 
@@ -546,10 +579,10 @@ export function DirectoryGrid({
       <span aria-hidden="true" className="section-corner-mark tr" />
       <div className="max-w-7xl mx-auto px-4 md:px-6">
         {/* Clean Section Header */}
-        <div className="flex items-center justify-between gap-3 mb-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div className="flex items-baseline gap-2 min-w-0">
             <span aria-hidden="true" className="chapter-index shrink-0">01</span>
-            <h2 className="font-extrabold text-lg sm:text-xl md:text-2xl text-[#1e1b19] tracking-tight leading-snug">
+            <h2 className="font-extrabold text-lg sm:text-xl md:text-2xl text-[#141a17] tracking-tight leading-snug">
               {t.heading}
             </h2>
             <span className="text-xs font-bold text-[#525e55] tabular-nums shrink-0">
@@ -557,7 +590,7 @@ export function DirectoryGrid({
             </span>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             {viewMode === 'swipe' && places.length > 1 && (
               <div className="hidden sm:flex items-center gap-1.5 mr-1">
                 <span
@@ -572,7 +605,7 @@ export function DirectoryGrid({
                   aria-label={t.prevAria}
                   disabled={activeIndex <= 0}
                   onClick={() => scrollToIndex(activeIndex - 1)}
-                  className="w-8 h-8 rounded-full bg-white border border-[#e9e1dd] hover:border-[#007a4b] disabled:opacity-35 text-[#1e1b19] flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
+                  className="w-8 h-8 rounded-full bg-white border border-[#dde5e0] hover:border-[#007a4b] disabled:opacity-35 text-[#141a17] flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
                 >
                   <span aria-hidden="true" className="material-symbols-outlined text-[18px]">chevron_left</span>
                 </button>
@@ -582,11 +615,25 @@ export function DirectoryGrid({
                   aria-label={t.nextAria}
                   disabled={activeIndex >= places.length - 1}
                   onClick={() => scrollToIndex(activeIndex + 1)}
-                  className="w-8 h-8 rounded-full bg-white border border-[#e9e1dd] hover:border-[#007a4b] disabled:opacity-35 text-[#1e1b19] flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
+                  className="w-8 h-8 rounded-full bg-white border border-[#dde5e0] hover:border-[#007a4b] disabled:opacity-35 text-[#141a17] flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
                 >
                   <span aria-hidden="true" className="material-symbols-outlined text-[18px]">chevron_right</span>
                 </button>
               </div>
+            )}
+
+            {onOpenCommandPalette && (
+              <button
+                type="button"
+                data-testid="open-command-palette-btn"
+                onClick={onOpenCommandPalette}
+                aria-label={`${t.commandPaletteBtn} (⌘K)`}
+                title={`${t.commandPaletteBtn} (⌘K)`}
+                className="btn-tactile min-h-[34px] px-2.5 py-1 rounded-lg bg-white hover:bg-[#f2f5f3] text-[#141a17] border border-[#e3d9d3] font-bold text-xs inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <Command aria-hidden="true" className="w-3.5 h-3.5 text-[#006d43]" />
+                <span>K</span>
+              </button>
             )}
 
             {places.filter((p) => !p.isPlaceholder).length > 1 && (
@@ -605,7 +652,7 @@ export function DirectoryGrid({
                 }}
                 aria-label={t.pickRandom}
                 title={t.pickRandom}
-                className="cc-plunger-btn min-h-[34px] px-2.5 sm:px-3 py-1 rounded-lg bg-[#24483a] hover:bg-[#173529] text-[#f5f4ec] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
+                className="cc-plunger-btn min-h-[34px] px-2.5 sm:px-3 py-1 rounded-lg bg-[#24483a] hover:bg-[#173529] text-[#eff3f0] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
               >
                 <Dices aria-hidden="true" className="w-3.5 h-3.5 text-[#ffb257]" />
                 <span className="hidden sm:inline">{t.pickRandom}</span>
@@ -615,7 +662,7 @@ export function DirectoryGrid({
             <div
               role="group"
               aria-label="Browse layout mode"
-              className="cc-capsule-track inline-flex items-center p-0.5 rounded-lg bg-[#efe5df] border border-[#e3d9d3]"
+              className="cc-capsule-track inline-flex items-center p-0.5 rounded-lg bg-[#e4ebe6] border border-[#e3d9d3]"
             >
               <button
                 type="button"
@@ -624,8 +671,8 @@ export function DirectoryGrid({
                 onClick={() => setViewMode('swipe')}
                 className={`relative min-h-[32px] px-2.5 py-1 rounded-md text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   viewMode === 'swipe'
-                    ? 'text-[#1e1b19]'
-                    : 'text-[#525e55] hover:text-[#1e1b19]'
+                    ? 'text-[#141a17]'
+                    : 'text-[#525e55] hover:text-[#141a17]'
                 }`}
               >
                 {viewMode === 'swipe' && (
@@ -645,8 +692,8 @@ export function DirectoryGrid({
                 onClick={() => setViewMode('grid')}
                 className={`relative min-h-[32px] px-2.5 py-1 rounded-md text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   viewMode === 'grid'
-                    ? 'text-[#1e1b19]'
-                    : 'text-[#525e55] hover:text-[#1e1b19]'
+                    ? 'text-[#141a17]'
+                    : 'text-[#525e55] hover:text-[#141a17]'
                 }`}
               >
                 {viewMode === 'grid' && (
@@ -659,6 +706,27 @@ export function DirectoryGrid({
                 )}
                 <span className="relative z-10">{t.gridMode}</span>
               </button>
+              <button
+                type="button"
+                data-testid="view-mode-az"
+                aria-pressed={viewMode === 'az'}
+                onClick={() => setViewMode('az')}
+                className={`relative min-h-[32px] px-2.5 py-1 rounded-md text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                  viewMode === 'az'
+                    ? 'text-[#141a17]'
+                    : 'text-[#525e55] hover:text-[#141a17]'
+                }`}
+              >
+                {viewMode === 'az' && (
+                  <motion.span
+                    layoutId="directory-view-pill"
+                    transition={shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY}
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-md bg-white shadow-xs"
+                  />
+                )}
+                <span className="relative z-10">{t.azMode}</span>
+              </button>
             </div>
           </div>
         </div>
@@ -669,20 +737,20 @@ export function DirectoryGrid({
             {[1, 2, 3].map((idx) => (
               <div
                 key={idx}
-                className="w-[84vw] max-w-[340px] shrink-0 bg-white rounded-2xl overflow-hidden border border-[#eee7e3]"
+                className="w-[84vw] max-w-[340px] shrink-0 bg-white rounded-2xl overflow-hidden border border-[#e5ece7]"
               >
-                <div className="w-full aspect-[16/10] bg-[#e9e1dd] shimmer-surface" />
+                <div className="w-full aspect-[16/10] bg-[#dde5e0] shimmer-surface" />
                 <div className="p-4 space-y-2.5">
-                  <div className="h-3 w-28 bg-[#e9e1dd] rounded shimmer-surface" />
-                  <div className="h-5 w-44 bg-[#e9e1dd] rounded shimmer-surface" />
-                  <div className="h-3 w-36 bg-[#f4ece8] rounded shimmer-surface" />
+                  <div className="h-3 w-28 bg-[#dde5e0] rounded shimmer-surface" />
+                  <div className="h-5 w-44 bg-[#dde5e0] rounded shimmer-surface" />
+                  <div className="h-3 w-36 bg-[#eaf0ec] rounded shimmer-surface" />
                 </div>
               </div>
             ))}
           </div>
         ) : places.length === 0 ? (
-          <div className="flex flex-col items-center justify-center p-8 text-center bg-white rounded-2xl border border-[#e9e1dd]">
-            <h3 className="font-bold text-lg text-[#1e1b19] mb-1">{t.emptyTitle}</h3>
+          <div className="flex flex-col items-center justify-center p-8 text-center bg-white rounded-2xl border border-[#dde5e0]">
+            <h3 className="font-bold text-lg text-[#141a17] mb-1">{t.emptyTitle}</h3>
             <p className="text-xs text-[#525e55] mb-4 max-w-sm">{t.emptyBody}</p>
             <button
               type="button"
@@ -737,7 +805,7 @@ export function DirectoryGrid({
                   </div>
                 </div>
               </motion.div>
-            ) : (
+            ) : viewMode === 'grid' ? (
               <motion.div
                 key="directory-grid-view"
                 data-testid="directory-grid-view"
@@ -748,9 +816,237 @@ export function DirectoryGrid({
               >
                 {places.map((place, idx) => renderPlaceCard(place, idx, false))}
               </motion.div>
+            ) : (
+              <motion.div
+                key="directory-az-view"
+                data-testid="directory-az-view"
+                initial={shouldReduceMotion ? false : { y: 4 }}
+                animate={{ y: 0 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.16, ease: MOTION_CURVE_OUT_EXPO }}
+                className="space-y-4"
+              >
+                {/* Sticky A-Z Quick Jump Rail */}
+                <nav
+                  aria-label={t.quickJump}
+                  data-testid="az-jump-rail"
+                  className="sticky top-[74px] z-20 bg-[#f8faf9]/95 backdrop-blur-sm border border-[#dde5e0] rounded-xl px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar shadow-beautiful-sm"
+                >
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#43574c] mr-1 shrink-0">
+                    {t.quickJump}
+                  </span>
+                  {azGroups.map((group) => {
+                    const isActive = activeAzLetter === group.letter;
+                    return (
+                      <button
+                        key={group.letter}
+                        type="button"
+                        data-testid={`az-jump-${group.letter === '#' ? 'hash' : group.letter}`}
+                        onClick={() => {
+                          setActiveAzLetter(group.letter);
+                          const bucketId = `az-bucket-${group.letter === '#' ? 'hash' : group.letter}`;
+                          document
+                            .getElementById(bucketId)
+                            ?.scrollIntoView({
+                              behavior: shouldReduceMotion ? 'auto' : 'smooth',
+                              block: 'start'
+                            });
+                        }}
+                        className={`min-w-[30px] h-[30px] px-2 rounded-lg text-xs font-extrabold transition-colors cursor-pointer shrink-0 tabular-nums ${
+                          isActive
+                            ? 'bg-[#24483a] text-[#eff3f0]'
+                            : 'bg-white hover:bg-[#f2f5f3] text-[#141a17] border border-[#dde5e0]'
+                        }`}
+                      >
+                        {group.letter}
+                      </button>
+                    );
+                  })}
+                </nav>
+
+                {/* Grouped Alphabetical Directory Rows */}
+                <div className="space-y-5">
+                  {azGroups.map((group) => {
+                    const bucketId = `az-bucket-${group.letter === '#' ? 'hash' : group.letter}`;
+                    return (
+                      <div
+                        key={group.letter}
+                        id={bucketId}
+                        data-testid={bucketId}
+                        className="scroll-mt-[132px] bg-white rounded-2xl border border-[#dde5e0] shadow-beautiful-sm overflow-hidden"
+                      >
+                        <div className="px-4 py-2.5 bg-[#f2f5f3] border-b border-[#e4ebe6] flex items-center justify-between gap-2">
+                          <div className="flex items-center gap-2.5">
+                            <span className="w-7 h-7 rounded-lg bg-[#24483a] text-[#eff3f0] font-extrabold text-sm flex items-center justify-center tabular-nums">
+                              {group.letter}
+                            </span>
+                            <span className="text-xs font-extrabold uppercase tracking-wider text-[#43574c]">
+                              {group.letter === '#' ? t.openSlotsBucket : `${t.azMode} · ${group.letter}`}
+                            </span>
+                          </div>
+                          <span className="text-xs font-bold text-[#525e55] tabular-nums">
+                            {group.places.length} {t.spotsCountLabel}
+                          </span>
+                        </div>
+
+                        <div className="divide-y divide-[#eaf0ec]">
+                          {group.places.map((place) => {
+                            if (place.isPlaceholder) {
+                              return (
+                                <div
+                                  key={place.id}
+                                  data-testid={`az-row-${place.id}`}
+                                  onClick={() => onFillSlot(place)}
+                                  role="button"
+                                  tabIndex={0}
+                                  onKeyDown={(e) => {
+                                    if (e.key === 'Enter' || e.key === ' ') {
+                                      e.preventDefault();
+                                      onFillSlot(place);
+                                    }
+                                  }}
+                                  className="px-4 py-3 flex items-center justify-between gap-3 hover:bg-[#f2f5f3]/70 transition-colors cursor-pointer"
+                                >
+                                  <div className="min-w-0">
+                                    <div className="text-sm font-bold text-[#141a17]">
+                                      {t.openSlotTitle} #{place.pinNumber}
+                                    </div>
+                                    <div className="text-xs text-[#525e55]">{place.zone}</div>
+                                  </div>
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      onFillSlot(place);
+                                    }}
+                                    className="btn-tactile px-3 py-1.5 rounded-lg bg-[#006d43] text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer shrink-0"
+                                  >
+                                    <PlusCircle aria-hidden="true" className="w-3.5 h-3.5" />
+                                    <span>{t.addPlaceAndFood}</span>
+                                  </button>
+                                </div>
+                              );
+                            }
+
+                            const priceInfo = formatPriceLevel(place.priceLevel);
+                            const googleMapsUrl = buildGoogleMapsPlaceUrl(place);
+                            return (
+                              <div
+                                key={place.id}
+                                data-testid={`az-row-${place.id}`}
+                                tabIndex={0}
+                                role="button"
+                                onClick={() => {
+                                  onSelectPlace(place.id, false);
+                                  onOpenPlaceDetail(place);
+                                }}
+                                onKeyDown={(e) => {
+                                  if (e.target !== e.currentTarget) return;
+                                  if (e.key === 'Enter' || e.key === ' ') {
+                                    e.preventDefault();
+                                    onSelectPlace(place.id, false);
+                                    onOpenPlaceDetail(place);
+                                  }
+                                }}
+                                className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-[#f2f5f3]/80 transition-colors cursor-pointer"
+                              >
+                                <div className="min-w-0 flex-1 space-y-0.5">
+                                  <div className="flex items-center gap-2 flex-wrap">
+                                    <span className="font-extrabold text-sm text-[#141a17] hover:text-[#006d43]">
+                                      {place.name}
+                                    </span>
+                                    <span className="text-[11px] font-bold text-[#006d43]">
+                                      {extractCleanFoodName(place.featuredDish || place.vietnameseDish)}
+                                    </span>
+                                  </div>
+                                  <div className="text-xs text-[#525e55] flex items-center gap-1.5 flex-wrap">
+                                    <span className="font-semibold text-[#24483a]">{place.zone}</span>
+                                    <span aria-hidden="true">·</span>
+                                    <span className="truncate">{place.address}</span>
+                                    <span aria-hidden="true">·</span>
+                                    <span className="font-bold text-[#006d43] tabular-nums">
+                                      {place.priceRange || priceInfo.symbols}
+                                    </span>
+                                  </div>
+                                </div>
+
+                                <div className="flex items-center gap-3 shrink-0 text-xs">
+                                  <span className="inline-flex items-center gap-1 font-extrabold text-[#141a17] tabular-nums">
+                                    <Star aria-hidden="true" className="w-3.5 h-3.5 fill-[#007a4b] text-[#007a4b]" />
+                                    {formatRating(place.rating)}
+                                  </span>
+                                  <a
+                                    href={googleMapsUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="font-bold text-[#525e55] hover:text-[#006d43] inline-flex items-center gap-0.5"
+                                  >
+                                    <span>{t.mapLink}</span>
+                                    <ExternalLink aria-hidden="true" className="w-3 h-3" />
+                                  </a>
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      onWriteReview(place.id);
+                                    }}
+                                    className="font-bold text-[#006d43] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                                  >
+                                    <MessageSquarePlus aria-hidden="true" className="w-3.5 h-3.5" />
+                                    <span>{t.reviewBtn}</span>
+                                  </button>
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </motion.div>
             )}
           </div>
         )}
+
+        {/* Sticky Shrinking Card Stack Showcase (Top-Rated Filtered Spots) */}
+        {!isLoading && selectStickyStackPlaces(places, 4).length > 0 && (
+          <div className="mt-8 pt-7 border-t border-[#dde5e0] flex flex-col md:flex-row items-center md:items-center justify-between gap-6">
+            <div className="max-w-md space-y-2.5 text-center md:text-left">
+              <h3 className="font-extrabold text-lg sm:text-xl text-[#141a17] tracking-tight">
+                {t.stackHeading}
+              </h3>
+              <p className="text-sm text-[#45544c] leading-relaxed">
+                {t.stackSubtitle}
+              </p>
+            </div>
+
+            <div className="shrink-0 flex justify-center w-full md:w-auto">
+              <StickyCardStack
+                places={places}
+                heading={t.stackHeading}
+                scrollAriaLabel={t.stackScrollAria}
+                ctaLabel={t.stackCta}
+                onSelectPlace={(place) => {
+                  onSelectPlace(place.id, false);
+                  onOpenPlaceDetail(place);
+                }}
+                onCtaClick={() => {
+                  const chosen =
+                    pickRandomActivePlace(places, selectedPlaceId) ||
+                    places.find((p) => !p.isPlaceholder);
+                  if (chosen) {
+                    onSelectPlace(chosen.id, false);
+                    onOpenPlaceDetail(chosen);
+                  } else {
+                    onResetFilters();
+                  }
+                }}
+              />
+            </div>
+          </div>
+        )}
+
       </div>
     </section>
   );

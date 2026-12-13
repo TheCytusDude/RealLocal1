@@ -98,3 +98,17 @@ test('computeFlashlightSample: tracks unclamped coordinates across card gutters'
   });
 });
 
+test('computeCardTilt: computes bounded perspective tilt and resets safely on degenerate rects', async () => {
+  const { computeCardTilt } = await import('./motion');
+  const rect = { left: 100, top: 100, width: 200, height: 100 };
+  assert.deepEqual(computeCardTilt(200, 150, rect, 3), { rotateX: 0, rotateY: 0 });
+  assert.deepEqual(computeCardTilt(300, 100, rect, 3), { rotateX: 3, rotateY: 3 });
+  assert.deepEqual(computeCardTilt(100, 200, rect, 3), { rotateX: -3, rotateY: -3 });
+  assert.deepEqual(computeCardTilt(900, 900, rect, 3), { rotateX: -3, rotateY: 3 });
+  assert.deepEqual(computeCardTilt(100, 100, { left: 0, top: 0, width: 0, height: 100 }, 3), {
+    rotateX: 0,
+    rotateY: 0
+  });
+});
+
+

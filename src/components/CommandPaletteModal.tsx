@@ -1,0 +1,349 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import {
+  ArrowUpRight,
+  Command,
+  Dices,
+  Languages,
+  MapPin,
+  MessageSquarePlus,
+  PlusCircle,
+  Search,
+  Star,
+  X
+} from 'lucide-react';
+import { Language, Place } from '../types';
+import {
+  extractCleanFoodName,
+  formatRating,
+  pickRandomActivePlace,
+  searchCommandPaletteSpots
+} from '../utils/directory';
+import { getTranslations } from '../utils/i18n';
+import { MOTION_CURVE_OUT_EXPO } from '../utils/motion';
+
+interface CommandPaletteModalProps {
+  isOpen: boolean;
+  lang: Language;
+  places: Place[];
+  selectedPlaceId: string;
+  onClose: () => void;
+  onSelectPlace: (place: Place) => void;
+  onWriteReview: (placeId: string) => void;
+  onOpenAddPlace: () => void;
+  onToggleLang: () => void;
+}
+
+interface PaletteActionItem {
+  id: 'random' | 'review' | 'add' | 'lang';
+  label: string;
+  keywords: string;
+  run: () => void;
+}
+
+export function CommandPaletteModal({
+  isOpen,
+  lang,
+  places,
+  selectedPlaceId,
+  onClose,
+  onSelectPlace,
+  onWriteReview,
+  onOpenAddPlace,
+  onToggleLang
+}: CommandPaletteModalProps) {
+  const t = getTranslations(lang).commandPalette;
+  const shouldReduceMotion = Boolean(useReducedMotion());
+  const [query, setQuery] = useState('');
+  const [activeIdx, setActiveIdx] = useState(0);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    setQuery('');
+    setActiveIdx(0);
+    const frameId = window.requestAnimationFrame(() => {
+      inputRef.current?.focus();
+    });
+    return () => window.cancelAnimationFrame(frameId);
+  }, [isOpen]);
+
+  const matchingSpots = useMemo(
+    () => searchCommandPaletteSpots(places, query, 7),
+    [places, query]
+  );
+
+  const actions: PaletteActionItem[] = useMemo(() => {
+    const allActions: PaletteActionItem[] = [
+      {
+        id: 'random',
+        label: t.actionRandom,
+        keywords: 'random dice surprise me chon ngau nhien',
+        run: () => {
+          const chosen = pickRandomActivePlace(places, selectedPlaceId);
+          onClose();
+          if (chosen) {
+            onSelectPlace(chosen);
+          }
+        }
+      },
+      {
+        id: 'review',
+        label: t.actionReview,
+        keywords: 'write review taste note viet danh gia',
+        run: () => {
+          const fallback = selectedPlaceId || places.find((p) => !p.isPlaceholder)?.id || 'place-1';
+          onClose();
+          onWriteReview(fallback);
+        }
+      },
+      {
+        id: 'add',
+        label: t.actionAddSpot,
+        keywords: 'add spot missing place them quan moi',
+        run: () => {
+          onClose();
+          onOpenAddPlace();
+        }
+      },
+      {
+        id: 'lang',
+        label: t.actionLang,
+        keywords: 'language english vietnamese ngon ngu tieng viet anh',
+        run: () => {
+          onToggleLang();
+          onClose();
+        }
+      }
+    ];
+
+    const q = query.trim().toLowerCase();
+    if (!q) return allActions;
+    return allActions.filter(
+      (a) => a.label.toLowerCase().includes(q) || a.keywords.includes(q)
+    );
+  }, [t, places, selectedPlaceId, query, onClose, onSelectPlace, onWriteReview, onOpenAddPlace, onToggleLang]);
+
+  const flatEntries = useMemo(() => {
+    const list: Array<
+      | { kind: 'spot'; place: Place }
+      | { kind: 'action'; action: PaletteActionItem }
+    > = [];
+    for (const place of matchingSpots) {
+      list.push({ kind: 'spot', place });
+    }
+    for (const action of actions) {
+      list.push({ kind: 'action', action });
+    }
+    return list;
+  }, [matchingSpots, actions]);
+
+  useEffect(() => {
+    if (activeIdx >= flatEntries.length) {
+      setActiveIdx(0);
+    }
+  }, [flatEntries.length, activeIdx]);
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      onClose();
+      return;
+    }
+    if (flatEntries.length === 0) return;
+
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setActiveIdx((prev) => (prev + 1) % flatEntries.length);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setActiveIdx((prev) => (prev - 1 + flatEntries.length) % flatEntries.length);
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      const target = flatEntries[activeIdx] || flatEntries[0];
+      if (!target) return;
+      if (target.kind === 'spot') {
+        onClose();
+        onSelectPlace(target.place);
+      } else {
+        target.action.run();
+      }
+    }
+  };
+
+  const renderActionIcon = (id: PaletteActionItem['id']) => {
+    switch (id) {
+      case 'random':
+        return <Dices aria-hidden="true" className="w-4 h-4 text-[#007a4b]" />;
+      case 'review':
+        return <MessageSquarePlus aria-hidden="true" className="w-4 h-4 text-[#007a4b]" />;
+      case 'add':
+        return <PlusCircle aria-hidden="true" className="w-4 h-4 text-[#007a4b]" />;
+      case 'lang':
+        return <Languages aria-hidden="true" className="w-4 h-4 text-[#007a4b]" />;
+    }
+  };
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          key="command-palette-backdrop"
+          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.16 }}
+          onClick={onClose}
+          role="dialog"
+          aria-modal="true"
+          aria-label={t.title}
+          data-testid="command-palette-modal"
+          className="fixed inset-0 z-50 bg-[#141a17]/65 backdrop-blur-sm flex items-start justify-center p-3 sm:p-6 pt-[10vh] sm:pt-[12vh]"
+        >
+          <motion.div
+            key="command-palette-panel"
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -10, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.985 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.18, ease: MOTION_CURVE_OUT_EXPO }}
+            onClick={(e) => e.stopPropagation()}
+            onKeyDown={handleKeyDown}
+            className="w-full max-w-xl rounded-2xl bg-[#ffffff] border border-[#e3d9d3] shadow-beautiful-lg overflow-hidden"
+          >
+            {/* Top Search Bar */}
+            <div className="flex items-center gap-2.5 px-4 py-3 border-b border-[#e4ebe6] bg-white">
+              <Search aria-hidden="true" className="w-4 h-4 text-[#006d43] shrink-0" />
+              <input
+                ref={inputRef}
+                type="text"
+                value={query}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setActiveIdx(0);
+                }}
+                placeholder={t.placeholder}
+                aria-label={t.placeholder}
+                data-testid="command-palette-input"
+                className="flex-1 min-w-0 bg-transparent text-sm text-[#141a17] placeholder:text-[#768279] focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label={t.hintEsc}
+                data-testid="command-palette-close"
+                className="w-8 h-8 rounded-lg hover:bg-[#eaf0ec] text-[#525e55] hover:text-[#141a17] flex items-center justify-center cursor-pointer shrink-0"
+              >
+                <X aria-hidden="true" className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Results & Quick Actions */}
+            <div className="max-h-[60vh] overflow-y-auto p-2.5 space-y-3">
+              {flatEntries.length === 0 ? (
+                <div className="py-8 px-4 text-center text-xs font-semibold text-[#525e55]">
+                  {t.empty}
+                </div>
+              ) : (
+                <>
+                  {matchingSpots.length > 0 && (
+                    <div>
+                      <div className="px-2.5 pb-1 text-[11px] font-extrabold uppercase tracking-wider text-[#43574c]">
+                        {t.spotsLabel}
+                      </div>
+                      <div className="space-y-1">
+                        {matchingSpots.map((spot, idx) => {
+                          const isHighlighted = idx === activeIdx;
+                          return (
+                            <button
+                              key={spot.id}
+                              type="button"
+                              data-testid={`command-palette-spot-${spot.id}`}
+                              onMouseEnter={() => setActiveIdx(idx)}
+                              onClick={() => {
+                                onClose();
+                                onSelectPlace(spot);
+                              }}
+                              className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-left transition-colors cursor-pointer ${
+                                isHighlighted
+                                  ? 'bg-[#e8f4ee] text-[#173529]'
+                                  : 'hover:bg-[#f2f5f3] text-[#141a17]'
+                              }`}
+                            >
+                              <div className="min-w-0 flex-1">
+                                <div className="text-sm font-bold truncate">{spot.name}</div>
+                                <div className="text-[11px] text-[#525e55] flex items-center gap-1.5 truncate">
+                                  <span className="truncate text-[#006d43] font-semibold">
+                                    {extractCleanFoodName(spot.featuredDish || spot.vietnameseDish)}
+                                  </span>
+                                  <span aria-hidden="true">·</span>
+                                  <span className="inline-flex items-center gap-0.5 shrink-0">
+                                    <MapPin aria-hidden="true" className="w-3 h-3" />
+                                    {spot.zone}
+                                  </span>
+                                </div>
+                              </div>
+                              <div className="flex items-center gap-2 shrink-0">
+                                <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#141a17] tabular-nums">
+                                  <Star aria-hidden="true" className="w-3 h-3 fill-[#007a4b] text-[#007a4b]" />
+                                  {formatRating(spot.rating)}
+                                </span>
+                                <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 text-[#43574c]" />
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {actions.length > 0 && (
+                    <div>
+                      <div className="px-2.5 pb-1 text-[11px] font-extrabold uppercase tracking-wider text-[#43574c]">
+                        {t.quickActionsLabel}
+                      </div>
+                      <div className="space-y-1">
+                        {actions.map((action, aIdx) => {
+                          const flatIndex = matchingSpots.length + aIdx;
+                          const isHighlighted = flatIndex === activeIdx;
+                          return (
+                            <button
+                              key={action.id}
+                              type="button"
+                              data-testid={`command-palette-action-${action.id}`}
+                              onMouseEnter={() => setActiveIdx(flatIndex)}
+                              onClick={action.run}
+                              className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-left text-xs font-bold transition-colors cursor-pointer ${
+                                isHighlighted
+                                  ? 'bg-[#e8f4ee] text-[#173529]'
+                                  : 'hover:bg-[#f2f5f3] text-[#141a17]'
+                              }`}
+                            >
+                              <span className="inline-flex items-center gap-2.5">
+                                {renderActionIcon(action.id)}
+                                <span>{action.label}</span>
+                              </span>
+                              <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 text-[#43574c]" />
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+
+            {/* Footer Shortcuts Hint */}
+            <div className="px-4 py-2 bg-[#f2f5f3] border-t border-[#e4ebe6] flex items-center justify-between gap-2 text-[11px] font-semibold text-[#525e55]">
+              <span className="inline-flex items-center gap-1.5">
+                <Command aria-hidden="true" className="w-3 h-3 text-[#006d43]" />
+                <span>{t.hintNav}</span>
+              </span>
+              <span>{t.hintEsc}</span>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}

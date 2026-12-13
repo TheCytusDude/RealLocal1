@@ -64,6 +64,7 @@ export function inferZoneFromAddress(
     ['hàng khoai', 'Đồng Xuân'],
     ['hàng lược', 'Phùng Hưng'],
     ['phùng hưng', 'Phùng Hưng'],
+    ['hàng cót', 'Phùng Hưng'],
     ['hàng buồm', 'Hàng Buồm'],
     ['mã mây', 'Hàng Buồm'],
     ['chương dương', 'Chương Dương'],
@@ -145,7 +146,7 @@ function sanitizeRecentReviews(rawReviews: unknown): ScrapedReviewItem[] {
     if (!item || typeof item !== 'object') continue;
     const obj = item as Record<string, unknown>;
     const authorName = typeof obj.authorName === 'string' ? obj.authorName.trim().slice(0, 80) : '';
-    const comment = typeof obj.comment === 'string' ? obj.comment.trim().slice(0, 1000) : '';
+    const comment = typeof obj.comment === 'string' ? obj.comment.trim().slice(0, 1600) : '';
     if (!authorName || !comment || /https?:\/\/|youtu\.be|youtube\.com/i.test(comment)) continue;
     const ratingVal = Number(obj.rating);
     const rating = Number.isFinite(ratingVal) && ratingVal > 0 ? clampRating(ratingVal) : 5;

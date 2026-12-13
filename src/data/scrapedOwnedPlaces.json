@@ -3612,5 +3612,558 @@
     "googleMapsUrl": "https://www.google.com/maps/place/The+Multi-Cuisnes+Halal+Restaurant/@21.0404578,105.8480552,17z/data=!3m1!4b1!4m6!3m5!1s0x3135abfac8b8486d:0x3a8e32202d481fe6!8m2!3d21.0404578!4d105.8480552!16s%2Fg%2F11v6jtpl15?entry=tts&g_ep=EgoyMDI2MTIwNy4wIOC7DCoASAFQAw%3D%3D&skid=d59b7f6f-a7fd-4e63-adbe-5288d77522c7",
     "scrapedAt": "2026-12-10T03:04:34.912Z",
     "scraperEngine": "Playwright/GoogleMapsLive"
+  },
+  {
+    "id": "place-32",
+    "pinNumber": 32,
+    "ownedName": "BÒ NẦM NƯỚNG TÙNG QUẨY",
+    "featuredDish": "Bò nầm nướng giấy bạc",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "BÒ NẦM NƯỚNG TÙNG QUẨY",
+    "address": "6B P. Cửa Đông, Phố cổ Hà Nội, Hoàn Kiếm, Hà Nội 000084",
+    "zone": "Cửa Đông",
+    "lat": 21.0347,
+    "lng": 105.8469,
+    "rawLat": 21.0346626,
+    "rawLng": 105.8468644,
+    "wasClamped": true,
+    "rating": 4.9,
+    "reviewCount": 181,
+    "googleReviewsText": "181 bài viết",
+    "googleCategory": "Nhà hàng món nướng",
+    "openHours": "10:00–15:00 & 17:00–22:30",
+    "phone": null,
+    "website": null,
+    "priceRange": "100.000 – 300.000 ₫",
+    "priceLevel": 2,
+    "cuisines": [
+      "Vietnamese",
+      "Street Food",
+      "Specialty"
+    ],
+    "mealTypes": [
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Bò nầm nướng",
+      "Nầm nướng giấy bạc",
+      "Bò nướng"
+    ],
+    "badges": [
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLe4X01b-ASeSvmqoHBWsGe-oNuV6U3Jrtlv34_M6dYner3MOMguvYgO5bWuz2CxV_cXAeQrABrreVE70wxtU-jMc7o9dEc_BN-vRHTlv6ll0xUPphE8iNtiq6JJzBR-YaTVhRiNfk7-UlJ9=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLe4X01b-ASeSvmqoHBWsGe-oNuV6U3Jrtlv34_M6dYner3MOMguvYgO5bWuz2CxV_cXAeQrABrreVE70wxtU-jMc7o9dEc_BN-vRHTlv6ll0xUPphE8iNtiq6JJzBR-YaTVhRiNfk7-UlJ9=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcXkGJe9wTvAvdzaMVH5c_Cywi8DdUlrhN1zlrp3-Nl-1C4JiW_tAnW0XD9ZI9J8HN0C2pyfCSv5t27aB5vVQ2Y0ocxu19v8A1elB1klEpeW61IdewTUuGp4ogRvP1OZYj0j28zjMgviRDe=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6bW6VDu0_qBCh7p2FBKPbUoOO2QoUfEsT82tAFeQnpJLCmuWoDAJe-Ss28kyn3qWLjoJVleebMDGkoWrQ8PFcUrY48Qa8KoonV0To9TM6OXbWK13pd9HArzN4XxVmXvlrg8k-YYYpyhgxQ=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6JtYiCTSETurOVS8SzjqtJ6SxVnubfwkr0r6TjT-borSE0bx7XyyKw9tczaa2lXzxmYjry7GfUFHuCwa1huN3NTQHOpctBCSrJZs6diok_JeAqfzmGHQ_eWHplKX_NZg3Qgy3FBl6WUw4d=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7SN-JtHzXnalwlnvuihXSDlWrwf5R_dk1xsDn5Di43L6KitsvcQleDiAutr3Zs73-YkPKhQVn1ykK_zgpET6RGRBs0nu2hTkCfEtUWqRsJsda_TkrrQFlZqs-nh7DRySKw_aMBKl6lucQ=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4-7adGsEf_yq162nu5_1W15cMT2lwSX10LHOs5Lq8Qo9YDmhBJzf-qqF5rHoP6Yh_v-QVM04pC21SeVVFClO6LxYm95i9V2oIcKtKPj5Y-Z4nTxSJEE_-3pnCEJY5SAuVHuww-eAH7Q8mW=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7Wp23_N1yzNp8GfosSocGr1pRntsgeIEkdALq3Vd0UkJyIxAUNHq6jokwx3xr2j7J7FY4d9qza9_kqG3PIkrh-ZcUjKf1Hw0jujS37UZmfc87ZNcHCvJcww_hkEUA6F51t2SCfmipAapjJ=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4G9zCUfs4p1nmT7A2oG9h9QGNmpBwOweNhNNfSGR2lyHB49RhBwjk0HpOW1L0UiTUjNiRLEfi_Y8ULoHEqwgXSgAaF7bjgoN_hOXmQM_oZ1m-o7k9ni1NXeLnoX9jx-7c8slSqv_IP8hLO=w800-h500-k-no"
+    ],
+    "recentReviews": [
+      {
+        "authorName": "Hải Thịnh",
+        "authorMeta": "Local Guide · 57 bài đánh giá · 191 ảnh",
+        "role": "Local resident",
+        "rating": 5,
+        "relativeTime": "một tháng trước",
+        "comment": "Bò nầm nướng giấy bạc thơm ngon, tẩm ướp đậm đà, ăn rất cuốn. Không gian phố cổ rộng rãi, nhạc vui nhộn, tạo không khí sôi động, phù hợp tụ tập bạn bè. Tuy nhiên, cầu thang hơi nhỏ nên di chuyển chưa thuận tiện, quần áo cũng dễ bị ám mùi sau khi ăn. Nhìn chung, đồ ăn ngon, không khí vui vẻ, đáng để trải nghiệm!"
+      },
+      {
+        "authorName": "DS Construction",
+        "authorMeta": "1 review · 2 photos",
+        "role": "Visitor",
+        "rating": 5,
+        "relativeTime": "3 months ago",
+        "comment": "Everything tasted so good, so yummy! 🤤❤️ And you know what? We didn’t even know what to do or how to cook the food we ordered, but they were so helpful! They cooked everything for us, and all we had to do was sit back, enjoy, and eat. 😂\n\nGood job! Thank you so much for the amazing food and service. We’ll surely come back! ❤️"
+      },
+      {
+        "authorName": "Chi Đặng",
+        "authorMeta": "Local Guide · 43 bài đánh giá · 46 ảnh",
+        "role": "Local resident",
+        "rating": 1,
+        "relativeTime": "một tháng trước",
+        "comment": "mình theo tiktok với quán này ăn vì thấy đánh giá tích cực =)) nhưng đến nơi trải nghiệm chân thực để mà nói thì đúng nên đến quán ăn vì nhạc hay rất hay nha, hay hơn cả nghe trong bar 🤡\nnhưng đồ ăn thì ăn xong bị đau bụng :))\nnầm đắng ăn mềm oặt không có tươi nhé ace\nbò dai cực dai\nchấm không có ngon vì quá chua thật sự ăn không cuốn\ncòn khoai tây chiên đúng chất khoai đông lạnh trong siêu thị 🥲 nhai đúng lạt mồm luôn\nvà THÁI ĐỘ NHÂN VIÊN SIÊU TỆ NHÉ\nđeo tai nghe order xong thiếu đồ mình :))\nxong cứ phải là cãi nhem nhẻm khách CÃI BẰNG ĐƯỢC CÙN KHÔNG CHỊU ĐƯỢC :)) để làm gì vậy hả tóc xù đeo kính ơi mình hơn thua gì vậy khi khách đã k thèm chấp mình r???"
+      },
+      {
+        "authorName": "nana nat",
+        "authorMeta": "3 reviews · 7 photos",
+        "role": "Visitor",
+        "rating": 5,
+        "relativeTime": "2 months ago",
+        "comment": "The owner’s friend was incredibly friendly and helpful. He helped us grill the food and even recommended the best way to enjoy it. The service was honestly the best we experienced in Hanoi!\n\nThe hygiene was also good, which made us feel comfortable eating here. Everything was delicious, and we especially loved the fresh orange sauce—it was flavorful and refreshing. Overall, a really great experience, and definitely a place we would recommend!"
+      },
+      {
+        "authorName": "Trà Trương",
+        "authorMeta": "Local Guide · 52 bài đánh giá · 351 ảnh",
+        "role": "Local resident",
+        "rating": 5,
+        "relativeTime": "một tháng trước",
+        "comment": "Thịt tươi, vị vừa phải k bị tẩm ướp quá nhiều. Ngồi ban công tầng 2 view xinh. Nhạc chill, phù hợp không gian. Độ mạnh của nhạc tăng theo thời gian, càng tối nhạc càng mạnh :)) Nhân viên ngoan, nhanh nhẹn. Ưng 😍"
+      },
+      {
+        "authorName": "maureen gonzalez",
+        "authorMeta": "Local Guide · 10 reviews · 8 photos",
+        "role": "Visitor",
+        "rating": 5,
+        "relativeTime": "4 days ago",
+        "comment": "We walk a few blocks away from the crowded area and found this place, decided to walk in since the menu wasn’t in English and full of locals, that’s a huge sing for us that food most be good, and we were not wrong. The beef was delicious and how it was marinated, and the dipping sauce was one of the best we had ever tried. Definitely visiting again before leaving Hanoi."
+      },
+      {
+        "authorName": "Hương Giang Nguyễn",
+        "authorMeta": "5 bài đánh giá · 3 ảnh",
+        "role": "Local resident",
+        "rating": 5,
+        "relativeTime": "2 tháng trước",
+        "comment": "Thịt siêu ngon và nước chấm siêu hợp khẩu vị mình, rất là mê 🫶\nNhược điểm là quán đông và ngồi tầng 2 thì bí ơi bí à 😭\nMình đi 2 người ăn hết 575k là no nè"
+      },
+      {
+        "authorName": "Phillip Mal",
+        "authorMeta": "Local Guide · 36 reviews · 5 photos",
+        "role": "Visitor",
+        "rating": 5,
+        "relativeTime": "3 months ago",
+        "comment": "A really nice place where a lot of locals enjoy their food. The freshly grilled beef is amazing and the staff really kind."
+      },
+      {
+        "authorName": "Nam Ngô",
+        "authorMeta": "Local Guide · 97 bài đánh giá · 379 ảnh",
+        "role": "Local resident",
+        "rating": 5,
+        "relativeTime": "Thời gian chỉnh sửa: 6 tháng trước",
+        "comment": "⭐️⭐️⭐️⭐️⭐️ Quá ngon, xứng đáng 5 sao!\nBiết đến quán Bò Nầm Tùng Quẩy qua lời giới thiệu của bạn mà ăn xong nghiện luôn. Thịt bò và nầm đều rất tươi, ướp sốt đậm đà, nướng lên thơm phức. Đặc biệt anh chị chủ vô cùng dễ thương. Quán sạch sẽ, nhân viên phục vụ nhanh và nhiệt tình. Giá cả bình dân phù hợp cho cả sinh viên và gia đình tụ tập. Sẽ ghé lại nhiều lần!"
+      },
+      {
+        "authorName": "Swathy P",
+        "authorMeta": "5 reviews · 1 photo",
+        "role": "Visitor",
+        "rating": 5,
+        "relativeTime": "3 months ago",
+        "comment": "Food was very nice and tasty. They served us with authentic vietnameese food. Their service was also very approachable"
+      }
+    ],
+    "googleMapsUrl": "https://www.google.com/maps/place/B%C3%92+N%E1%BA%A6M+N%C6%AF%E1%BB%9ANG+T%C3%99NG+QU%E1%BA%A8Y/@21.0346626,105.8468644,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab003abcb22b:0xf029781442b833e8!8m2!3d21.0346626!4d105.8468644!16s%2Fg%2F11z3zwsls8?entry=tts&hl=vi",
+    "scrapedAt": "2026-12-13T10:02:50.748Z",
+    "scraperEngine": "Playwright/GoogleMapsLive"
+  },
+  {
+    "id": "place-33",
+    "pinNumber": 33,
+    "ownedName": "RuNam Phố Nhà Thờ",
+    "featuredDish": "Cà phê trứng lá dừa & Món Việt truyền thống",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "RuNam Phố Nhà Thờ",
+    "address": "13 P. Nhà Thờ, Hoàn Kiếm, Hà Nội",
+    "zone": "Nhà Thờ",
+    "lat": 21.0289,
+    "lng": 105.8499,
+    "rawLat": 21.0289113,
+    "rawLng": 105.8499351,
+    "wasClamped": true,
+    "rating": 4.3,
+    "reviewCount": 669,
+    "googleReviewsText": "669 bài viết",
+    "googleCategory": "Nhà hàng",
+    "openHours": "07:00–23:00",
+    "phone": "+84 24 3928 6697",
+    "website": "caferunam.com",
+    "priceRange": "400.000 – 500.000 ₫",
+    "priceLevel": 3,
+    "cuisines": [
+      "Cafe",
+      "Vietnamese",
+      "Specialty"
+    ],
+    "mealTypes": [
+      "Breakfast",
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [
+      "Vegetarian Friendly"
+    ],
+    "dishes": [
+      "Cà phê trứng lá dừa",
+      "Bánh canh cua",
+      "Kem bơ dừa"
+    ],
+    "badges": [
+      "Heritage View",
+      "Travelers' Choice"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8Whh4zygltwlh_02sfhHH1Tnm8v_Uj9yQFx8XFzpLjHOXIIevGGFmXjqCWcDoXZfmkO434dgclOpqiZMg3dAhI0plwRzgEZXxbw3WKEyJ59e0hGbDBU-sMe3DRAZ1FCx5-9eEB1h6Jcejww=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Whh4zygltwlh_02sfhHH1Tnm8v_Uj9yQFx8XFzpLjHOXIIevGGFmXjqCWcDoXZfmkO434dgclOpqiZMg3dAhI0plwRzgEZXxbw3WKEyJ59e0hGbDBU-sMe3DRAZ1FCx5-9eEB1h6Jcejww=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wgvq1J6ovQ1zobxfb3JLD0Znp0KM_hOqmWPhnGiCuz2e4sPKb9Yc1ypFMxhllz2TCSWhVobgzcWuiGM2nyOYd2ICzMU-v2fh2VFd2aSoJvkKenAZiGBwk50wfKin6aUvQN1HgQfEm_8qpZK=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4qWCZwqRAAt-UOW82GUIIGObW3NP8p1eml4oFTwzI4sSDx9jXRXKMMC6_G1Rwq5TndRRAebtk5zU7YafIMOeOgbiopxB7uvnvX-UXdoRuq7v_spPCVKXL8URRRrszjbr5Z-M4=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6le-MpLE8mxaqPWlO-l1nLzonfN7LGQ57ICgIMWVnQctjDJI5RD6G-dDMPI-upXg0IQLYBdVh9EVmpj499IGuQQa0rTkbqOd4PPrW8YxDPpVUdnyWLYVBll-o9XOZHdrrYOMbqQVlKxzil=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6Oi0g7a_LA0J-nwmi6iFTdUdL13HfOIdph6ZF9KFrrAgKka5rR5Bkq2mNC2gsXfJO4QP-dqrtErrOBCylzw8o88gfw-z-K3eBcxow8reYt6gR0o0bmTGilAFFOOx-fuAkw2Xc6pScLp83Y=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6uOwgzBJYKDsqXdE10wWoF3WwwbuV7agAVvUJ34101lHnQbwZpvBzBN7Ds9hyMW6efoj1cu5Nu1s0pwflrn29N7QZm89A3Enu2xL5xfE8wg-9JdmY1v-3BO8HZfGF6TQbo-TTUz-me-ds0=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7lGfvG94sZYcWpy74nI6nlUFb6MZZDKsB_5bvx9MERNxhQrdXr8LtrwWcQbKjtCuODT5WfUrAQsV4Sa7jFByNTNrwRKVNSZV42PYzNViX8hkaSUllv5izXfWK43LKi-zrKp9VIF60Sai8O=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5nwJ_fCe0AufQA6GQNSZ1koxiKle4s-a5JKySgBsiIZvu_TdtEMax-lhbHhcMCQJQRe0UFxeP4tSGQQiEY6o2DLFI1YBSAKDlHML-Ni5CNI0psZ57lEQUos_KpgGgdStMBgZHL1tGb2con=w800-h500-k-no"
+    ],
+    "recentReviews": [
+      {
+        "authorName": "Vu Le Xuan",
+        "authorMeta": "Local Guide · 411 bài đánh giá · 2.512 ảnh",
+        "role": "Local resident",
+        "rating": 5,
+        "relativeTime": "Thời gian chỉnh sửa: 5 tháng trước",
+        "comment": "RuNam là viết tắt của chữ lời ru nước Nam. Đây là một hệ thống cafe, nhà hàng, quà tặng mang thương hiệu Việt nam với biểu tượng con chuồn chuồn mảnh mai và gợi nhớ đến làng quê bình yên của Việt nam. Nhà hàng này nằm ở vị trí phố Nhà Thờ, ngay gần Nhà Thờ Lớn nên có rất đông du khách. Hai món cafe trứng và cafe trứng lá dừa rất độc đáo. Ngoài cafe còn có nhiều món ăn truyền thống của Việt nam: như bánh canh cua, hủ tiếu cá, bún nước lèo, bún canh chua cá bớp, phở đuôi bò xương ống tủy... Ngoài ra còn có khá nhiều set quà tặng lạ mắt và độc đáo cho du khách. Nhà hàng được trang trí rất cầu kỳ và đẹp mắt, trên tường tầng 2 có một bộ sưu tầm các con chuồn chuồn với nhiều kính cỡ khác nhau, một số con cánh cam, xén tóc trông rất vui mắt. Bàn ăn có trang bị 1 chuông bằng đồng, kiểu dáng cổ kính để gọi nhân viên. Tầng hai có một ban công nhỏ, ngồi đây có thể ngắm phố phường và nhà Thờ Lớn"
+      },
+      {
+        "authorName": "Colonel Haobam Gojendro Singh",
+        "authorMeta": "Local Guide · 240 reviews · 113 photos",
+        "role": "Visitor",
+        "rating": 4,
+        "relativeTime": "5 months ago",
+        "comment": "Food was good.\nMy daughter & Son in law had visited earler & insisted that we must have local food in Vietnam.\nShe said it is good and cheap. Meal for 2 with a beer drinks costed just over ₹500 Indian money.\n\nHowever it turned out exoensive for us. I paid ₹3900 (1,101,480 Dong)"
+      },
+      {
+        "authorName": "iris",
+        "authorMeta": "Local Guide · 60 bài đánh giá · 66 ảnh",
+        "role": "Local resident",
+        "rating": 5,
+        "relativeTime": "3 tháng trước",
+        "comment": "đồ ăn ở đây ngon khoảng 8/10, mình đã tới nhiều lần. nay mình order bánh mì phở nhưng nhân viên bê phở lên cho mình nên mình trừ điểm service :)\npasta ăn siêu nhạt\ncòn lại ổn ăn được"
+      },
+      {
+        "authorName": "Yassine Kotti",
+        "authorMeta": "Local Guide · 13 reviews · 11 photos",
+        "role": "Visitor",
+        "rating": 1,
+        "relativeTime": "2 weeks ago",
+        "comment": "Very disappointing experience. They asked me to park my scooter and buy something from the café. After just 1.5 hours, I came back to find my scooter moved in front of the police station. The parking attendant told me they stop watching scooters once customers finish their purchase. This is misleading and unacceptable. They make you believe your scooter is safe just to get you to spend money."
+      },
+      {
+        "authorName": "Nguyễn Thùy Linh",
+        "authorMeta": "Local Guide · 11 bài đánh giá · 31 ảnh",
+        "role": "Local resident",
+        "rating": 5,
+        "relativeTime": "5 tháng trước",
+        "comment": "Kem bơ dừa siêu ngon và không bị ngọt luôn. Quán đẹp, nhiều khách nước ngoài, nhân viên nhiệt tình, đồ ăn cũng khá đa dạng."
+      },
+      {
+        "authorName": "Roshni Dixit",
+        "authorMeta": "Local Guide · 21 reviews · 13 photos",
+        "role": "Visitor",
+        "rating": 5,
+        "relativeTime": "8 months ago",
+        "comment": "We ate at this place four times simply because the food is outstanding. Anything you order looks just like the picture on the menu and tastes incredible. Service is top notch as well. Highly recommend"
+      },
+      {
+        "authorName": "Bim Tùng (Tùng Bjm)",
+        "authorMeta": "Local Guide · 61 bài đánh giá · 178 ảnh",
+        "role": "Local resident",
+        "rating": 3,
+        "relativeTime": "4 tháng trước",
+        "comment": "Đồ ăn tạm ổn, vị trí đẹp gần nhà thờ nhưng phục vụ chưa ko lắm, rất khó gọi nhân viên ... nên mình thấy thu phí dịch vụ là không hợp lý"
+      },
+      {
+        "authorName": "Lisa Schrier",
+        "authorMeta": "2 reviews · 1 photo",
+        "role": "Visitor",
+        "rating": 2,
+        "relativeTime": "2 months ago",
+        "comment": "We came here in 2018 and loved it, so went back for lunch during this visit.  Never again.    Had to get the attention of the server to get our order.  Tablets/mobile phone, so much more important!\n\nWe ordered a beer each along with food, standard order.  1 beer came, 17 minutes later, after asking 4 times, finally, got the 2nd one.\n\nThen got the bill and we were charged a 5% service charge!!!!!! 8% vat along with another 10% vat.\n\nWent to use the toilet, I was told to wait whilst the fan was being installed by an electrician.  That's understandable, but when it's the electrician asking and he is squatting on the floor just starting to open the box.  He hadn't even started any installation.  The smart to do, would be to get all your tools and equipment ready BEFORE telling people to wait.\n\nWe ran holiday resorts for 19 years.  This whole experience was enough for us to not want to return."
+      },
+      {
+        "authorName": "Thu Ho",
+        "authorMeta": "Local Guide · 598 bài đánh giá · 2.724 ảnh",
+        "role": "Local resident",
+        "rating": 3,
+        "relativeTime": "10 tháng trước",
+        "comment": "Lúc mình đến thì quán khá vắng, nhà mình ngồi bên cạnh chứ ko phải gian chính. Phía bên cạnh có khoảng 3 bàn, khu trưng bày hơi tách biệt nhưng vẫn có nvien sang order đồ luôn. Order lúc đầu thì sang nhanh, nhưng sau đó thì siêu chậm. khi nvien bê nước lên lần 1 thì mình có gọi thêm 1 bánh chocolate truffle. Bánh ăn tạm ổn. Tuy nhiên đợi lên bánh thì cực kì lâu. K có khăn giấy. Nhà mình nhắc xin giấy nhưng mãi k có và phải tự qua lấy. Uống gần hết thì nvien mới bê nước lọc sang. Quán rõ là k đông nhưng phục vụ kém. Sữa chua ngọt, k mịn lắm. Bánh flan thì k bị ngọt nhưng k ngậy thơm, ăn nhạt nhẽo. Trà ô long cheeée foam uống cũng k có gì đặc biệt."
+      },
+      {
+        "authorName": "julie edwards",
+        "authorMeta": "Local Guide · 10 reviews · 23 photos",
+        "role": "Visitor",
+        "rating": 5,
+        "relativeTime": "2 months ago",
+        "comment": "I loved their exotic non alcoholic drink so much I took my friend a second time. Their desserts are amazing and service a top notch."
+      }
+    ],
+    "googleMapsUrl": "https://www.google.com/maps/place/RuNam+Ph%E1%BB%91+Nh%C3%A0+Th%E1%BB%9D/@21.0289113,105.8499351,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab2c733cb593:0x3b367dc6211e9ef3!8m2!3d21.0289113!4d105.8499351!16s%2Fg%2F11t29n2hwz?entry=tts&hl=vi",
+    "scrapedAt": "2026-12-13T10:02:50.748Z",
+    "scraperEngine": "Playwright/GoogleMapsLive"
+  },
+  {
+    "id": "place-34",
+    "pinNumber": 34,
+    "ownedName": "Ngan ngon Trâm",
+    "featuredDish": "Ngan cháy tỏi & Bún măng ngan",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Ngan ngon Trâm",
+    "address": "42 P. Hàng Nón, Phố cổ Hà Nội, Hoàn Kiếm, Hà Nội",
+    "zone": "Old Quarter",
+    "lat": 21.0326,
+    "lng": 105.8476,
+    "rawLat": 21.0325512,
+    "rawLng": 105.8476174,
+    "wasClamped": true,
+    "rating": 4.4,
+    "reviewCount": 491,
+    "googleReviewsText": "491 bài viết",
+    "googleCategory": "Nhà hàng Việt Nam",
+    "openHours": "10:00–23:30",
+    "phone": "+84 912 784 242",
+    "website": "facebook.com/nganngontram",
+    "priceRange": "100.000 – 300.000 ₫",
+    "priceLevel": 2,
+    "cuisines": [
+      "Vietnamese",
+      "Street Food",
+      "Soups"
+    ],
+    "mealTypes": [
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Ngan cháy tỏi",
+      "Ngan luộc",
+      "Canh măng tiết"
+    ],
+    "badges": [
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AABkmLflckOu63x37Vq-qjX7UFKU-9mP0Bv7H60Dg0OGagJj7MzJESsFjUXR1KqtZlRb2oDdC2NgSW9nvL9qXfCjnVYFNOgW4sD9TePZvYirSe0uGAaU5uMa8x7Z7AUYK1TqQt7i1s4po3yjNeSD=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLflckOu63x37Vq-qjX7UFKU-9mP0Bv7H60Dg0OGagJj7MzJESsFjUXR1KqtZlRb2oDdC2NgSW9nvL9qXfCjnVYFNOgW4sD9TePZvYirSe0uGAaU5uMa8x7Z7AUYK1TqQt7i1s4po3yjNeSD=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AABkmLcKYLP-MB9dq4d2jKdkPePcFjpb0edyBOBtjtYwH1X-_ai6NUuJfw5YES-YefkXfinSFhR1EX93lxjtd9UXK9TZ-x8Uf9TdLRkcnmmVF05enuSBcb0hsoN7q2yy8yu9eoJTmcZJ=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SIOdmDsniiEt4ptSHfmN7wdMaIRCl5XHAqU2bUzvVONQmp2AEuaUfkFPJ5MS4BVlzFiYZR0DBmAkj3HhZYUL0CRueqF8kJqThMZApoyHtKTE7q9SdSKnJ-Ot9-bKOdmirSvMR4=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QcMMunUErjTCpbaqBYaLc9sIG3d3HgorH57B0R0fwnOyDwjqHS-ifxQIBO2CK3dSDllQiAvkfePdLGTXXKDLb2ckwU0J-cyFXiHkzQUStamWbsLYyCWRfg8jPLN4Sj3Zt5f_WT6r8-zDc=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RquXysMz_bBtPHq38Zy795zYoyALtMBBXTJegNIjjCavX5BNyw2jfsSoWDXYTkebsd9a5aIoLPBUYtGPsYw8VpTkZ37hgocYwavYeLWpI3ww29vR61cx8oZOdXlmJ_p_RL1mtv1O7rlK5Z=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9R0EezIke6eneuGjtVyRhr2S3fXBNaSVSw4CwrfrvKTKnEjLCCpOmnlmcsh7q432jZpCw9daEq2OfLNvh6yoMfTJr0YpXOIpHZjVBIKt573PZI8gAY7gHiIU3vTZO3qTxVnUKZI1lWnhvk=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Rj4k7wyIs04UubBk9etBRrlfDGdGqaKFT-J1aWfZml8IhbSsI9U1Km2cCY22zJEsgPfZ1bXDox7K-C4FIdoyhtQCnlGQXHqAPobL-8V1SjV6iQjb0GD_T-fH7h7-Ik6Vtq96vZ0iUrRFE=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q-PzQDhj0nXf6n8GCBzQRG-Eeaw48SciIP7nW1VwNfLThBeJr8_SQ20eJKJWaZ93VtC9ewhNkkQHM6Wj5imHb1eGQbE_PGyNpuSFuT3M7TRr7CT7g0Towlp5ggZmyLQv8L6IZUnPrzZK8u=w800-h500-k-no"
+    ],
+    "recentReviews": [
+      {
+        "authorName": "Dat Anh",
+        "authorMeta": "Local Guide · 232 bài đánh giá · 860 ảnh",
+        "role": "Local resident",
+        "rating": 5,
+        "relativeTime": "một tháng trước",
+        "comment": "nằm ở đoạn phố có rất nhiều hàng bán cùng nhưng chất lượng đồ ăn ở hàng này khá ok, combo set ăn dễ chọn, 1 mâm lên cho 2 người đủ món gọn gàng, ngan cháy tỏi ngon và vừa miệng, có nước chấm riêng, một số ít hơi dai, ngan chặt ăn ổn, thịt chưa xuất sắc lắm. Canh tiết ăn ok.\nDịch vụ lên đồ nhanh nhưng xếp chỗ hơi chán, nếu đi 2 người dễ bị dí vào góc hẹp hoặc ngồi cạnh cầu thang không thoải mái lắm, quán siêu đông nên bảo khách lên vẫn chưa có chỗ.\nKhông gian chật, có điều hòa, xác định sẽ ám mùi sau khi ăn.\nGiá cả với chất lượng món ăn ổn, đáng để trải nghiệm."
+      },
+      {
+        "authorName": "Aria Phuong Anh",
+        "authorMeta": "Local Guide · 236 reviews · 1,514 photos",
+        "role": "Visitor",
+        "rating": 5,
+        "relativeTime": "a month ago",
+        "comment": "This restaurant is located in Pho Co Ha Noi. The space is a little small, with seating for around 20–25 diners at a time. There is also a narrow pavement area where approximately three or four motorbikes can be parked, so parking may be limited during busy periods.\n\nI ordered a set meal for 180,000 VND, which included a quarter of a garlic-fried Muscovy duck, a plate of rice vermicelli, and a bowl of bamboo shoot soup. The portion was just right for two adults looking for a light meal or a casual food experience.\n\nThe duck was not overly dry and had no unpleasant smell. Although the meat was slightly chewy, it was fragrant with garlic and tasted especially good when dipped in the accompanying sauce. The meal also came with spicy bamboo shoots and fresh herbs, which complemented the duck nicely.\n\nThe bamboo shoot soup was another highlight. It was well-seasoned, with a rich duck-meat flavor, crunchy bamboo shoots, and soft duck blood pudding. It paired perfectly with the vermicelli.\n\nThe staff were friendly and helpful, and the service felt pleasant overall.\n\nIn short, this is a good place to try garlic-fried Muscovy duck in the Old Quarter. The price is reasonable for two people, and both the duck and bamboo shoot soup are worth trying. I would recommend giving it a visit!"
+      },
+      {
+        "authorName": "Xuan Hoang",
+        "authorMeta": "7 bài đánh giá · 9 ảnh",
+        "role": "Local resident",
+        "rating": 1,
+        "relativeTime": "2 tuần trước",
+        "comment": "Chỗ ăn chật bé bẩn hết dụng cụ ăn uống , đồ không gọi cũng mang lên, báo là k gọi luộc thì chủ quán bảo chặt ra rồi ????? Ủa alo bảo k gọi rồi bắt ăn à ????? Bát măng thì đầy tóc , xong cũng chịu bỏ đĩa luộc >>> chịu chết"
+      },
+      {
+        "authorName": "WonderPho",
+        "authorMeta": "Local Guide · 73 reviews · 174 photos",
+        "role": "Visitor",
+        "rating": 4,
+        "relativeTime": "a week ago",
+        "comment": "Food is good, the fried duck is not chewy as they said. However the place is very crowded and small. You don't get proper tables and chairs, just a flipped chair and they put the platform on top to set dishes. Seats so narrow that they're mostly suitable for asian and you have to hold your bowl the entire time bc there is no space on the \"table\" to place it down."
+      },
+      {
+        "authorName": "Huong Nguyen",
+        "authorMeta": "Local Guide · 19 bài đánh giá · 53 ảnh",
+        "role": "Local resident",
+        "rating": 4,
+        "relativeTime": "một tuần trước",
+        "comment": "nhóm mình đi 3 người gọi combo 500k, ăn không hết nên mang về, quán gói mang về nhưng không cho nước chấm, mua canh măng mang về thì tính tiền hộp đựng , cá nhân mình thấy ngan cháy tỏi ngon hơn ngan luộc, quán rất đông và chật hẹp, đến ăn phải xếp hàng nhé"
+      },
+      {
+        "authorName": "Rustom Borbora",
+        "authorMeta": "Local Guide · 17 reviews · 4 photos",
+        "role": "Visitor",
+        "rating": 5,
+        "relativeTime": "6 months ago",
+        "comment": "The food is really good and super tasty.\nHighly recommended for people who love duck. We ordered 1 combo set which good enough for 2 people. The meat was super juicy and their bamboo shoot soup was on another level. It was a very soulful satisfying meal we had."
+      },
+      {
+        "authorName": "Hồ Phương Hoa",
+        "authorMeta": "3 bài đánh giá · 1 ảnh",
+        "role": "Local resident",
+        "rating": 5,
+        "relativeTime": "một tuần trước",
+        "comment": "Ngan siu ngon, ko bị hôi đâu nhé. Mình gọi combo 300k cho 2 người ăn no căng luôn. Ngan luộc ngọt thịt, ngan cháy tỏi thì nêm nếm gia vị vừa vặn, nước chấm đỉnh nhe. Sau thử thêm miến xào nữa xem sao"
+      },
+      {
+        "authorName": "A Ahmed",
+        "authorMeta": "Local Guide · 27 reviews · 5 photos",
+        "role": "Visitor",
+        "rating": 4,
+        "relativeTime": "3 weeks ago",
+        "comment": "If you love duck and don't mind it not being trimmed or prepared you will enjoy this. I wanted to love this but sadly struggled with the textures, especially as the duck is prepared with jelly like skin and on the bone just chopped in pieces not cut in to its natural parts. I have noticed poultry in Hanoi seems to be just chopped whole with bone with a cleaver into pieces not cut by parts as one might be used to in the West - so this is not about this place falling short, it just seems to be how it is done here. This can be challenging to eat especially without cutlery and only chopsticks. Big tip is don't order the combo like most people do - the boiled duck and bamboo soup are tasteless. The flavour of the fried duck is the star here, aromatic with some kind of leaf and crispy garlic and spring onions - if it was prepared in a cleaner manner I would be back in a heartbeat. The few tender pieces I managed to clean and seperate skin from were delicious. The chilli sauce and spicy daikon pickle were very moreish and tasty. Heineken beer instead of Bia Hanoi was unexpected and disappointing. The staff are patient, accommodating and kind. Overrall I wasn't able to enjoy it due to some challenges of how food was prepared, but I don't think because it is bad food, just not to my taste and comfort of how I am able to eat things hence my rating."
+      },
+      {
+        "authorName": "Phoenix Feng",
+        "authorMeta": "Local Guide · 160 bài đánh giá · 637 ảnh",
+        "role": "Local resident",
+        "rating": 4,
+        "relativeTime": "2 tuần trước",
+        "comment": "Đi ăn hai người gọi combo 300k thịt hơi nhiều, canh măng và nước chấm ngon. Ngan cháy tỏi chặt vừa ăn, có tỏi tép chiên ăn cũng thơm bùi nhưng vị hơi nhạt. Không gian quán hơi nhỏ, khách hai người là được sắp lên lầu, có điều hoà."
+      },
+      {
+        "authorName": "Hanisha NC",
+        "authorMeta": "5 reviews · 6 photos",
+        "role": "Visitor",
+        "rating": 5,
+        "relativeTime": "6 months ago",
+        "comment": "Trusted the lady’s recommendations and everything was worth it. seems to be a local favorite too 🤭🤍\n\nReasonable prices, delicious food, and yes, you’ll be eating on those tiny cute stools that make the experience even more authentic 🇻🇳"
+      }
+    ],
+    "googleMapsUrl": "https://www.google.com/maps/place/Ngan+ngon+Tr%C3%A2m/@21.0325512,105.8476174,17z/data=!3m1!4b1!4m6!3m5!1s0x3135abff1e226ac9:0xc09a35f169d29fec!8m2!3d21.0325512!4d105.8476174!16s%2Fg%2F11j1zpbhc_?entry=tts&hl=vi",
+    "scrapedAt": "2026-12-13T10:02:50.748Z",
+    "scraperEngine": "Playwright/GoogleMapsLive"
+  },
+  {
+    "id": "place-35",
+    "pinNumber": 35,
+    "ownedName": "Bún riêu tôm Cô Hương Béo",
+    "featuredDish": "Bún riêu tôm",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Bún riêu tôm Cô Hương Béo",
+    "address": "15D Hàng Cót, Phố cổ Hà Nội, Hoàn Kiếm, Hà Nội",
+    "zone": "Phùng Hưng",
+    "lat": 21.0384,
+    "lng": 105.8472,
+    "rawLat": 21.0384363,
+    "rawLng": 105.8472061,
+    "wasClamped": true,
+    "rating": 3.8,
+    "reviewCount": 137,
+    "googleReviewsText": "137 bài viết",
+    "googleCategory": "Nhà hàng Việt Nam",
+    "openHours": null,
+    "phone": null,
+    "website": null,
+    "priceRange": "65.000 – 120.000 ₫",
+    "priceLevel": 2,
+    "cuisines": [
+      "Vietnamese",
+      "Street Food",
+      "Soups"
+    ],
+    "mealTypes": [
+      "Breakfast",
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Bún riêu tôm",
+      "Chả tôm",
+      "Nem"
+    ],
+    "badges": [
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8Whw4Ru_5PYdXTxZ1iafzj4HrGLxU-06m5zZRn6_aiySNrALQrsnXgRmUQ7ZNgcandeG3okk5KWxNxpEiEfYHPlphLlGTAiHLlPARKPj-o4l0DkVFE2xm2eUxufaO3pRH-l1fRkT=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Whw4Ru_5PYdXTxZ1iafzj4HrGLxU-06m5zZRn6_aiySNrALQrsnXgRmUQ7ZNgcandeG3okk5KWxNxpEiEfYHPlphLlGTAiHLlPARKPj-o4l0DkVFE2xm2eUxufaO3pRH-l1fRkT=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wik_rQCJrEQOnHBnwD2oJ-l-OZWdX874RsuL61VnI8hhGFmLPC87ICyEGNC3_xD22ByzK7JgorHFztYW3OC4-zOe73u2lCRoBqmJTNvL1Gh_jA3rJM3RV9HKH1uWELq003yizqqpXHM0EMr=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4G9FeXE580oswNwJzgWocBPfCnHXQLKdg9wzwDmwlhBmR9H9tRF-T7CS6PXXf0V0wlEHMXy-ScA9Db9wijkdXlmxWwAIPhXCZLCsdpTO24kZZ4QfhK8VQvTuhYqI7xNxKaSb47=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7RJ67Ya2cWisvCGmkwM7xv8nKm4KKBxM43xcFV4h8frpx86qYO-OxvZqcV3Suc1A8mLRmitihlMNLasYr0Ae6AlesfWl_mn27Nn9WbblvNVBALnL3erpOBrmRvRDe46HaxFOHdDOoGWi8Z=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7amXkoTlLQ6bzfCKcd6ximKihNx1xUujsZFl_sbaTYmCmrJqxIeDPRH4zNbwInp21vbIKECUpCs2WfImdFktvlBTrUxNZqFpVxg4JMeJD-WyOVKroYvS9KL5okfquYv7ft6nETLAYLPvs=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5ddLvFJPA9NwgnEJfl3pJljru9q7FRF1tJkrh9BrLHm5XbmNdBk1iQyt7UkQ8kPwljaFS8RgBqoQDU4qOuzZVjUuwNCCZlgRpgovkR3H0Gp0NdtSFCnxDQlCFJ-A0oJTQFqqx4-CD-gbQ=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb53fw_reTbtT5v9NOev9R9h2eqB41Lzcdlo04NSL-84R8UysnSmIVlU64_iCzKG7SdI7T7sv4ALWbb8NnlvtRtLKSVhd3tjbbM8SRl1GFKWE78NkhYmR6TrcrDfhGOJ3xVOgJ2cXgf-IpQf=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6OfxpW-42cKvNZkH6GfYH1EqiyUowkwebrFZOOpR6GTKRRSdtnanhDj8Z6PIsd4aCNkEqb-lk1yaod2VSpb0tm2m8TlAB2IsjZBdLDnhq1CQdYasRG_s36O6a31l4QGXlc3H2u-8gzVwok=w800-h500-k-no"
+    ],
+    "recentReviews": [
+      {
+        "authorName": "Thu Huyền Trần",
+        "authorMeta": "1 bài đánh giá · 2 ảnh",
+        "role": "Local resident",
+        "rating": 5,
+        "relativeTime": "một tháng trước",
+        "comment": "Đồ ăn ngon ,giá cả hợp lí đã ăn nhiều lần. Nhân viên thân thiện, quán sạch sẽ đảm bảo vệ sinh. Chúc quán đông khách hơn"
+      },
+      {
+        "authorName": "Novalina Jamin",
+        "authorMeta": "5 reviews · 6 photos",
+        "role": "Visitor",
+        "rating": 5,
+        "relativeTime": "4 months ago",
+        "comment": "The food so delicious! Love the soup so much. Very rich in flavour. And the portion is quite big. Perfect for a meal.\nLocated just in the corner of the street. Perfect to sit down and chat while looking at the road during a hot day."
+      },
+      {
+        "authorName": "Thư Võ Minh",
+        "authorMeta": "Local Guide · 8 bài đánh giá · 21 ảnh",
+        "role": "Local resident",
+        "rating": 1,
+        "relativeTime": "một tháng trước",
+        "comment": "Đây là một trong những lần hiếm hoi tôi phải để lại đánh giá cho một quán ăn trên Google Maps. 🙏🏼\n\nVào lúc 18h ngày 12/11, tôi có ghé quán order bún riêu và gặp phải một nhân viên với thái độ phục vụ thực sự khiến tôi không thể nuốt trôi cục tức này.\n\nDù có là người nhà của quán đi chăng nữa thì cũng vui vẻ với khách một chút được không? Khuôn mặt lúc nào cũng như đưa đám, nói chuyện với khách thì cộc lốc, thiếu chủ ngữ, vị ngữ. Một bát bún riêu giá 65k, không hẳn là rẻ, hay vì khách là người Việt nên không cần được phục vụ chu đáo?\n\nTôi order 2 bát bún riêu, thêm 20k tóp mỡ như hình và một quả trứng vịt lộn, tổng cộng 160k.\n\nNgay từ lúc order, cách nói chuyện của nhân viên đã rất thiếu thiện chí. Đến khi tôi báo lọ mắm tôm đưa ra đã hết, thay vì chủ động đổi cho khách một lọ mới thì bạn nhân viên lại mang lọ đó cất về chỗ cũ. Thái độ cứ như đang buồn ngủ, chẳng buồn quan tâm đến trải nghiệm của khách. :)))) kiểu mày muốn thì ăn ko thì thôi. KO CHỦ VỊ NGỮ!\n\nLần đầu tiên đi ăn một bát bún riêu mà vừa thấy giá không hề rẻ, vừa có cảm giác như mình đang đi ăn xin vì thái độ phục vụ.\n\nTôi từng ăn bún riêu Cô Hương Béo ở những cơ sở khác và chưa từng gặp tình trạng như vậy. Riêng cơ sở này thì xin phép đánh giá 1 sao và không có lần thứ hai.\n\nĐồ ăn có thể hợp khẩu vị hoặc không, nhưng thái độ phục vụ tối thiểu phải có sự tôn trọng dành cho khách hàng. 🙏🏼 SAY GOODBYE!"
+      },
+      {
+        "authorName": "Ash Gee",
+        "authorMeta": "Local Guide · 46 reviews · 83 photos",
+        "role": "Visitor",
+        "rating": 5,
+        "relativeTime": "4 months ago",
+        "comment": "Rustic lively lil street food corner store serving a gutsy little menu of simple but authentic spicy (Tom-yum-ish) style of soup, with your choice of fillings. Add a cold beer and you’re all set for less than 120k dong."
+      },
+      {
+        "authorName": "Phúc Hà Nguyên",
+        "authorMeta": "3 bài đánh giá · 5 ảnh",
+        "role": "Local resident",
+        "rating": 5,
+        "relativeTime": "một tháng trước",
+        "comment": "Quán sạch sẽ, đồ ăn ngon và khá đầy đặn. Mình gọi một bát bún, nước dùng đậm đà, topping nhiều, thịt mềm, chả và đậu đều ngon. Đồ ăn lên khá nhanh, nhân viên phục vụ nhiệt tình và thân thiện."
+      },
+      {
+        "authorName": "Ms Lily",
+        "authorMeta": "Local Guide · 10 reviews · 24 photos",
+        "role": "Visitor",
+        "rating": 5,
+        "relativeTime": "4 months ago",
+        "comment": "If you’re visiting Hanoi, you have to try this shrimp bún riêu. I recommend the “Ngon Miệng” bowl—it comes with fresh shrimp and delicious shrimp cakes. Enjoy one of Hanoi’s most iconic dishes, with its tangy, slightly spicy broth that’s rich and full of flavor."
+      },
+      {
+        "authorName": "Chien Nguyen",
+        "authorMeta": "Local Guide · 424 bài đánh giá · 3.317 ảnh",
+        "role": "Local resident",
+        "rating": 4,
+        "relativeTime": "3 tháng trước",
+        "comment": "Chất lượng đồ ăn cũng tạm ổn. Phục vụ hơi chậm. Chỗ để xe hạn chế. Quán khá chật"
+      },
+      {
+        "authorName": "Miseon Kim",
+        "authorMeta": "5 reviews · 14 photos",
+        "role": "Visitor",
+        "rating": 5,
+        "relativeTime": "2 years ago",
+        "comment": "We went there just to avoid a heavy rain shower but the lady working there who we think is the owner was very welcoming. She couldn’t speak English and there was no English explanation on the menu so we used google translator. The food was great, specialising in using snails in the soup and spring rolls. We also loved watching the traffic in the heavy rain at the  busy crossroads whilst drinking beer under the shelter at the side of the street!"
+      },
+      {
+        "authorName": "Trung Nguyễn Bá",
+        "authorMeta": "Local Guide · 66 bài đánh giá · 172 ảnh",
+        "role": "Local resident",
+        "rating": 4,
+        "relativeTime": "3 tuần trước",
+        "comment": "Nước dùng ngọt, điểm trừ là bún sợi nhỏ, giá cao. Còn lại không có gì tệ."
+      }
+    ],
+    "googleMapsUrl": "https://www.google.com/maps/place/B%C3%BAn+ri%C3%AAu+t%C3%B4m+C%C3%B4+H%C6%B0%C6%A1ng+B%C3%A9o/@21.0384363,105.8472061,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab0003e46697:0x65341783d6e383f!8m2!3d21.0384363!4d105.8472061!16s%2Fg%2F11yltrjv4h?entry=tts&hl=vi",
+    "scrapedAt": "2026-12-13T10:02:50.748Z",
+    "scraperEngine": "Playwright/GoogleMapsLive"
   }
 ]

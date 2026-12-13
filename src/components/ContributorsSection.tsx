@@ -50,13 +50,13 @@ export function ContributorsSection({
         {/* Header Row */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div className="max-w-xl">
-            <p className="hz-eyebrow text-[11px] font-semibold uppercase text-[#5a7165] mb-2">
+            <p className="hz-eyebrow text-[11px] font-semibold uppercase text-[#43574c] mb-2">
               {t.badge}
             </p>
             <h2 className="font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#1e382c] tracking-tight">
               {t.heading}
             </h2>
-            <p className="text-sm sm:text-base text-[#5a7165] mt-2 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#43574c] mt-2 leading-relaxed">
               {t.subheading}
             </p>
           </div>
@@ -66,7 +66,7 @@ export function ContributorsSection({
               type="button"
               onClick={onOpenAddContributor}
               data-testid="register-contributor-btn"
-              className="ev-btn-roll min-h-[42px] px-5 py-2.5 rounded-full bg-[#24483a] hover:bg-[#173529] text-[#f5f4ec] font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer shrink-0 transition-colors"
+              className="ev-btn-roll min-h-[42px] px-5 py-2.5 rounded-full bg-[#24483a] hover:bg-[#173529] text-[#eff3f0] font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 cursor-pointer shrink-0 transition-colors"
             >
               <UserPlus aria-hidden="true" className="w-4 h-4" />
               <span className="ev-btn-text-holder">
@@ -90,9 +90,9 @@ export function ContributorsSection({
           </div>
         ) : contributors.length === 0 ? (
           <div className="p-10 rounded-2xl bg-white/70 border border-[#1e382c]/12 text-center flex flex-col items-center">
-            <Users aria-hidden="true" className="w-10 h-10 text-[#5a7165] mb-3" />
+            <Users aria-hidden="true" className="w-10 h-10 text-[#43574c] mb-3" />
             <h3 className="font-bold text-lg text-[#1e382c] mb-1">{t.emptyTitle}</h3>
-            <p className="text-xs text-[#5a7165] max-w-md">{t.emptyBody}</p>
+            <p className="text-xs text-[#43574c] max-w-md">{t.emptyBody}</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 md:gap-8">
@@ -138,7 +138,7 @@ export function ContributorsSection({
                       <h3 className="font-bold text-lg text-[#1e382c] leading-snug truncate">
                         {contributor.displayName}
                       </h3>
-                      <p className="text-xs sm:text-sm text-[#5a7165] mt-0.5 line-clamp-1">
+                      <p className="text-xs sm:text-sm text-[#43574c] mt-0.5 line-clamp-1">
                         {contributor.neighborhood || contributor.badges.slice(0, 2).join(' · ')}
                       </p>
                     </div>
@@ -156,7 +156,7 @@ export function ContributorsSection({
                       <button
                         type="button"
                         onClick={() => onEditContributor(contributor)}
-                        className="btn-tactile min-h-[34px] px-3 py-1 rounded-lg bg-white hover:bg-[#eceae0] text-[#24483a] font-bold text-xs flex items-center gap-1 border border-[#1e382c]/15 cursor-pointer"
+                        className="btn-tactile min-h-[34px] px-3 py-1 rounded-lg bg-white hover:bg-[#e3eae5] text-[#24483a] font-bold text-xs flex items-center gap-1 border border-[#1e382c]/15 cursor-pointer"
                       >
                         <Pencil aria-hidden="true" className="w-3.5 h-3.5" />
                         <span>{getTranslations(lang).reviews.edit}</span>

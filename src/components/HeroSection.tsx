@@ -288,18 +288,14 @@ export function HeroSection({
 
       {/* Centered Editorial Copy + Horizon Frosted Search Panel */}
       <div className="relative z-20 max-w-3xl w-full mx-auto my-auto px-4 md:px-6 pb-8 pt-2 flex flex-col items-center text-center gap-4">
-        <p className="hz-eyebrow hero-stagger-1 text-[11px] sm:text-xs font-medium uppercase text-[#ffb257]">
-          {t.zoneEyebrow}
-        </p>
-
         <h1
           aria-label={t.title}
-          className="font-extrabold text-3xl sm:text-5xl md:text-[56px] text-[#f6f1ea] tracking-tight leading-[1.06] max-w-2xl"
+          className="hero-title-slab font-extrabold text-3xl sm:text-5xl md:text-[56px] text-[#f6f1ea] tracking-tight leading-[1.06] max-w-2xl"
         >
           {shouldReduceMotion ? (
             t.title
           ) : (
-            <span key={lang} aria-hidden="true">
+            <span key={lang} aria-hidden="true" className="text-[51px] leading-[59.3667px]">
               {splitWordsForReveal(t.title).map((word, wordIdx, words) => (
                 <span key={`${lang}-${wordIdx}`} className="word-reveal-mask">
                   <span
@@ -351,10 +347,9 @@ export function HeroSection({
                   <div
                     aria-hidden="true"
                     onClick={() => inputRef.current?.focus()}
-                    className="hz-ghost absolute inset-y-0 left-9 sm:left-10 right-8 flex items-center text-left text-sm sm:text-base text-[#c2b9ae]/80 pointer-events-none select-none overflow-hidden whitespace-nowrap"
+                    className="hz-ghost absolute inset-y-0 left-9 sm:left-10 right-8 flex items-center text-left text-sm sm:text-base text-[#aeb9b2]/85 pointer-events-none select-none overflow-hidden whitespace-nowrap"
                   >
                     <span className="truncate">{ghostText || t.searchPlaceholder}</span>
-                    {!shouldReduceMotion && <span className="hz-cursor shrink-0" />}
                   </div>
                 )}
 
@@ -411,7 +406,7 @@ export function HeroSection({
             {/* Subtle Dish Shortcut Strip inside Panel */}
             <div className="mt-2 pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 px-1">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="hz-eyebrow text-[10px] uppercase text-[#c2b9ae] mr-0.5">
+                <span className="text-xs font-semibold text-[#cdd6d0] mr-0.5">
                   {t.quickHintLabel}
                 </span>
                 {ANIMATED_SEARCH_PROMPTS.slice(0, 6).map((item, idx) => (
@@ -420,7 +415,7 @@ export function HeroSection({
                     type="button"
                     data-testid={idx === 0 ? 'hero-animated-prompt' : undefined}
                     onClick={() => handleApplyQuickPrompt(item.query)}
-                    className="px-2.5 py-1 rounded-md bg-white/8 hover:bg-[#ffb257]/20 border border-white/12 hover:border-[#ffb257]/55 text-[#f6f1ea] hover:text-[#ffb257] text-[11px] font-semibold transition-colors cursor-pointer"
+                    className="px-2.5 py-1 rounded-md bg-white/8 hover:bg-[#ffb257]/20 border border-white/12 hover:border-[#ffb257]/55 text-[#f8faf9] hover:text-[#ffb257] text-xs font-semibold transition-colors cursor-pointer"
                   >
                     {item.query}
                   </button>
@@ -439,23 +434,23 @@ export function HeroSection({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.99 }}
                 transition={{ duration: shouldReduceMotion ? 0 : 0.18, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 rounded-2xl bg-[#fffdf8] text-[#1e1b19] border border-[#e2dcd1] shadow-beautiful-lg p-2.5 text-left"
+                className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 rounded-2xl bg-[#ffffff] text-[#141a17] border border-[#e2dcd1] shadow-beautiful-lg p-2.5 text-left"
               >
-                <div className="flex items-center justify-between px-2 pb-1.5 border-b border-[#efe9df]">
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#5a7165]">
+                <div className="flex items-center justify-between px-2 pb-1.5 border-b border-[#e4ebe6]">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#43574c]">
                     {searchQuery.trim() ? t.suggestionsLabel : t.popularSearchesLabel}
                   </span>
                   <button
                     type="button"
                     onClick={() => setIsFocused(false)}
                     aria-label={t.clearSearchAria}
-                    className="text-[11px] font-bold text-[#5a7165] hover:text-[#1e1b19] px-1.5 py-0.5 rounded cursor-pointer"
+                    className="text-[11px] font-bold text-[#43574c] hover:text-[#141a17] px-1.5 py-0.5 rounded cursor-pointer"
                   >
                     ESC
                   </button>
                 </div>
 
-                <div className="mt-1 flex flex-col divide-y divide-[#efe9df]">
+                <div className="mt-1 flex flex-col divide-y divide-[#e4ebe6]">
                   {liveMatches.length > 0 ? (
                     liveMatches.map((spot) => (
                       <button
@@ -470,13 +465,13 @@ export function HeroSection({
                             handleApplyQuickPrompt(spot.name);
                           }
                         }}
-                        className="w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-xl hover:bg-[#f5f4ec] text-left transition-colors cursor-pointer"
+                        className="w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-xl hover:bg-[#eff3f0] text-left transition-colors cursor-pointer"
                       >
                         <div className="min-w-0 flex-1">
                           <div className="text-xs sm:text-sm font-bold text-[#1e382c] truncate">
                             {spot.name}
                           </div>
-                          <div className="text-[11px] text-[#5a7165] truncate">
+                          <div className="text-[11px] text-[#43574c] truncate">
                             {extractCleanFoodName(spot.featuredDish)} · {spot.zone}
                           </div>
                         </div>
@@ -485,12 +480,12 @@ export function HeroSection({
                             <Star aria-hidden="true" className="w-3 h-3 fill-[#24483a] text-[#24483a]" />
                             {spot.rating.toFixed(1)}
                           </span>
-                          <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 text-[#5a7165]" />
+                          <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 text-[#43574c]" />
                         </div>
                       </button>
                     ))
                   ) : (
-                    <div className="px-2.5 py-3 text-xs font-semibold text-[#5a7165] text-center">
+                    <div className="px-2.5 py-3 text-xs font-semibold text-[#43574c] text-center">
                       {t.noSearchMatches}
                     </div>
                   )}
@@ -541,46 +536,37 @@ export function HeroSection({
         </div>
       </div>
 
-      {/* Pinned Editorial Street & Zone Marquee Ribbon (pauses on hover, disabled under reduced-motion) */}
+      {/* Pinned Continuous Culinary Marquee */}
       {marqueeSpots.length > 0 ? (
         <div
           data-testid="hero-culinary-marquee"
-          className="relative z-10 w-full border-t border-white/10 bg-[#141110]/70 backdrop-blur-sm py-2.5"
+          className="marquee-container relative z-10 w-full border-t border-white/10 bg-[#0e1311]/75 backdrop-blur-sm py-2.5"
         >
-          <div className="marquee-viewport max-w-7xl mx-auto px-4">
-            <div className={`marquee-track items-center gap-6 ${shouldReduceMotion ? 'flex-wrap justify-center !w-full !transform-none' : ''}`}>
-              {marqueeSpots.map((spot) => (
-                <button
-                  key={`m1-${spot.id}`}
-                  type="button"
-                  onClick={() => onSelectSpot?.(spot.id)}
-                  className="inline-flex items-center gap-2 text-xs text-[#e6dfd6] hover:text-[#ffb257] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <span className="font-bold text-[#f6f1ea]">{spot.name}</span>
-                  <span aria-hidden="true" className="text-white/30">·</span>
-                  <span className="text-[#c2b9ae]">{extractCleanFoodName(spot.featuredDish)}</span>
-                  <span aria-hidden="true" className="text-white/30">·</span>
-                  <span className="text-[#9bf0bc] font-semibold">{spot.zone}</span>
-                </button>
-              ))}
-              {!shouldReduceMotion &&
-                marqueeSpots.map((spot) => (
+          <div className="marquee-track items-center gap-6 py-0.5">
+            {[0, 1].map((passIdx) => (
+              <div
+                key={`marquee-pass-${passIdx}`}
+                aria-hidden={passIdx === 1 ? 'true' : undefined}
+                className="flex items-center gap-6 shrink-0 pr-6"
+              >
+                {marqueeSpots.map((spot) => (
                   <button
-                    key={`m2-${spot.id}`}
+                    key={`spot-strip-${passIdx}-${spot.id}`}
                     type="button"
-                    tabIndex={-1}
-                    aria-hidden="true"
+                    tabIndex={passIdx === 1 ? -1 : undefined}
                     onClick={() => onSelectSpot?.(spot.id)}
-                    className="inline-flex items-center gap-2 text-xs text-[#e6dfd6] hover:text-[#ffb257] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    className="inline-flex items-center gap-2 text-xs text-[#e1e7e3] hover:text-[#ffb257] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    <span className="font-bold text-[#f6f1ea]">{spot.name}</span>
-                    <span className="text-white/30">·</span>
-                    <span className="text-[#c2b9ae]">{extractCleanFoodName(spot.featuredDish)}</span>
-                    <span className="text-white/30">·</span>
+                    <span className="font-bold text-[#f8faf9]">{spot.name}</span>
+                    <span aria-hidden="true" className="text-white/30">·</span>
+                    <span className="text-[#aeb9b2]">{extractCleanFoodName(spot.featuredDish)}</span>
+                    <span aria-hidden="true" className="text-white/30">·</span>
                     <span className="text-[#9bf0bc] font-semibold">{spot.zone}</span>
+                    <span aria-hidden="true" className="ml-4 text-white/20">•</span>
                   </button>
                 ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
       ) : (
@@ -589,7 +575,7 @@ export function HeroSection({
             <button
               type="button"
               onClick={() => onSelectSpot?.(activeHeroPlace.id)}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1b1816]/75 hover:bg-[#1b1816]/90 backdrop-blur-sm border border-white/15 text-[11px] font-semibold text-[#f6f1ea] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#121815]/75 hover:bg-[#121815]/90 backdrop-blur-sm border border-white/15 text-xs font-semibold text-[#f8faf9] transition-colors cursor-pointer"
             >
               <MapPin className="w-3 h-3 text-[#ffb257]" aria-hidden="true" />
               <span className="max-w-[200px] truncate">{activeHeroPlace.name}</span>

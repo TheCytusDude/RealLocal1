@@ -106,7 +106,7 @@ export function ContributorModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#1e1b19]/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-[#141a17]/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -114,10 +114,10 @@ export function ContributorModal({
       data-testid="contributor-modal"
     >
       <div
-        className="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-[#e9e1dd] my-8"
+        className="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-[#dde5e0] my-8"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 mb-5 pb-4 border-b border-[#f4ece8]">
+        <div className="flex items-start justify-between gap-4 mb-5 pb-4 border-b border-[#eaf0ec]">
           <div>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#00aa6c]/15 text-[#006d43] font-bold text-xs mb-1">
               <span className="material-symbols-outlined text-[14px]">workspace_premium</span>
@@ -125,7 +125,7 @@ export function ContributorModal({
             </span>
             <h3
               id="contributor-modal-title"
-              className="font-extrabold text-xl sm:text-2xl text-[#1e1b19]"
+              className="font-extrabold text-xl sm:text-2xl text-[#141a17]"
             >
               {editingContributor ? 'Edit Curator Profile' : 'Register as Local Contributor'}
             </h3>
@@ -134,7 +134,7 @@ export function ContributorModal({
             type="button"
             onClick={onClose}
             aria-label="Close contributor modal"
-            className="min-w-[44px] min-h-[44px] rounded-xl bg-[#f4ece8] hover:bg-[#e9e1dd] flex items-center justify-center text-[#1e1b19] transition-colors cursor-pointer"
+            className="min-w-[44px] min-h-[44px] rounded-xl bg-[#eaf0ec] hover:bg-[#dde5e0] flex items-center justify-center text-[#141a17] transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-[20px]">close</span>
           </button>
@@ -152,7 +152,7 @@ export function ContributorModal({
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="contributor-name-input" className="text-xs font-bold text-[#1e1b19]">
+            <label htmlFor="contributor-name-input" className="text-xs font-bold text-[#141a17]">
               Curator Display Name *
             </label>
             <input
@@ -162,13 +162,13 @@ export function ContributorModal({
               onChange={(e) => setDisplayName(e.target.value)}
               placeholder="e.g. Đỗ Thanh Hương (Hàng Đào)"
               maxLength={80}
-              className="min-h-[44px] px-3.5 rounded-xl bg-[#faf2ee] text-[#1e1b19] text-sm border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+              className="min-h-[44px] px-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
               required
             />
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <span className="text-xs font-bold text-[#1e1b19]">Community Role *</span>
+            <span className="text-xs font-bold text-[#141a17]">Community Role *</span>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               {AVAILABLE_ROLES.map((r) => (
                 <button
@@ -178,7 +178,7 @@ export function ContributorModal({
                   className={`min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer border ${
                     role === r
                       ? 'bg-[#00aa6c] text-white border-[#00aa6c] shadow-xs'
-                      : 'bg-[#faf2ee] text-[#1e1b19] border-[#e9e1dd] hover:bg-[#f4ece8]'
+                      : 'bg-[#f2f5f3] text-[#141a17] border-[#dde5e0] hover:bg-[#eaf0ec]'
                   }`}
                 >
                   {r}
@@ -190,7 +190,7 @@ export function ContributorModal({
           <div className="flex flex-col gap-1.5">
             <label
               htmlFor="contributor-neighborhood-input"
-              className="text-xs font-bold text-[#1e1b19]"
+              className="text-xs font-bold text-[#141a17]"
             >
               Self-Declared Street / Culinary Specialty
             </label>
@@ -201,12 +201,12 @@ export function ContributorModal({
               onChange={(e) => setNeighborhood(e.target.value)}
               placeholder="e.g. Phố Hàng Bạc • 15 Years Old Quarter Dining"
               maxLength={120}
-              className="min-h-[44px] px-3.5 rounded-xl bg-[#faf2ee] text-[#1e1b19] text-sm border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+              className="min-h-[44px] px-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
             />
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <span className="text-xs font-bold text-[#1e1b19]">Experience Badges</span>
+            <span className="text-xs font-bold text-[#141a17]">Experience Badges</span>
             <div className="flex flex-wrap gap-2">
               {AVAILABLE_CURATOR_BADGES.map((b) => {
                 const active = badges.includes(b);
@@ -218,7 +218,7 @@ export function ContributorModal({
                     className={`min-h-[44px] px-3.5 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
                       active
                         ? 'bg-[#006d43] text-white shadow-xs'
-                        : 'bg-[#f4ece8] text-[#3d4a41] hover:bg-[#e9e1dd]'
+                        : 'bg-[#eaf0ec] text-[#3d4a41] hover:bg-[#dde5e0]'
                     }`}
                   >
                     {b}
@@ -228,11 +228,11 @@ export function ContributorModal({
             </div>
           </div>
 
-          <div className="pt-3 border-t border-[#f4ece8] flex items-center justify-end gap-3">
+          <div className="pt-3 border-t border-[#eaf0ec] flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#f4ece8] hover:bg-[#e9e1dd] text-[#1e1b19] font-bold text-sm transition-colors cursor-pointer"
+              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#eaf0ec] hover:bg-[#dde5e0] text-[#141a17] font-bold text-sm transition-colors cursor-pointer"
             >
               Cancel
             </button>

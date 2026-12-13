@@ -2516,3 +2516,156 @@ export function pickRandomActivePlace(
   const idx = Math.floor(safeRand * candidates.length);
   return candidates[idx] || candidates[0];
 }
+
+export interface AlphabeticalPlaceGroup {
+  letter: string;
+  places: Place[];
+}
+
+/**
+ * Normalizes a Vietnamese/Latin leading character into an A-Z directory index bucket ('#' for digits/slots).
+ */
+export function normalizeLetterBucket(name?: string | null): string {
+  const trimmed = (name || '').trim();
+  if (!trimmed) return '#';
+  const firstChar = trimmed.charAt(0);
+  const folded = firstChar
+    .replace(/Đ/g, 'D')
+    .replace(/đ/g, 'd')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toUpperCase();
+  return /^[A-Z]$/.test(folded) ? folded : '#';
+}
+
+/**
+ * Groups places alphabetically (A–Z) for the A–Z Directory layout, placing open slots under '#'.
+ */
+export function groupPlacesAlphabetically(places: Place[]): AlphabeticalPlaceGroup[] {
+  const buckets = new Map<string, Place[]>();
+
+  for (const place of places) {
+    const key = place.isPlaceholder ? '#' : normalizeLetterBucket(place.name);
+    const list = buckets.get(key) || [];
+    list.push(place);
+    buckets.set(key, list);
+  }
+
+  const letters = Array.from(buckets.keys()).sort((a, b) => {
+    if (a === '#') return 1;
+    if (b === '#') return -1;
+    return a.localeCompare(b, 'vi');
+  });
+
+  return letters.map((letter) => ({
+    letter,
+    places: [...(buckets.get(letter) || [])].sort((a, b) =>
+      (a.name || '').localeCompare(b.name || '', 'vi', { sensitivity: 'base' })
+    )
+  }));
+}
+
+/**
+ * Searches active spots across name, dish, zone, address, and cuisine for the Command Palette (Cmd+K).
+ */
+export function searchCommandPaletteSpots(
+  places: Place[],
+  query: string,
+  maxResults = 8
+): Place[] {
+  const active = places.filter((p) => !p.isPlaceholder && p.name.trim().length > 0);
+  const q = query.trim().toLowerCase();
+  if (!q) {
+    return [...active]
+      .sort((a, b) => b.rating - a.rating || b.reviewsCount - a.reviewsCount)
+      .slice(0, maxResults);
+  }
+
+  const normalizedQuery = q
+    .replace(/đ/g, 'd')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+
+  const scored: Array<{ place: Place; score: number }> = [];
+  for (const place of active) {
+    const name = place.name.toLowerCase();
+    const dish = (place.featuredDish || place.vietnameseDish || '').toLowerCase();
+    const zone = place.zone.toLowerCase();
+    const addr = place.address.toLowerCase();
+    const cuisines = place.cuisines.join(' ').toLowerCase();
+    const haystack = `${name} ${dish} ${zone} ${addr} ${cuisines}`;
+    const foldedHaystack = haystack
+      .replace(/đ/g, 'd')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+
+    if (!haystack.includes(q) && !foldedHaystack.includes(normalizedQuery)) {
+      continue;
+    }
+
+    let score = 1;
+    if (name.startsWith(q)) score += 6;
+    else if (name.includes(q)) score += 4;
+    if (dish.includes(q)) score += 3;
+    if (zone.includes(q)) score += 2;
+    scored.push({ place, score });
+  }
+
+  return scored
+    .sort((a, b) => b.score - a.score || b.place.rating - a.place.rating)
+    .slice(0, maxResults)
+    .map((entry) => entry.place);
+}
+
+export interface ZoneStripSummary {
+  zone: Zone;
+  spotCount: number;
+  topPlace: Place;
+  topRating: number;
+}
+
+export const FEATURED_STRIP_ZONES: Zone[] = [
+  'Old Quarter',
+  'Lake Area',
+  'French Quarter',
+  'Tạ Hiện',
+  'Nhà Thờ'
+];
+
+export function getActiveZoneStripTargets(selectedZone: 'all' | Zone): Zone[] {
+  if (selectedZone === 'all' || FEATURED_STRIP_ZONES.includes(selectedZone)) {
+    return FEATURED_STRIP_ZONES;
+  }
+  return [...FEATURED_STRIP_ZONES, selectedZone];
+}
+
+/**
+ * Builds showcase summaries for the Zone Accordion Strips band using real top-rated spots per zone.
+ */
+export function buildZoneStripSummaries(
+  places: Place[],
+  targetZones: Zone[] = FEATURED_STRIP_ZONES
+): ZoneStripSummary[] {
+  const summaries: ZoneStripSummary[] = [];
+
+  for (const zone of targetZones) {
+    const zonePlaces = places.filter(
+      (p) => !p.isPlaceholder && p.zone === zone && p.name.trim().length > 0
+    );
+    if (zonePlaces.length === 0) continue;
+
+    const sorted = [...zonePlaces].sort(
+      (a, b) => b.rating - a.rating || b.reviewsCount - a.reviewsCount
+    );
+    const topPlace = sorted[0];
+    summaries.push({
+      zone,
+      spotCount: zonePlaces.length,
+      topPlace,
+      topRating: topPlace.rating
+    });
+  }
+
+  return summaries;
+}
+

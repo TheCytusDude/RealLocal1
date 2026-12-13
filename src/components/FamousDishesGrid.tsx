@@ -47,7 +47,7 @@ export function FamousDishesGrid({
         {isLoading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="bg-gray-50 rounded-2xl p-4 border border-gray-100 animate-pulse flex flex-col gap-3">
+              <div key={i} className="bg-gray-50 rounded-2xl p-4 border border-gray-100 shimmer-surface flex flex-col gap-3">
                 <div className="w-full aspect-[16/10] bg-gray-200 rounded-xl" />
                 <div className="h-4 w-3/4 bg-gray-200 rounded" />
                 <div className="h-3 w-1/2 bg-gray-200 rounded" />

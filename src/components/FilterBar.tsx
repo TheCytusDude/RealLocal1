@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
+  ArrowRight,
   ArrowUpDown,
+  Check,
   ChevronDown,
   Flame,
   MapPin,
@@ -15,6 +17,7 @@ import {
 } from 'lucide-react';
 import {
   FilterState,
+  Place,
   Zone,
   MealType,
   SortOption,
@@ -23,7 +26,15 @@ import {
   PriceLevel,
   MacroFocusFilter
 } from '../types';
-import { ALL_ZONES, BASE_SIGNATURE_DISHES, countActiveFilters } from '../utils/directory';
+import {
+  ALL_ZONES,
+  BASE_SIGNATURE_DISHES,
+  buildZoneStripSummaries,
+  countActiveFilters,
+  extractCleanFoodName,
+  formatRating,
+  getActiveZoneStripTargets
+} from '../utils/directory';
 import {
   getTranslations,
   translateMealLabel,
@@ -36,6 +47,7 @@ import { MOTION_CURVE_OUT_EXPO, SPRING_SNAPPY } from '../utils/motion';
 interface FilterBarProps {
   lang: Language;
   filters: FilterState;
+  places?: Place[];
   dishOptions?: Array<{ label: string; val: string }>;
   totalCount: number;
   filledCount: number;
@@ -81,6 +93,7 @@ const MACRO_FOCUS_OPTIONS: MacroFocusFilter[] = ['light-kcal', 'high-protein', '
 export function FilterBar({
   lang,
   filters,
+  places = [],
   dishOptions = BASE_SIGNATURE_DISHES,
   totalCount,
   filledCount,
@@ -90,10 +103,33 @@ export function FilterBar({
   onResetFilters
 }: FilterBarProps) {
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
-  const shouldReduceMotion = useReducedMotion();
-  const t = getTranslations(lang).filters;
+  const [activeStripZone, setActiveStripZone] = useState<Zone>('Old Quarter');
+  const shouldReduceMotion = Boolean(useReducedMotion());
+  const bundle = getTranslations(lang);
+  const t = bundle.filters;
+  const tDir = bundle.directory;
   const activeCount = countActiveFilters(filters);
   const currentStatus: SlotStatusFilter = filters.status ?? 'all';
+
+  const zoneStripTargets = useMemo(
+    () => getActiveZoneStripTargets(filters.zone),
+    [filters.zone]
+  );
+
+  const zoneStripSummaries = useMemo(
+    () => buildZoneStripSummaries(places, zoneStripTargets),
+    [places, zoneStripTargets]
+  );
+
+  useEffect(() => {
+    if (filters.zone !== 'all') {
+      setActiveStripZone(filters.zone);
+    }
+  }, [filters.zone]);
+
+  const resolvedActiveStripZone = zoneStripSummaries.some((s) => s.zone === activeStripZone)
+    ? activeStripZone
+    : zoneStripSummaries[0]?.zone ?? 'Old Quarter';
 
   const advancedActiveCount =
     (filters.meal ? 1 : 0) +
@@ -294,7 +330,7 @@ export function FilterBar({
   return (
     <section
       id="filter-section"
-      className="w-full bg-white border-b border-[#e9e1dd]"
+      className="w-full bg-white border-b border-[#dde5e0]"
     >
       <div className="max-w-7xl mx-auto px-4 md:px-6 py-2.5 flex flex-col gap-2.5">
         {/* Primary Filter Row */}
@@ -323,7 +359,7 @@ export function FilterBar({
                   className={`relative btn-tactile min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer tabular-nums ${
                     isActive
                       ? 'text-white'
-                      : 'text-[#3d4a41] hover:text-[#1e1b19] hover:bg-white/70'
+                      : 'text-[#3d4a41] hover:text-[#141a17] hover:bg-white/70'
                   }`}
                 >
                   {isActive && (
@@ -347,31 +383,9 @@ export function FilterBar({
             })}
           </div>
 
-          {/* Zone Dropdown + Sort Dropdown + More Filters Button */}
+          {/* Sort Dropdown + More Filters Button */}
           <div className="grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-nowrap items-center gap-2 flex-1 lg:justify-end">
-            <div className="col-span-2 sm:col-span-1 sm:min-w-[210px] flex items-center gap-2 bg-[#faf2ee] border border-[#e9e1dd] rounded-xl px-3 min-h-[44px] focus-within:border-[#007a4b]">
-              <MapPin aria-hidden="true" className="w-4 h-4 text-[#006d43] shrink-0" />
-              <label htmlFor="zone-filter-select" className="sr-only">
-                {t.allZones}
-              </label>
-              <select
-                id="zone-filter-select"
-                data-testid="zone-filter-select"
-                aria-label={t.allZones}
-                value={filters.zone}
-                onChange={(e) => handleZoneChange(e.target.value as 'all' | Zone)}
-                className="w-full bg-transparent text-xs sm:text-sm font-bold text-[#1e1b19] focus:outline-none cursor-pointer py-2"
-              >
-                <option value="all">{t.allZones}</option>
-                {ALL_ZONES.map((z) => (
-                  <option key={z.value} value={z.value}>
-                    {formatZoneOptionLabel(z, lang)}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="flex items-center gap-1.5 bg-[#faf2ee] border border-[#e9e1dd] rounded-xl px-3 min-h-[44px] focus-within:border-[#007a4b]">
+            <div className="min-w-0 flex items-center gap-1.5 bg-[#f2f5f3] border border-[#dde5e0] rounded-xl px-3 min-h-[44px] focus-within:border-[#007a4b]">
               <ArrowUpDown aria-hidden="true" className="w-4 h-4 text-[#006d43] shrink-0" />
               <label htmlFor="directory-sort-select" className="sr-only">
                 {t.sortFeatured}
@@ -382,7 +396,7 @@ export function FilterBar({
                 data-testid="sort-select"
                 value={filters.sortBy ?? 'default'}
                 onChange={(e) => handleSortChange(e.target.value as SortOption)}
-                className="w-full bg-transparent text-xs sm:text-sm font-bold text-[#1e1b19] focus:outline-none cursor-pointer py-2"
+                className="w-full bg-transparent text-xs sm:text-sm font-bold text-[#141a17] focus:outline-none cursor-pointer py-2"
               >
                 <option value="default">{t.sortFeatured}</option>
                 <option value="rating-desc">{t.sortRating}</option>
@@ -399,7 +413,7 @@ export function FilterBar({
               className={`btn-tactile min-h-[44px] px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
                 drawerOpen || advancedActiveCount > 0
                   ? 'bg-[#007a4b]/10 border-[#007a4b] text-[#006d43]'
-                  : 'bg-white border-[#e9e1dd] text-[#1e1b19] hover:bg-[#faf2ee]'
+                  : 'bg-white border-[#dde5e0] text-[#141a17] hover:bg-[#f2f5f3]'
               }`}
             >
               <SlidersHorizontal aria-hidden="true" className="w-4 h-4" />
@@ -422,7 +436,7 @@ export function FilterBar({
                 type="button"
                 data-testid="clear-filters-btn"
                 onClick={onResetFilters}
-                className="btn-tactile col-span-2 sm:col-span-1 min-h-[44px] px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#006d43] hover:bg-[#faf2ee] flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer"
+                className="btn-tactile col-span-2 sm:col-span-1 min-h-[44px] px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#006d43] hover:bg-[#f2f5f3] flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer"
               >
                 <RotateCcw aria-hidden="true" className="w-3.5 h-3.5" />
                 <span>
@@ -448,7 +462,7 @@ export function FilterBar({
             className={`btn-tactile shrink-0 min-h-[34px] px-2.5 py-1 rounded-lg border text-xs font-bold whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer ${
               !hasFoodFilter
                 ? 'bg-[#006d43] border-[#006d43] text-white shadow-xs'
-                : 'bg-[#faf2ee] border-[#e9e1dd] text-[#3d4a41] hover:bg-[#eee7e3]'
+                : 'bg-[#f2f5f3] border-[#dde5e0] text-[#3d4a41] hover:bg-[#e5ece7]'
             }`}
           >
             <Utensils aria-hidden="true" className="w-3.5 h-3.5" />
@@ -467,7 +481,7 @@ export function FilterBar({
                 className={`btn-tactile shrink-0 min-h-[34px] px-2.5 py-1 rounded-lg border text-xs font-bold whitespace-nowrap cursor-pointer ${
                   isActive
                     ? 'bg-[#006d43] border-[#006d43] text-white shadow-xs'
-                    : 'bg-white border-[#e9e1dd] text-[#3d4a41] hover:bg-[#faf2ee]'
+                    : 'bg-white border-[#dde5e0] text-[#3d4a41] hover:bg-[#f2f5f3]'
                 }`}
               >
                 {dish}
@@ -475,7 +489,7 @@ export function FilterBar({
             );
           })}
 
-          <span aria-hidden="true" className="h-4 w-px bg-[#e9e1dd] mx-0.5 shrink-0" />
+          <span aria-hidden="true" className="h-4 w-px bg-[#dde5e0] mx-0.5 shrink-0" />
 
           {(['Seafood', 'Dessert', 'Bakery', 'Healthy'] as const).map((cuisine) => {
             const isActive = filters.cuisine === cuisine;
@@ -489,7 +503,7 @@ export function FilterBar({
                 className={`btn-tactile shrink-0 min-h-[34px] px-2.5 py-1 rounded-lg border text-xs font-bold whitespace-nowrap cursor-pointer ${
                   isActive
                     ? 'bg-[#006d43] border-[#006d43] text-white shadow-xs'
-                    : 'bg-white border-[#e9e1dd] text-[#3d4a41] hover:bg-[#faf2ee]'
+                    : 'bg-white border-[#dde5e0] text-[#3d4a41] hover:bg-[#f2f5f3]'
                 }`}
               >
                 {translateCuisineLabel(cuisine, lang)}
@@ -509,7 +523,7 @@ export function FilterBar({
                 className={`btn-tactile shrink-0 min-h-[34px] px-2.5 py-1 rounded-lg border text-xs font-bold whitespace-nowrap cursor-pointer ${
                   isActive
                     ? 'bg-[#006d43] border-[#006d43] text-white shadow-xs'
-                    : 'bg-white border-[#e9e1dd] text-[#3d4a41] hover:bg-[#faf2ee]'
+                    : 'bg-white border-[#dde5e0] text-[#3d4a41] hover:bg-[#f2f5f3]'
                 }`}
               >
                 {translateDietaryLabel(dietary, lang)}
@@ -517,7 +531,7 @@ export function FilterBar({
             );
           })}
 
-          <span aria-hidden="true" className="h-4 w-px bg-[#e9e1dd] mx-0.5 shrink-0" />
+          <span aria-hidden="true" className="h-4 w-px bg-[#dde5e0] mx-0.5 shrink-0" />
 
           <button
             type="button"
@@ -527,7 +541,7 @@ export function FilterBar({
             className={`btn-tactile shrink-0 min-h-[34px] px-2.5 py-1 rounded-lg border text-xs font-bold whitespace-nowrap inline-flex items-center gap-1 cursor-pointer ${
               filters.priceLevel === 1
                 ? 'bg-[#006d43] border-[#006d43] text-white shadow-xs'
-                : 'bg-white border-[#e9e1dd] text-[#3d4a41] hover:bg-[#faf2ee]'
+                : 'bg-white border-[#dde5e0] text-[#3d4a41] hover:bg-[#f2f5f3]'
             }`}
           >
             <Wallet aria-hidden="true" className="w-3.5 h-3.5" />
@@ -542,7 +556,7 @@ export function FilterBar({
             className={`btn-tactile shrink-0 min-h-[34px] px-2.5 py-1 rounded-lg border text-xs font-bold whitespace-nowrap inline-flex items-center gap-1 cursor-pointer ${
               filters.macroFocus === 'high-protein'
                 ? 'bg-[#006d43] border-[#006d43] text-white shadow-xs'
-                : 'bg-white border-[#e9e1dd] text-[#3d4a41] hover:bg-[#faf2ee]'
+                : 'bg-white border-[#dde5e0] text-[#3d4a41] hover:bg-[#f2f5f3]'
             }`}
           >
             <Flame aria-hidden="true" className="w-3.5 h-3.5" />
@@ -557,12 +571,185 @@ export function FilterBar({
             className={`btn-tactile shrink-0 min-h-[34px] px-2.5 py-1 rounded-lg border text-xs font-bold whitespace-nowrap inline-flex items-center gap-1 cursor-pointer ${
               filters.macroFocus === 'light-kcal'
                 ? 'bg-[#006d43] border-[#006d43] text-white shadow-xs'
-                : 'bg-white border-[#e9e1dd] text-[#3d4a41] hover:bg-[#faf2ee]'
+                : 'bg-white border-[#dde5e0] text-[#3d4a41] hover:bg-[#f2f5f3]'
             }`}
           >
             <Sparkles aria-hidden="true" className="w-3.5 h-3.5" />
             <span>{t.macroLight}</span>
           </button>
+        </div>
+
+        {/* Unified Hoàn Kiếm Zones Selector & Visual Quarter Strip */}
+        <div
+          data-testid="zone-accordion-strips"
+          className="pt-1.5 border-t border-[#eaf0ec] flex flex-col gap-1.5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#525e55]">
+              <MapPin aria-hidden="true" className="w-3.5 h-3.5 text-[#006d43]" />
+              <span>{t.zoneStripLabel}</span>
+            </span>
+
+            <div className="flex items-center gap-1.5 ml-auto">
+              <div className="flex items-center gap-1.5 bg-[#f2f5f3] border border-[#dde5e0] rounded-lg px-2.5 min-h-[34px] focus-within:border-[#007a4b]">
+                <label htmlFor="zone-filter-select" className="sr-only">
+                  {t.allZones}
+                </label>
+                <select
+                  id="zone-filter-select"
+                  data-testid="zone-filter-select"
+                  aria-label={t.allZones}
+                  value={filters.zone}
+                  onChange={(e) => handleZoneChange(e.target.value as 'all' | Zone)}
+                  className="bg-transparent text-xs font-bold text-[#141a17] focus:outline-none cursor-pointer py-1 max-w-[195px] sm:max-w-none"
+                >
+                  <option value="all">{t.allZones}</option>
+                  {ALL_ZONES.map((z) => (
+                    <option key={z.value} value={z.value}>
+                      {formatZoneOptionLabel(z, lang)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {filters.zone !== 'all' && (
+                <button
+                  type="button"
+                  data-testid="zone-strip-clear-btn"
+                  aria-label={t.allZones}
+                  onClick={() => handleZoneChange('all')}
+                  className="min-h-[34px] px-2 rounded-lg bg-[#e8f6ef] text-[#006d43] hover:bg-[#d5efe2] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer shrink-0"
+                >
+                  <span>{t.clear}</span>
+                  <X aria-hidden="true" className="w-3 h-3" />
+                </button>
+              )}
+            </div>
+          </div>
+
+          {zoneStripSummaries.length > 0 && (
+            <div
+              role="group"
+              aria-label={t.zoneStripLabel}
+              className="flex flex-nowrap md:flex-row gap-2 overflow-x-auto md:overflow-visible no-scrollbar pb-0.5 md:pb-0 md:h-[108px]"
+            >
+              {zoneStripSummaries.map((strip) => {
+                const isExpanded = resolvedActiveStripZone === strip.zone;
+                const isFiltered = filters.zone === strip.zone;
+                const spotLabel =
+                  lang === 'en' && strip.spotCount === 1 ? 'spot' : tDir.spotsCountLabel;
+                return (
+                  <button
+                    key={strip.zone}
+                    type="button"
+                    aria-pressed={isFiltered}
+                    data-testid={`zone-strip-${strip.zone}`}
+                    onMouseEnter={() => setActiveStripZone(strip.zone)}
+                    onFocus={() => setActiveStripZone(strip.zone)}
+                    onClick={() => {
+                      setActiveStripZone(strip.zone);
+                      handleZoneChange(isFiltered ? 'all' : strip.zone);
+                    }}
+                    className={`relative w-[224px] shrink-0 md:w-auto min-h-[88px] md:min-h-0 rounded-xl overflow-hidden border text-left flex flex-col justify-end p-2.5 sm:p-3 cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007a4b] ${
+                      shouldReduceMotion
+                        ? ''
+                        : 'transition-[flex-grow,border-color,box-shadow] duration-300 ease-[var(--ease-out-expo)]'
+                    } ${
+                      isExpanded ? 'md:flex-[2.2]' : 'md:flex-[0.9]'
+                    } ${
+                      isFiltered
+                        ? 'border-[#007a4b] ring-2 ring-[#007a4b]/25 shadow-beautiful-md'
+                        : isExpanded
+                        ? 'border-[#24483a]/60 shadow-beautiful-sm'
+                        : 'border-[#e3d9d3] hover:border-[#24483a]/50'
+                    }`}
+                  >
+                    {strip.topPlace.imageUrl && (
+                      <img
+                        src={strip.topPlace.imageUrl}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).style.display = 'none';
+                        }}
+                        className="absolute inset-0 w-full h-full object-cover"
+                      />
+                    )}
+                    <div
+                      aria-hidden="true"
+                      className={`absolute inset-0 ${
+                        shouldReduceMotion ? '' : 'transition-opacity duration-300'
+                      } ${
+                        isExpanded || isFiltered
+                          ? 'bg-gradient-to-t from-[#141110]/95 via-[#141110]/65 to-[#141110]/30'
+                          : 'bg-gradient-to-t from-[#141110]/90 via-[#141110]/75 to-[#141110]/55'
+                      }`}
+                    />
+
+                    <div className="relative z-10 w-full flex items-end justify-between gap-2 text-white">
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#ffb257]">
+                          <span className="inline-flex items-center gap-1">
+                            <MapPin aria-hidden="true" className="w-3 h-3 shrink-0" />
+                            <span className="tabular-nums">
+                              {strip.spotCount} {spotLabel}
+                            </span>
+                          </span>
+                          {isFiltered && (
+                            <span className="sm:hidden inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-[#007a4b] text-white text-[11px] leading-none">
+                              <Check aria-hidden="true" className="w-2.5 h-2.5" />
+                              <span>{t.zoneFilterActive}</span>
+                            </span>
+                          )}
+                        </div>
+                        <div className="font-extrabold text-sm sm:text-base leading-tight truncate mt-0.5">
+                          {strip.zone}
+                        </div>
+
+                        {isExpanded && (
+                          <div className="mt-1 space-y-0.5">
+                            <div className="text-xs font-bold text-[#9bf0bc] truncate">
+                              ★ {formatRating(strip.topRating)} · {strip.topPlace.name}
+                            </div>
+                            <div className="hidden sm:block text-[11px] text-[#e1e7e3] truncate">
+                              {extractCleanFoodName(
+                                strip.topPlace.featuredDish || strip.topPlace.vietnameseDish
+                              )}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+
+                      {(isExpanded || isFiltered) && (
+                        <span
+                          aria-hidden="true"
+                          className={`hidden sm:inline-flex shrink-0 px-2 py-1 rounded-md text-[11px] font-extrabold items-center gap-1 ${
+                            isFiltered
+                              ? 'bg-[#007a4b] text-white'
+                              : 'bg-[#ffb257] text-[#1b1816]'
+                          }`}
+                        >
+                          {isFiltered ? (
+                            <>
+                              <Check className="w-3 h-3" />
+                              <span>{t.zoneFilterActive}</span>
+                            </>
+                          ) : (
+                            <>
+                              <span>{tDir.zoneStripsExplore}</span>
+                              <ArrowRight className="w-3 h-3" />
+                            </>
+                          )}
+                        </span>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
 
         {/* Active Filter Summary Strip */}
@@ -576,7 +763,7 @@ export function FilterBar({
               transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: MOTION_CURVE_OUT_EXPO }}
               className="overflow-hidden"
             >
-              <div className="flex items-center justify-between gap-3 flex-wrap pt-1.5 border-t border-[#f4ece8]">
+              <div className="flex items-center justify-between gap-3 flex-wrap pt-1.5 border-t border-[#eaf0ec]">
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <span className="text-xs font-bold text-[#525e55] mr-1 tabular-nums">
                     {matchingCount} {matchingCount === 1 ? t.resultSingular : t.resultPlural}:
@@ -610,7 +797,7 @@ export function FilterBar({
               transition={{ duration: shouldReduceMotion ? 0 : 0.24, ease: MOTION_CURVE_OUT_EXPO }}
               className="overflow-hidden"
             >
-              <div className="pt-3 pb-1 border-t border-[#eee7e3] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div className="pt-3 pb-1 border-t border-[#e5ece7] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {/* Column 1: Signature Dishes & Meal Periods */}
               <div className="flex flex-col gap-4">
                 <div className="flex flex-col gap-2">
@@ -626,7 +813,7 @@ export function FilterBar({
                         className={`btn-tactile min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
                           filters.dish === d.val
                             ? 'bg-[#006d43] text-white shadow-xs'
-                            : 'bg-[#faf2ee] text-[#3d4a41] hover:bg-[#eee7e3]'
+                            : 'bg-[#f2f5f3] text-[#3d4a41] hover:bg-[#e5ece7]'
                         }`}
                       >
                         {d.label}
@@ -648,7 +835,7 @@ export function FilterBar({
                         className={`btn-tactile min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
                           filters.meal === meal
                             ? 'bg-[#006d43] text-white shadow-xs'
-                            : 'bg-[#faf2ee] text-[#3d4a41] hover:bg-[#eee7e3]'
+                            : 'bg-[#f2f5f3] text-[#3d4a41] hover:bg-[#e5ece7]'
                         }`}
                       >
                         {translateMealLabel(meal, lang)}
@@ -673,7 +860,7 @@ export function FilterBar({
                         className={`btn-tactile min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
                           filters.cuisine === cuisine
                             ? 'bg-[#006d43] text-white shadow-xs'
-                            : 'bg-[#faf2ee] text-[#3d4a41] hover:bg-[#eee7e3]'
+                            : 'bg-[#f2f5f3] text-[#3d4a41] hover:bg-[#e5ece7]'
                         }`}
                       >
                         {translateCuisineLabel(cuisine, lang)}
@@ -695,7 +882,7 @@ export function FilterBar({
                         className={`btn-tactile min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
                           filters.dietary === dietary
                             ? 'bg-[#006d43] text-white shadow-xs'
-                            : 'bg-[#faf2ee] text-[#3d4a41] hover:bg-[#eee7e3]'
+                            : 'bg-[#f2f5f3] text-[#3d4a41] hover:bg-[#e5ece7]'
                         }`}
                       >
                         {translateDietaryLabel(dietary, lang)}
@@ -720,7 +907,7 @@ export function FilterBar({
                         className={`btn-tactile min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
                           filters.priceLevel === level
                             ? 'bg-[#006d43] text-white shadow-xs'
-                            : 'bg-[#faf2ee] text-[#3d4a41] hover:bg-[#eee7e3]'
+                            : 'bg-[#f2f5f3] text-[#3d4a41] hover:bg-[#e5ece7]'
                         }`}
                       >
                         {getPriceLabel(level)}
@@ -742,7 +929,7 @@ export function FilterBar({
                         className={`btn-tactile min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
                           filters.macroFocus === focus
                             ? 'bg-[#006d43] text-white shadow-xs'
-                            : 'bg-[#faf2ee] text-[#3d4a41] hover:bg-[#eee7e3]'
+                            : 'bg-[#f2f5f3] text-[#3d4a41] hover:bg-[#e5ece7]'
                         }`}
                       >
                         {getMacroLabel(focus)}
@@ -774,7 +961,7 @@ export function FilterBar({
                         className={`btn-tactile min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer tabular-nums ${
                           filters.minRating === rOpt.val
                             ? 'bg-[#006d43] text-white shadow-xs'
-                            : 'bg-[#faf2ee] text-[#3d4a41] hover:bg-[#eee7e3]'
+                            : 'bg-[#f2f5f3] text-[#3d4a41] hover:bg-[#e5ece7]'
                         }`}
                       >
                         {rOpt.label}
@@ -797,7 +984,7 @@ export function FilterBar({
                                 : 'bg-[#006d43] text-white shadow-xs'
                               : isTravelers
                               ? 'bg-[#ffddb8] text-[#2a1700] hover:bg-[#ffb95f]'
-                              : 'bg-[#faf2ee] text-[#3d4a41] hover:bg-[#eee7e3]'
+                              : 'bg-[#f2f5f3] text-[#3d4a41] hover:bg-[#e5ece7]'
                           }`}
                         >
                           {isTravelers && <Star aria-hidden="true" className="w-3.5 h-3.5" />}

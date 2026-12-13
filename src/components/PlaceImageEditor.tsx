@@ -54,7 +54,7 @@ function renderEditedImageToDataUrl(img: HTMLImageElement, options: {
     const ctx = canvas.getContext('2d');
     if (!ctx) continue;
 
-    ctx.fillStyle = '#faf2ee';
+    ctx.fillStyle = '#f2f5f3';
     ctx.fillRect(0, 0, attempt.w, attempt.h);
     ctx.save();
     ctx.filter = `brightness(${options.brightnessPct}%)`;
@@ -339,10 +339,10 @@ export function PlaceImageEditor({
     <div
       ref={containerRef}
       data-testid="place-image-editor"
-      className="p-3.5 sm:p-4 rounded-2xl bg-[#faf2ee] border border-[#e9e1dd] flex flex-col gap-3"
+      className="p-3.5 sm:p-4 rounded-2xl bg-[#f2f5f3] border border-[#dde5e0] flex flex-col gap-3"
     >
       <div className="flex items-center justify-between gap-2 flex-wrap">
-        <span className="text-xs font-bold text-[#1e1b19] flex items-center gap-1.5">
+        <span className="text-xs font-bold text-[#141a17] flex items-center gap-1.5">
           <span aria-hidden="true" className="material-symbols-outlined text-[17px] text-[#006d43]">
             photo_camera
           </span>
@@ -438,7 +438,7 @@ export function PlaceImageEditor({
             {isResolvingCoordImage && (
               <div
                 data-testid="image-editor-coord-loading"
-                className="absolute inset-0 bg-[#1e1b19]/35 backdrop-blur-[1px] flex items-center justify-center"
+                className="absolute inset-0 bg-[#141a17]/35 backdrop-blur-[1px] flex items-center justify-center"
               >
                 <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 text-[#006d43] text-xs font-bold shadow-sm">
                   <span className="w-3.5 h-3.5 rounded-full border-2 border-[#007a4b] border-t-transparent animate-spin" />
@@ -484,7 +484,7 @@ export function PlaceImageEditor({
                 data-testid="auto-coord-image-btn"
                 disabled={isResolvingCoordImage}
                 onClick={() => onRequestCoordinateImage(coordMode)}
-                className="btn-tactile min-h-[38px] px-3 py-1.5 rounded-xl bg-white hover:bg-[#f4ece8] text-[#006d43] border border-[#007a4b]/30 font-bold text-xs flex items-center gap-1 cursor-pointer disabled:opacity-60"
+                className="btn-tactile min-h-[38px] px-3 py-1.5 rounded-xl bg-white hover:bg-[#eaf0ec] text-[#006d43] border border-[#007a4b]/30 font-bold text-xs flex items-center gap-1 cursor-pointer disabled:opacity-60"
               >
                 <span aria-hidden="true" className="material-symbols-outlined text-[16px]">
                   pin_drop
@@ -497,7 +497,7 @@ export function PlaceImageEditor({
               type="button"
               data-testid="rotate-image-btn"
               onClick={() => setRotationDeg((prev) => (prev + 90) % 360)}
-              className="btn-tactile min-h-[38px] px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#f4ece8] text-[#1e1b19] border border-[#e9e1dd] font-bold text-xs flex items-center gap-1 cursor-pointer"
+              className="btn-tactile min-h-[38px] px-2.5 py-1.5 rounded-xl bg-white hover:bg-[#eaf0ec] text-[#141a17] border border-[#dde5e0] font-bold text-xs flex items-center gap-1 cursor-pointer"
             >
               <span aria-hidden="true" className="material-symbols-outlined text-[16px] text-[#006d43]">
                 rotate_right
@@ -525,8 +525,8 @@ export function PlaceImageEditor({
                     onClick={() => onRequestCoordinateImage(opt.id)}
                     className={`min-h-[30px] px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer border ${
                       active
-                        ? 'bg-[#1e1b19] text-white border-[#1e1b19]'
-                        : 'bg-white text-[#3d4a41] border-[#e9e1dd] hover:border-[#007a4b]'
+                        ? 'bg-[#141a17] text-white border-[#141a17]'
+                        : 'bg-white text-[#3d4a41] border-[#dde5e0] hover:border-[#007a4b]'
                     }`}
                   >
                     {opt.label}
@@ -548,7 +548,7 @@ export function PlaceImageEditor({
               value={urlInput}
               onChange={(e) => handleUrlInputChange(e.target.value)}
               placeholder={t.imageUrlPlaceholder}
-              className="min-h-[38px] px-3 rounded-xl bg-white text-[#1e1b19] text-xs border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+              className="min-h-[38px] px-3 rounded-xl bg-white text-[#141a17] text-xs border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
             />
           </div>
 
@@ -596,7 +596,7 @@ export function PlaceImageEditor({
               type="button"
               data-testid="reset-image-edits-btn"
               onClick={handleReset}
-              className="btn-tactile min-h-[36px] px-3 py-1 rounded-lg bg-white hover:bg-[#f4ece8] text-[#525e55] border border-[#e9e1dd] font-bold text-xs cursor-pointer"
+              className="btn-tactile min-h-[36px] px-3 py-1 rounded-lg bg-white hover:bg-[#eaf0ec] text-[#525e55] border border-[#dde5e0] font-bold text-xs cursor-pointer"
             >
               {t.resetImage}
             </button>
@@ -610,7 +610,7 @@ export function PlaceImageEditor({
                   true
                 )
               }
-              className="btn-tactile min-h-[36px] px-3.5 py-1 rounded-lg bg-[#1e1b19] hover:bg-[#006d43] text-white font-bold text-xs flex items-center gap-1 cursor-pointer"
+              className="btn-tactile min-h-[36px] px-3.5 py-1 rounded-lg bg-[#141a17] hover:bg-[#006d43] text-white font-bold text-xs flex items-center gap-1 cursor-pointer"
             >
               <span aria-hidden="true" className="material-symbols-outlined text-[15px]">crop</span>
               <span>{t.applyCrop}</span>

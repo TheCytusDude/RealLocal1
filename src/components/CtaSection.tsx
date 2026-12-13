@@ -51,7 +51,7 @@ export function CtaSection({ lang, onOpenWriteReview, onOpenAddPlace }: CtaSecti
           {t.heading}
         </h2>
 
-        <p className="text-sm sm:text-base text-[#f5f4ec]/90 max-w-xl leading-relaxed">
+        <p className="text-sm sm:text-base text-[#eff3f0]/90 max-w-xl leading-relaxed">
           {t.lead}
         </p>
 
@@ -72,7 +72,7 @@ export function CtaSection({ lang, onOpenWriteReview, onOpenAddPlace }: CtaSecti
           <button
             type="button"
             onClick={onOpenAddPlace}
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#f5f4ec]/90 hover:text-white underline underline-offset-4 cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#eff3f0]/90 hover:text-white underline underline-offset-4 cursor-pointer"
           >
             <MapPinPlus aria-hidden="true" className="w-4 h-4 text-[#9bf0bc]" />
             <span>{t.secondaryBtn}</span>

@@ -5,6 +5,7 @@ import { Language } from '../types';
 import { getTranslations } from '../utils/i18n';
 import { computeScrollProgress, MOTION_CURVE_OUT_EXPO, SPRING_SNAPPY } from '../utils/motion';
 import { BrandLogo } from './BrandLogo';
+import { GoogleSignInButton } from './GoogleSignInButton';
 
 interface HeaderProps {
   lang: Language;
@@ -12,7 +13,7 @@ interface HeaderProps {
   isAuthenticated: boolean;
   userEmail?: string | null;
   isBusy?: boolean;
-  onGoogleSignIn: () => void;
+  onGoogleSignIn: () => Promise<boolean | void> | boolean | void;
   onLogout: () => void;
   onOpenAddPlace: () => void;
 }
@@ -78,7 +79,7 @@ export function Header({
     <header className="fixed top-0 left-0 right-0 z-40 px-2.5 sm:px-5 pt-2 sm:pt-3 pointer-events-none">
       <div
         className={`ev-nav-pill max-w-6xl mx-auto rounded-full px-3 sm:px-5 h-12 sm:h-14 flex items-center justify-between gap-2 pointer-events-auto relative overflow-hidden transition-shadow duration-300 ${
-          isScrolled ? 'shadow-[0_14px_34px_-14px_rgba(23,53,41,0.34)]' : ''
+          isScrolled ? 'shadow-[0_14px_34px_-14px_rgba(0,0,0,0.2)]' : ''
         }`}
       >
         {/* Zone 1: Brand Wordmark + Smooth Logo Emblem */}
@@ -127,7 +128,7 @@ export function Header({
               onClick={() => onChangeLang('en')}
               aria-pressed={lang === 'en'}
               className={`relative min-h-[28px] px-2.5 py-0.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors ${
-                lang === 'en' ? 'text-[#f5f4ec]' : 'text-[#1e382c] hover:text-[#24483a]'
+                lang === 'en' ? 'text-[#eff3f0]' : 'text-[#1e382c] hover:text-[#24483a]'
               }`}
             >
               {lang === 'en' && (
@@ -146,7 +147,7 @@ export function Header({
               onClick={() => onChangeLang('vn')}
               aria-pressed={lang === 'vn'}
               className={`relative min-h-[28px] px-2.5 py-0.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors ${
-                lang === 'vn' ? 'text-[#f5f4ec]' : 'text-[#1e382c] hover:text-[#24483a]'
+                lang === 'vn' ? 'text-[#eff3f0]' : 'text-[#1e382c] hover:text-[#24483a]'
               }`}
             >
               {lang === 'vn' && (
@@ -164,7 +165,7 @@ export function Header({
           <button
             type="button"
             onClick={onOpenAddPlace}
-            className="ev-btn-roll hidden sm:inline-flex min-h-[36px] items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#24483a] hover:bg-[#173529] text-[#f5f4ec] text-xs font-bold cursor-pointer whitespace-nowrap shrink-0 transition-colors"
+            className="ev-btn-roll hidden sm:inline-flex min-h-[36px] items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#24483a] hover:bg-[#173529] text-[#eff3f0] text-xs font-bold cursor-pointer whitespace-nowrap shrink-0 transition-colors"
           >
             <MapPinPlus aria-hidden="true" className="w-3.5 h-3.5 shrink-0" />
             <span className="ev-btn-text-holder">
@@ -176,7 +177,7 @@ export function Header({
           {isAuthenticated ? (
             <div className="flex items-center gap-1.5">
               {userEmail && (
-                <span className="hidden xl:inline text-xs font-semibold text-[#5a7165] max-w-[120px] truncate">
+                <span className="hidden xl:inline text-xs font-semibold text-[#43574c] max-w-[120px] truncate">
                   {userEmail}
                 </span>
               )}
@@ -191,21 +192,14 @@ export function Header({
               </button>
             </div>
           ) : (
-            <button
-              type="button"
-              onClick={onGoogleSignIn}
-              data-testid="header-google-signin-btn"
-              className="btn-tactile min-h-[34px] flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-white/85 hover:bg-white text-[#1e382c] border border-[#1e382c]/15 text-xs font-bold cursor-pointer whitespace-nowrap shrink-0"
-            >
-              <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" />
-                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" />
-                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05" />
-                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335" />
-              </svg>
-              <span className="hidden sm:inline">{t.signInGoogle}</span>
-              <span className="sm:hidden">{t.signInShort}</span>
-            </button>
+            <GoogleSignInButton
+              dataTestId="header-google-signin-btn"
+              lang={lang}
+              idleLabel={t.signInGoogle}
+              compactIdleLabel={t.signInShort}
+              variant="header"
+              onSignIn={onGoogleSignIn}
+            />
           )}
 
           {/* Mobile Menu Toggle */}
@@ -251,7 +245,7 @@ export function Header({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.985 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: MOTION_CURVE_OUT_EXPO }}
-            className="md:hidden mt-2 max-w-6xl mx-auto rounded-2xl bg-[#f5f4ec]/95 backdrop-blur-md border border-[#1e382c]/15 px-4 py-3 flex flex-col gap-2 shadow-xl pointer-events-auto origin-top"
+            className="md:hidden mt-2 max-w-6xl mx-auto rounded-2xl bg-[#eff3f0]/95 backdrop-blur-md border border-[#1e382c]/15 px-4 py-3 flex flex-col gap-2 shadow-xl pointer-events-auto origin-top"
           >
             <a
               href="#directory-grid"

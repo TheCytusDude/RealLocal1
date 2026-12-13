@@ -312,7 +312,7 @@ function drawPinAndBadge(
 
   // Subtle coordinate pill at bottom-left
   const coordText = `${coords.lat.toFixed(4)}°N, ${coords.lng.toFixed(4)}°E${zone ? ` · ${zone}` : ''}`;
-  ctx.font = '600 12px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
+  ctx.font = '600 12px "Manrope", -apple-system, BlinkMacSystemFont, sans-serif';
   const textMetrics = ctx.measureText(coordText);
   const pillW = Math.min(width - 28, Math.ceil(textMetrics.width) + 22);
   const pillX = 14;
@@ -323,7 +323,7 @@ function drawPinAndBadge(
   ctx.roundRect(pillX, pillY, pillW, 24, 8);
   ctx.fill();
 
-  ctx.fillStyle = '#1e1b19';
+  ctx.fillStyle = '#141a17';
   ctx.fillText(coordText, pillX + 11, pillY + 16);
 }
 

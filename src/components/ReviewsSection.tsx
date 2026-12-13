@@ -199,7 +199,7 @@ export function ReviewsSection({
             {isLoading ? (
               <div className="flex flex-col gap-4">
                 {[1, 2, 3].map((i) => (
-                  <div key={i} className="bg-white rounded-2xl p-5 border border-gray-100 animate-pulse space-y-3">
+                  <div key={i} className="bg-white rounded-2xl p-5 border border-gray-100 shimmer-surface space-y-3">
                     <div className="h-4 w-40 bg-gray-200 rounded" />
                     <div className="h-3 w-full bg-gray-200 rounded" />
                     <div className="h-3 w-3/4 bg-gray-200 rounded" />

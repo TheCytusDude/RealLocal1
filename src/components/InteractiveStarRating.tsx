@@ -104,7 +104,7 @@ export function InteractiveStarRating({
                 }`}
                 aria-hidden="true"
               >
-                <Star className="w-6 h-6 text-[#d6ccc6] fill-[#eee7e3] transition-colors duration-150" />
+                <Star className="w-6 h-6 text-[#d6ccc6] fill-[#e5ece7] transition-colors duration-150" />
                 {fillRatio > 0 && (
                   <span className={`absolute inset-y-0 left-0 overflow-hidden ${widthClass}`}>
                     <Star
@@ -171,7 +171,7 @@ export function InteractiveStarRating({
                 <span className={`relative inline-block ${iconDims}`}>
                   <Star
                     aria-hidden="true"
-                    className={`${iconDims} text-[#d6ccc6] fill-[#eee7e3] transition-colors duration-150`}
+                    className={`${iconDims} text-[#d6ccc6] fill-[#e5ece7] transition-colors duration-150`}
                   />
                   {fillRatio > 0 && (
                     <span className={`absolute inset-y-0 left-0 overflow-hidden ${widthClass}`}>
@@ -212,7 +212,7 @@ export function InteractiveStarRating({
                 ? 'bg-[#fef3c7] text-[#92400e]'
                 : roundedTier > 0
                 ? 'bg-[#ffdad6] text-[#8c2d19]'
-                : 'bg-[#eee7e3] text-[#525e55]'
+                : 'bg-[#e5ece7] text-[#525e55]'
             }`}
           >
             {activeTierLabel}
@@ -220,7 +220,7 @@ export function InteractiveStarRating({
         </AnimatePresence>
 
         {showScore && (
-          <span className="text-xs font-extrabold text-[#1e1b19] tabular-nums px-2 py-1 rounded-lg bg-white border border-[#e9e1dd]">
+          <span className="text-xs font-extrabold text-[#141a17] tabular-nums px-2 py-1 rounded-lg bg-white border border-[#dde5e0]">
             {formatRating(displayScore)} / 5.0
           </span>
         )}

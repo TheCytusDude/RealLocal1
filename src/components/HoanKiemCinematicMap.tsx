@@ -116,7 +116,7 @@ export function HoanKiemCinematicMap({
         <div className="flex flex-col gap-2 font-sans">
           <div className="flex items-center justify-between text-xs font-bold text-[#13201d]/80">
             <span className="flex items-center gap-1.5 text-[#8fa28c]">
-              <span className="w-2 h-2 rounded-full bg-[#8fa28c] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#8fa28c]" />
               <span>ACTIVE SPOTS ({placesToDisplay.length}) — Click any spot to focus map and details:</span>
             </span>
             <span className="text-xs text-[#13201d]/60 hidden sm:inline">
@@ -196,7 +196,7 @@ export function HoanKiemCinematicMap({
                   className="w-full h-full min-h-[480px]"
                 />
                 <div className="absolute top-3 left-3 bg-[#13201d]/90 backdrop-blur-md px-3 py-1.5 rounded-xl border border-[#8fa28c]/30 text-[11px] text-[#f5f0e4] font-sans font-semibold flex items-center gap-2 shadow-md">
-                  <span className="w-2 h-2 rounded-full bg-[#8fa28c] animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-[#8fa28c]" />
                   <span>Google My Maps • Multi-Pin Itinerary</span>
                 </div>
               </div>

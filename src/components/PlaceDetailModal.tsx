@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Eye, Maximize2, Star } from 'lucide-react';
+import { ChevronDown, Eye, Maximize2, Star } from 'lucide-react';
 import { Language, Place, Review } from '../types';
 import { formatViewCount } from '../utils/views';
 import {
@@ -11,6 +11,7 @@ import {
   buildGoogleMapsPlaceUrl,
   buildGoogleMapsDirectionsUrl,
   getSimpleDishMacrosForPlace,
+  getPlaceMacroProfiles,
   extractCleanFoodName
 } from '../utils/directory';
 import {
@@ -53,11 +54,13 @@ export function PlaceDetailModal({
   const [selectedDishIdx, setSelectedDishIdx] = useState<number>(0);
   const [activePhotoUrl, setActivePhotoUrl] = useState<string>(place?.imageUrl || '');
   const [spotReviewSort, setSpotReviewSort] = useState<ReviewSortOrder>('recent');
+  const [ingredientsOpen, setIngredientsOpen] = useState<boolean>(false);
 
   useEffect(() => {
     setSelectedDishIdx(0);
     setActivePhotoUrl(place?.imageUrl || '');
     setSpotReviewSort('recent');
+    setIngredientsOpen(false);
   }, [place?.id, place?.imageUrl]);
 
   useEffect(() => {
@@ -76,7 +79,7 @@ export function PlaceDetailModal({
   if (place.isPlaceholder) {
     return (
       <div
-        className="modal-backdrop-enter fixed inset-0 z-50 bg-[#1e1b19]/65 backdrop-blur-sm flex items-center justify-center p-4"
+        className="modal-backdrop-enter fixed inset-0 z-50 bg-[#141a17]/65 backdrop-blur-sm flex items-center justify-center p-4"
         onClick={onClose}
         role="dialog"
         aria-modal="true"
@@ -84,17 +87,17 @@ export function PlaceDetailModal({
         data-testid="place-detail-modal"
       >
         <div
-          className="modal-panel-enter bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-beautiful-lg border border-[#e9e1dd] flex flex-col gap-5"
+          className="modal-panel-enter bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-beautiful-lg border border-[#dde5e0] flex flex-col gap-5"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex items-start justify-between gap-4">
             <div>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#faf2ee] border border-[#e9e1dd] text-[#006d43] font-extrabold text-xs mb-2">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#f2f5f3] border border-[#dde5e0] text-[#006d43] font-extrabold text-xs mb-2">
                 {tDir.slotLabel} #{place.pinNumber} · {place.zone}
               </span>
               <h3
                 id="place-detail-modal-title"
-                className="font-extrabold text-2xl text-[#1e1b19]"
+                className="font-extrabold text-2xl text-[#141a17]"
               >
                 {t.blankSlotTitle}
               </h3>
@@ -104,13 +107,13 @@ export function PlaceDetailModal({
               onClick={onClose}
               aria-label={t.close}
               data-testid="close-place-detail-modal"
-              className="min-w-[44px] min-h-[44px] rounded-full bg-[#f4ece8] hover:bg-[#e9e1dd] text-[#1e1b19] flex items-center justify-center cursor-pointer"
+              className="min-w-[44px] min-h-[44px] rounded-full bg-[#eaf0ec] hover:bg-[#dde5e0] text-[#141a17] flex items-center justify-center cursor-pointer"
             >
               <span className="material-symbols-outlined text-[22px]">close</span>
             </button>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#faf2ee] border border-dashed border-[#bccabe] text-sm text-[#3d4a41] space-y-2">
+          <div className="p-4 rounded-2xl bg-[#f2f5f3] border border-dashed border-[#bccabe] text-sm text-[#3d4a41] space-y-2">
             <p>
               <strong>{t.blankZoneLabel}</strong> {place.zone}
             </p>
@@ -126,7 +129,7 @@ export function PlaceDetailModal({
             <button
               type="button"
               onClick={onClose}
-              className="btn-tactile min-h-[44px] px-4 py-2 rounded-xl bg-[#f4ece8] hover:bg-[#e9e1dd] text-[#1e1b19] font-bold text-sm cursor-pointer"
+              className="btn-tactile min-h-[44px] px-4 py-2 rounded-xl bg-[#eaf0ec] hover:bg-[#dde5e0] text-[#141a17] font-bold text-sm cursor-pointer"
             >
               {t.close}
             </button>
@@ -161,6 +164,9 @@ export function PlaceDetailModal({
   const spotReviews = langScopedSpotReviews.slice(0, 6);
   const simpleDishes = getSimpleDishMacrosForPlace(place);
   const activeDish = simpleDishes[selectedDishIdx] || simpleDishes[0];
+  const macroProfiles = getPlaceMacroProfiles(place);
+  const activeMacroProfile =
+    macroProfiles.find((p) => activeDish?.id && p.id === activeDish.id) || macroProfiles[0];
   const galleryImages = Array.from(
     new Set([place.imageUrl, ...(place.images || [])].filter((u): u is string => Boolean(u && u.trim())))
   );
@@ -168,7 +174,7 @@ export function PlaceDetailModal({
 
   return (
     <div
-      className="modal-backdrop-enter fixed inset-0 z-50 bg-[#1e1b19]/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+      className="modal-backdrop-enter fixed inset-0 z-50 bg-[#141a17]/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -176,11 +182,11 @@ export function PlaceDetailModal({
       data-testid="place-detail-modal"
     >
       <div
-        className="modal-panel-enter bg-white rounded-3xl max-w-5xl w-full shadow-beautiful-lg border border-[#e9e1dd] overflow-hidden my-6 max-h-[92vh] flex flex-col"
+        className="modal-panel-enter bg-white rounded-3xl max-w-5xl w-full shadow-beautiful-lg border border-[#dde5e0] overflow-hidden my-6 max-h-[92vh] flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Hero Image & Badges Header */}
-        <div className="relative min-h-[220px] sm:min-h-[248px] w-full bg-[#1e1b19] shrink-0 flex flex-col justify-between p-4 sm:p-5 gap-4 sm:gap-6 overflow-hidden">
+        <div className="relative min-h-[220px] sm:min-h-[248px] w-full bg-[#141a17] shrink-0 flex flex-col justify-between p-4 sm:p-5 gap-4 sm:gap-6 overflow-hidden">
           <img
             key={heroImageSrc}
             src={heroImageSrc}
@@ -194,7 +200,7 @@ export function PlaceDetailModal({
               (e.target as HTMLElement).style.display = 'none';
             }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1e1b19]/90 via-[#1e1b19]/50 to-[#1e1b19]/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#141a17]/90 via-[#141a17]/50 to-[#141a17]/30" />
 
           {/* Top Bar */}
           <div className="relative z-10 flex items-start justify-between gap-2.5">
@@ -223,7 +229,7 @@ export function PlaceDetailModal({
               onClick={onClose}
               aria-label={t.close}
               data-testid="close-place-detail-modal"
-              className="btn-tactile min-w-[44px] min-h-[44px] rounded-full bg-white/95 hover:bg-white text-[#1e1b19] shadow-md flex items-center justify-center cursor-pointer shrink-0"
+              className="btn-tactile min-w-[44px] min-h-[44px] rounded-full bg-white/95 hover:bg-white text-[#141a17] shadow-md flex items-center justify-center cursor-pointer shrink-0"
             >
               <span aria-hidden="true" className="material-symbols-outlined text-[22px]">close</span>
             </button>
@@ -281,7 +287,7 @@ export function PlaceDetailModal({
         {galleryImages.length > 1 && (
           <div
             data-testid="place-detail-gallery"
-            className="bg-[#1e1b19] px-4 sm:px-5 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar border-t border-white/10 shrink-0"
+            className="bg-[#141a17] px-4 sm:px-5 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar border-t border-white/10 shrink-0"
           >
             {galleryImages.map((imgUrl, idx) => {
               const isSelected = heroImageSrc === imgUrl;
@@ -324,50 +330,50 @@ export function PlaceDetailModal({
 
             {/* Key Facts Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="p-3.5 rounded-xl bg-[#faf2ee] flex flex-col gap-1">
+              <div className="p-3.5 rounded-xl bg-[#f2f5f3] flex flex-col gap-1">
                 <span className="text-xs font-bold text-[#525e55] flex items-center gap-1">
                   <span aria-hidden="true" className="material-symbols-outlined text-[14px] text-[#006d43]">
                     location_on
                   </span>
                   {t.address}
                 </span>
-                <span className="text-xs font-bold text-[#1e1b19] leading-snug">
+                <span className="text-xs font-bold text-[#141a17] leading-snug">
                   {place.address}
                 </span>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#faf2ee] flex flex-col gap-1">
+              <div className="p-3.5 rounded-xl bg-[#f2f5f3] flex flex-col gap-1">
                 <span className="text-xs font-bold text-[#525e55] flex items-center gap-1">
                   <span aria-hidden="true" className="material-symbols-outlined text-[14px] text-[#855300]">
                     schedule
                   </span>
                   {t.hours}
                 </span>
-                <span className="text-xs font-bold text-[#1e1b19]">
+                <span className="text-xs font-bold text-[#141a17]">
                   {place.openHours || t.hoursFallback}
                 </span>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#faf2ee] flex flex-col gap-1">
+              <div className="p-3.5 rounded-xl bg-[#f2f5f3] flex flex-col gap-1">
                 <span className="text-xs font-bold text-[#525e55] flex items-center gap-1">
                   <span aria-hidden="true" className="material-symbols-outlined text-[14px] text-[#006d43]">
                     payments
                   </span>
                   {t.price} ({priceInfo.symbols})
                 </span>
-                <span className="text-xs font-bold text-[#1e1b19]">
+                <span className="text-xs font-bold text-[#141a17]">
                   {place.priceRange || priceInfo.label}
                 </span>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#faf2ee] flex flex-col gap-1">
+              <div className="p-3.5 rounded-xl bg-[#f2f5f3] flex flex-col gap-1">
                 <span className="text-xs font-bold text-[#525e55] flex items-center gap-1">
                   <span aria-hidden="true" className="material-symbols-outlined text-[14px] text-[#006d43]">
                     {place.phone ? 'call' : 'my_location'}
                   </span>
                   {place.phone ? t.contact : t.coordinates}
                 </span>
-                <span className="text-xs font-bold text-[#1e1b19] tabular-nums">
+                <span className="text-xs font-bold text-[#141a17] tabular-nums">
                   {place.phone
                     ? `${place.phone}${place.website ? ` · ${place.website}` : ''}`
                     : `${place.geoCoordinates.lat.toFixed(4)}° N, ${place.geoCoordinates.lng.toFixed(4)}° E`}
@@ -379,13 +385,13 @@ export function PlaceDetailModal({
             {activeDish && (
               <div
                 data-testid="modal-vdd-nutrition-card"
-                className="p-4 rounded-2xl bg-[#faf2ee] border border-[#e9e1dd] flex flex-col gap-3 tabular-nums"
+                className="p-4 rounded-2xl bg-[#f2f5f3] border border-[#dde5e0] flex flex-col gap-3 tabular-nums"
               >
                 <div>
                   <div className="text-xs font-bold text-[#006d43]">
                     {t.foodMacros}
                   </div>
-                  <div className="font-extrabold text-sm text-[#1e1b19]">
+                  <div className="font-extrabold text-sm text-[#141a17]">
                     {extractCleanFoodName(activeDish.dishName)}
                   </div>
                 </div>
@@ -404,7 +410,7 @@ export function PlaceDetailModal({
                           className={`btn-tactile min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold text-left cursor-pointer border ${
                             isActive
                               ? 'bg-[#006d43] text-white border-[#006d43]'
-                              : 'bg-white text-[#3d4a41] border-[#e9e1dd] hover:bg-[#f4ece8]'
+                              : 'bg-white text-[#3d4a41] border-[#dde5e0] hover:bg-[#eaf0ec]'
                           }`}
                         >
                           <div className="truncate">{extractCleanFoodName(dish.dishName)}</div>
@@ -421,11 +427,11 @@ export function PlaceDetailModal({
                   </div>
                 )}
 
-                <div className="grid grid-cols-4 divide-x divide-[#e9e1dd] bg-white rounded-xl py-2.5 text-center">
+                <div className="grid grid-cols-4 divide-x divide-[#dde5e0] bg-white rounded-xl py-2.5 text-center">
                   <div className="px-2">
                     <div className="text-[11px] font-bold text-[#525e55]">{t.calories}</div>
-                    <div className="font-extrabold text-sm text-[#1e1b19]">
-                      {activeDish.calories} <span className="text-[10px] font-normal">kcal</span>
+                    <div className="font-extrabold text-sm text-[#141a17]">
+                      {activeDish.calories} <span className="text-[11px] font-normal">kcal</span>
                     </div>
                   </div>
                   <div className="px-2">
@@ -442,11 +448,71 @@ export function PlaceDetailModal({
                   </div>
                   <div className="px-2">
                     <div className="text-[11px] font-bold text-[#3d4a41]">{t.fat}</div>
-                    <div className="font-extrabold text-sm text-[#1e1b19]">
+                    <div className="font-extrabold text-sm text-[#141a17]">
                       {activeDish.fat}g
                     </div>
                   </div>
                 </div>
+
+                {/* Expandable VDD Ingredients & Prep Notes Accordion */}
+                {(activeMacroProfile?.ingredients?.length || activeMacroProfile?.nutritionNote) && (
+                  <div className="border-t border-[#dde5e0] pt-2.5">
+                    <button
+                      type="button"
+                      data-testid="macro-ingredients-accordion-btn"
+                      aria-expanded={ingredientsOpen}
+                      aria-controls="macro-ingredients-panel"
+                      onClick={() => setIngredientsOpen((prev) => !prev)}
+                      className="w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg hover:bg-white/75 text-xs font-bold text-[#006d43] transition-colors cursor-pointer"
+                    >
+                      <span className="truncate">
+                        {ingredientsOpen ? t.hideIngredients : t.ingredientsToggle}
+                        {activeMacroProfile?.vddCode ? ` · ${activeMacroProfile.vddCode}` : ''}
+                      </span>
+                      <ChevronDown
+                        aria-hidden="true"
+                        className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
+                          ingredientsOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+
+                    {ingredientsOpen && (
+                      <div
+                        id="macro-ingredients-panel"
+                        data-testid="macro-ingredients-panel"
+                        className="mt-2 p-3 rounded-xl bg-white border border-[#dde5e0] space-y-2.5 text-xs"
+                      >
+                        {activeMacroProfile?.ingredients && activeMacroProfile.ingredients.length > 0 ? (
+                          <div className="divide-y divide-[#eaf0ec]">
+                            {activeMacroProfile.ingredients.map((ing, idx) => (
+                              <div
+                                key={`${ing.nameVi}-${idx}`}
+                                className="py-1.5 first:pt-0 last:pb-0 flex items-center justify-between gap-2"
+                              >
+                                <span className="font-semibold text-[#141a17] truncate">
+                                  {lang === 'vn' ? ing.nameVi : `${ing.nameEn} (${ing.nameVi})`}
+                                </span>
+                                <span className="text-[11px] font-bold text-[#525e55] tabular-nums shrink-0">
+                                  {ing.weightG}g
+                                  {typeof ing.calories === 'number' ? ` · ${ing.calories} kcal` : ''}
+                                </span>
+                              </div>
+                            ))}
+                          </div>
+                        ) : (
+                          <p className="text-[11px] text-[#525e55]">{t.ingredientsEmpty}</p>
+                        )}
+
+                        {activeMacroProfile?.nutritionNote && (
+                          <p className="text-[11px] leading-relaxed text-[#525e55] pt-2 border-t border-[#eaf0ec]">
+                            {activeMacroProfile.nutritionNote}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             )}
 
@@ -461,9 +527,9 @@ export function PlaceDetailModal({
 
             {/* Spot Reviews (Auto-synced to EN/VN, every review & Show more opens in pop-out modal) */}
             {allSpotReviews.length > 0 && (
-              <div className="flex flex-col gap-2.5 pt-2 border-t border-[#f4ece8]">
+              <div className="flex flex-col gap-2.5 pt-2 border-t border-[#eaf0ec]">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <span className="text-xs font-bold text-[#1e1b19]">
+                  <span className="text-xs font-bold text-[#141a17]">
                     {lang === 'vn' ? tRev.vnSectionTitle : tRev.enSectionTitle} ({langScopedSpotReviews.length})
                   </span>
 
@@ -483,8 +549,8 @@ export function PlaceDetailModal({
                         onClick={() => setSpotReviewSort(opt.id)}
                         className={`min-h-[30px] px-2.5 py-0.5 rounded-lg text-[11px] font-bold cursor-pointer border transition-colors ${
                           spotReviewSort === opt.id
-                            ? 'bg-[#1e1b19] text-white border-[#1e1b19]'
-                            : 'bg-[#faf2ee] text-[#3d4a41] border-[#e9e1dd] hover:border-[#007a4b]/40'
+                            ? 'bg-[#141a17] text-white border-[#141a17]'
+                            : 'bg-[#f2f5f3] text-[#3d4a41] border-[#dde5e0] hover:border-[#007a4b]/40'
                         }`}
                       >
                         {opt.label}
@@ -494,7 +560,7 @@ export function PlaceDetailModal({
                 </div>
 
                 {spotReviews.length === 0 ? (
-                  <p className="text-xs text-[#525e55] p-3 rounded-xl bg-[#faf2ee] border border-[#e9e1dd]">
+                  <p className="text-xs text-[#525e55] p-3 rounded-xl bg-[#f2f5f3] border border-[#dde5e0]">
                     {tRev.noLangMatches}
                   </p>
                 ) : (
@@ -512,21 +578,21 @@ export function PlaceDetailModal({
                           })
                         }
                         data-testid={`spot-review-popout-${rev.id}`}
-                        className="w-full text-left p-3 rounded-xl bg-[#faf2ee] hover:bg-[#f4ece8] border border-[#e9e1dd] hover:border-[#007a4b]/40 transition-colors text-xs flex flex-col gap-1 group cursor-pointer"
+                        className="w-full text-left p-3 rounded-xl bg-[#f2f5f3] hover:bg-[#eaf0ec] border border-[#dde5e0] hover:border-[#007a4b]/40 transition-colors text-xs flex flex-col gap-1 group cursor-pointer"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-bold text-[#1e1b19] truncate flex items-center gap-1.5">
+                          <span className="font-bold text-[#141a17] truncate flex items-center gap-1.5">
                             <span
-                              className={`px-1.5 py-0.2 rounded text-[10px] font-extrabold ${
+                              className={`px-1.5 py-0.2 rounded text-[11px] font-extrabold ${
                                 revLang === 'vn'
                                   ? 'bg-[#ffe8e3] text-[#9b2c1a]'
-                                  : 'bg-[#e6f4ee] text-[#006d43]'
+                                  : 'bg-[#e6f4ee] text-[#005c36]'
                               }`}
                             >
                               {revLang.toUpperCase()}
                             </span>
-                            <span className="truncate group-hover:text-[#006d43]">{rev.authorName}</span>
-                            <span className="text-[10px] font-semibold text-[#006d43] shrink-0">
+                            <span className="truncate group-hover:text-[#005c36]">{rev.authorName}</span>
+                            <span className="text-[11px] font-semibold text-[#005c36] shrink-0">
                               • {translateRoleLabel(rev.role, lang)}
                             </span>
                           </span>
@@ -538,7 +604,7 @@ export function PlaceDetailModal({
                         </div>
                         <p className="text-[#3d4a41] line-clamp-3">{rev.comment}</p>
                         {rev.time && (
-                          <span className="text-[10px] font-medium text-[#525e55]">{rev.time}</span>
+                          <span className="text-[11px] font-medium text-[#45544c]">{rev.time}</span>
                         )}
                       </button>
                     );
@@ -555,7 +621,7 @@ export function PlaceDetailModal({
                       })
                     }
                     data-testid="spot-reviews-show-more-btn"
-                    className="btn-tactile min-h-[36px] px-3 py-1.5 rounded-xl bg-[#faf2ee] hover:bg-[#f4ece8] text-[#006d43] border border-[#e9e1dd] text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="btn-tactile min-h-[36px] px-3 py-1.5 rounded-xl bg-[#f2f5f3] hover:bg-[#eaf0ec] text-[#006d43] border border-[#dde5e0] text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>
@@ -587,7 +653,7 @@ export function PlaceDetailModal({
               <span className="truncate">{t.embeddedMap} — {place.name}</span>
             </span>
 
-            <div className="photo-frame-inset w-full aspect-[16/10] min-h-[260px] rounded-2xl overflow-hidden border border-[#e9e1dd] bg-[#faf2ee]">
+            <div className="photo-frame-inset w-full aspect-[16/10] min-h-[260px] rounded-2xl overflow-hidden border border-[#dde5e0] bg-[#f2f5f3]">
               <iframe
                 key={`${place.id}-${embedMapUrl}`}
                 src={embedMapUrl}
@@ -608,7 +674,7 @@ export function PlaceDetailModal({
                 target="_blank"
                 rel="noopener noreferrer"
                 data-testid="modal-directions-google-maps-btn"
-                className="btn-tactile min-h-[44px] px-4 py-2.5 rounded-xl bg-[#faf2ee] hover:bg-[#f4ece8] text-[#1e1b19] border border-[#e9e1dd] font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
+                className="btn-tactile min-h-[44px] px-4 py-2.5 rounded-xl bg-[#f2f5f3] hover:bg-[#eaf0ec] text-[#141a17] border border-[#dde5e0] font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span aria-hidden="true" className="material-symbols-outlined text-[17px] text-[#006d43]">
                   directions

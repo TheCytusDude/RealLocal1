@@ -10,6 +10,7 @@ import {
 import { formatZoneOptionLabel, getTranslations } from '../utils/i18n';
 import { getCachedCoordinateImage } from '../utils/coordinateImage';
 import { formatFirestoreUserError } from '../firebase';
+import { GoogleSignInButton } from './GoogleSignInButton';
 
 const DEFAULT_GMAPS_SPOT_IMAGE =
   'https://lh3.googleusercontent.com/grass-cs/AL4_8WgFwCVlsbL05cem4Co-wD874yAH5GyuicOmU_LAAhrDG01ghKi0uAC5Q5bYHcVqe3hxY1XpdufmPD1s8pnXJv_m-DbwfpxgyaR3AFIsj1GKxde03dr6ETau-yyaFLy73F2cDIpqJmjZWjpS=w800-h500-k-no';
@@ -47,7 +48,7 @@ interface PlaceModalProps {
   isOpen: boolean;
   editingPlace?: Place | null;
   isAuthenticated?: boolean;
-  onGoogleSignIn?: () => void;
+  onGoogleSignIn?: () => Promise<boolean | void> | boolean | void;
   onClose: () => void;
   onSave: (payload: PlaceFormPayload, editingId?: string) => Promise<void>;
 }
@@ -177,7 +178,7 @@ export function PlaceModal({
 
   return (
     <div
-      className="modal-backdrop-enter fixed inset-0 z-[60] bg-[#1e1b19]/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+      className="modal-backdrop-enter fixed inset-0 z-[60] bg-[#141a17]/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -185,12 +186,12 @@ export function PlaceModal({
       data-testid="place-modal"
     >
       <div
-        className="modal-panel-enter relative overflow-hidden bg-white rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-beautiful-lg border border-[#e9e1dd] my-8 max-h-[90vh] overflow-y-auto"
+        className="modal-panel-enter relative overflow-hidden bg-white rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-beautiful-lg border border-[#dde5e0] my-8 max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {isSaving && (
           <div
-            className="absolute top-0 left-0 right-0 h-1 bg-[#e9e1dd] overflow-hidden"
+            className="absolute top-0 left-0 right-0 h-1 bg-[#dde5e0] overflow-hidden"
             aria-hidden="true"
           >
             <div className="h-full w-full bg-[#00aa6c] progress-indeterminate" />
@@ -198,13 +199,13 @@ export function PlaceModal({
         )}
 
         {/* Modal Header */}
-        <div className="flex items-start justify-between gap-4 mb-5 pb-4 border-b border-[#f4ece8]">
+        <div className="flex items-start justify-between gap-4 mb-5 pb-4 border-b border-[#eaf0ec]">
           <div>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#00aa6c]/15 text-[#006d43] font-bold text-xs mb-1">
               <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
               {t.registryBadge}
             </span>
-            <h3 id="place-modal-title" className="font-extrabold text-xl sm:text-2xl text-[#1e1b19]">
+            <h3 id="place-modal-title" className="font-extrabold text-xl sm:text-2xl text-[#141a17]">
               {editingPlace && editingPlace.isPlaceholder
                 ? `${t.fillSlotTitle} #${editingPlace.pinNumber}`
                 : t.addSpotTitle}
@@ -214,24 +215,23 @@ export function PlaceModal({
             type="button"
             onClick={onClose}
             aria-label={t.cancel}
-            className="btn-tactile min-w-[44px] min-h-[44px] rounded-xl bg-[#f4ece8] hover:bg-[#e9e1dd] flex items-center justify-center text-[#1e1b19] cursor-pointer"
+            className="btn-tactile min-w-[44px] min-h-[44px] rounded-xl bg-[#eaf0ec] hover:bg-[#dde5e0] flex items-center justify-center text-[#141a17] cursor-pointer"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
         {!isAuthenticated && onGoogleSignIn && (
-          <div className="mb-4 p-4 rounded-xl bg-[#faf2ee] border border-[#e9e1dd] flex items-center justify-between gap-3">
-            <span className="text-xs font-bold text-[#1e1b19]">
+          <div className="mb-4 p-4 rounded-xl bg-[#f2f5f3] border border-[#dde5e0] flex items-center justify-between gap-3">
+            <span className="text-xs font-bold text-[#141a17]">
               {t.signInPrompt}
             </span>
-            <button
-              type="button"
-              onClick={onGoogleSignIn}
-              className="btn-tactile min-h-[38px] px-3.5 py-1.5 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-xs shrink-0 cursor-pointer"
-            >
-              {t.googleSignIn}
-            </button>
+            <GoogleSignInButton
+              dataTestId="place-modal-google-signin-btn"
+              lang={lang}
+              idleLabel={t.googleSignIn}
+              onSignIn={onGoogleSignIn}
+            />
           </div>
         )}
 
@@ -249,7 +249,7 @@ export function PlaceModal({
         <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
           {/* 1. Spot Name */}
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="place-name-input" className="text-xs font-bold text-[#1e1b19]">
+            <label htmlFor="place-name-input" className="text-xs font-bold text-[#141a17]">
               {t.spotName}
             </label>
             <input
@@ -260,14 +260,14 @@ export function PlaceModal({
               onChange={(e) => setName(e.target.value)}
               placeholder={t.spotNamePlaceholder}
               maxLength={120}
-              className="min-h-[44px] px-3.5 rounded-xl bg-[#faf2ee] text-[#1e1b19] text-sm border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+              className="min-h-[44px] px-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
               required
             />
           </div>
 
           {/* 2. Featured Food / Dish */}
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="place-dish-input" className="text-xs font-bold text-[#1e1b19] flex items-center gap-1.5">
+            <label htmlFor="place-dish-input" className="text-xs font-bold text-[#141a17] flex items-center gap-1.5">
               <Utensils className="w-3.5 h-3.5 text-[#006d43]" aria-hidden="true" />
               <span>{t.featuredDish}</span>
             </label>
@@ -279,7 +279,7 @@ export function PlaceModal({
               onChange={(e) => setFeaturedDish(e.target.value)}
               placeholder={t.featuredDishPlaceholder}
               maxLength={160}
-              className="min-h-[44px] px-3.5 rounded-xl bg-[#faf2ee] text-[#1e1b19] text-sm border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+              className="min-h-[44px] px-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
               required
             />
           </div>
@@ -287,7 +287,7 @@ export function PlaceModal({
           {/* 3. Street Address & 4. District Zone */}
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
             <div className="sm:col-span-7 flex flex-col gap-1.5">
-              <label htmlFor="place-address-input" className="text-xs font-bold text-[#1e1b19]">
+              <label htmlFor="place-address-input" className="text-xs font-bold text-[#141a17]">
                 {t.streetAddress}
               </label>
               <input
@@ -298,13 +298,13 @@ export function PlaceModal({
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder={t.streetAddressPlaceholder}
                 maxLength={200}
-                className="min-h-[44px] px-3.5 rounded-xl bg-[#faf2ee] text-[#1e1b19] text-sm border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+                className="min-h-[44px] px-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
                 required
               />
             </div>
 
             <div className="sm:col-span-5 flex flex-col gap-1.5">
-              <label htmlFor="place-zone-select" className="text-xs font-bold text-[#1e1b19]">
+              <label htmlFor="place-zone-select" className="text-xs font-bold text-[#141a17]">
                 {t.districtZone}
               </label>
               <select
@@ -312,7 +312,7 @@ export function PlaceModal({
                 data-testid="place-zone-select"
                 value={zone}
                 onChange={(e) => setZone(e.target.value as Zone)}
-                className="min-h-[44px] px-3 rounded-xl bg-[#faf2ee] text-[#1e1b19] text-sm border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] cursor-pointer"
+                className="min-h-[44px] px-3 rounded-xl bg-[#f2f5f3] text-[#141a17] text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] cursor-pointer"
               >
                 {ALL_ZONES.map((z) => (
                   <option key={z.value} value={z.value}>
@@ -325,7 +325,7 @@ export function PlaceModal({
 
           {/* 5. Google Maps Link */}
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="place-gmaps-url-input" className="text-xs font-bold text-[#1e1b19] flex items-center gap-1.5">
+            <label htmlFor="place-gmaps-url-input" className="text-xs font-bold text-[#141a17] flex items-center gap-1.5">
               <Link2 className="w-3.5 h-3.5 text-[#006d43]" aria-hidden="true" />
               <span>{t.googleMapsLinkLabel}</span>
             </label>
@@ -337,18 +337,18 @@ export function PlaceModal({
               onChange={(e) => setGoogleMapsUrl(e.target.value)}
               placeholder={t.googleMapsLinkPlaceholder}
               maxLength={600}
-              className="min-h-[44px] px-3.5 rounded-xl bg-[#faf2ee] text-[#1e1b19] text-sm border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+              className="min-h-[44px] px-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
               required
             />
             <span className="text-[11px] text-[#525e55]">{t.googleMapsLinkHint}</span>
           </div>
 
           {/* Submit & Cancel Actions */}
-          <div className="pt-4 border-t border-[#f4ece8] flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-[#eaf0ec] flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="btn-tactile min-h-[44px] px-5 py-2.5 rounded-xl bg-[#f4ece8] hover:bg-[#e9e1dd] text-[#1e1b19] font-bold text-sm cursor-pointer"
+              className="btn-tactile min-h-[44px] px-5 py-2.5 rounded-xl bg-[#eaf0ec] hover:bg-[#dde5e0] text-[#141a17] font-bold text-sm cursor-pointer"
             >
               {t.cancel}
             </button>

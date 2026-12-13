@@ -45,6 +45,7 @@ test('inferZoneFromAddress detects Hoàn Kiếm sub-districts accurately', () =>
   assert.equal(inferZoneFromAddress('65 Lý Nam Đế, Hoàn Kiếm', 21.0345, 105.8454), 'Cửa Đông');
   assert.equal(inferZoneFromAddress('101 Lê Duẩn, Hoàn Kiếm', 21.0289, 105.8438), 'Cửa Nam');
   assert.equal(inferZoneFromAddress('47 Hàng Lược, Hoàn Kiếm', 21.0332, 105.8442), 'Phùng Hưng');
+  assert.equal(inferZoneFromAddress('15D Hàng Cót, Hoàn Kiếm', 21.0384, 105.8472), 'Phùng Hưng');
   assert.equal(inferZoneFromAddress('52 P. Lý Quốc Sư, Hoàn Kiếm', 21.0293, 105.8492), 'Nhà Thờ');
   assert.equal(inferZoneFromAddress('10 P. Lê Thạch, French Quarter, Hoàn Kiếm', 21.0271, 105.8541), 'French Quarter');
   assert.equal(inferZoneFromAddress('99 Phố Bát Đàn', 21.0336, 105.8465), 'Old Quarter');
@@ -442,8 +443,15 @@ test('scrapedOwnedPlaces.json contains strictly authentic Google Maps reviews fo
   const jsonPath = path.resolve(process.cwd(), 'src/data/scrapedOwnedPlaces.json');
   const raw = JSON.parse(fs.readFileSync(jsonPath, 'utf8')) as ScrapedGmapsPlace[];
 
-  assert.equal(raw.length, 30);
+  assert.equal(raw.length, 34);
   assert.equal(raw.some((p) => p.id === 'place-15' || p.pinNumber === 15), false);
+
+  for (const expectedId of ['place-32', 'place-33', 'place-34', 'place-35']) {
+    const match = raw.find((p) => p.id === expectedId);
+    assert.ok(match, `Missing ${expectedId} in scrapedOwnedPlaces.json`);
+    assert.ok(Array.isArray(match.images) && match.images.length === 8, `${expectedId} must have 8 real gallery images`);
+    assert.ok(Array.isArray(match.recentReviews) && match.recentReviews.length >= 9, `${expectedId} must have >= 9 authentic reviews`);
+  }
 
   for (const place of raw) {
     assert.ok(place.id, 'Place must have an id');

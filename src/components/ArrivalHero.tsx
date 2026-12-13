@@ -233,7 +233,7 @@ export function ArrivalHero({
         
         {/* Subtle pill badge */}
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#13201d]/75 backdrop-blur-md border border-[#8fa28c]/30 text-xs font-serif tracking-wider text-[#f5f0e4]">
-          <span className="w-2 h-2 rounded-full bg-[#8fa28c] animate-pulse" />
+          <span className="w-2 h-2 rounded-full bg-[#8fa28c]" />
           <span>Hanoi Old Quarter Heritage Ledger</span>
         </div>
 
@@ -316,7 +316,7 @@ export function ArrivalHero({
           {/* Top row */}
           <div className="flex items-center justify-between flex-wrap gap-2 text-[#f5f0e4]">
             <div className="flex items-center gap-2 text-xs sm:text-sm font-medium">
-              <span className="inline-block w-2 h-2 rounded-full bg-[#8fa28c] animate-pulse" />
+              <span className="inline-block w-2 h-2 rounded-full bg-[#8fa28c]" />
               <span>
                 {reviewsCountText} · {placesCountText}
               </span>

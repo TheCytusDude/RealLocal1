@@ -31,6 +31,7 @@ export default function LiveVisitors({
   className = ''
 }: LiveVisitorsProps) {
   const k = KIT[theme];
+  const inkAccent = theme === 'light' && accent === '#007a4b' ? '#005c36' : accent;
 
   const heading =
     title ?? (lang === 'vn' ? 'Thống Kê Trực Tiếp' : 'Live Guide Pulse');
@@ -73,7 +74,7 @@ export default function LiveVisitors({
                 style={{
                   backgroundColor: k.sub,
                   borderColor: paused ? k.lineStrong : mix(accent, 30, k.line),
-                  color: paused ? k.muted : accent
+                  color: paused ? k.muted : inkAccent
                 }}
               >
                 {paused ? <Play className="w-3 h-3" /> : <Pause className="w-3 h-3" />}
@@ -100,17 +101,17 @@ export default function LiveVisitors({
 
           <span
             data-testid="live-visitors-status"
-            className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full border text-[11px] font-bold"
+            className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[11px] font-bold"
             style={{
               backgroundColor: paused ? k.well : mix(accent, 11, k.sub),
               borderColor: paused ? k.line : mix(accent, 28, k.line),
-              color: paused ? k.muted : accent
+              color: paused ? k.muted : inkAccent
             }}
           >
             <span
               aria-hidden="true"
-              className={`w-1.5 h-1.5 rounded-full ${paused ? '' : 'animate-pulse'}`}
-              style={{ backgroundColor: paused ? k.muted : accent }}
+              className="w-1.5 h-1.5 rounded-full"
+              style={{ backgroundColor: paused ? k.muted : inkAccent }}
             />
             <span>{liveLabel}</span>
           </span>
@@ -142,7 +143,7 @@ export default function LiveVisitors({
           </div>
           <div className="pl-2">
             <div style={{ ...LABEL, color: k.muted }}>{reviewsLabel}</div>
-            <div className="text-sm font-extrabold" style={{ ...NUM, color: accent }}>
+            <div className="text-sm font-extrabold" style={{ ...NUM, color: inkAccent }}>
               {reviewCount}
             </div>
           </div>

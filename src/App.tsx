@@ -32,7 +32,8 @@ import {
   formatRelativeTime,
   deriveSignatureDishOptions,
   isRetiredPlace,
-  resolveSafePinNumber
+  resolveSafePinNumber,
+  countActiveFilters
 } from './utils/directory';
 import {
   getInitialLanguage,
@@ -87,6 +88,7 @@ import { ReviewModal, ReviewFormPayload } from './components/ReviewModal';
 import { ReviewPopoutModal, ReviewPopoutTarget } from './components/ReviewPopoutModal';
 import { ReviewsTabView } from './components/ReviewsTabView';
 import { ToastContainer, ToastMessage } from './components/Toast';
+import { CommandPaletteModal } from './components/CommandPaletteModal';
 import LiveVisitors from './components/oversight/LiveVisitors';
 import {
   applyViewHit,
@@ -163,6 +165,7 @@ export default function App() {
 
   const [lang, setLang] = useState<Language>(() => getInitialLanguage());
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
+  const [commandPaletteOpen, setCommandPaletteOpen] = useState<boolean>(false);
   const [viewsPaused, setViewsPaused] = useState<boolean>(false);
   const [liveViews, setLiveViews] = useState<LiveViewsState>({
     totalViews: 4820,
@@ -210,6 +213,17 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang === 'vn' ? 'vi' : 'en';
   }, [lang]);
+
+  useEffect(() => {
+    const onGlobalKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCommandPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onGlobalKeyDown);
+    return () => window.removeEventListener('keydown', onGlobalKeyDown);
+  }, []);
 
   const handleChangeLang = (nextLang: Language) => {
     if (nextLang === lang) return;
@@ -711,12 +725,31 @@ export default function App() {
   };
 
   // Toast Helper
-  const showToast = (text: string, type: 'success' | 'info' = 'success') => {
+  const showToast = (
+    text: string,
+    type: 'success' | 'info' = 'success',
+    options?: {
+      durationMs?: number;
+      actionLabel?: string;
+      onAction?: () => void;
+    }
+  ) => {
     const id = 'toast-' + Date.now() + '-' + Math.random().toString(36).substring(2, 6);
-    setToasts((prev) => [...prev, { id, text, type }]);
-    setTimeout(() => {
+    const durationMs = options?.durationMs ?? (options?.onAction ? 4500 : 3500);
+    setToasts((prev) => [
+      ...prev.slice(-3),
+      {
+        id,
+        text,
+        type,
+        durationMs,
+        actionLabel: options?.actionLabel,
+        onAction: options?.onAction
+      }
+    ]);
+    window.setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 3500);
+    }, durationMs);
   };
 
   const handleDismissToast = (id: string) => {
@@ -724,7 +757,7 @@ export default function App() {
   };
 
   // Google Sign-In
-  const handleGoogleSignIn = async () => {
+  const handleGoogleSignIn = async (): Promise<boolean> => {
     try {
       const result = await signInWithPopup(auth, googleProvider);
       const displayIdentity =
@@ -734,8 +767,10 @@ export default function App() {
           ? `Đã đăng nhập Google với tài khoản ${displayIdentity}.`
           : `Signed in with Google as ${displayIdentity}.`
       );
+      return true;
     } catch {
       showToast(tToasts.popupClosed, 'info');
+      return false;
     }
   };
 
@@ -1026,6 +1061,8 @@ export default function App() {
   };
 
   const handleResetFilters = () => {
+    const hadActiveFilters = countActiveFilters(filters) > 0;
+    const previousSnapshot: FilterState = { ...filters };
     setFilters({
       zone: 'all',
       status: 'all',
@@ -1040,7 +1077,18 @@ export default function App() {
       searchQuery: '',
       sortBy: 'default'
     });
-    showToast(tToasts.filtersReset);
+    if (hadActiveFilters) {
+      showToast(tToasts.filtersReset, 'info', {
+        durationMs: 4500,
+        actionLabel: tToasts.undo,
+        onAction: () => {
+          setFilters(previousSnapshot);
+          showToast(tToasts.filtersRestored, 'success');
+        }
+      });
+    } else {
+      showToast(tToasts.filtersReset);
+    }
   };
 
   const handleSearchChange = (searchQuery: string) => {
@@ -1099,7 +1147,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="min-h-dvh flex flex-col bg-[#fff8f5] text-[#1e1b19]">
+    <div className="min-h-dvh flex flex-col bg-[#f8faf9] text-[#141a17]">
       {/* Dynamic Toast Container */}
       <ToastContainer toasts={toasts} onDismiss={handleDismissToast} />
 
@@ -1144,10 +1192,11 @@ export default function App() {
         />
 
         <div className="editorial-container-lines">
-          {/* Filter Bar */}
+          {/* Unified Zone & Food Filter Bar */}
           <FilterBar
             lang={lang}
             filters={filters}
+            places={places}
             dishOptions={dynamicDishOptions}
             totalCount={places.length}
             filledCount={filledStallCount}
@@ -1157,7 +1206,7 @@ export default function App() {
             onResetFilters={handleResetFilters}
           />
 
-          {/* Swipeable / Grid Places with Live Prices, Views & Food Macros */}
+          {/* Swipeable / Grid / A–Z Places with Live Prices, Views & Food Macros */}
           <DirectoryGrid
             lang={lang}
             places={filteredPlaces}
@@ -1179,11 +1228,12 @@ export default function App() {
               setEditingPlace(place);
               setPlaceModalOpen(true);
             }}
+            onOpenCommandPalette={() => setCommandPaletteOpen(true)}
             onResetFilters={handleResetFilters}
           />
 
           {/* Real-Time Community Reviews & Live Views */}
-          <section className="section-corner-marks w-full py-8 md:py-12 border-t border-[#e9e1dd]" id="reviews-section">
+          <section className="section-corner-marks w-full py-8 md:py-12 border-t border-[#dde5e0]" id="reviews-section">
             <span aria-hidden="true" className="section-corner-mark tl" />
             <span aria-hidden="true" className="section-corner-mark tr" />
             <div className="max-w-7xl mx-auto px-4 md:px-6">
@@ -1336,6 +1386,26 @@ export default function App() {
           setEditingReview(null);
         }}
         onSave={handleSaveReview}
+      />
+
+      {/* Quick Jump Command Palette (Cmd/Ctrl + K) */}
+      <CommandPaletteModal
+        isOpen={commandPaletteOpen}
+        lang={lang}
+        places={places}
+        selectedPlaceId={selectedPlaceId}
+        onClose={() => setCommandPaletteOpen(false)}
+        onSelectPlace={(place) => {
+          handleSelectPlace(place.id);
+          setDetailModalPlaceId(place.id);
+          recordPlaceView(place);
+        }}
+        onWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
+        onOpenAddPlace={() => {
+          setEditingPlace(null);
+          setPlaceModalOpen(true);
+        }}
+        onToggleLang={() => handleChangeLang(lang === 'en' ? 'vn' : 'en')}
       />
     </div>
     </MotionConfig>

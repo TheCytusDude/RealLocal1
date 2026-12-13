@@ -5,14 +5,14 @@ export type OversightTheme = 'light' | 'dark';
 export const KIT = {
   light: {
     bg: '#ffffff',
-    sub: '#faf2ee',
-    well: '#f4ece8',
-    fg: '#1e1b19',
-    muted: '#525e55',
-    line: '#e9e1dd',
-    lineStrong: '#d6ccc6',
+    sub: '#f2f5f3',
+    well: '#eaf0ec',
+    fg: '#141a17',
+    muted: '#45544c',
+    line: '#dde5e0',
+    lineStrong: '#cbd6cf',
     shadow:
-      '0px 0px 0px 1px rgba(30, 27, 25, 0.055), 0px 1px 1px -0.5px rgba(30, 27, 25, 0.05), 0px 3px 3px -1.5px rgba(30, 27, 25, 0.05), 0px 6px 6px -3px rgba(30, 27, 25, 0.05), 0px 12px 12px -6px rgba(30, 27, 25, 0.05), 0px 24px 24px -12px rgba(30, 27, 25, 0.045)'
+      '0px 0px 0px 1px rgba(20, 26, 23, 0.055), 0px 1px 1px -0.5px rgba(20, 26, 23, 0.05), 0px 3px 3px -1.5px rgba(20, 26, 23, 0.05), 0px 6px 6px -3px rgba(20, 26, 23, 0.05), 0px 12px 12px -6px rgba(20, 26, 23, 0.05), 0px 24px 24px -12px rgba(20, 26, 23, 0.045)'
   },
   dark: {
     bg: '#14171c',
@@ -27,7 +27,7 @@ export const KIT = {
 } as const;
 
 export const FONT =
-  '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  '"Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
 
 export const NUM: CSSProperties = {
   fontVariantNumeric: 'tabular-nums',
@@ -104,7 +104,7 @@ export function Head({
             style={{
               backgroundColor: mix(accent, theme === 'dark' ? 16 : 10, k.sub),
               borderColor: mix(accent, 25, k.line),
-              color: accent
+              color: theme === 'light' && accent === '#007a4b' ? '#005c36' : accent
             }}
           >
             {icon}

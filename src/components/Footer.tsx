@@ -54,7 +54,7 @@ export function Footer({
               >
                 <BrandLogo variant="dark" size="md" />
               </a>
-              <p className="text-xs sm:text-sm text-[#f5f4ec]/75 mt-2">{t.tagline}</p>
+              <p className="text-xs sm:text-sm text-[#eff3f0]/75 mt-2">{t.tagline}</p>
             </div>
 
             <form
@@ -63,7 +63,7 @@ export function Footer({
               data-testid="footer-newsletter-form"
               className="flex flex-col gap-2.5 max-w-md"
             >
-              <label htmlFor="footer-dispatch-email" className="text-xs font-bold text-[#f5f4ec]">
+              <label htmlFor="footer-dispatch-email" className="text-xs font-bold text-[#eff3f0]">
                 {t.newsletterHeading}
               </label>
 
@@ -92,7 +92,7 @@ export function Footer({
                   <button
                     type="submit"
                     data-testid="footer-newsletter-submit"
-                    className="btn-tactile min-h-[42px] px-5 py-2 rounded-full bg-[#f5f4ec] hover:bg-white text-[#1e382c] font-bold text-xs sm:text-sm shrink-0 cursor-pointer"
+                    className="btn-tactile min-h-[42px] px-5 py-2 rounded-full bg-[#eff3f0] hover:bg-white text-[#1e382c] font-bold text-xs sm:text-sm shrink-0 cursor-pointer"
                   >
                     {t.subscribeBtn}
                   </button>
@@ -104,7 +104,7 @@ export function Footer({
                   {t.invalidEmail}
                 </p>
               ) : (
-                <p className="text-[11px] text-[#f5f4ec]/60">{t.privacyNote}</p>
+                <p className="text-[11px] text-[#eff3f0]/60">{t.privacyNote}</p>
               )}
             </form>
 
@@ -113,14 +113,14 @@ export function Footer({
               <a
                 href="#directory-grid"
                 aria-label={t.places}
-                className="btn-tactile w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-[#f5f4ec] flex items-center justify-center transition-colors"
+                className="btn-tactile w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-[#eff3f0] flex items-center justify-center transition-colors"
               >
                 <MapPin aria-hidden="true" className="w-4 h-4" />
               </a>
               <a
                 href="#reviews-section"
                 aria-label={t.reviews}
-                className="btn-tactile w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-[#f5f4ec] flex items-center justify-center transition-colors"
+                className="btn-tactile w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-[#eff3f0] flex items-center justify-center transition-colors"
               >
                 <Mail aria-hidden="true" className="w-4 h-4" />
               </a>
@@ -135,13 +135,13 @@ export function Footer({
               </h3>
               <ul className="flex flex-col gap-2.5 items-start">
                 <li>
-                  <a href="#directory-grid" className="ev-nav-link text-[#f5f4ec] text-xs sm:text-sm">
+                  <a href="#directory-grid" className="ev-nav-link text-[#eff3f0] text-xs sm:text-sm">
                     <span>{t.openDirectory}</span>
                     <span aria-hidden="true" className="ev-nav-line ev-nav-line-light" />
                   </a>
                 </li>
                 <li>
-                  <a href="#reviews-section" className="ev-nav-link text-[#f5f4ec] text-xs sm:text-sm">
+                  <a href="#reviews-section" className="ev-nav-link text-[#eff3f0] text-xs sm:text-sm">
                     <span>{t.reviews}</span>
                     <span aria-hidden="true" className="ev-nav-line ev-nav-line-light" />
                   </a>
@@ -162,7 +162,7 @@ export function Footer({
                         onSelectZone?.(zone);
                         document.getElementById('directory-grid')?.scrollIntoView({ behavior: 'smooth' });
                       }}
-                      className="ev-nav-link text-[#f5f4ec] text-xs sm:text-sm cursor-pointer"
+                      className="ev-nav-link text-[#eff3f0] text-xs sm:text-sm cursor-pointer"
                     >
                       <span>{zone}</span>
                       <span aria-hidden="true" className="ev-nav-line ev-nav-line-light" />
@@ -181,7 +181,7 @@ export function Footer({
                   <button
                     type="button"
                     onClick={() => onOpenWriteReview?.()}
-                    className="ev-nav-link text-[#f5f4ec] text-xs sm:text-sm cursor-pointer"
+                    className="ev-nav-link text-[#eff3f0] text-xs sm:text-sm cursor-pointer"
                   >
                     <span>{t.writeReview}</span>
                     <span aria-hidden="true" className="ev-nav-line ev-nav-line-light" />
@@ -191,7 +191,7 @@ export function Footer({
                   <button
                     type="button"
                     onClick={() => onOpenAddPlace?.()}
-                    className="ev-nav-link text-[#f5f4ec] text-xs sm:text-sm cursor-pointer"
+                    className="ev-nav-link text-[#eff3f0] text-xs sm:text-sm cursor-pointer"
                   >
                     <span>{t.addSpot}</span>
                     <span aria-hidden="true" className="ev-nav-line ev-nav-line-light" />
@@ -201,7 +201,7 @@ export function Footer({
                   <button
                     type="button"
                     onClick={() => onOpenModal?.('guidelines')}
-                    className="ev-nav-link text-[#f5f4ec] text-xs sm:text-sm cursor-pointer"
+                    className="ev-nav-link text-[#eff3f0] text-xs sm:text-sm cursor-pointer"
                   >
                     <span>{t.guidelines}</span>
                     <span aria-hidden="true" className="ev-nav-line ev-nav-line-light" />
@@ -211,7 +211,7 @@ export function Footer({
                   <button
                     type="button"
                     onClick={() => onOpenModal?.('street-food')}
-                    className="ev-nav-link text-[#f5f4ec] text-xs sm:text-sm cursor-pointer"
+                    className="ev-nav-link text-[#eff3f0] text-xs sm:text-sm cursor-pointer"
                   >
                     <span>{t.etiquette}</span>
                     <span aria-hidden="true" className="ev-nav-line ev-nav-line-light" />
@@ -223,7 +223,7 @@ export function Footer({
         </div>
 
         {/* Bottom Divider & Legal Line */}
-        <div className="pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#f5f4ec]/70">
+        <div className="pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#eff3f0]/70">
           <span>{t.copyright}</span>
           <span>Hoàn Kiếm, Hà Nội</span>
         </div>

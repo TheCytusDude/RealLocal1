@@ -89,7 +89,7 @@ export function GoogleMapsExplorer({
             Click a place below to view its Embedded Google Map &amp; pop-out specific info:
           </span>
           <div
-            className="inline-flex items-center bg-[#faf2ee] p-1 rounded-xl border border-[#e9e1dd]"
+            className="inline-flex items-center bg-[#f2f5f3] p-1 rounded-xl border border-[#dde5e0]"
             role="group"
             aria-label="Google Map view mode"
           >
@@ -100,7 +100,7 @@ export function GoogleMapsExplorer({
               className={`min-h-[34px] px-3 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer flex items-center gap-1 ${
                 displayMode === 'embed'
                   ? 'bg-[#006d43] text-white shadow-xs'
-                  : 'text-[#3d4a41] hover:text-[#1e1b19]'
+                  : 'text-[#3d4a41] hover:text-[#141a17]'
               }`}
             >
               <span className="material-symbols-outlined text-[15px]">pin_drop</span>
@@ -113,7 +113,7 @@ export function GoogleMapsExplorer({
               className={`min-h-[34px] px-3 py-1 rounded-lg text-xs font-bold transition-colors cursor-pointer flex items-center gap-1 ${
                 displayMode === 'jsmap'
                   ? 'bg-[#006d43] text-white shadow-xs'
-                  : 'text-[#3d4a41] hover:text-[#1e1b19]'
+                  : 'text-[#3d4a41] hover:text-[#141a17]'
               }`}
             >
               <span className="material-symbols-outlined text-[15px]">map</span>
@@ -144,7 +144,7 @@ export function GoogleMapsExplorer({
                 className={`min-h-[52px] p-2.5 rounded-xl border text-left transition-all flex items-center justify-between gap-2 cursor-pointer ${
                   isSelected
                     ? 'bg-[#006d43] text-white border-[#006d43] shadow-md ring-2 ring-[#00aa6c]/40'
-                    : 'bg-[#faf2ee] hover:bg-[#f4ece8] text-[#1e1b19] border-[#e9e1dd]'
+                    : 'bg-[#f2f5f3] hover:bg-[#eaf0ec] text-[#141a17] border-[#dde5e0]'
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
@@ -182,7 +182,7 @@ export function GoogleMapsExplorer({
       {/* Map Frame + Pop-Out Specific Information Card */}
       <div className="flex flex-col gap-4">
         <div
-          className="w-full h-[480px] sm:h-[520px] rounded-2xl overflow-hidden border border-[#e9e1dd] relative bg-[#faf2ee]"
+          className="w-full h-[480px] sm:h-[520px] rounded-2xl overflow-hidden border border-[#dde5e0] relative bg-[#f2f5f3]"
           data-testid="google-map-canvas-wrapper"
         >
           {displayMode === 'embed' ? (
@@ -217,7 +217,7 @@ export function GoogleMapsExplorer({
           {infoWindowOpen && selectedPlace && (
             <div
               data-testid="gmap-infowindow"
-              className="absolute bottom-3 left-3 right-3 sm:left-4 sm:right-auto sm:w-[385px] z-20 bg-white/95 backdrop-blur-md rounded-2xl p-3.5 sm:p-4 shadow-2xl border-2 border-[#00aa6c] text-[#1e1b19] flex flex-col gap-2 animate-in fade-in max-h-[68%] overflow-y-auto"
+              className="absolute bottom-3 left-3 right-3 sm:left-4 sm:right-auto sm:w-[385px] z-20 bg-white/95 backdrop-blur-md rounded-2xl p-3.5 sm:p-4 shadow-2xl border-2 border-[#00aa6c] text-[#141a17] flex flex-col gap-2 animate-in fade-in max-h-[68%] overflow-y-auto"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-1.5 flex-wrap">
@@ -225,12 +225,12 @@ export function GoogleMapsExplorer({
                     #{selectedPlace.pinNumber} • {selectedPlace.zone}
                   </span>
                   {selectedPlace.googleCategory && (
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#f4ece8] text-[10px] font-bold text-[#3d4a41]">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#eaf0ec] text-[11px] font-bold text-[#3d4a41]">
                       {selectedPlace.googleCategory}
                     </span>
                   )}
                   {priceInfo && (
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#faf2ee] border border-[#e9e1dd] text-[11px] font-extrabold text-[#006d43]">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#f2f5f3] border border-[#dde5e0] text-[11px] font-extrabold text-[#006d43]">
                       {priceInfo.symbols}
                     </span>
                   )}
@@ -239,7 +239,7 @@ export function GoogleMapsExplorer({
                   type="button"
                   onClick={() => setInfoWindowOpen(false)}
                   aria-label="Minimize pop-out info"
-                  className="w-7 h-7 rounded-full bg-[#f4ece8] hover:bg-[#e9e1dd] flex items-center justify-center text-[#3d4a41] cursor-pointer shrink-0"
+                  className="w-7 h-7 rounded-full bg-[#eaf0ec] hover:bg-[#dde5e0] flex items-center justify-center text-[#3d4a41] cursor-pointer shrink-0"
                 >
                   <span className="material-symbols-outlined text-[15px]">close</span>
                 </button>
@@ -255,7 +255,7 @@ export function GoogleMapsExplorer({
                           ? 'bg-[#00aa6c]'
                           : b === 'half'
                           ? 'bg-[#58de9b]'
-                          : 'bg-[#e9e1dd]'
+                          : 'bg-[#dde5e0]'
                       }`}
                     />
                   ))}
@@ -274,11 +274,11 @@ export function GoogleMapsExplorer({
                     src={selectedPlace.imageUrl}
                     alt={selectedPlace.name}
                     referrerPolicy="no-referrer"
-                    className="w-12 h-12 rounded-xl object-cover shrink-0 border border-[#e9e1dd]"
+                    className="w-12 h-12 rounded-xl object-cover shrink-0 border border-[#dde5e0]"
                   />
                 )}
                 <div className="min-w-0">
-                  <h4 className="font-extrabold text-base text-[#1e1b19] leading-snug truncate">
+                  <h4 className="font-extrabold text-base text-[#141a17] leading-snug truncate">
                     {selectedPlace.name}
                   </h4>
                   <div className="text-xs font-bold text-[#006d43] leading-snug truncate">
@@ -288,12 +288,12 @@ export function GoogleMapsExplorer({
               </div>
 
               {/* Specific Information Details */}
-              <div className="flex flex-col gap-1 text-xs text-[#3d4a41] bg-[#faf2ee] p-2.5 rounded-xl border border-[#e9e1dd]">
+              <div className="flex flex-col gap-1 text-xs text-[#3d4a41] bg-[#f2f5f3] p-2.5 rounded-xl border border-[#dde5e0]">
                 <div className="flex items-center gap-1.5">
                   <span className="material-symbols-outlined text-[15px] text-[#006d43] shrink-0">
                     location_on
                   </span>
-                  <span className="font-semibold text-[#1e1b19]">{selectedPlace.address}</span>
+                  <span className="font-semibold text-[#141a17]">{selectedPlace.address}</span>
                 </div>
                 {selectedPlace.openHours && (
                   <div className="flex items-center gap-1.5">
@@ -326,7 +326,7 @@ export function GoogleMapsExplorer({
               </p>
 
               {/* Primary Link: Click on the link pops out to Google Maps */}
-              <div className="flex flex-wrap items-center gap-2 pt-1.5 border-t border-[#e9e1dd]">
+              <div className="flex flex-wrap items-center gap-2 pt-1.5 border-t border-[#dde5e0]">
                 <a
                   href={googleMapsPlaceUrl}
                   target="_blank"
@@ -342,7 +342,7 @@ export function GoogleMapsExplorer({
                   href={googleMapsDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[38px] py-1.5 px-2.5 rounded-xl bg-[#f4ece8] hover:bg-[#e9e1dd] text-[#1e1b19] font-bold text-xs transition-colors flex items-center justify-center gap-1"
+                  className="min-h-[38px] py-1.5 px-2.5 rounded-xl bg-[#eaf0ec] hover:bg-[#dde5e0] text-[#141a17] font-bold text-xs transition-colors flex items-center justify-center gap-1"
                 >
                   <span className="material-symbols-outlined text-[15px] text-[#006d43]">
                     directions
@@ -353,7 +353,7 @@ export function GoogleMapsExplorer({
                 <button
                   type="button"
                   onClick={() => onWriteReview(selectedPlace.id)}
-                  className="min-h-[38px] py-1.5 px-2.5 rounded-xl bg-[#f4ece8] hover:bg-[#e9e1dd] text-[#1e1b19] font-bold text-xs transition-colors cursor-pointer"
+                  className="min-h-[38px] py-1.5 px-2.5 rounded-xl bg-[#eaf0ec] hover:bg-[#dde5e0] text-[#141a17] font-bold text-xs transition-colors cursor-pointer"
                 >
                   Review
                 </button>
@@ -439,12 +439,12 @@ export function GoogleMapsCoordinatePicker({
             {hintText || 'Click anywhere on the Hoàn Kiếm map below to pin exact GPS coordinates:'}
           </span>
           <div className="flex items-center gap-2">
-            <div className="inline-flex rounded-lg bg-white border border-[#e9e1dd] p-0.5">
+            <div className="inline-flex rounded-lg bg-white border border-[#dde5e0] p-0.5">
               <button
                 type="button"
                 onClick={() => setFreeTab('pin')}
                 className={`px-2 py-0.5 rounded-md text-[11px] font-bold cursor-pointer transition-colors ${
-                  freeTab === 'pin' ? 'bg-[#006d43] text-white' : 'text-[#3d4a41] hover:text-[#1e1b19]'
+                  freeTab === 'pin' ? 'bg-[#006d43] text-white' : 'text-[#3d4a41] hover:text-[#141a17]'
                 }`}
               >
                 Pin Picker
@@ -453,7 +453,7 @@ export function GoogleMapsCoordinatePicker({
                 type="button"
                 onClick={() => setFreeTab('gmap')}
                 className={`px-2 py-0.5 rounded-md text-[11px] font-bold cursor-pointer transition-colors ${
-                  freeTab === 'gmap' ? 'bg-[#006d43] text-white' : 'text-[#3d4a41] hover:text-[#1e1b19]'
+                  freeTab === 'gmap' ? 'bg-[#006d43] text-white' : 'text-[#3d4a41] hover:text-[#141a17]'
                 }`}
               >
                 Google Maps
@@ -488,7 +488,7 @@ export function GoogleMapsCoordinatePicker({
               }
             }}
             data-testid="free-coord-picker-canvas"
-            className="relative w-full h-[196px] rounded-xl overflow-hidden border border-[#e9e1dd] bg-[#f5ede7] cursor-crosshair select-none"
+            className="relative w-full h-[196px] rounded-xl overflow-hidden border border-[#dde5e0] bg-[#f5ede7] cursor-crosshair select-none"
           >
             {/* Interactive Stylized Hoàn Kiếm District Map (Lake + Old Quarter Streets + French Quarter) */}
             <svg
@@ -542,7 +542,7 @@ export function GoogleMapsCoordinatePicker({
             </div>
           </div>
         ) : (
-          <div className="w-full h-[196px] rounded-xl overflow-hidden border border-[#e9e1dd] bg-white">
+          <div className="w-full h-[196px] rounded-xl overflow-hidden border border-[#dde5e0] bg-white">
             <iframe
               key={`${safeCoords.lat},${safeCoords.lng}`}
               src={freeEmbedUrl}
@@ -570,7 +570,7 @@ export function GoogleMapsCoordinatePicker({
             {safeCoords.lat.toFixed(4)}, {safeCoords.lng.toFixed(4)}
           </span>
         </div>
-        <div className="w-full h-[210px] rounded-xl overflow-hidden border border-[#e9e1dd] relative">
+        <div className="w-full h-[210px] rounded-xl overflow-hidden border border-[#dde5e0] relative">
           <Map
             mapId="DEMO_MAP_ID"
             defaultCenter={safeCoords}

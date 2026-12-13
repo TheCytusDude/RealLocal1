@@ -136,7 +136,7 @@ export function ReviewModal({
 
   return (
     <div
-      className="modal-backdrop-enter fixed inset-0 z-50 bg-[#1e1b19]/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+      className="modal-backdrop-enter fixed inset-0 z-50 bg-[#141a17]/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -144,24 +144,24 @@ export function ReviewModal({
       data-testid="review-modal"
     >
       <div
-        className="modal-panel-enter relative overflow-hidden bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-beautiful-lg border border-[#e9e1dd] my-8"
+        className="modal-panel-enter relative overflow-hidden bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-beautiful-lg border border-[#dde5e0] my-8"
         onClick={(e) => e.stopPropagation()}
       >
         {isSaving && (
           <div
-            className="absolute top-0 left-0 right-0 h-1 bg-[#e9e1dd] overflow-hidden"
+            className="absolute top-0 left-0 right-0 h-1 bg-[#dde5e0] overflow-hidden"
             aria-hidden="true"
           >
             <div className="h-full w-full bg-[#00aa6c] progress-indeterminate" />
           </div>
         )}
-        <div className="flex items-start justify-between gap-4 mb-5 pb-4 border-b border-[#f4ece8]">
+        <div className="flex items-start justify-between gap-4 mb-5 pb-4 border-b border-[#eaf0ec]">
           <div>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#00aa6c]/15 text-[#006d43] font-bold text-xs mb-1">
               <span className="material-symbols-outlined text-[14px]">rate_review</span>
               {t.badge}
             </span>
-            <h3 id="review-modal-title" className="font-extrabold text-xl sm:text-2xl text-[#1e1b19]">
+            <h3 id="review-modal-title" className="font-extrabold text-xl sm:text-2xl text-[#141a17]">
               {editingReview ? t.editTitle : t.writeTitle}
             </h3>
           </div>
@@ -169,7 +169,7 @@ export function ReviewModal({
             type="button"
             onClick={onClose}
             aria-label={t.cancel}
-            className="btn-tactile min-w-[44px] min-h-[44px] rounded-xl bg-[#f4ece8] hover:bg-[#e9e1dd] flex items-center justify-center text-[#1e1b19] cursor-pointer"
+            className="btn-tactile min-w-[44px] min-h-[44px] rounded-xl bg-[#eaf0ec] hover:bg-[#dde5e0] flex items-center justify-center text-[#141a17] cursor-pointer"
           >
             <span className="material-symbols-outlined text-[20px]">close</span>
           </button>
@@ -188,7 +188,7 @@ export function ReviewModal({
         <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
           {/* Target Spot Select */}
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="modal-review-place-select" className="text-xs font-bold text-[#1e1b19]">
+            <label htmlFor="modal-review-place-select" className="text-xs font-bold text-[#141a17]">
               {t.targetSpot}
             </label>
             <select
@@ -196,7 +196,7 @@ export function ReviewModal({
               value={placeId}
               onChange={(e) => setPlaceId(e.target.value)}
               disabled={Boolean(editingReview)}
-              className="min-h-[44px] px-3.5 rounded-xl bg-[#faf2ee] text-[#1e1b19] text-sm border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] cursor-pointer disabled:opacity-60"
+              className="min-h-[44px] px-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] cursor-pointer disabled:opacity-60"
             >
               {reviewablePlaces.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -208,7 +208,7 @@ export function ReviewModal({
 
           {/* Self-Declared Identity */}
           <div className="flex flex-col gap-1.5">
-            <span className="text-xs font-bold text-[#1e1b19]">{t.perspective}</span>
+            <span className="text-xs font-bold text-[#141a17]">{t.perspective}</span>
             <div className="grid grid-cols-2 gap-3">
               <button
                 type="button"
@@ -217,13 +217,13 @@ export function ReviewModal({
                 className={`min-h-[48px] p-3 rounded-xl text-left transition-colors cursor-pointer border flex items-center gap-2.5 ${
                   role === 'Local resident'
                     ? 'bg-[#007a4b]/10 border-[#007a4b] ring-1 ring-[#007a4b]'
-                    : 'bg-[#faf2ee] border-[#e9e1dd] hover:bg-[#f4ece8]'
+                    : 'bg-[#f2f5f3] border-[#dde5e0] hover:bg-[#eaf0ec]'
                 }`}
               >
                 <span aria-hidden="true" className="material-symbols-outlined text-[20px] text-[#006d43]">home_pin</span>
                 <div>
-                  <div className="text-xs font-bold text-[#1e1b19]">{t.localTitle}</div>
-                  <div className="text-[10px] text-[#525e55]">{t.localSub}</div>
+                  <div className="text-xs font-bold text-[#141a17]">{t.localTitle}</div>
+                  <div className="text-[11px] text-[#45544c]">{t.localSub}</div>
                 </div>
               </button>
 
@@ -234,13 +234,13 @@ export function ReviewModal({
                 className={`min-h-[48px] p-3 rounded-xl text-left transition-colors cursor-pointer border flex items-center gap-2.5 ${
                   role === 'Visitor'
                     ? 'bg-[#007a4b]/10 border-[#007a4b] ring-1 ring-[#007a4b]'
-                    : 'bg-[#faf2ee] border-[#e9e1dd] hover:bg-[#f4ece8]'
+                    : 'bg-[#f2f5f3] border-[#dde5e0] hover:bg-[#eaf0ec]'
                 }`}
               >
                 <span aria-hidden="true" className="material-symbols-outlined text-[20px] text-[#006d43]">luggage</span>
                 <div>
-                  <div className="text-xs font-bold text-[#1e1b19]">{t.visitorTitle}</div>
-                  <div className="text-[10px] text-[#525e55]">{t.visitorSub}</div>
+                  <div className="text-xs font-bold text-[#141a17]">{t.visitorTitle}</div>
+                  <div className="text-[11px] text-[#45544c]">{t.visitorSub}</div>
                 </div>
               </button>
             </div>
@@ -249,7 +249,7 @@ export function ReviewModal({
           {/* 0.0 - 5.0 Rating Scale */}
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between">
-              <label htmlFor="modal-review-rating-slider" className="text-xs font-bold text-[#1e1b19]">
+              <label htmlFor="modal-review-rating-slider" className="text-xs font-bold text-[#141a17]">
                 {t.ratingScale}
               </label>
               <span className="text-xs font-extrabold text-[#006d43]" data-testid="modal-rating-display">
@@ -282,7 +282,7 @@ export function ReviewModal({
                 value={rating}
                 onChange={(e) => setRating(clampRating(Number(e.target.value)))}
                 aria-label="Exact rating score between 0.0 and 5.0"
-                className="w-20 min-h-[40px] px-2.5 rounded-xl bg-[#faf2ee] text-[#1e1b19] font-extrabold text-xs border border-[#e9e1dd] text-center focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+                className="w-20 min-h-[40px] px-2.5 rounded-xl bg-[#f2f5f3] text-[#141a17] font-extrabold text-xs border border-[#dde5e0] text-center focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
               />
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
@@ -298,7 +298,7 @@ export function ReviewModal({
                     className={`min-w-[44px] min-h-[38px] px-2.5 rounded-xl flex items-center justify-center font-bold text-xs transition-colors duration-150 cursor-pointer border ${
                       isSelected
                         ? 'bg-[#007a4b] text-white border-[#007a4b] shadow-xs'
-                        : 'bg-[#faf2ee] text-[#3d4a41] border-[#e9e1dd] hover:bg-[#f4ece8]'
+                        : 'bg-[#f2f5f3] text-[#3d4a41] border-[#dde5e0] hover:bg-[#eaf0ec]'
                     }`}
                   >
                     ● {val.toFixed(1)}
@@ -310,7 +310,7 @@ export function ReviewModal({
 
           {/* Author Name */}
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="modal-review-author" className="text-xs font-bold text-[#1e1b19]">
+            <label htmlFor="modal-review-author" className="text-xs font-bold text-[#141a17]">
               {t.displayName}
             </label>
             <input
@@ -320,14 +320,14 @@ export function ReviewModal({
               onChange={(e) => setAuthorName(e.target.value)}
               maxLength={REVIEW_CONSTRAINTS.AUTHOR_MAX_LEN}
               placeholder={t.displayNamePlaceholder}
-              className="min-h-[44px] px-3.5 rounded-xl bg-[#faf2ee] text-[#1e1b19] text-sm border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+              className="min-h-[44px] px-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
               required
             />
           </div>
 
           {/* Review Comment */}
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="modal-review-comment" className="text-xs font-bold text-[#1e1b19]">
+            <label htmlFor="modal-review-comment" className="text-xs font-bold text-[#141a17]">
               {t.notesLabel}
             </label>
             <textarea
@@ -337,17 +337,17 @@ export function ReviewModal({
               onChange={(e) => setComment(e.target.value)}
               maxLength={REVIEW_CONSTRAINTS.COMMENT_MAX_LEN}
               placeholder={t.notesPlaceholder}
-              className="p-3.5 rounded-xl bg-[#faf2ee] text-[#1e1b19] text-sm border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] resize-none"
+              className="p-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] resize-none"
               required
             />
           </div>
 
           {/* Actions */}
-          <div className="pt-3 border-t border-[#f4ece8] flex items-center justify-end gap-3">
+          <div className="pt-3 border-t border-[#eaf0ec] flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="btn-tactile min-h-[44px] px-5 py-2.5 rounded-xl bg-[#f4ece8] hover:bg-[#e9e1dd] text-[#1e1b19] font-bold text-sm cursor-pointer"
+              className="btn-tactile min-h-[44px] px-5 py-2.5 rounded-xl bg-[#eaf0ec] hover:bg-[#dde5e0] text-[#141a17] font-bold text-sm cursor-pointer"
             >
               {t.cancel}
             </button>

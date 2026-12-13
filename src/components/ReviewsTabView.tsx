@@ -67,27 +67,27 @@ export function ReviewsTabView({
   const sectionHeading = lang === 'vn' ? t.vnSectionTitle : t.enSectionTitle;
 
   return (
-    <div data-testid="reviews-standalone-tab-view" className="min-h-dvh flex flex-col bg-[#fff8f5] text-[#1e1b19]">
+    <div data-testid="reviews-standalone-tab-view" className="min-h-dvh flex flex-col bg-[#f8faf9] text-[#141a17]">
       {/* Standalone Header Bar */}
-      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#e9e1dd]">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#dde5e0]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
           <a
             href="/"
             data-testid="reviews-tab-back-link"
-            className="btn-tactile min-h-[36px] px-3 py-1.5 rounded-xl bg-[#faf2ee] hover:bg-[#f4ece8] text-[#1e1b19] border border-[#e9e1dd] font-bold text-xs inline-flex items-center gap-1.5"
+            className="btn-tactile min-h-[36px] px-3 py-1.5 rounded-xl bg-[#f2f5f3] hover:bg-[#eaf0ec] text-[#141a17] border border-[#dde5e0] font-bold text-xs inline-flex items-center gap-1.5"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-[#006d43]" aria-hidden="true" />
             <span>{t.backToDirectory}</span>
           </a>
 
           <div className="flex items-center gap-2">
-            <div className="flex items-center p-0.5 rounded-lg bg-[#f4ece8] border border-[#e9e1dd] text-xs font-bold">
+            <div className="flex items-center p-0.5 rounded-lg bg-[#eaf0ec] border border-[#dde5e0] text-xs font-bold">
               <button
                 type="button"
                 data-testid="standalone-header-lang-en"
                 onClick={() => onChangeLang('en')}
                 className={`px-2.5 py-1 rounded-md cursor-pointer ${
-                  lang === 'en' ? 'bg-white text-[#1e1b19] shadow-xs' : 'text-[#525e55]'
+                  lang === 'en' ? 'bg-white text-[#141a17] shadow-xs' : 'text-[#525e55]'
                 }`}
               >
                 EN
@@ -97,7 +97,7 @@ export function ReviewsTabView({
                 data-testid="standalone-header-lang-vn"
                 onClick={() => onChangeLang('vn')}
                 className={`px-2.5 py-1 rounded-md cursor-pointer ${
-                  lang === 'vn' ? 'bg-white text-[#1e1b19] shadow-xs' : 'text-[#525e55]'
+                  lang === 'vn' ? 'bg-white text-[#141a17] shadow-xs' : 'text-[#525e55]'
                 }`}
               >
                 VN
@@ -122,7 +122,7 @@ export function ReviewsTabView({
             <span className="text-xs font-extrabold text-[#006d43] inline-flex items-center gap-1 mb-1">
               {t.liveSync}
             </span>
-            <h1 className="font-extrabold text-2xl sm:text-3xl text-[#1e1b19]">{sectionHeading}</h1>
+            <h1 className="font-extrabold text-2xl sm:text-3xl text-[#141a17]">{sectionHeading}</h1>
           </div>
         </div>
 
@@ -137,7 +137,7 @@ export function ReviewsTabView({
                 <span className="px-2 py-0.5 rounded-md bg-[#007a4b] text-white text-[11px] font-extrabold uppercase">
                   {classifyReviewLanguage(focusedReview.comment).toUpperCase()}
                 </span>
-                <span className="font-bold text-sm text-[#1e1b19]">
+                <span className="font-bold text-sm text-[#141a17]">
                   {focusedReview.authorName || focusedReview.author}
                 </span>
                 <span className="text-xs font-semibold text-[#006d43]">
@@ -149,7 +149,7 @@ export function ReviewsTabView({
                 {formatRating(focusedReview.rating)} / 5.0
               </span>
             </div>
-            <p className="text-sm text-[#1e1b19] leading-relaxed">
+            <p className="text-sm text-[#141a17] leading-relaxed">
               &ldquo;{focusedReview.comment}&rdquo;
             </p>
             <span className="text-xs text-[#525e55]">
@@ -159,9 +159,9 @@ export function ReviewsTabView({
         )}
 
         {/* Active Language Indicator + Spot/Sort/Rating Filters */}
-        <div className="p-4 rounded-2xl bg-white border border-[#e9e1dd] flex flex-col gap-3">
+        <div className="p-4 rounded-2xl bg-white border border-[#dde5e0] flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2.5">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#f4ece8] border border-[#e9e1dd] text-xs font-extrabold text-[#006d43]">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#eaf0ec] border border-[#dde5e0] text-xs font-extrabold text-[#006d43]">
               <Globe className="w-3.5 h-3.5" aria-hidden="true" />
               <span>
                 {lang === 'vn' ? t.langVn : t.langEn} ({languageScoped.length})
@@ -174,7 +174,7 @@ export function ReviewsTabView({
                 data-testid="standalone-place-select"
                 value={placeFilter}
                 onChange={(e) => setPlaceFilter(e.target.value)}
-                className="min-h-[36px] max-w-[260px] px-3 py-1 rounded-xl bg-white text-[#1e1b19] text-xs font-bold border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] cursor-pointer"
+                className="min-h-[36px] max-w-[260px] px-3 py-1 rounded-xl bg-white text-[#141a17] text-xs font-bold border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] cursor-pointer"
               >
                 <option value="">{t.allPlacesLabel}</option>
                 {activePlaces.map((p) => (
@@ -189,7 +189,7 @@ export function ReviewsTabView({
                 data-testid="standalone-sort-select"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as ReviewSortOrder)}
-                className="min-h-[36px] px-3 py-1 rounded-xl bg-white text-[#1e1b19] text-xs font-bold border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] cursor-pointer"
+                className="min-h-[36px] px-3 py-1 rounded-xl bg-white text-[#141a17] text-xs font-bold border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] cursor-pointer"
               >
                 <option value="recent">{t.sortRecent}</option>
                 <option value="worst-to-best">{t.sortWorstToBest}</option>
@@ -220,7 +220,7 @@ export function ReviewsTabView({
                       ? tier.id === 'low'
                         ? 'bg-[#8c2d19] text-white border-[#8c2d19]'
                         : 'bg-[#007a4b] text-white border-[#007a4b]'
-                      : 'bg-[#faf2ee] text-[#3d4a41] border-[#e9e1dd]'
+                      : 'bg-[#f2f5f3] text-[#3d4a41] border-[#dde5e0]'
                   }`}
                 >
                   {tier.label} ({tier.count})
@@ -232,7 +232,7 @@ export function ReviewsTabView({
 
         {/* Review Cards */}
         {filteredReviews.length === 0 ? (
-          <div className="p-8 rounded-2xl bg-white text-center text-sm text-[#525e55] border border-[#e9e1dd]">
+          <div className="p-8 rounded-2xl bg-white text-center text-sm text-[#525e55] border border-[#dde5e0]">
             {t.noLangMatches}
           </div>
         ) : (
@@ -247,7 +247,7 @@ export function ReviewsTabView({
                 <article
                   key={`tab-${rev.id}`}
                   data-testid={`standalone-review-card-${rev.id}`}
-                  className="p-4 rounded-2xl bg-white border border-[#eae2dd] flex flex-col gap-2.5"
+                  className="p-4 rounded-2xl bg-white border border-[#dde5e0] flex flex-col gap-2.5"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-2.5 min-w-0">
@@ -262,13 +262,13 @@ export function ReviewsTabView({
                       </span>
                       <div className="min-w-0">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="font-bold text-sm text-[#1e1b19]">{displayAuthor}</span>
+                          <span className="font-bold text-sm text-[#141a17]">{displayAuthor}</span>
                           <span className={`text-xs font-semibold ${isLocal ? 'text-[#006d43]' : 'text-[#525e55]'}`}>
                             · {translateRoleLabel(rev.role, lang)}
                           </span>
                         </div>
                         <span className="text-xs text-[#525e55]">
-                          {t.forPlace} <strong className="text-[#1e1b19]">{rev.placeName}</strong> · {rev.time}
+                          {t.forPlace} <strong className="text-[#141a17]">{rev.placeName}</strong> · {rev.time}
                         </span>
                       </div>
                     </div>
@@ -277,7 +277,7 @@ export function ReviewsTabView({
                       <div className="flex items-center gap-0.5" aria-hidden="true">
                         {bubbles.map((b, i) => (
                           <span key={i} className="relative inline-block w-3.5 h-3.5">
-                            <Star className="w-3.5 h-3.5 text-[#d6ccc6] fill-[#eee7e3]" />
+                            <Star className="w-3.5 h-3.5 text-[#d6ccc6] fill-[#e5ece7]" />
                             {b === 'full' && (
                               <Star className="w-3.5 h-3.5 text-[#e08e00] fill-[#f59e0b] absolute inset-0" />
                             )}
@@ -289,13 +289,13 @@ export function ReviewsTabView({
                           </span>
                         ))}
                       </div>
-                      <span className="font-bold text-xs text-[#1e1b19] tabular-nums">
+                      <span className="font-bold text-xs text-[#141a17] tabular-nums">
                         {formatRating(rev.rating)} / 5.0
                       </span>
                     </div>
                   </div>
 
-                  <p className="text-sm text-[#3d4a41] leading-relaxed">&ldquo;{rev.comment}&rdquo;</p>
+                  <p className="max-w-[65ch] text-sm text-[#3d4a41] leading-relaxed">&ldquo;{rev.comment}&rdquo;</p>
                 </article>
               );
             })}

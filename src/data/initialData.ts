@@ -13,7 +13,7 @@ interface SeedSpotConfig {
   reviewCount: number;
   googleReviewsText: string;
   googleCategory: string;
-  openHours: string;
+  openHours?: string;
   priceRange: string;
   priceLevel: 1 | 2 | 3;
   phone?: string;
@@ -625,6 +625,120 @@ const SEED_SPOTS_25_TO_31: SeedSpotConfig[] = [
   }
 ];
 
+const SEED_SPOTS_32_TO_35: SeedSpotConfig[] = [
+  {
+    pinNumber: 32,
+    name: 'BÒ NẦM NƯỚNG TÙNG QUẨY',
+    featuredDish: 'Bò nầm nướng giấy bạc',
+    address: '6B P. Cửa Đông, Phố cổ Hà Nội, Hoàn Kiếm, Hà Nội 000084',
+    zone: 'Cửa Đông',
+    lat: 21.0347,
+    lng: 105.8469,
+    rating: 4.9,
+    reviewCount: 181,
+    googleReviewsText: '181 bài viết',
+    googleCategory: 'Nhà hàng món nướng',
+    openHours: '10:00–15:00 & 17:00–22:30',
+    priceRange: '100.000 – 300.000 ₫',
+    priceLevel: 2,
+    meals: ['Lunch', 'Dinner'],
+    cuisines: ['Vietnamese', 'Street Food', 'Specialty'],
+    dietary: [],
+    dishes: ['Bò nầm nướng', 'Nầm nướng giấy bạc', 'Bò nướng'],
+    badges: ['Local Favorite'],
+    imageUrl:
+      'https://lh3.googleusercontent.com/grass-cs/AABkmLe4X01b-ASeSvmqoHBWsGe-oNuV6U3Jrtlv34_M6dYner3MOMguvYgO5bWuz2CxV_cXAeQrABrreVE70wxtU-jMc7o9dEc_BN-vRHTlv6ll0xUPphE8iNtiq6JJzBR-YaTVhRiNfk7-UlJ9=w800-h500-k-no',
+    googleMapsUrl:
+      'https://www.google.com/maps/place/B%C3%92+N%E1%BA%A6M+N%C6%AF%E1%BB%9ANG+T%C3%99NG+QU%E1%BA%A8Y/@21.0346626,105.8468644,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab003abcb22b:0xf029781442b833e8!8m2!3d21.0346626!4d105.8468644!16s%2Fg%2F11z3zwsls8?entry=tts&hl=vi',
+    topQuote:
+      'Bò nầm nướng giấy bạc thơm ngon, tẩm ướp đậm đà, ăn rất cuốn. Không gian phố cổ rộng rãi, nhạc vui nhộn, tạo không khí sôi động, phù hợp tụ tập bạn bè.'
+  },
+  {
+    pinNumber: 33,
+    name: 'RuNam Phố Nhà Thờ',
+    featuredDish: 'Cà phê trứng lá dừa & Món Việt truyền thống',
+    address: '13 P. Nhà Thờ, Hoàn Kiếm, Hà Nội',
+    zone: 'Nhà Thờ',
+    lat: 21.0289,
+    lng: 105.8499,
+    rating: 4.3,
+    reviewCount: 669,
+    googleReviewsText: '669 bài viết',
+    googleCategory: 'Nhà hàng',
+    openHours: '07:00–23:00',
+    priceRange: '400.000 – 500.000 ₫',
+    priceLevel: 3,
+    phone: '+84 24 3928 6697',
+    website: 'caferunam.com',
+    meals: ['Breakfast', 'Lunch', 'Dinner'],
+    cuisines: ['Cafe', 'Vietnamese', 'Specialty'],
+    dietary: ['Vegetarian Friendly'],
+    dishes: ['Cà phê trứng lá dừa', 'Bánh canh cua', 'Kem bơ dừa'],
+    badges: ['Heritage View', "Travelers' Choice"],
+    imageUrl:
+      'https://lh3.googleusercontent.com/grass-cs/AL4_8Whh4zygltwlh_02sfhHH1Tnm8v_Uj9yQFx8XFzpLjHOXIIevGGFmXjqCWcDoXZfmkO434dgclOpqiZMg3dAhI0plwRzgEZXxbw3WKEyJ59e0hGbDBU-sMe3DRAZ1FCx5-9eEB1h6Jcejww=w800-h500-k-no',
+    googleMapsUrl:
+      'https://www.google.com/maps/place/RuNam+Ph%E1%BB%91+Nh%C3%A0+Th%E1%BB%9D/@21.0289113,105.8499351,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab2c733cb593:0x3b367dc6211e9ef3!8m2!3d21.0289113!4d105.8499351!16s%2Fg%2F11t29n2hwz?entry=tts&hl=vi',
+    topQuote:
+      'Nhà hàng nằm ở phố Nhà Thờ, ngay gần Nhà Thờ Lớn. Hai món cafe trứng và cafe trứng lá dừa rất độc đáo, cùng nhiều món ăn truyền thống Việt Nam.'
+  },
+  {
+    pinNumber: 34,
+    name: 'Ngan ngon Trâm',
+    featuredDish: 'Ngan cháy tỏi & Bún măng ngan',
+    address: '42 P. Hàng Nón, Phố cổ Hà Nội, Hoàn Kiếm, Hà Nội',
+    zone: 'Old Quarter',
+    lat: 21.0326,
+    lng: 105.8476,
+    rating: 4.4,
+    reviewCount: 491,
+    googleReviewsText: '491 bài viết',
+    googleCategory: 'Nhà hàng Việt Nam',
+    openHours: '10:00–23:30',
+    priceRange: '100.000 – 300.000 ₫',
+    priceLevel: 2,
+    phone: '+84 912 784 242',
+    website: 'facebook.com/nganngontram',
+    meals: ['Lunch', 'Dinner'],
+    cuisines: ['Vietnamese', 'Street Food', 'Soups'],
+    dietary: [],
+    dishes: ['Ngan cháy tỏi', 'Ngan luộc', 'Canh măng tiết'],
+    badges: ['Local Favorite'],
+    imageUrl:
+      'https://lh3.googleusercontent.com/grass-cs/AABkmLflckOu63x37Vq-qjX7UFKU-9mP0Bv7H60Dg0OGagJj7MzJESsFjUXR1KqtZlRb2oDdC2NgSW9nvL9qXfCjnVYFNOgW4sD9TePZvYirSe0uGAaU5uMa8x7Z7AUYK1TqQt7i1s4po3yjNeSD=w800-h500-k-no',
+    googleMapsUrl:
+      'https://www.google.com/maps/place/Ngan+ngon+Tr%C3%A2m/@21.0325512,105.8476174,17z/data=!3m1!4b1!4m6!3m5!1s0x3135abff1e226ac9:0xc09a35f169d29fec!8m2!3d21.0325512!4d105.8476174!16s%2Fg%2F11j1zpbhc_?entry=tts&hl=vi',
+    topQuote:
+      'Ngan siêu ngon, không bị hôi. Gọi combo 300k cho 2 người ăn no căng, ngan luộc ngọt thịt, ngan cháy tỏi nêm nếm gia vị vừa vặn, nước chấm đỉnh.'
+  },
+  {
+    pinNumber: 35,
+    name: 'Bún riêu tôm Cô Hương Béo',
+    featuredDish: 'Bún riêu tôm',
+    address: '15D Hàng Cót, Phố cổ Hà Nội, Hoàn Kiếm, Hà Nội',
+    zone: 'Phùng Hưng',
+    lat: 21.0384,
+    lng: 105.8472,
+    rating: 3.8,
+    reviewCount: 137,
+    googleReviewsText: '137 bài viết',
+    googleCategory: 'Nhà hàng Việt Nam',
+    priceRange: '65.000 – 120.000 ₫',
+    priceLevel: 2,
+    meals: ['Breakfast', 'Lunch', 'Dinner'],
+    cuisines: ['Vietnamese', 'Street Food', 'Soups'],
+    dietary: [],
+    dishes: ['Bún riêu tôm', 'Chả tôm', 'Nem'],
+    badges: ['Local Favorite'],
+    imageUrl:
+      'https://lh3.googleusercontent.com/grass-cs/AL4_8Whw4Ru_5PYdXTxZ1iafzj4HrGLxU-06m5zZRn6_aiySNrALQrsnXgRmUQ7ZNgcandeG3okk5KWxNxpEiEfYHPlphLlGTAiHLlPARKPj-o4l0DkVFE2xm2eUxufaO3pRH-l1fRkT=w800-h500-k-no',
+    googleMapsUrl:
+      'https://www.google.com/maps/place/B%C3%BAn+ri%C3%AAu+t%C3%B4m+C%C3%B4+H%C6%B0%C6%A1ng+B%C3%A9o/@21.0384363,105.8472061,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab0003e46697:0x65341783d6e383f!8m2!3d21.0384363!4d105.8472061!16s%2Fg%2F11yltrjv4h?entry=tts&hl=vi',
+    topQuote:
+      'Quán sạch sẽ, đồ ăn ngon và khá đầy đặn. Một bát bún nước dùng đậm đà, topping nhiều, thịt mềm, chả và đậu đều ngon.'
+  }
+];
+
 function buildSeedPlace(cfg: SeedSpotConfig): Place {
   const id = `place-${cfg.pinNumber}`;
   const macro = SPECIALTY_PLACE_MACROS[id];
@@ -1087,11 +1201,12 @@ export const INITIAL_PLACES: Place[] = [
     }
   },
   ...SEED_SPOTS_25_TO_31.map(buildSeedPlace),
+  ...SEED_SPOTS_32_TO_35.map(buildSeedPlace),
   ...[
     { zone: 'Cửa Đông' as Zone, lat: 21.0352, lng: 105.8468 },
     { zone: 'Nhà Thờ' as Zone, lat: 21.0296, lng: 105.8484 }
   ].map((slot, idx): Place => {
-    const pinNumber = 32 + idx;
+    const pinNumber = 36 + idx;
     return {
       id: `place-${pinNumber}`,
       pinNumber,

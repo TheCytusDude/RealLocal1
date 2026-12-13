@@ -41,7 +41,7 @@ function renderStarRow(rating: number) {
         const half = diff >= 0.25 && diff < 0.75;
         return (
           <span key={starIndex} className="relative inline-block w-3.5 h-3.5">
-            <Star className="w-3.5 h-3.5 text-[#d6ccc6] fill-[#eee7e3]" />
+            <Star className="w-3.5 h-3.5 text-[#d6ccc6] fill-[#e5ece7]" />
             {filled && (
               <Star className="w-3.5 h-3.5 text-[#e08e00] fill-[#f59e0b] absolute inset-0" />
             )}
@@ -133,7 +133,7 @@ export function ReviewPopoutModal({
         animate={{ opacity: 1 }}
         exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0 }}
         transition={{ duration: shouldReduceMotion ? 0 : 0.18 }}
-        className="fixed inset-0 z-[70] bg-[#1e1b19]/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+        className="fixed inset-0 z-[70] bg-[#141a17]/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
         onClick={onClose}
         role="dialog"
         aria-modal="true"
@@ -145,11 +145,11 @@ export function ReviewPopoutModal({
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.985 }}
           transition={{ duration: shouldReduceMotion ? 0 : 0.22, ease: [0.16, 1, 0.3, 1] }}
-          className="bg-[#fff8f5] rounded-3xl max-w-4xl w-full shadow-beautiful-lg border border-[#e9e1dd] my-4 max-h-[90vh] flex flex-col overflow-hidden"
+          className="bg-[#f8faf9] rounded-3xl max-w-4xl w-full shadow-beautiful-lg border border-[#dde5e0] my-4 max-h-[90vh] flex flex-col overflow-hidden"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Pop-out Header */}
-          <div className="bg-white px-5 sm:px-6 py-4 border-b border-[#e9e1dd] flex items-center justify-between gap-3 shrink-0">
+          <div className="bg-white px-5 sm:px-6 py-4 border-b border-[#dde5e0] flex items-center justify-between gap-3 shrink-0">
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap mb-0.5">
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#e6f4ee] text-[#006d43] text-[11px] font-extrabold">
@@ -162,7 +162,7 @@ export function ReviewPopoutModal({
               </div>
               <h2
                 id="review-popout-title"
-                className="font-extrabold text-lg sm:text-xl text-[#1e1b19] truncate"
+                className="font-extrabold text-lg sm:text-xl text-[#141a17] truncate"
               >
                 {sectionHeading}
               </h2>
@@ -172,14 +172,14 @@ export function ReviewPopoutModal({
               <div
                 role="group"
                 aria-label="Language mode"
-                className="cc-capsule-track inline-flex p-0.5 rounded-lg bg-[#efe5df] border border-[#e3d9d3]"
+                className="cc-capsule-track inline-flex p-0.5 rounded-lg bg-[#e4ebe6] border border-[#e3d9d3]"
               >
                 <button
                   type="button"
                   data-testid="popout-lang-en"
                   onClick={() => onChangeLang('en')}
                   className={`min-h-[30px] px-2.5 py-0.5 rounded-md text-xs font-extrabold cursor-pointer ${
-                    lang === 'en' ? 'bg-[#1e1b19] text-white' : 'text-[#525e55] hover:text-[#1e1b19]'
+                    lang === 'en' ? 'bg-[#141a17] text-white' : 'text-[#525e55] hover:text-[#141a17]'
                   }`}
                 >
                   EN
@@ -189,7 +189,7 @@ export function ReviewPopoutModal({
                   data-testid="popout-lang-vn"
                   onClick={() => onChangeLang('vn')}
                   className={`min-h-[30px] px-2.5 py-0.5 rounded-md text-xs font-extrabold cursor-pointer ${
-                    lang === 'vn' ? 'bg-[#1e1b19] text-white' : 'text-[#525e55] hover:text-[#1e1b19]'
+                    lang === 'vn' ? 'bg-[#141a17] text-white' : 'text-[#525e55] hover:text-[#141a17]'
                   }`}
                 >
                   VN
@@ -213,7 +213,7 @@ export function ReviewPopoutModal({
                 data-testid="review-popout-close-btn"
                 onClick={onClose}
                 aria-label={tModal.close}
-                className="btn-tactile min-w-[40px] min-h-[40px] rounded-full bg-[#f4ece8] hover:bg-[#e9e1dd] text-[#1e1b19] flex items-center justify-center cursor-pointer"
+                className="btn-tactile min-w-[40px] min-h-[40px] rounded-full bg-[#eaf0ec] hover:bg-[#dde5e0] text-[#141a17] flex items-center justify-center cursor-pointer"
               >
                 <X className="w-5 h-5" aria-hidden="true" />
               </button>
@@ -234,7 +234,7 @@ export function ReviewPopoutModal({
                       <Sparkles className="w-3 h-3" aria-hidden="true" />
                       <span>{tModal.focusBadge}</span>
                     </span>
-                    <span className="font-bold text-sm text-[#1e1b19]">
+                    <span className="font-bold text-sm text-[#141a17]">
                       {focusedReview.authorName || focusedReview.author || t.verifiedDiner}
                     </span>
                     <span className="text-xs font-semibold text-[#006d43]">
@@ -248,12 +248,12 @@ export function ReviewPopoutModal({
                     </span>
                   </div>
                 </div>
-                <p className="text-sm text-[#1e1b19] leading-relaxed">
+                <p className="text-sm text-[#141a17] leading-relaxed">
                   &ldquo;{focusedReview.comment}&rdquo;
                 </p>
                 <div className="flex items-center justify-between gap-2 flex-wrap text-xs text-[#525e55]">
                   <span>
-                    {t.forPlace} <strong className="text-[#1e1b19]">{focusedReview.placeName}</strong> ·{' '}
+                    {t.forPlace} <strong className="text-[#141a17]">{focusedReview.placeName}</strong> ·{' '}
                     {focusedReview.time}
                   </span>
                   <button
@@ -272,7 +272,7 @@ export function ReviewPopoutModal({
             )}
 
             {/* Filter & Search Bar */}
-            <div className="p-3.5 rounded-2xl bg-white border border-[#e9e1dd] flex flex-col gap-3">
+            <div className="p-3.5 rounded-2xl bg-white border border-[#dde5e0] flex flex-col gap-3">
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
                 <div className="sm:col-span-5 relative flex items-center">
                   <Search
@@ -285,7 +285,7 @@ export function ReviewPopoutModal({
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     placeholder={tModal.searchPlaceholder}
-                    className="w-full min-h-[38px] pl-9 pr-3 rounded-xl bg-[#faf2ee] text-xs font-semibold text-[#1e1b19] placeholder:text-[#525e55] border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+                    className="w-full min-h-[38px] pl-9 pr-3 rounded-xl bg-[#f2f5f3] text-xs font-semibold text-[#141a17] placeholder:text-[#525e55] border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
                   />
                 </div>
 
@@ -295,7 +295,7 @@ export function ReviewPopoutModal({
                     data-testid="popout-place-select"
                     value={placeFilter}
                     onChange={(e) => setPlaceFilter(e.target.value)}
-                    className="w-full min-h-[38px] px-3 rounded-xl bg-[#faf2ee] text-[#1e1b19] text-xs font-bold border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] cursor-pointer"
+                    className="w-full min-h-[38px] px-3 rounded-xl bg-[#f2f5f3] text-[#141a17] text-xs font-bold border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] cursor-pointer"
                   >
                     <option value="">{tModal.allSpots}</option>
                     {activePlaces.map((p) => (
@@ -312,7 +312,7 @@ export function ReviewPopoutModal({
                     data-testid="popout-sort-select"
                     value={sortBy}
                     onChange={(e) => setSortBy(e.target.value as ReviewSortOrder)}
-                    className="w-full min-h-[38px] px-3 rounded-xl bg-[#faf2ee] text-[#1e1b19] text-xs font-bold border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] cursor-pointer"
+                    className="w-full min-h-[38px] px-3 rounded-xl bg-[#f2f5f3] text-[#141a17] text-xs font-bold border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] cursor-pointer"
                   >
                     <option value="recent">{t.sortRecent}</option>
                     <option value="worst-to-best">{t.sortWorstToBest}</option>
@@ -343,7 +343,7 @@ export function ReviewPopoutModal({
                           ? tier.id === 'low'
                             ? 'bg-[#8c2d19] text-white border-[#8c2d19]'
                             : 'bg-[#007a4b] text-white border-[#007a4b]'
-                          : 'bg-[#faf2ee] text-[#3d4a41] border-[#e9e1dd] hover:border-[#007a4b]/40'
+                          : 'bg-[#f2f5f3] text-[#3d4a41] border-[#dde5e0] hover:border-[#007a4b]/40'
                       }`}
                     >
                       {tier.label} ({tier.count})
@@ -355,7 +355,7 @@ export function ReviewPopoutModal({
 
             {/* Review Cards Grid */}
             {sortedReviews.length === 0 ? (
-              <div className="p-8 rounded-2xl bg-white text-center text-sm text-[#525e55] border border-[#e9e1dd] flex flex-col items-center gap-3">
+              <div className="p-8 rounded-2xl bg-white text-center text-sm text-[#525e55] border border-[#dde5e0] flex flex-col items-center gap-3">
                 <p className="font-semibold">{tModal.noMatches}</p>
                 <button
                   type="button"
@@ -364,7 +364,7 @@ export function ReviewPopoutModal({
                     setRatingFilter('all');
                     setSearchTerm('');
                   }}
-                  className="btn-tactile px-4 py-2 rounded-xl bg-[#faf2ee] hover:bg-[#f4ece8] text-[#006d43] border border-[#e9e1dd] text-xs font-bold cursor-pointer"
+                  className="btn-tactile px-4 py-2 rounded-xl bg-[#f2f5f3] hover:bg-[#eaf0ec] text-[#006d43] border border-[#dde5e0] text-xs font-bold cursor-pointer"
                 >
                   {tModal.resetFilters}
                 </button>
@@ -387,7 +387,7 @@ export function ReviewPopoutModal({
                       className={`p-4 rounded-2xl bg-white border flex flex-col gap-2.5 transition-colors ${
                         isFocused
                           ? 'border-[#007a4b] ring-2 ring-[#00aa6c]/30'
-                          : 'border-[#eae2dd]'
+                          : 'border-[#dde5e0]'
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2.5">
@@ -403,7 +403,7 @@ export function ReviewPopoutModal({
                           </span>
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5 flex-wrap">
-                              <span className="font-bold text-sm text-[#1e1b19] truncate">
+                              <span className="font-bold text-sm text-[#141a17] truncate">
                                 {displayAuthor}
                               </span>
                               <span
@@ -415,7 +415,7 @@ export function ReviewPopoutModal({
                               </span>
                             </div>
                             <span className="text-xs text-[#525e55]">
-                              {t.forPlace} <strong className="text-[#1e1b19]">{rev.placeName}</strong>{' '}
+                              {t.forPlace} <strong className="text-[#141a17]">{rev.placeName}</strong>{' '}
                               · {rev.time}
                             </span>
                           </div>
@@ -423,25 +423,25 @@ export function ReviewPopoutModal({
 
                         <div className="flex items-center gap-1.5 shrink-0">
                           {renderStarRow(rev.rating)}
-                          <span className="font-bold text-xs text-[#1e1b19] tabular-nums">
+                          <span className="font-bold text-xs text-[#141a17] tabular-nums">
                             {formatRating(rev.rating)}
                           </span>
                         </div>
                       </div>
 
-                      <p className="text-sm text-[#3d4a41] leading-relaxed">
+                      <p className="max-w-[65ch] text-sm text-[#3d4a41] leading-relaxed">
                         &ldquo;{rev.comment}&rdquo;
                       </p>
 
                       {isOwner && (
-                        <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#f4ece8]">
+                        <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#eaf0ec]">
                           <button
                             type="button"
                             onClick={() => {
                               onClose();
                               onEditReview(rev);
                             }}
-                            className="btn-tactile min-h-[32px] px-2.5 py-1 rounded-lg bg-[#faf2ee] hover:bg-[#f4ece8] text-[#006d43] text-xs font-bold inline-flex items-center gap-1 cursor-pointer border border-[#e9e1dd]"
+                            className="btn-tactile min-h-[32px] px-2.5 py-1 rounded-lg bg-[#f2f5f3] hover:bg-[#eaf0ec] text-[#006d43] text-xs font-bold inline-flex items-center gap-1 cursor-pointer border border-[#dde5e0]"
                           >
                             <Pencil className="w-3 h-3" aria-hidden="true" />
                             <span>{t.edit}</span>

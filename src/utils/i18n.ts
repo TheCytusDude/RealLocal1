@@ -41,6 +41,12 @@ export interface TranslationBundle {
     logout: string;
     menuLabel: string;
   };
+  googleButton: {
+    connecting: string;
+    connectingLive: string;
+    signedIn: string;
+    signedInLive: string;
+  };
   hero: {
     title: string;
     subtitle: string;
@@ -57,6 +63,12 @@ export interface TranslationBundle {
     suggestionsLabel: string;
     popularSearchesLabel: string;
     noSearchMatches: string;
+    typewriterLead: string;
+    typewriterChipsLabel: string;
+    typewriterKw1: string;
+    typewriterKw2: string;
+    typewriterKw3: string;
+    typewriterKw4: string;
   };
   filters: {
     all: string;
@@ -97,6 +109,8 @@ export interface TranslationBundle {
     badgeHeritageLegend: string;
     badgeBestOfBest: string;
     badgeLakeLegend: string;
+    zoneStripLabel: string;
+    zoneFilterActive: string;
   };
   directory: {
     heading: string;
@@ -104,6 +118,14 @@ export interface TranslationBundle {
     swipeHint: string;
     swipeMode: string;
     gridMode: string;
+    azMode: string;
+    quickJump: string;
+    openSlotsBucket: string;
+    commandPaletteBtn: string;
+    zoneStripsHeading: string;
+    zoneStripsSub: string;
+    zoneStripsExplore: string;
+    spotsCountLabel: string;
     nextOpenSlot: string;
     addSpot: string;
     emptyTitle: string;
@@ -122,6 +144,23 @@ export interface TranslationBundle {
     prevAria: string;
     nextAria: string;
     pickRandom: string;
+    stackHeading: string;
+    stackSubtitle: string;
+    stackScrollAria: string;
+    stackCta: string;
+  };
+  commandPalette: {
+    title: string;
+    placeholder: string;
+    empty: string;
+    quickActionsLabel: string;
+    spotsLabel: string;
+    actionRandom: string;
+    actionReview: string;
+    actionAddSpot: string;
+    actionLang: string;
+    hintEsc: string;
+    hintNav: string;
   };
   reviews: {
     heading: string;
@@ -225,6 +264,9 @@ export interface TranslationBundle {
     contact: string;
     coordinates: string;
     foodMacros: string;
+    ingredientsToggle: string;
+    hideIngredients: string;
+    ingredientsEmpty: string;
     calories: string;
     protein: string;
     carbs: string;
@@ -411,6 +453,8 @@ export interface TranslationBundle {
   };
   toasts: {
     filtersReset: string;
+    filtersRestored: string;
+    undo: string;
     signedOut: string;
     signOutErr: string;
     signInRequiredPlace: string;
@@ -436,6 +480,12 @@ const EN_BUNDLE: TranslationBundle = {
     logout: 'Log out',
     menuLabel: 'Toggle navigation menu'
   },
+  googleButton: {
+    connecting: 'Connecting…',
+    connectingLive: 'Connecting to Google…',
+    signedIn: 'Signed in',
+    signedInLive: 'Signed in with Google'
+  },
   hero: {
     title: 'Hoàn Kiếm Food Guide',
     subtitle: 'Local & diner ratings across 13 Hoàn Kiếm food zones.',
@@ -451,7 +501,13 @@ const EN_BUNDLE: TranslationBundle = {
     quickHintLabel: 'Try:',
     suggestionsLabel: 'Matching Spots & Dishes',
     popularSearchesLabel: 'Popular Searches',
-    noSearchMatches: 'Press Find Spot to filter the directory'
+    noSearchMatches: 'Press Find Spot to filter the directory',
+    typewriterLead: 'Hoàn Kiếm Food Guide for',
+    typewriterChipsLabel: 'Select dish category to rewrite headline keyword',
+    typewriterKw1: 'phở bò',
+    typewriterKw2: 'egg coffee',
+    typewriterKw3: 'bún chả',
+    typewriterKw4: 'night stalls'
   },
   filters: {
     all: 'All',
@@ -491,7 +547,9 @@ const EN_BUNDLE: TranslationBundle = {
     badgeLocalFavorite: 'Local Favorite',
     badgeHeritageLegend: 'Heritage Legend',
     badgeBestOfBest: 'Best of the Best',
-    badgeLakeLegend: 'Lake Legend'
+    badgeLakeLegend: 'Lake Legend',
+    zoneStripLabel: 'Hoàn Kiếm Zones',
+    zoneFilterActive: 'Filtering'
   },
   directory: {
     heading: 'Swipe & Pick a Spot',
@@ -499,6 +557,14 @@ const EN_BUNDLE: TranslationBundle = {
     swipeHint: 'Scroll wheel, drag, or swipe',
     swipeMode: 'Swipe',
     gridMode: 'Grid',
+    azMode: 'A–Z',
+    quickJump: 'Quick Jump',
+    openSlotsBucket: 'Open Slots',
+    commandPaletteBtn: 'Jump',
+    zoneStripsHeading: 'Explore by Neighborhood Strip',
+    zoneStripsSub: 'Click any Hoàn Kiếm quarter to expand its highest-rated stall, then filter the directory.',
+    zoneStripsExplore: 'Filter Zone',
+    spotsCountLabel: 'spots',
     nextOpenSlot: 'Next Open Slot',
     addSpot: 'Add Spot',
     emptyTitle: 'No places or slots match these filters',
@@ -516,7 +582,24 @@ const EN_BUNDLE: TranslationBundle = {
     editPhotoAria: 'Edit photo for',
     prevAria: 'Previous place',
     nextAria: 'Next place',
-    pickRandom: 'Pick for me'
+    pickRandom: 'Pick for me',
+    stackHeading: 'Top Picks Stack',
+    stackSubtitle: 'Scroll inside the deck to stack top-rated Hoàn Kiếm stalls step by step, or click any card for full macros and map.',
+    stackScrollAria: 'Top rated Hoàn Kiếm food spots, scroll to browse',
+    stackCta: 'Pick a spot for me'
+  },
+  commandPalette: {
+    title: 'Quick Jump & Actions',
+    placeholder: 'Type a spot, dish, or zone in Hoàn Kiếm...',
+    empty: 'No matching stalls or actions found.',
+    quickActionsLabel: 'Quick Actions',
+    spotsLabel: 'Spots & Dishes',
+    actionRandom: 'Pick a Random Spot',
+    actionReview: 'Write a Review',
+    actionAddSpot: 'Add a Food Spot',
+    actionLang: 'Chuyển sang Tiếng Việt',
+    hintEsc: 'ESC to close',
+    hintNav: '↑↓ navigate · ↵ open'
   },
   reviews: {
     heading: 'Community Reviews',
@@ -620,6 +703,9 @@ const EN_BUNDLE: TranslationBundle = {
     contact: 'Contact',
     coordinates: 'Coordinates',
     foodMacros: 'Food Macros',
+    ingredientsToggle: 'VDD Ingredients & Prep Notes',
+    hideIngredients: 'Hide breakdown',
+    ingredientsEmpty: 'Single-dish macro estimate verified by local contributors.',
     calories: 'Calories',
     protein: 'Protein',
     carbs: 'Carbs',
@@ -806,6 +892,8 @@ const EN_BUNDLE: TranslationBundle = {
   },
   toasts: {
     filtersReset: 'All filters have been reset.',
+    filtersRestored: 'Previous filters restored.',
+    undo: 'Undo',
     signedOut: 'Signed out successfully.',
     signOutErr: 'Unable to sign out right now.',
     signInRequiredPlace: 'Please sign in with Google to save places.',
@@ -831,6 +919,12 @@ const VN_BUNDLE: TranslationBundle = {
     logout: 'Đăng xuất',
     menuLabel: 'Mở menu điều hướng'
   },
+  googleButton: {
+    connecting: 'Đang kết nối…',
+    connectingLive: 'Đang kết nối với Google…',
+    signedIn: 'Đã đăng nhập',
+    signedInLive: 'Đã đăng nhập bằng Google'
+  },
   hero: {
     title: 'Bản Đồ Ẩm Thực Hoàn Kiếm',
     subtitle: 'Đánh giá từ người dân địa phương & thực khách tại 13 khu vực Hoàn Kiếm.',
@@ -846,7 +940,13 @@ const VN_BUNDLE: TranslationBundle = {
     quickHintLabel: 'Gợi ý:',
     suggestionsLabel: 'Quán & Món Gợi Ý',
     popularSearchesLabel: 'Tìm Kiếm Phổ Biến',
-    noSearchMatches: 'Nhấn Tìm quán để lọc danh bạ'
+    noSearchMatches: 'Nhấn Tìm quán để lọc danh bạ',
+    typewriterLead: 'Bản Đồ Ẩm Thực Hoàn Kiếm cho',
+    typewriterChipsLabel: 'Chọn từ khóa món ăn để viết lại tiêu đề',
+    typewriterKw1: 'phở bò',
+    typewriterKw2: 'cà phê trứng',
+    typewriterKw3: 'bún chả',
+    typewriterKw4: 'quán đêm'
   },
   filters: {
     all: 'Tất cả',
@@ -886,7 +986,9 @@ const VN_BUNDLE: TranslationBundle = {
     badgeLocalFavorite: 'Quán quen địa phương',
     badgeHeritageLegend: 'Di sản lâu đời',
     badgeBestOfBest: 'Xuất sắc nhất',
-    badgeLakeLegend: 'Huyền thoại Bờ Hồ'
+    badgeLakeLegend: 'Huyền thoại Bờ Hồ',
+    zoneStripLabel: 'Khu Vực Hoàn Kiếm',
+    zoneFilterActive: 'Đang lọc'
   },
   directory: {
     heading: 'Vuốt & Chọn Địa Điểm',
@@ -894,6 +996,14 @@ const VN_BUNDLE: TranslationBundle = {
     swipeHint: 'Cuộn chuột, kéo hoặc vuốt',
     swipeMode: 'Vuốt thẻ',
     gridMode: 'Lưới',
+    azMode: 'A–Z',
+    quickJump: 'Nhảy nhanh',
+    openSlotsBucket: 'Ô trống',
+    commandPaletteBtn: 'Tìm nhanh',
+    zoneStripsHeading: 'Khám Phá Theo Dải Khu Vực',
+    zoneStripsSub: 'Chạm vào từng khu vực Hoàn Kiếm để mở rộng quán tiêu biểu và lọc nhanh danh bạ.',
+    zoneStripsExplore: 'Lọc khu vực',
+    spotsCountLabel: 'quán',
     nextOpenSlot: 'Tới ô trống tiếp',
     addSpot: 'Thêm quán',
     emptyTitle: 'Không có địa điểm hoặc ô trống nào khớp bộ lọc',
@@ -911,7 +1021,24 @@ const VN_BUNDLE: TranslationBundle = {
     editPhotoAria: 'Chỉnh sửa ảnh cho',
     prevAria: 'Địa điểm trước',
     nextAria: 'Địa điểm tiếp theo',
-    pickRandom: 'Chọn ngẫu nhiên'
+    pickRandom: 'Chọn ngẫu nhiên',
+    stackHeading: 'Xếp Chồng Quán Nổi Bật',
+    stackSubtitle: 'Cuộn bên trong khung thẻ để xếp chồng các quán điểm cao nhất Hoàn Kiếm, hoặc chạm thẻ để xem macro và bản đồ.',
+    stackScrollAria: 'Danh sách quán nổi bật Hoàn Kiếm, cuộn để khám phá',
+    stackCta: 'Chọn quán ngẫu nhiên'
+  },
+  commandPalette: {
+    title: 'Tìm Nhanh & Thao Tác',
+    placeholder: 'Gõ tên quán, món ăn hoặc phố ở Hoàn Kiếm...',
+    empty: 'Không tìm thấy quán ăn hoặc thao tác phù hợp.',
+    quickActionsLabel: 'Thao tác nhanh',
+    spotsLabel: 'Quán ăn & Món ngon',
+    actionRandom: 'Chọn ngẫu nhiên 1 quán',
+    actionReview: 'Viết đánh giá mới',
+    actionAddSpot: 'Thêm quán ăn mới',
+    actionLang: 'Switch to English',
+    hintEsc: 'ESC để đóng',
+    hintNav: '↑↓ di chuyển · ↵ mở'
   },
   reviews: {
     heading: 'Đánh Giá Cộng Đồng',
@@ -1015,6 +1142,9 @@ const VN_BUNDLE: TranslationBundle = {
     contact: 'Liên hệ',
     coordinates: 'Tọa độ',
     foodMacros: 'Macro Món Ăn',
+    ingredientsToggle: 'Thành phần & Ghi chú VDD',
+    hideIngredients: 'Thu gọn thành phần',
+    ingredientsEmpty: 'Ước tính macro 1 khẩu phần do cộng đồng Hoàn Kiếm tổng hợp.',
     calories: 'Calories',
     protein: 'Đạm (Protein)',
     carbs: 'Tinh bột (Carbs)',
@@ -1201,6 +1331,8 @@ const VN_BUNDLE: TranslationBundle = {
   },
   toasts: {
     filtersReset: 'Đã đặt lại tất cả bộ lọc.',
+    filtersRestored: 'Đã khôi phục bộ lọc trước đó.',
+    undo: 'Hoàn tác',
     signedOut: 'Đã đăng xuất thành công.',
     signOutErr: 'Không thể đăng xuất lúc này.',
     signInRequiredPlace: 'Vui lòng đăng nhập Google để lưu địa điểm.',

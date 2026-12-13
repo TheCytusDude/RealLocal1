@@ -487,7 +487,7 @@ export function RealLocalHero({
             {/* Top row: live counts, green button, "Live community data" */}
             <div className="flex items-center justify-between flex-wrap gap-2 text-white">
               <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold tracking-tight">
-                <span className="inline-block w-2 h-2 rounded-full bg-[#5ae14c] animate-pulse" />
+                <span className="inline-block w-2 h-2 rounded-full bg-[#5ae14c]" />
                 <span>
                   {reviewsCountText} · {placesCountText}
                 </span>

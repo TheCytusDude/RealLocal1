@@ -135,9 +135,9 @@ export function AuthScreen({
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fff8f5] text-[#1e1b19]">
+    <div className="min-h-screen flex flex-col bg-[#f8faf9] text-[#141a17]">
       {/* Minimal Header bar matching existing app header */}
-      <header className="w-full bg-[#fff8f5]/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-b border-[#e9e1dd]">
+      <header className="w-full bg-[#f8faf9]/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-b border-[#dde5e0]">
         <div className="h-16 max-w-7xl mx-auto px-4 md:px-6 flex items-center justify-between">
           <div className="flex items-center gap-3 group">
             <BrandLogo variant="light" size="sm" />
@@ -156,13 +156,13 @@ export function AuthScreen({
         {verificationEmail ? (
           <div
             data-testid="verification-screen"
-            className="w-full max-w-md bg-white p-6 sm:p-8 rounded-2xl shadow-md border border-[#e9e1dd] text-center"
+            className="w-full max-w-md bg-white p-6 sm:p-8 rounded-2xl shadow-md border border-[#dde5e0] text-center"
           >
             <div className="w-12 h-12 rounded-full bg-[#00aa6c]/15 text-[#006d43] flex items-center justify-center mx-auto mb-4">
               <span className="material-symbols-outlined text-[26px]">mark_email_read</span>
             </div>
 
-            <h1 className="font-extrabold text-2xl text-[#1e1b19] mb-3">
+            <h1 className="font-extrabold text-2xl text-[#141a17] mb-3">
               Verify your email
             </h1>
 
@@ -183,16 +183,16 @@ export function AuthScreen({
             </button>
           </div>
         ) : (
-          <div className="w-full max-w-md bg-white p-6 sm:p-8 rounded-2xl shadow-md border border-[#e9e1dd]">
+          <div className="w-full max-w-md bg-white p-6 sm:p-8 rounded-2xl shadow-md border border-[#dde5e0]">
             {/* Mode Tabs */}
-            <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#faf2ee] border border-[#e9e1dd] mb-6">
+            <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-[#f2f5f3] border border-[#dde5e0] mb-6">
               <button
                 type="button"
                 onClick={() => handleModeSwitch('signin')}
                 className={`py-2.5 rounded-lg text-sm font-bold transition-colors cursor-pointer ${
                   mode === 'signin'
                     ? 'bg-[#00aa6c] text-white shadow-xs'
-                    : 'text-[#3d4a41] hover:text-[#1e1b19]'
+                    : 'text-[#3d4a41] hover:text-[#141a17]'
                 }`}
               >
                 Sign In
@@ -203,7 +203,7 @@ export function AuthScreen({
                 className={`py-2.5 rounded-lg text-sm font-bold transition-colors cursor-pointer ${
                   mode === 'signup'
                     ? 'bg-[#00aa6c] text-white shadow-xs'
-                    : 'text-[#3d4a41] hover:text-[#1e1b19]'
+                    : 'text-[#3d4a41] hover:text-[#141a17]'
                 }`}
               >
                 Sign Up
@@ -211,7 +211,7 @@ export function AuthScreen({
             </div>
 
             <div className="mb-6">
-              <h1 className="font-extrabold text-2xl text-[#1e1b19]">
+              <h1 className="font-extrabold text-2xl text-[#141a17]">
                 {mode === 'signin' ? 'Sign in to RealLocal' : 'Create your account'}
               </h1>
               <p className="text-xs text-[#3d4a41] mt-1.5 leading-relaxed">
@@ -234,7 +234,7 @@ export function AuthScreen({
 
             <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="auth-email" className="text-xs font-bold text-[#1e1b19]">
+                <label htmlFor="auth-email" className="text-xs font-bold text-[#141a17]">
                   Email Address
                 </label>
                 <input
@@ -244,13 +244,13 @@ export function AuthScreen({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="h-11 px-3.5 rounded-xl bg-[#faf2ee] text-[#1e1b19] text-sm border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+                  className="h-11 px-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
                   required
                 />
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label htmlFor="auth-password" className="text-xs font-bold text-[#1e1b19]">
+                <label htmlFor="auth-password" className="text-xs font-bold text-[#141a17]">
                   Password
                 </label>
                 <input
@@ -260,7 +260,7 @@ export function AuthScreen({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="h-11 px-3.5 rounded-xl bg-[#faf2ee] text-[#1e1b19] text-sm border border-[#e9e1dd] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+                  className="h-11 px-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
                   required
                 />
               </div>
@@ -287,9 +287,9 @@ export function AuthScreen({
 
             {/* Divider */}
             <div className="relative my-5 flex items-center justify-center">
-              <div className="w-full border-t border-[#e9e1dd]" />
+              <div className="w-full border-t border-[#dde5e0]" />
               <span className="bg-white px-3 text-xs font-semibold text-[#6d7a70]">or</span>
-              <div className="w-full border-t border-[#e9e1dd]" />
+              <div className="w-full border-t border-[#dde5e0]" />
             </div>
 
             {/* Continue with Google Button */}
@@ -297,7 +297,7 @@ export function AuthScreen({
               type="button"
               onClick={handleGoogleSignIn}
               disabled={isSubmitting || isGoogleSubmitting}
-              className="w-full h-12 rounded-xl bg-white hover:bg-[#faf2ee] disabled:opacity-60 text-[#1e1b19] font-bold text-sm transition-colors flex items-center justify-center gap-2.5 border border-[#e9e1dd] shadow-xs cursor-pointer"
+              className="w-full h-12 rounded-xl bg-white hover:bg-[#f2f5f3] disabled:opacity-60 text-[#141a17] font-bold text-sm transition-colors flex items-center justify-center gap-2.5 border border-[#dde5e0] shadow-xs cursor-pointer"
             >
               <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                 <path
@@ -322,7 +322,7 @@ export function AuthScreen({
               </span>
             </button>
 
-            <div className="mt-6 pt-5 border-t border-[#e9e1dd] text-center">
+            <div className="mt-6 pt-5 border-t border-[#dde5e0] text-center">
               {mode === 'signin' ? (
                 <p className="text-xs text-[#3d4a41]">
                   Don&apos;t have an account?{' '}

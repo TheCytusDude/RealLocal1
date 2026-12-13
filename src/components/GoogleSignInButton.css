@@ -1,0 +1,361 @@
+/* Lucian UX/UI Prompt #401 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#401 */
+
+.u401 {
+  color-scheme: light;
+  --ux-page: var(--ivory, #f8faf9);
+  --ux-surface: #ffffff;
+  --ux-surface-2: var(--ev-cream, #eff3f0);
+  --ux-surface-3: #dde5e0;
+  --ux-ink: var(--pine, #141a17);
+  --ux-ink-2: var(--muted, #45544c);
+  --ux-ink-3: var(--ev-muted, #45544c);
+  --ux-line: rgba(20, 26, 23, 0.12);
+  --ux-line-2: rgba(20, 26, 23, 0.22);
+  --ux-accent: var(--moss, #007a4b);
+  --ux-accent-2: var(--moss-bright, #00aa6c);
+  --ux-accent-soft: rgba(0, 122, 75, 0.12);
+  --ux-accent-ink: #ffffff;
+  --ux-mint: var(--moss-bright, #00aa6c);
+  --ux-shadow: rgba(0, 0, 0, 0.14);
+  --ux-shadow-strong: rgba(0, 0, 0, 0.28);
+  --ux-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ux-spring: cubic-bezier(0.16, 1, 0.3, 1);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  color: var(--ux-ink);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.u401,
+.u401 *,
+.u401 *::before,
+.u401 *::after {
+  box-sizing: border-box;
+}
+
+.u401.u401-full {
+  width: 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .u401:not([data-stage="light"]) {
+    color-scheme: dark;
+    --ux-page: var(--hz-ground, #1b1816);
+    --ux-surface: #131314;
+    --ux-surface-2: #1f1c19;
+    --ux-surface-3: #2a2622;
+    --ux-ink: var(--hz-ink, #f6f1ea);
+    --ux-ink-2: var(--hz-ink-muted, #c2b9ae);
+    --ux-ink-3: rgba(246, 241, 234, 0.56);
+    --ux-line: rgba(246, 241, 234, 0.12);
+    --ux-line-2: rgba(246, 241, 234, 0.22);
+    --ux-accent: var(--hz-accent, #ffb257);
+    --ux-accent-2: var(--hz-accent-soft, #9bf0bc);
+    --ux-accent-soft: rgba(255, 178, 87, 0.16);
+    --ux-accent-ink: #1b1816;
+    --ux-mint: var(--hz-accent-soft, #9bf0bc);
+    --ux-shadow: rgba(0, 0, 0, 0.45);
+    --ux-shadow-strong: rgba(0, 0, 0, 0.72);
+  }
+}
+
+:root[data-theme="dark"] .u401:not([data-stage="light"]),
+.dark .u401:not([data-stage="light"]),
+.u401[data-stage="dark"] {
+  color-scheme: dark;
+  --ux-page: var(--hz-ground, #1b1816);
+  --ux-surface: #131314;
+  --ux-surface-2: #1f1c19;
+  --ux-surface-3: #2a2622;
+  --ux-ink: var(--hz-ink, #f6f1ea);
+  --ux-ink-2: var(--hz-ink-muted, #c2b9ae);
+  --ux-ink-3: rgba(246, 241, 234, 0.56);
+  --ux-line: rgba(246, 241, 234, 0.12);
+  --ux-line-2: rgba(246, 241, 234, 0.22);
+  --ux-accent: var(--hz-accent, #ffb257);
+  --ux-accent-2: var(--hz-accent-soft, #9bf0bc);
+  --ux-accent-soft: rgba(255, 178, 87, 0.16);
+  --ux-accent-ink: #1b1816;
+  --ux-mint: var(--hz-accent-soft, #9bf0bc);
+  --ux-shadow: rgba(0, 0, 0, 0.45);
+  --ux-shadow-strong: rgba(0, 0, 0, 0.72);
+}
+
+.u401[data-stage="light"] {
+  color-scheme: light;
+}
+
+.u401-b {
+  --bg: #ffffff;
+  --bd: #747775;
+  --fg: #1f1f1f;
+  --sh: rgba(60, 64, 67, 0.32);
+  --ck: #1e8e3e;
+  --bg: light-dark(#ffffff, #131314);
+  --bd: light-dark(#747775, #8e918f);
+  --fg: light-dark(#1f1f1f, #e3e3e3);
+  --sh: light-dark(rgba(60, 64, 67, 0.32), rgba(0, 0, 0, 0.75));
+  --ck: light-dark(#1e8e3e, #81c995);
+
+  position: relative;
+  isolation: isolate;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px 0 12px;
+  border: 1px solid var(--bd);
+  border-radius: 20px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: Roboto, "Google Sans", -apple-system, BlinkMacSystemFont, "Manrope", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.25px;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 0 0 0 transparent;
+  transition: transform 0.5s var(--ux-spring), box-shadow 0.3s var(--ux-ease), border-color 0.25s var(--ux-ease), background-color 0.25s var(--ux-ease), color 0.25s var(--ux-ease);
+}
+
+@media (max-width: 639px) {
+  .u401.u401-header .u401-b {
+    height: 36px;
+    border-radius: 18px;
+    padding: 0 12px 0 10px;
+    font-size: 13px;
+  }
+
+  .u401.u401-header .u401-ic {
+    margin-right: 7px;
+  }
+}
+
+.u401-b::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--fg);
+  opacity: 0;
+  transition: opacity 0.2s var(--ux-ease);
+}
+
+.u401-b:hover:not([aria-busy="true"]):not(.is-ok):not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 1px 2px var(--sh), 0 8px 18px -8px var(--sh);
+}
+
+.u401-b:hover:not([aria-busy="true"]):not(.is-ok):not(:disabled)::after {
+  opacity: 0.06;
+}
+
+.u401-b:active:not([aria-busy="true"]):not(.is-ok):not(:disabled) {
+  transform: translateY(0) scale(0.95, 0.92);
+  transition-duration: 0.12s, 0.2s;
+  box-shadow: 0 1px 2px var(--sh);
+}
+
+.u401-b:active:not([aria-busy="true"]):not(.is-ok):not(:disabled)::after {
+  opacity: 0.1;
+}
+
+.u401 .u401-b:focus-visible {
+  outline: 2px solid var(--ux-accent);
+  outline-offset: 3px;
+}
+
+.u401-b[aria-busy="true"],
+.u401-b.is-ok {
+  cursor: default;
+}
+
+.u401-b:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.u401-ic {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  margin-right: 10px;
+}
+
+.u401-ic svg {
+  position: absolute;
+  inset: 0;
+  width: 20px;
+  height: 20px;
+  overflow: visible;
+}
+
+.u401-g {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  transition: transform 0.5s var(--ux-spring), opacity 0.25s var(--ux-ease);
+}
+
+.u401-b.is-busy .u401-g,
+.u401-b.is-ok .u401-g {
+  opacity: 0;
+  transform: scale(0.55) rotate(72deg);
+}
+
+.u401-arc {
+  opacity: 0;
+  transform: scale(0.7);
+  transform-origin: center;
+  transition: opacity 0.25s var(--ux-ease), transform 0.45s var(--ux-spring);
+}
+
+.u401-b.is-busy .u401-arc {
+  opacity: 1;
+  transform: scale(1);
+  animation: u401-spin 1.1s linear infinite;
+}
+
+.u401-ck {
+  opacity: 0;
+  transform: scale(0.55);
+  transform-origin: center;
+  transition: opacity 0.25s var(--ux-ease), transform 0.5s var(--ux-spring);
+}
+
+.u401-ck path {
+  fill: none;
+  stroke: var(--ck);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  transition: stroke-dashoffset 0.36s var(--ux-ease) 0.08s;
+}
+
+.u401-b.is-ok .u401-ck {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.u401-b.is-ok .u401-ck path {
+  stroke-dashoffset: 0;
+}
+
+@keyframes u401-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Label track: narrows and expands to fit each phase text */
+.u401-lb {
+  position: relative;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  transition: width 0.44s var(--ux-spring);
+}
+
+.u401-lb > span {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  line-height: 20px;
+  transition: opacity 0.28s var(--ux-ease), transform 0.44s var(--ux-spring);
+}
+
+.u401-s0 {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.u401-s1,
+.u401-s2 {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+}
+
+.u401-b.is-busy .u401-s0,
+.u401-b.is-ok .u401-s0 {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+}
+
+.u401-b.is-busy .u401-s1 {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.u401-b.is-ok .u401-s1 {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.u401-b.is-ok .u401-s2 {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Compact vs full idle labels when header switches at 640px */
+.u401-lb > .u401-s0-short {
+  display: inline-flex;
+}
+
+.u401-lb > .u401-s0-full {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .u401-lb > .u401-s0-short {
+    display: none;
+  }
+
+  .u401-lb > .u401-s0-full {
+    display: inline-flex;
+  }
+}
+
+.u401-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u401,
+  .u401 *,
+  .u401 *::before,
+  .u401 *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .u401-b.is-busy .u401-arc {
+    animation: none !important;
+  }
+}

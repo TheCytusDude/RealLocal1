@@ -308,7 +308,7 @@ export function DishesGallery({
         {isLoading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[1, 2, 3].map((n) => (
-              <div key={n} className="h-80 rounded-2xl bg-black/5 animate-pulse" />
+              <div key={n} className="h-80 rounded-2xl bg-black/5 shimmer-surface" />
             ))}
           </div>
         ) : places.length === 0 ? (

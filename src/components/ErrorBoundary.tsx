@@ -56,14 +56,14 @@ export class ErrorBoundary extends React.Component<
     if (this.state.hasError) {
       const { title, detail } = this.getFriendlyErrorCopy();
       return (
-        <div className="min-h-dvh bg-[#fff8f5] text-[#1e1b19] flex items-center justify-center p-6">
-          <div className="max-w-md w-full bg-white rounded-2xl border border-[#e9e1dd] p-6 sm:p-8 shadow-md text-center flex flex-col items-center gap-4">
+        <div className="min-h-dvh bg-[#f8faf9] text-[#141a17] flex items-center justify-center p-6">
+          <div className="max-w-md w-full bg-white rounded-2xl border border-[#dde5e0] p-6 sm:p-8 shadow-md text-center flex flex-col items-center gap-4">
             <div className="w-12 h-12 rounded-full bg-[#ffdad6] text-[#ba1a1a] flex items-center justify-center">
               <span aria-hidden="true" className="material-symbols-outlined text-[24px]">
                 error_outline
               </span>
             </div>
-            <h1 className="font-extrabold text-xl text-[#1e1b19]">{title}</h1>
+            <h1 className="font-extrabold text-xl text-[#141a17]">{title}</h1>
             <p className="text-sm text-[#3d4a41] leading-relaxed">{detail}</p>
             <button
               type="button"

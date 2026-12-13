@@ -50,7 +50,13 @@ import {
   resolveCoordsFromGoogleMapsLinkOrZone,
   isRetiredPlace,
   resolveSafePinNumber,
-  pickRandomActivePlace
+  pickRandomActivePlace,
+  normalizeLetterBucket,
+  groupPlacesAlphabetically,
+  searchCommandPaletteSpots,
+  buildZoneStripSummaries,
+  FEATURED_STRIP_ZONES,
+  getActiveZoneStripTargets
 } from './directory';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -1061,3 +1067,80 @@ test('pickRandomActivePlace: selects non-placeholder spot while avoiding current
   const pickedInvalidRng = pickRandomActivePlace(mixed, 'place-2', () => Number.NaN);
   assert.equal(pickedInvalidRng?.id, 'place-1');
 });
+
+test('normalizeLetterBucket & groupPlacesAlphabetically: buckets Vietnamese Đ/đ, diacritics, and open slots cleanly', () => {
+  assert.equal(normalizeLetterBucket('Đắc Kim'), 'D');
+  assert.equal(normalizeLetterBucket('đồng xuân'), 'D');
+  assert.equal(normalizeLetterBucket('Phở Bát Đàn'), 'P');
+  assert.equal(normalizeLetterBucket('Ốc Nóng Hà Trang'), 'O');
+  assert.equal(normalizeLetterBucket('12 Hàng Muối'), '#');
+  assert.equal(normalizeLetterBucket(''), '#');
+
+  const slot: Place = {
+    ...mockPlaces[0],
+    id: 'slot-10',
+    pinNumber: 10,
+    name: '',
+    isPlaceholder: true
+  };
+  const dacKim: Place = {
+    ...mockPlaces[0],
+    id: 'place-dac-kim',
+    pinNumber: 4,
+    name: 'Đắc Kim Bún Chả'
+  };
+
+  const groups = groupPlacesAlphabetically([...mockPlaces, dacKim, slot]);
+  assert.deepEqual(
+    groups.map((g) => g.letter),
+    ['C', 'D', 'N', 'P', '#']
+  );
+  assert.equal(groups.find((g) => g.letter === 'D')?.places[0].id, 'place-dac-kim');
+  assert.equal(groups.find((g) => g.letter === '#')?.places[0].id, 'slot-10');
+});
+
+test('searchCommandPaletteSpots: ranks name, dish, and accent-insensitive matches and excludes placeholders', () => {
+  const slot: Place = {
+    ...mockPlaces[0],
+    id: 'slot-99',
+    name: '',
+    isPlaceholder: true
+  };
+  const all = [...mockPlaces, slot];
+
+  const defaultList = searchCommandPaletteSpots(all, '', 5);
+  assert.equal(defaultList.length, 3);
+  assert.equal(defaultList[0].id, 'place-1'); // highest rated 4.8
+
+  const accentFree = searchCommandPaletteSpots(all, 'pho bat dan');
+  assert.equal(accentFree.length, 1);
+  assert.equal(accentFree[0].id, 'place-2');
+
+  const byDish = searchCommandPaletteSpots(all, 'egg coffee');
+  assert.equal(byDish.length, 1);
+  assert.equal(byDish[0].id, 'place-1');
+});
+
+test('buildZoneStripSummaries: picks top-rated spot per featured zone and skips empty zones', () => {
+  const summaries = buildZoneStripSummaries(mockPlaces, [
+    'Old Quarter',
+    'Lake Area',
+    'French Quarter'
+  ]);
+  assert.equal(summaries.length, 2);
+  assert.equal(summaries[0].zone, 'Old Quarter');
+  assert.equal(summaries[0].spotCount, 2);
+  assert.equal(summaries[0].topPlace.id, 'place-1');
+  assert.equal(summaries[1].zone, 'Lake Area');
+  assert.equal(summaries[1].spotCount, 1);
+});
+
+test('getActiveZoneStripTargets: returns featured zones or appends non-featured active zone', () => {
+  assert.deepEqual(getActiveZoneStripTargets('all'), FEATURED_STRIP_ZONES);
+  assert.deepEqual(getActiveZoneStripTargets('Lake Area'), FEATURED_STRIP_ZONES);
+
+  const withDongXuan = getActiveZoneStripTargets('Đồng Xuân');
+  assert.equal(withDongXuan.length, FEATURED_STRIP_ZONES.length + 1);
+  assert.equal(withDongXuan[withDongXuan.length - 1], 'Đồng Xuân');
+});
+

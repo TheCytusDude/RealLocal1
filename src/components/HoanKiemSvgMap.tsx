@@ -165,7 +165,7 @@ export function HoanKiemSvgMap({
         </div>
 
         {/* Map Frame with Pop-Out Specific Information Card */}
-        <div className="w-full h-[500px] sm:h-[560px] rounded-2xl overflow-hidden border border-gray-200 shadow-md relative bg-[#faf2ee]">
+        <div className="w-full h-[500px] sm:h-[560px] rounded-2xl overflow-hidden border border-gray-200 shadow-md relative bg-[#f2f5f3]">
           
           {/* Mode 1: Multi-Pin Google Map Embed */}
           {mapMode === 'multipin' && (
@@ -208,7 +208,7 @@ export function HoanKiemSvgMap({
           {infoWindowOpen && selectedPlace && (
             <div
               data-testid="gmap-infowindow"
-              className="absolute bottom-3 left-3 right-3 sm:left-4 sm:right-auto sm:w-[390px] z-20 bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-2xl border-2 border-[#00aa6c] text-[#1e1b19] flex flex-col gap-2.5 max-h-[75%] overflow-y-auto animate-in fade-in"
+              className="absolute bottom-3 left-3 right-3 sm:left-4 sm:right-auto sm:w-[390px] z-20 bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-2xl border-2 border-[#00aa6c] text-[#141a17] flex flex-col gap-2.5 max-h-[75%] overflow-y-auto animate-in fade-in"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-1.5 flex-wrap">
@@ -216,12 +216,12 @@ export function HoanKiemSvgMap({
                     Spot #{selectedPlace.pinNumber || placesToDisplay.findIndex((p) => p.id === selectedPlace.id) + 1} • {selectedPlace.zone}
                   </span>
                   {selectedPlace.googleCategory && (
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#f4ece8] text-[10px] font-bold text-[#3d4a41]">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#eaf0ec] text-[11px] font-bold text-[#3d4a41]">
                       {selectedPlace.googleCategory}
                     </span>
                   )}
                   {priceInfo && (
-                    <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#faf2ee] border border-[#e9e1dd] text-[11px] font-extrabold text-[#006d43]">
+                    <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-[#f2f5f3] border border-[#dde5e0] text-[11px] font-extrabold text-[#006d43]">
                       {priceInfo.symbols}
                     </span>
                   )}
@@ -250,7 +250,7 @@ export function HoanKiemSvgMap({
                           ? 'bg-[#00aa6c]'
                           : b === 'half'
                           ? 'bg-[#58de9b]'
-                          : 'bg-[#e9e1dd]'
+                          : 'bg-[#dde5e0]'
                       }`}
                     />
                   ))}
@@ -264,7 +264,7 @@ export function HoanKiemSvgMap({
               </div>
 
               <div>
-                <h4 className="font-extrabold text-base text-[#1e1b19] leading-snug" style={{ fontFamily: "'Fustat', sans-serif" }}>
+                <h4 className="font-extrabold text-base text-[#141a17] leading-snug" style={{ fontFamily: "'Fustat', sans-serif" }}>
                   {selectedPlace.name}
                 </h4>
                 <div className="text-xs font-bold text-[#00aa6c] leading-snug">
@@ -273,10 +273,10 @@ export function HoanKiemSvgMap({
               </div>
 
               {/* Specific Details Box */}
-              <div className="flex flex-col gap-1 text-xs text-[#3d4a41] bg-[#faf2ee] p-2.5 rounded-xl border border-[#e9e1dd]">
+              <div className="flex flex-col gap-1 text-xs text-[#3d4a41] bg-[#f2f5f3] p-2.5 rounded-xl border border-[#dde5e0]">
                 <div className="flex items-center gap-1.5">
                   <span className="text-emerald-700 font-bold shrink-0">📍</span>
-                  <span className="font-semibold text-[#1e1b19]">{selectedPlace.address}</span>
+                  <span className="font-semibold text-[#141a17]">{selectedPlace.address}</span>
                 </div>
                 {selectedPlace.openHours && (
                   <div className="flex items-center gap-1.5">
@@ -305,7 +305,7 @@ export function HoanKiemSvgMap({
               )}
 
               {/* Links & Review Action */}
-              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#e9e1dd]">
+              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#dde5e0]">
                 <a
                   href={googleMapsPlaceUrl}
                   target="_blank"
@@ -322,7 +322,7 @@ export function HoanKiemSvgMap({
                   href={googleMapsDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[36px] py-1.5 px-2.5 rounded-xl bg-[#f4ece8] hover:bg-[#e9e1dd] text-[#1e1b19] font-bold text-xs transition-colors flex items-center justify-center gap-1"
+                  className="min-h-[36px] py-1.5 px-2.5 rounded-xl bg-[#eaf0ec] hover:bg-[#dde5e0] text-[#141a17] font-bold text-xs transition-colors flex items-center justify-center gap-1"
                 >
                   <span>Directions</span>
                 </a>
