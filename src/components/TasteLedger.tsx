@@ -5,7 +5,6 @@ import {
   Maximize2,
   MessageSquarePlus,
   Pencil,
-  RefreshCw,
   Star,
   Trash2
 } from 'lucide-react';
@@ -95,13 +94,6 @@ export function TasteLedger({
           <h2 className="font-extrabold text-lg sm:text-xl md:text-2xl text-[#1e382c] leading-snug">
             {t.heading}
           </h2>
-          <span
-            data-testid="reviews-live-badge"
-            className="inline-flex items-center gap-1 text-[#24483a] font-semibold text-xs"
-          >
-            <RefreshCw aria-hidden="true" className="w-3.5 h-3.5" />
-            <span>{t.liveSync}</span>
-          </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -325,7 +317,7 @@ export function TasteLedger({
                     </div>
                   </div>
 
-                  <p className="max-w-[65ch] text-sm text-[#3d4a41] leading-relaxed">&ldquo;{rev.comment}&rdquo;</p>
+                  <p className="max-w-[52ch] text-sm text-[#3d4a41] leading-relaxed">&ldquo;{rev.comment}&rdquo;</p>
                 </button>
 
                 <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#e5ece7] text-xs flex-wrap">

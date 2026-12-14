@@ -650,7 +650,7 @@ export function FilterBar({
                       setActiveStripZone(strip.zone);
                       handleZoneChange(isFiltered ? 'all' : strip.zone);
                     }}
-                    className={`relative w-[224px] shrink-0 md:w-auto min-h-[88px] md:min-h-0 rounded-xl overflow-hidden border text-left flex flex-col justify-end p-2.5 sm:p-3 cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007a4b] ${
+                    className={`relative bg-[#141110] w-[224px] shrink-0 md:w-auto min-h-[88px] md:min-h-0 rounded-xl overflow-hidden border text-left flex flex-col justify-end p-2.5 sm:p-3 cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007a4b] ${
                       shouldReduceMotion
                         ? ''
                         : 'transition-[flex-grow,border-color,box-shadow] duration-300 ease-[var(--ease-out-expo)]'

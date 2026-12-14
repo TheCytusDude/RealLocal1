@@ -6,14 +6,14 @@ import { Language, Place } from '../types';
 import { extractCleanFoodName } from '../utils/directory';
 import { getTranslations } from '../utils/i18n';
 import { computeHeroScrollTransform, splitWordsForReveal } from '../utils/motion';
-import { formatViewCount, LiveSyncSummary } from '../utils/views';
+import { LiveSyncSummary } from '../utils/views';
 
 interface HeroSectionProps {
   lang: Language;
   searchQuery: string;
   onSearchChange: (query: string) => void;
   onClearSearch: () => void;
-  liveSummary: LiveSyncSummary;
+  liveSummary?: LiveSyncSummary;
   places?: Place[];
   onSelectSpot?: (placeId: string) => void;
 }
@@ -82,7 +82,6 @@ export function HeroSection({
   searchQuery,
   onSearchChange,
   onClearSearch,
-  liveSummary,
   places = [],
   onSelectSpot
 }: HeroSectionProps) {
@@ -254,7 +253,7 @@ export function HeroSection({
   const activeHeroPlace =
     featuredPlaces.length > 0 ? featuredPlaces[activeSlide % featuredPlaces.length] : undefined;
 
-  const marqueeSpots = useMemo(() => {
+  const featuredStripSpots = useMemo(() => {
     const active = places.filter((p) => !p.isPlaceholder && Boolean(p.name.trim()));
     return active.slice(0, 10);
   }, [places]);
@@ -495,78 +494,32 @@ export function HeroSection({
           </AnimatePresence>
         </form>
 
-        {/* Compact 5-Stream Real-Time Data Strip */}
-        <div
-          data-testid="live-sync-summary"
-          className="flex flex-wrap items-center justify-center gap-x-3.5 gap-y-1 text-xs font-semibold text-[#e6dfd6] pt-2 tabular-nums"
-        >
-          <span className="inline-flex items-center gap-1.5 text-[#9bf0bc] font-bold">
-            <MapPin aria-hidden="true" className="w-3.5 h-3.5 text-[#ffb257]" />
-            <span>
-              {liveSummary.placesCount} {t.placesLabel}
-            </span>
-          </span>
-          <span aria-hidden="true" className="hidden sm:inline text-white/30">
-            ·
-          </span>
-          <span>
-            {liveSummary.pricedPlacesCount}{' '}
-            {lang === 'vn' ? 'Giá trực tiếp' : 'Live Prices'}
-          </span>
-          <span aria-hidden="true" className="hidden sm:inline text-white/30">
-            ·
-          </span>
-          <span>
-            {liveSummary.commentsCount} {lang === 'vn' ? 'Bình luận' : 'Comments'}
-          </span>
-          <span aria-hidden="true" className="hidden sm:inline text-white/30">
-            ·
-          </span>
-          <span data-testid="hero-total-views">
-            {formatViewCount(liveSummary.totalViews)}{' '}
-            {lang === 'vn' ? 'Lượt xem' : 'Views'}
-          </span>
-          <span aria-hidden="true" className="hidden sm:inline text-white/30">
-            ·
-          </span>
-          <span>
-            {liveSummary.macroPlacesCount}{' '}
-            {lang === 'vn' ? 'Macro món ăn' : 'Food Macros'}
-          </span>
-        </div>
       </div>
 
-      {/* Pinned Continuous Culinary Marquee */}
-      {marqueeSpots.length > 0 ? (
+      {/* Pinned Static Culinary Spot Strip */}
+      {featuredStripSpots.length > 0 ? (
         <div
-          data-testid="hero-culinary-marquee"
-          className="marquee-container relative z-10 w-full border-t border-white/10 bg-[#0e1311]/75 backdrop-blur-sm py-2.5"
+          data-testid="hero-culinary-strip"
+          className="relative z-10 w-full border-t border-white/10 bg-[#0e1311]/75 backdrop-blur-sm py-2.5"
         >
-          <div className="marquee-track items-center gap-6 py-0.5">
-            {[0, 1].map((passIdx) => (
-              <div
-                key={`marquee-pass-${passIdx}`}
-                aria-hidden={passIdx === 1 ? 'true' : undefined}
-                className="flex items-center gap-6 shrink-0 pr-6"
-              >
-                {marqueeSpots.map((spot) => (
-                  <button
-                    key={`spot-strip-${passIdx}-${spot.id}`}
-                    type="button"
-                    tabIndex={passIdx === 1 ? -1 : undefined}
-                    onClick={() => onSelectSpot?.(spot.id)}
-                    className="inline-flex items-center gap-2 text-xs text-[#e1e7e3] hover:text-[#ffb257] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    <span className="font-bold text-[#f8faf9]">{spot.name}</span>
-                    <span aria-hidden="true" className="text-white/30">·</span>
-                    <span className="text-[#aeb9b2]">{extractCleanFoodName(spot.featuredDish)}</span>
-                    <span aria-hidden="true" className="text-white/30">·</span>
-                    <span className="text-[#9bf0bc] font-semibold">{spot.zone}</span>
-                    <span aria-hidden="true" className="ml-4 text-white/20">•</span>
-                  </button>
-                ))}
-              </div>
-            ))}
+          <div className="max-w-7xl mx-auto px-4 md:px-6 overflow-x-auto no-scrollbar scroll-edge-fade-x">
+            <div className="flex items-center gap-6 py-0.5 w-max">
+              {featuredStripSpots.map((spot) => (
+                <button
+                  key={`spot-strip-${spot.id}`}
+                  type="button"
+                  onClick={() => onSelectSpot?.(spot.id)}
+                  className="inline-flex items-center gap-2 text-xs text-[#e1e7e3] hover:text-[#ffb257] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <span className="font-bold text-[#f8faf9]">{spot.name}</span>
+                  <span aria-hidden="true" className="text-white/30">·</span>
+                  <span className="text-[#aeb9b2]">{extractCleanFoodName(spot.featuredDish)}</span>
+                  <span aria-hidden="true" className="text-white/30">·</span>
+                  <span className="text-[#9bf0bc] font-semibold">{spot.zone}</span>
+                  <span aria-hidden="true" className="ml-2 text-white/20">•</span>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       ) : (

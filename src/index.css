@@ -973,8 +973,7 @@ p, blockquote {
   .progress-indeterminate,
   .cta-primary-accent::after,
   .hz-rays,
-  .hz-grid,
-  .marquee-track {
+  .hz-grid {
     animation: none !important;
   }
 
@@ -1485,56 +1484,4 @@ p, blockquote {
     transition: none !important;
   }
 }
-
-/* Continuous Hero Culinary Marquee */
-@keyframes marqueeScroll {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.marquee-container {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 4%,
-    #000 96%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 4%,
-    #000 96%,
-    transparent 100%
-  );
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  animation: marqueeScroll 42s linear infinite;
-}
-
-.marquee-container:hover .marquee-track,
-.marquee-container:focus-within .marquee-track {
-  animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-container {
-    overflow-x: auto;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-}
-
-
-
-
 

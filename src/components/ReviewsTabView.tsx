@@ -295,7 +295,7 @@ export function ReviewsTabView({
                     </div>
                   </div>
 
-                  <p className="max-w-[65ch] text-sm text-[#3d4a41] leading-relaxed">&ldquo;{rev.comment}&rdquo;</p>
+                  <p className="max-w-[52ch] text-sm text-[#3d4a41] leading-relaxed">&ldquo;{rev.comment}&rdquo;</p>
                 </article>
               );
             })}
