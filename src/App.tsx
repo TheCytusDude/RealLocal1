@@ -50,6 +50,8 @@ import {
   buildLiveScrapedReviews,
   findScrapedMatchForPlace,
   mergeScrapedDataIntoPlace,
+  sanitizeImageList,
+  sanitizeRecentReviews,
   ReviewLanguageFilter,
   ScrapedGmapsPlace
 } from './utils/scraplingGmaps';
@@ -397,6 +399,8 @@ export default function App() {
             imageUrl: isPlaceholder
               ? String(data.imageUrl ?? '')
               : String(data.imageUrl || DEFAULT_GMAPS_SPOT_IMAGE),
+            images: isPlaceholder ? undefined : sanitizeImageList(data.images, null),
+            recentReviews: isPlaceholder ? undefined : sanitizeRecentReviews(data.recentReviews),
             imagePrompt: isPlaceholder ? '' : String(data.name || 'Hoàn Kiếm culinary spot'),
             priceLevel: (Number(data.priceLevel) >= 1 && Number(data.priceLevel) <= 3
               ? Number(data.priceLevel)
@@ -848,6 +852,13 @@ export default function App() {
         .slice(0, 80);
     const safeGoogleMapsUrl =
       (payload.googleMapsUrl || existing?.googleMapsUrl || '').trim().slice(0, 600) || undefined;
+    const safeGalleryImages = sanitizeImageList(
+      payload.images ?? existing?.images,
+      safeImageUrl.length <= 1200 ? safeImageUrl : null
+    );
+    const safeRecentReviews = sanitizeRecentReviews(
+      payload.recentReviews ?? existing?.recentReviews
+    );
 
     const maxExistingPin = places.reduce((max, p) => Math.max(max, p.pinNumber || 0), 0);
     const candidatePin = maxExistingPin + 1;
@@ -872,8 +883,8 @@ export default function App() {
       website: safeWebsite,
       priceRange: safePriceRange,
       googleMapsUrl: safeGoogleMapsUrl,
-      images: existing?.images,
-      recentReviews: existing?.recentReviews,
+      images: safeGalleryImages.length > 0 ? safeGalleryImages : undefined,
+      recentReviews: safeRecentReviews.length > 0 ? safeRecentReviews : undefined,
       meals: safeFilters.mealTypes,
       cuisines: safeFilters.cuisines,
       dietary: safeFilters.dietary,
@@ -904,6 +915,7 @@ export default function App() {
       });
     };
 
+    let savedToCloud = false;
     if (user) {
       try {
         await setDoc(doc(db, 'places', placeId), {
@@ -922,6 +934,8 @@ export default function App() {
           priceLevel: safePriceLevel,
           pinNumber: Math.min(500, Math.max(1, newPlaceObj.pinNumber)),
           isPlaceholder: false,
+          ...(safeGalleryImages.length > 0 ? { images: safeGalleryImages } : {}),
+          ...(safeRecentReviews.length > 0 ? { recentReviews: safeRecentReviews } : {}),
           ...(safeOpenHours ? { openHours: safeOpenHours } : {}),
           ...(safePhone ? { phone: safePhone } : {}),
           ...(safeWebsite ? { website: safeWebsite } : {}),
@@ -932,6 +946,7 @@ export default function App() {
           ...(payload.simpleMacros ? { simpleMacros: payload.simpleMacros } : {}),
           createdAt: serverTimestamp()
         });
+        savedToCloud = true;
         setLocalPlaces((prev) => {
           const next = prev.filter((p) => p.id !== placeId);
           try {
@@ -943,7 +958,12 @@ export default function App() {
           }
           return next;
         });
-      } catch {
+      } catch (err) {
+        const msg = (err instanceof Error ? err.message : String(err)).toLowerCase();
+        if (msg.includes('permission') || msg.includes('insufficient')) {
+          handleFirestoreError(err, OperationType.WRITE, `places/${placeId}`);
+          return;
+        }
         persistLocally();
       }
     } else {
@@ -953,17 +973,17 @@ export default function App() {
     setSelectedPlaceId(placeId);
 
     showToast(
-      user
+      savedToCloud
         ? editingId
           ? lang === 'vn'
-            ? `Đã lưu "${payload.name}" vào danh bạ Hoàn Kiếm!`
-            : `Saved "${payload.name}" in Hoàn Kiếm directory!`
+            ? `Đã lưu "${safeName}" vào danh bạ Hoàn Kiếm!`
+            : `Saved "${safeName}" in Hoàn Kiếm directory!`
           : lang === 'vn'
-          ? `Đã thêm "${payload.name}" vào danh bạ Hoàn Kiếm!`
-          : `Added "${payload.name}" to Hoàn Kiếm directory!`
+          ? `Đã thêm "${safeName}" vào danh bạ Hoàn Kiếm!`
+          : `Added "${safeName}" to Hoàn Kiếm directory!`
         : lang === 'vn'
-        ? `Đã lưu "${payload.name}" trên trình duyệt!`
-        : `Saved "${payload.name}" locally in browser!`,
+        ? `Đã lưu "${safeName}" trên trình duyệt!`
+        : `Saved "${safeName}" locally in browser!`,
       'success'
     );
   };

@@ -53,6 +53,19 @@ service cloud.firestore {
         (!('badges' in f) || (f.badges is list && f.badges.size() <= 10));
     }
 
+    function isValidScrapedReview(r) {
+      return r is map &&
+        r.keys().hasAll(['authorName', 'role', 'rating', 'relativeTime', 'comment']) &&
+        r.keys().hasOnly(['id', 'authorName', 'authorMeta', 'role', 'rating', 'relativeTime', 'comment']) &&
+        (!('id' in r) || (r.id is string && r.id.size() <= 80)) &&
+        r.authorName is string && r.authorName.size() >= 1 && r.authorName.size() <= 80 &&
+        (!('authorMeta' in r) || (r.authorMeta is string && r.authorMeta.size() <= 120)) &&
+        r.role in ['Local resident', 'Visitor'] &&
+        r.rating is number && r.rating >= 0 && r.rating <= 5 &&
+        r.relativeTime is string && r.relativeTime.size() >= 1 && r.relativeTime.size() <= 80 &&
+        r.comment is string && r.comment.size() >= 1 && r.comment.size() <= 1600;
+    }
+
     function isValidPlace(data) {
       let isBlankSlot = ('isPlaceholder' in data) && data.isPlaceholder == true;
       let minTextLen = isBlankSlot ? 0 : 1;
@@ -63,6 +76,7 @@ service cloud.firestore {
         data.keys().hasOnly([
           'name', 'featuredDish', 'address', 'zone', 'coordinates',
           'svgCoordinates', 'filters', 'avgRating', 'reviewCount', 'imageUrl',
+          'images', 'recentReviews',
           'topQuote', 'priceLevel', 'pinNumber', 'isPlaceholder', 'simpleMacros',
           'openHours', 'phone', 'website', 'googleCategory', 'priceRange',
           'googleReviewsText', 'googleMapsUrl', 'createdAt', 'uid'
@@ -79,6 +93,8 @@ service cloud.firestore {
         data.avgRating is number && data.avgRating >= 0 && data.avgRating <= 5 &&
         data.reviewCount is number && data.reviewCount >= 0 &&
         data.imageUrl is string && data.imageUrl.size() >= minTextLen && data.imageUrl.size() <= 100000 &&
+        (!('images' in data) || (data.images is list && data.images.size() <= 8 && (data.images.size() == 0 || (data.images[0] is string && data.images[0].size() <= 1200)))) &&
+        (!('recentReviews' in data) || (data.recentReviews is list && data.recentReviews.size() <= 10 && (data.recentReviews.size() == 0 || isValidScrapedReview(data.recentReviews[0])))) &&
         (!('topQuote' in data) || (data.topQuote is string && data.topQuote.size() <= 300)) &&
         (!('priceLevel' in data) || (data.priceLevel is number && data.priceLevel >= 1 && data.priceLevel <= 3)) &&
         (!('pinNumber' in data) || (data.pinNumber is number && data.pinNumber >= 1 && data.pinNumber <= 500)) &&

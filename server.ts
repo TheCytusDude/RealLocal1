@@ -4,6 +4,17 @@ import http from 'node:http';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import {
+  cleanStreetAddress,
+  extractCandidateDecimalCidsFromEmbedHtml,
+  extractHexCidFromMapsUrl,
+  extractPlaceQueryFromMapsUrl,
+  hexCidToDecimalString,
+  inferDishAndTaxonomy,
+  mapGooglePlacesApiV1Enrichment,
+  parseGoogleMapsEmbedHtml
+} from './src/utils/gmapsEmbedParser';
+import { inferZoneFromAddress } from './src/utils/scraplingGmaps';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -336,16 +347,78 @@ function loadKnownScrapedPlaces(): ServerScrapedPlace[] {
   return [];
 }
 
-function findKnownScrapedPlace(rawInput: string): ServerScrapedPlace | null {
+const GENERIC_PLACE_WORDS = new Set([
+  'cà phê',
+  'ca phe',
+  'cafe',
+  'coffee',
+  'phở',
+  'pho',
+  'phở bò',
+  'pho bo',
+  'bún chả',
+  'bun cha',
+  'bún bò',
+  'bun bo',
+  'bánh mì',
+  'banh mi',
+  'bánh cuốn',
+  'banh cuon',
+  'xôi',
+  'xoi',
+  'chè',
+  'che',
+  'nhà hàng',
+  'nha hang',
+  'restaurant'
+]);
+
+function isSafePartialNameMatch(a: string, b: string): boolean {
+  if (!a || !b) return false;
+  if (a === b) return true;
+  if (GENERIC_PLACE_WORDS.has(a) || GENERIC_PLACE_WORDS.has(b)) return false;
+  const shorter = a.length <= b.length ? a : b;
+  const longer = a.length <= b.length ? b : a;
+  return shorter.length >= 8 && longer.includes(shorter);
+}
+
+function extractRawCoordsFromInput(rawInput: string): { lat: number; lng: number } | null {
+  const pbMatch = rawInput.match(/!3d(-?\d{1,3}(?:\.\d+)?)!4d(-?\d{1,3}(?:\.\d+)?)/);
+  if (pbMatch) {
+    const lat = Number(pbMatch[1]);
+    const lng = Number(pbMatch[2]);
+    if (Number.isFinite(lat) && Number.isFinite(lng)) return { lat, lng };
+  }
+  const atMatch = rawInput.match(/@(-?\d{1,3}(?:\.\d+)?),\s*(-?\d{1,3}(?:\.\d+)?)/);
+  if (atMatch) {
+    const lat = Number(atMatch[1]);
+    const lng = Number(atMatch[2]);
+    if (Number.isFinite(lat) && Number.isFinite(lng)) return { lat, lng };
+  }
+  const qMatch = rawInput.match(
+    /[?&](?:q|ll|query|center|destination)=(-?\d{1,3}(?:\.\d+)?)(?:%2C|,)\s*(-?\d{1,3}(?:\.\d+)?)/i
+  );
+  if (qMatch) {
+    const lat = Number(qMatch[1]);
+    const lng = Number(qMatch[2]);
+    if (Number.isFinite(lat) && Number.isFinite(lng)) return { lat, lng };
+  }
+  return null;
+}
+
+function findKnownScrapedPlace(
+  rawInput: string,
+  expectedCid?: string | null
+): ServerScrapedPlace | null {
   const known = loadKnownScrapedPlaces();
   if (known.length === 0) return null;
   const trimmed = rawInput.trim();
   const lower = trimmed.toLowerCase();
 
   const cidMatch = trimmed.match(/!1s(0x[a-f0-9]+:0x[a-f0-9]+)/i);
-  if (cidMatch?.[1]) {
-    const cid = cidMatch[1].toLowerCase();
-    const byCid = known.find((p) => (p.googleMapsUrl || '').toLowerCase().includes(cid));
+  const inputCid = (cidMatch?.[1] || expectedCid || '').trim().toLowerCase();
+  if (inputCid) {
+    const byCid = known.find((p) => (p.googleMapsUrl || '').toLowerCase().includes(inputCid));
     if (byCid) return byCid;
   }
 
@@ -359,51 +432,270 @@ function findKnownScrapedPlace(rawInput: string): ServerScrapedPlace | null {
     }
   }
 
+  const isMapsUrl = /^https?:\/\/[^/]*(google\.[^/]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps)/i.test(
+    trimmed
+  );
+  const urlCoords = isMapsUrl ? extractRawCoordsFromInput(trimmed) : null;
+
   const exact = known.find((p) => {
     const owned = (p.ownedName || '').trim().toLowerCase();
     const scraped = (p.scrapedName || '').trim().toLowerCase();
     const url = (p.googleMapsUrl || '').trim().toLowerCase();
-    return (
-      (p.id && p.id.toLowerCase() === lower) ||
-      (owned && (owned === lower || lower.includes(owned) || (extractedUrlName && extractedUrlName.includes(owned)))) ||
-      (scraped && (scraped === lower || lower.includes(scraped) || (extractedUrlName && extractedUrlName.includes(scraped)))) ||
-      (url && url === lower)
-    );
+    const candidateCidMatch = url.match(/!1s(0x[a-f0-9]+:0x[a-f0-9]+)/i);
+    const candidateCid = candidateCidMatch?.[1] || '';
+
+    // Never match two Google Maps listings that explicitly carry different CIDs
+    if (inputCid && candidateCid && inputCid !== candidateCid) {
+      return false;
+    }
+
+    if (p.id && p.id.toLowerCase() === lower) return true;
+    if (url && url === lower) return true;
+
+    if (extractedUrlName) {
+      const exactName = (owned && owned === extractedUrlName) || (scraped && scraped === extractedUrlName);
+      const safePartial =
+        isSafePartialNameMatch(owned, extractedUrlName) ||
+        isSafePartialNameMatch(scraped, extractedUrlName);
+      if (!exactName && !safePartial) return false;
+      if (
+        !exactName &&
+        urlCoords &&
+        typeof p.lat === 'number' &&
+        typeof p.lng === 'number' &&
+        (Math.abs(p.lat - urlCoords.lat) > 0.005 || Math.abs(p.lng - urlCoords.lng) > 0.005)
+      ) {
+        return false;
+      }
+      return true;
+    }
+
+    if (!isMapsUrl) {
+      return isSafePartialNameMatch(owned, lower) || isSafePartialNameMatch(scraped, lower);
+    }
+    return false;
   });
   if (exact) return exact;
 
-  const fallbackParsed = parseCoordsFallback(trimmed);
-  if (fallbackParsed) {
-    const byNearby = known.find(
-      (p) =>
-        typeof p.lat === 'number' &&
-        typeof p.lng === 'number' &&
-        Math.abs(p.lat - fallbackParsed.lat) < 0.0006 &&
-        Math.abs(p.lng - fallbackParsed.lng) < 0.0006
-    );
-    if (byNearby) return byNearby;
+  // Only fall back to coordinate proximity for bare coordinate inputs ("21.0335, 105.8545"),
+  // NEVER for Google Maps place URLs or CIDs (Old Quarter has many distinct stalls within 50m).
+  if (!isMapsUrl && !inputCid && !extractedUrlName) {
+    const fallbackParsed = parseCoordsFallback(trimmed);
+    if (fallbackParsed) {
+      const byNearby = known.find(
+        (p) =>
+          typeof p.lat === 'number' &&
+          typeof p.lng === 'number' &&
+          Math.abs(p.lat - fallbackParsed.lat) < 0.00012 &&
+          Math.abs(p.lng - fallbackParsed.lng) < 0.00012
+      );
+      if (byNearby) return byNearby;
+    }
   }
 
   return null;
 }
 
 async function resolveShortMapsUrl(rawInput: string): Promise<string | null> {
-  const trimmed = rawInput.trim();
-  if (!/^https?:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps)\//i.test(trimmed)) {
+  let current = rawInput.trim();
+  if (!/^https?:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps)\//i.test(current)) {
     return null;
   }
+
+  for (let hop = 0; hop < 4; hop += 1) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 7000);
+    try {
+      const response = await fetch(current, {
+        method: 'GET',
+        redirect: 'manual',
+        signal: controller.signal,
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+        }
+      });
+
+      const location = response.headers.get('location');
+      if (location && response.status >= 300 && response.status < 400) {
+        const nextUrl = new URL(location, current).toString();
+        if (nextUrl.includes('/sorry/')) {
+          try {
+            const parsedSorry = new URL(nextUrl);
+            const cont = parsedSorry.searchParams.get('continue');
+            if (cont && /^https?:\/\/[^/]*google\.[^/]+\/maps/i.test(cont)) {
+              return cont;
+            }
+          } catch {
+            // ignore parse error
+          }
+          return current !== rawInput.trim() ? current : null;
+        }
+        current = nextUrl;
+        if (
+          /google\.com\/maps\/place\//i.test(current) ||
+          extractHexCidFromMapsUrl(current)
+        ) {
+          return current;
+        }
+        continue;
+      }
+
+      if (response.url && !response.url.includes('/sorry/')) {
+        return response.url;
+      }
+      return current !== rawInput.trim() ? current : null;
+    } catch {
+      return current !== rawInput.trim() ? current : null;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return current !== rawInput.trim() ? current : null;
+}
+
+function getServerGoogleMapsApiKey(): string {
+  return (process.env.GOOGLE_MAPS_API_KEY || process.env.VITE_GOOGLE_MAPS_API_KEY || '').trim();
+}
+
+async function fetchEmbedHtmlText(embedUrl: string): Promise<string | null> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 7000);
+  const timer = setTimeout(() => controller.abort(), 8000);
   try {
-    const response = await fetch(trimmed, {
-      method: 'GET',
-      redirect: 'follow',
+    const resp = await fetch(embedUrl, {
       signal: controller.signal,
       headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; RealLocalHoanKiem/1.0)'
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+        'Accept-Language': 'vi-VN,vi;q=0.9,en;q=0.8'
       }
     });
-    return response.url || null;
+    if (!resp.ok) return null;
+    return await resp.text();
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function fetchLiveGoogleMapsEmbed(targetInput: string, originalMapsUrl?: string | null) {
+  const cid = extractHexCidFromMapsUrl(targetInput);
+  const decimalCid = hexCidToDecimalString(cid);
+  const queryFromUrl = extractPlaceQueryFromMapsUrl(targetInput);
+  const rawCoords = extractRawCoordsFromInput(targetInput);
+  const resolvedMapsUrl = /^https?:\/\//i.test(targetInput) ? targetInput : originalMapsUrl || null;
+
+  const candidateEmbedUrls: string[] = [];
+  if (decimalCid) {
+    candidateEmbedUrls.push(`https://maps.google.com/maps?cid=${decimalCid}&hl=vi&output=embed`);
+  }
+  if (queryFromUrl) {
+    if (!/(hà nội|ha noi|hoàn kiếm|hoan kiem)/i.test(queryFromUrl)) {
+      candidateEmbedUrls.push(
+        `https://maps.google.com/maps?q=${encodeURIComponent(`${queryFromUrl}, Hoàn Kiếm, Hà Nội`)}&hl=vi&output=embed`
+      );
+    }
+    candidateEmbedUrls.push(
+      `https://maps.google.com/maps?q=${encodeURIComponent(queryFromUrl)}&hl=vi&output=embed`
+    );
+  }
+  if (!/^https?:\/\//i.test(targetInput) && targetInput.trim().length >= 2) {
+    candidateEmbedUrls.push(
+      `https://maps.google.com/maps?q=${encodeURIComponent(`${targetInput.trim()}, Hoàn Kiếm, Hà Nội`)}&hl=vi&output=embed`
+    );
+  }
+
+  const visitedCids = new Set<string>();
+  let fetchCount = 0;
+
+  for (const embedUrl of candidateEmbedUrls) {
+    if (fetchCount >= 6) break;
+    fetchCount += 1;
+    const html = await fetchEmbedHtmlText(embedUrl);
+    if (!html) continue;
+
+    const parsed = parseGoogleMapsEmbedHtml(html, resolvedMapsUrl);
+    if (parsed) return parsed;
+
+    // Categorical / multi-branch responses put candidate decimal CIDs + coordinates in root[5][3][0][4]
+    const candidateCids = extractCandidateDecimalCidsFromEmbedHtml(
+      html,
+      rawCoords?.lat ?? null,
+      rawCoords?.lng ?? null
+    );
+    for (const decCid of candidateCids) {
+      if (visitedCids.has(decCid) || fetchCount >= 6) continue;
+      visitedCids.add(decCid);
+      fetchCount += 1;
+      const cidHtml = await fetchEmbedHtmlText(
+        `https://maps.google.com/maps?cid=${decCid}&hl=vi&output=embed`
+      );
+      if (!cidHtml) continue;
+      const cidParsed = parseGoogleMapsEmbedHtml(cidHtml, resolvedMapsUrl);
+      if (!cidParsed) continue;
+      if (
+        rawCoords &&
+        (Math.abs(cidParsed.rawLat - rawCoords.lat) > 0.03 ||
+          Math.abs(cidParsed.rawLng - rawCoords.lng) > 0.03)
+      ) {
+        continue;
+      }
+      return cidParsed;
+    }
+  }
+  return null;
+}
+
+async function fetchPlacesApiV1Details(googlePlaceId: string) {
+  const apiKey = getServerGoogleMapsApiKey();
+  if (!apiKey || !googlePlaceId) return null;
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 8000);
+  try {
+    const url = `https://places.googleapis.com/v1/places/${encodeURIComponent(googlePlaceId)}?languageCode=vi`;
+    const resp = await fetch(url, {
+      signal: controller.signal,
+      headers: {
+        'X-Goog-Api-Key': apiKey,
+        'X-Goog-FieldMask':
+          'id,displayName,formattedAddress,location,rating,userRatingCount,priceLevel,priceRange,regularOpeningHours,nationalPhoneNumber,websiteUri,primaryTypeDisplayName,photos,reviews'
+      }
+    });
+    if (!resp.ok) return null;
+    const json = (await resp.json()) as Record<string, unknown>;
+    return mapGooglePlacesApiV1Enrichment(json, '/api/gmaps-photo?name=');
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function reverseGeocodeNominatimAddress(lat: number, lng: number): Promise<string | null> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 5000);
+  try {
+    const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=vi`;
+    const resp = await fetch(url, {
+      signal: controller.signal,
+      headers: {
+        'User-Agent': 'RealLocalHoanKiem/1.0'
+      }
+    });
+    if (!resp.ok) return null;
+    const data = (await resp.json()) as {
+      display_name?: string;
+      address?: { house_number?: string; road?: string; suburb?: string; city?: string };
+    };
+    if (data.address?.road) {
+      const parts = [
+        [data.address.house_number, data.address.road].filter(Boolean).join(' '),
+        data.address.suburb || 'Hoàn Kiếm',
+        'Hà Nội'
+      ].filter(Boolean);
+      return cleanStreetAddress(parts.join(', '));
+    }
+    return data.display_name ? cleanStreetAddress(data.display_name) : null;
   } catch {
     return null;
   } finally {
@@ -478,6 +770,39 @@ async function startServer() {
     res.json(getViewsPayload());
   });
 
+  app.get('/api/gmaps-photo', async (req, res) => {
+    const rawName = typeof req.query?.name === 'string' ? req.query.name.trim() : '';
+    if (!/^places\/[A-Za-z0-9_-]+\/photos\/[A-Za-z0-9_-]+$/.test(rawName)) {
+      res.status(400).json({ ok: false, error: 'Invalid Google Places photo resource.' });
+      return;
+    }
+    const apiKey = getServerGoogleMapsApiKey();
+    if (!apiKey) {
+      res.status(503).json({ ok: false, error: 'Google Maps Places API key is not configured.' });
+      return;
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 9000);
+    try {
+      const mediaUrl = `https://places.googleapis.com/v1/${rawName}/media?maxWidthPx=900&key=${encodeURIComponent(apiKey)}`;
+      const upstream = await fetch(mediaUrl, { signal: controller.signal });
+      if (!upstream.ok) {
+        res.status(upstream.status).end();
+        return;
+      }
+      const contentType = upstream.headers.get('content-type') || 'image/jpeg';
+      const buf = Buffer.from(await upstream.arrayBuffer());
+      res.setHeader('Content-Type', contentType);
+      res.setHeader('Cache-Control', 'public, max-age=86400');
+      res.send(buf);
+    } catch {
+      res.status(502).end();
+    } finally {
+      clearTimeout(timer);
+    }
+  });
+
   app.post('/api/scrape-gmaps', async (req, res) => {
     const rawInput = typeof req.body?.input === 'string' ? req.body.input.trim() : '';
     if (!rawInput || rawInput.length > 600) {
@@ -485,46 +810,123 @@ async function startServer() {
       return;
     }
 
-    // Pure coordinate pairs ("21.0336, 105.8465") resolve instantaneously without launching a browser
+    const cacheKey = rawInput.toLowerCase();
+    const cached = scrapeCache.get(cacheKey);
+    if (cached && cached.expiresAt > Date.now()) {
+      res.json(cached.payload);
+      return;
+    }
+
+    // 1. Pure coordinate pairs ("21.0336, 105.8465") resolve instantaneously
     const isPlainCoords = /^-?\d{1,3}\.\d+\s*[,;\s]\s*-?\d{1,3}\.\d+$/.test(rawInput);
     if (isPlainCoords) {
       const coordPlace = parseCoordsFallback(rawInput);
       if (coordPlace) {
-        res.json({ ok: true, engine: 'coordinates', place: coordPlace });
+        const nominatimAddr = await reverseGeocodeNominatimAddress(coordPlace.lat, coordPlace.lng);
+        const zone = inferZoneFromAddress(nominatimAddr || '', coordPlace.lat, coordPlace.lng);
+        res.json({
+          ok: true,
+          engine: 'coordinates',
+          place: {
+            ...coordPlace,
+            address: nominatimAddr || coordPlace.address,
+            zone,
+            recentReviews: [],
+            images: []
+          }
+        });
         return;
       }
     }
 
-    // Resolve known spots from our verified Hoan Kiem dataset immediately
+    // 2. Match against curated verified Hoàn Kiếm dataset first (includes real photos, prices, and reviews)
     const directKnown = findKnownScrapedPlace(rawInput);
     if (directKnown) {
       res.json({ ok: true, engine: 'scraped-directory', place: directKnown });
       return;
     }
 
-    // Resolve shortened maps.app.goo.gl URLs natively in Node
+    // 3. Resolve shortened maps.app.goo.gl / goo.gl/maps URLs via manual redirect inspection (avoids /sorry CAPTCHA)
     const redirectedUrl = await resolveShortMapsUrl(rawInput);
+    const effectiveTarget = redirectedUrl || rawInput;
     if (redirectedUrl) {
       const matchedAfterRedirect = findKnownScrapedPlace(redirectedUrl);
       if (matchedAfterRedirect) {
         res.json({ ok: true, engine: 'scraped-directory', place: matchedAfterRedirect });
         return;
       }
-      const redirectedCoords = parseCoordsFallback(redirectedUrl);
-      if (redirectedCoords) {
+    }
+
+    // 4. Fetch live Google Maps Embed data (works completely FREE without API key!)
+    const embedPlace = await fetchLiveGoogleMapsEmbed(effectiveTarget, rawInput);
+    if (embedPlace) {
+      // Re-check curated dataset by extracted name + CID (refuses match if CIDs differ)
+      const matchedByName = findKnownScrapedPlace(embedPlace.scrapedName, embedPlace.cid);
+      if (matchedByName) {
         res.json({
           ok: true,
-          engine: 'fallback-coords',
-          place: { ...redirectedCoords, googleMapsUrl: redirectedUrl }
+          engine: 'scraped-directory',
+          place: {
+            ...matchedByName,
+            rating: embedPlace.rating ?? matchedByName.rating,
+            reviewCount: embedPlace.reviewCount ?? matchedByName.reviewCount,
+            googleReviewsText: embedPlace.googleReviewsText ?? matchedByName.googleReviewsText,
+            openHours: embedPlace.openHours ?? matchedByName.openHours,
+            phone: embedPlace.phone ?? matchedByName.phone,
+            website: embedPlace.website ?? matchedByName.website,
+            googleMapsUrl: effectiveTarget
+          }
         });
         return;
       }
+
+      // Optionally enrich with Google Places API (New) if server key is configured (live photos, price range, real reviews)
+      const placesApiEnrichment = embedPlace.googlePlaceId
+        ? await fetchPlacesApiV1Details(embedPlace.googlePlaceId)
+        : null;
+
+      const mergedLive = {
+        ...embedPlace,
+        forceReplaceFromLink: true,
+        scrapedName: placesApiEnrichment?.scrapedName || embedPlace.scrapedName,
+        address: placesApiEnrichment?.address || embedPlace.address,
+        rating: placesApiEnrichment?.rating ?? embedPlace.rating,
+        reviewCount: placesApiEnrichment?.reviewCount ?? embedPlace.reviewCount,
+        googleReviewsText: placesApiEnrichment?.googleReviewsText || embedPlace.googleReviewsText,
+        googleCategory: placesApiEnrichment?.googleCategory || embedPlace.googleCategory,
+        openHours: placesApiEnrichment?.openHours || embedPlace.openHours,
+        phone: placesApiEnrichment?.phone || embedPlace.phone,
+        website: placesApiEnrichment?.website || embedPlace.website,
+        priceRange: placesApiEnrichment?.priceRange || embedPlace.priceRange,
+        priceLevel: placesApiEnrichment?.priceLevel ?? embedPlace.priceLevel,
+        images: placesApiEnrichment?.images?.length ? placesApiEnrichment.images : [],
+        imageUrl: placesApiEnrichment?.images?.[0] || null,
+        recentReviews: placesApiEnrichment?.recentReviews?.length ? placesApiEnrichment.recentReviews : [],
+        googleMapsUrl: /^https?:\/\//i.test(effectiveTarget)
+          ? effectiveTarget
+          : embedPlace.googleMapsUrl,
+        scraperEngine: placesApiEnrichment ? 'GoogleMapsPlacesAPI+Embed' : 'GoogleMapsEmbedLive'
+      };
+
+      const payload = {
+        ok: true,
+        engine: mergedLive.scraperEngine,
+        hasPlacesApiKey: Boolean(getServerGoogleMapsApiKey()),
+        place: mergedLive
+      };
+      scrapeCache.set(cacheKey, {
+        expiresAt: Date.now() + 10 * 60 * 1000,
+        payload
+      });
+      res.json(payload);
+      return;
     }
 
+    // 5. Optional Python Scrapling fallback if installed in container
     const pythonAvailable = fs.existsSync(VENV_PYTHON) && fs.existsSync(SCRAPER_SCRIPT);
     if (pythonAvailable) {
       try {
-        const result = await runScraplingLookup(redirectedUrl || rawInput);
+        const result = await runScraplingLookup(effectiveTarget);
         res.json(result);
         return;
       } catch {
@@ -532,9 +934,31 @@ async function startServer() {
       }
     }
 
-    const fallback = parseCoordsFallback(redirectedUrl || rawInput);
+    // 6. Coordinate + OSM Nominatim fallback when only coordinates/place-path exist
+    const fallback = parseCoordsFallback(effectiveTarget);
     if (fallback) {
-      res.json({ ok: true, engine: 'fallback-coords', place: fallback });
+      const nominatimAddr = await reverseGeocodeNominatimAddress(fallback.lat, fallback.lng);
+      const address = nominatimAddr || fallback.address;
+      const zone = inferZoneFromAddress(address, fallback.lat, fallback.lng);
+      const inferred = inferDishAndTaxonomy(fallback.scrapedName || '', null, null);
+      res.json({
+        ok: true,
+        engine: 'fallback-coords',
+        hasPlacesApiKey: Boolean(getServerGoogleMapsApiKey()),
+        place: {
+          ...fallback,
+          address,
+          zone,
+          featuredDish: inferred.featuredDish,
+          cuisines: inferred.cuisines,
+          mealTypes: inferred.mealTypes,
+          priceLevel: inferred.priceLevel,
+          dishes: [inferred.featuredDish],
+          recentReviews: [],
+          images: [],
+          googleMapsUrl: /^https?:\/\//i.test(effectiveTarget) ? effectiveTarget : fallback.googleMapsUrl
+        }
+      });
       return;
     }
 

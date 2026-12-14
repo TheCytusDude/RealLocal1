@@ -134,6 +134,14 @@
           "minLength": 0,
           "maxLength": 600
         },
+        "images": {
+          "type": "array",
+          "description": "Up to 8 verified or Google Maps photo URLs for the spot gallery."
+        },
+        "recentReviews": {
+          "type": "array",
+          "description": "Up to 10 authentic Google Maps diner reviews imported for the spot (never AI-generated)."
+        },
         "createdAt": {
           "type": "string",
           "format": "date-time",

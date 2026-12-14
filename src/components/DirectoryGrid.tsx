@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
-  Command,
-  Dices,
   Eye,
   MapPin,
   ExternalLink,
@@ -17,7 +15,6 @@ import {
   isMustTryPlace,
   buildGoogleMapsPlaceUrl,
   extractCleanFoodName,
-  pickRandomActivePlace,
   groupPlacesAlphabetically
 } from '../utils/directory';
 import { getTranslations } from '../utils/i18n';
@@ -106,7 +103,7 @@ export function DirectoryGrid({
   onWriteReview,
   onOpenAddPlace: _onOpenAddPlace,
   onFillSlot,
-  onOpenCommandPalette,
+  onOpenCommandPalette: _onOpenCommandPalette,
   onResetFilters
 }: DirectoryGridProps) {
   const t = getTranslations(lang).directory;
@@ -618,43 +615,6 @@ export function DirectoryGrid({
                   <span aria-hidden="true" className="material-symbols-outlined text-[18px]">chevron_right</span>
                 </button>
               </div>
-            )}
-
-            {onOpenCommandPalette && (
-              <button
-                type="button"
-                data-testid="open-command-palette-btn"
-                onClick={onOpenCommandPalette}
-                aria-label={`${t.commandPaletteBtn} (⌘K)`}
-                title={`${t.commandPaletteBtn} (⌘K)`}
-                className="btn-tactile min-h-[34px] px-2.5 py-1 rounded-lg bg-white hover:bg-[#f2f5f3] text-[#141a17] border border-[#e3d9d3] font-bold text-xs inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
-              >
-                <Command aria-hidden="true" className="w-3.5 h-3.5 text-[#006d43]" />
-                <span>K</span>
-              </button>
-            )}
-
-            {places.filter((p) => !p.isPlaceholder).length > 1 && (
-              <button
-                type="button"
-                data-testid="pick-random-spot-btn"
-                onClick={() => {
-                  const chosen = pickRandomActivePlace(places, selectedPlaceId);
-                  if (!chosen) return;
-                  const idx = places.findIndex((p) => p.id === chosen.id);
-                  if (idx >= 0 && viewMode === 'swipe') {
-                    scrollToIndex(idx);
-                  }
-                  onSelectPlace(chosen.id, false);
-                  onOpenPlaceDetail(chosen);
-                }}
-                aria-label={t.pickRandom}
-                title={t.pickRandom}
-                className="cc-plunger-btn min-h-[34px] px-2.5 sm:px-3 py-1 rounded-lg bg-[#24483a] hover:bg-[#173529] text-[#eff3f0] font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
-              >
-                <Dices aria-hidden="true" className="w-3.5 h-3.5 text-[#ffb257]" />
-                <span className="hidden sm:inline">{t.pickRandom}</span>
-              </button>
             )}
 
             <div

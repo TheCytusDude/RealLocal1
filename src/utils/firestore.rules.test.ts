@@ -58,6 +58,8 @@ const PLACE_REQUIRED_KEYS = [
 const PLACE_ALLOWED_KEYS = [
   ...PLACE_REQUIRED_KEYS,
   'svgCoordinates',
+  'images',
+  'recentReviews',
   'topQuote',
   'priceLevel',
   'pinNumber',
@@ -129,7 +131,29 @@ function isValidPlace(data: Record<string, any>, auth: AuthContext | null): bool
     (data.googleCategory === undefined || (typeof data.googleCategory === 'string' && data.googleCategory.length <= 100)) &&
     (data.priceRange === undefined || (typeof data.priceRange === 'string' && data.priceRange.length <= 80)) &&
     (data.googleReviewsText === undefined || (typeof data.googleReviewsText === 'string' && data.googleReviewsText.length <= 80)) &&
-    (data.googleMapsUrl === undefined || (typeof data.googleMapsUrl === 'string' && data.googleMapsUrl.length <= 600));
+    (data.googleMapsUrl === undefined || (typeof data.googleMapsUrl === 'string' && data.googleMapsUrl.length <= 600)) &&
+    (data.images === undefined ||
+      (Array.isArray(data.images) &&
+        data.images.length <= 8 &&
+        (data.images.length === 0 || (typeof data.images[0] === 'string' && data.images[0].length <= 1200)))) &&
+    (data.recentReviews === undefined ||
+      (Array.isArray(data.recentReviews) &&
+        data.recentReviews.length <= 10 &&
+        (data.recentReviews.length === 0 ||
+          (typeof data.recentReviews[0] === 'object' &&
+            data.recentReviews[0] !== null &&
+            typeof data.recentReviews[0].authorName === 'string' &&
+            data.recentReviews[0].authorName.length >= 1 &&
+            data.recentReviews[0].authorName.length <= 80 &&
+            ['Local resident', 'Visitor'].includes(data.recentReviews[0].role) &&
+            typeof data.recentReviews[0].rating === 'number' &&
+            data.recentReviews[0].rating >= 0 &&
+            data.recentReviews[0].rating <= 5 &&
+            typeof data.recentReviews[0].relativeTime === 'string' &&
+            data.recentReviews[0].relativeTime.length >= 1 &&
+            typeof data.recentReviews[0].comment === 'string' &&
+            data.recentReviews[0].comment.length >= 1 &&
+            data.recentReviews[0].comment.length <= 1600))));
 
   return (
     validText &&
@@ -477,4 +501,60 @@ test('Rule #9: Optional Scrapling Google Maps metadata fields validate within le
     'PERMISSION_DENIED'
   );
 });
+
+test('Rule #10: Google Maps gallery images (<= 8) and authentic recentReviews (<= 10) validate cleanly', () => {
+  assert.equal(
+    evaluateCreatePlace(
+      'place-16',
+      {
+        ...validPlace,
+        images: ['https://example.com/a.jpg', 'https://example.com/b.jpg'],
+        recentReviews: [
+          {
+            authorName: 'Nguyễn An',
+            role: 'Local resident',
+            rating: 5,
+            relativeTime: '2 ngày trước',
+            comment: 'Quán ngon, phục vụ nhanh.'
+          }
+        ]
+      },
+      validAuth
+    ),
+    'ALLOWED'
+  );
+
+  assert.equal(
+    evaluateCreatePlace(
+      'place-17',
+      {
+        ...validPlace,
+        images: new Array(9).fill('https://example.com/a.jpg')
+      },
+      validAuth
+    ),
+    'PERMISSION_DENIED'
+  );
+
+  assert.equal(
+    evaluateCreatePlace(
+      'place-18',
+      {
+        ...validPlace,
+        recentReviews: [
+          {
+            authorName: '',
+            role: 'Visitor',
+            rating: 5,
+            relativeTime: '1d',
+            comment: 'Invalid empty author'
+          }
+        ]
+      },
+      validAuth
+    ),
+    'PERMISSION_DENIED'
+  );
+});
+
 

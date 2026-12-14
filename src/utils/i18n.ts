@@ -356,6 +356,23 @@ export interface TranslationBundle {
     googleMapsLinkPlaceholder: string;
     googleMapsLinkHint: string;
     errGoogleMapsUrl: string;
+    gmapsAutoFillTitle: string;
+    gmapsAutoFillSubtitle: string;
+    gmapsAutoFillBtn: string;
+    gmapsAutoFilling: string;
+    gmapsAutoFillSuccess: string;
+    gmapsAutoFillPartialNotice: string;
+    gmapsReviewsBadge: string;
+    gmapsNoFakeReviewsNote: string;
+    gmapsReviewsEmptyFreeNote: string;
+    priceRangeLabel: string;
+    priceRangePlaceholder: string;
+    openHoursLabel: string;
+    openHoursPlaceholder: string;
+    phoneLabel: string;
+    websiteLabel: string;
+    photoGalleryLabel: string;
+    photoGalleryEmptyHint: string;
   };
   reviewModal: {
     badge: string;
@@ -788,9 +805,26 @@ const EN_BUNDLE: TranslationBundle = {
     googleSignIn: 'Google Sign-In',
     errPermission: 'Could not sync to cloud. Sign in with Google or try saving again.',
     googleMapsLinkLabel: 'Google Maps Link *',
-    googleMapsLinkPlaceholder: 'https://www.google.com/maps/place/... or https://maps.app.goo.gl/...',
-    googleMapsLinkHint: 'Paste a Google Maps share or place URL for this Hoàn Kiếm spot.',
-    errGoogleMapsUrl: 'Please enter a valid Google Maps link (e.g. https://maps.app.goo.gl/... or https://www.google.com/maps/...).'
+    googleMapsLinkPlaceholder: 'https://maps.app.goo.gl/... or https://www.google.com/maps/place/...',
+    googleMapsLinkHint: 'Paste any Google Maps link — details, hours, price, photos & authentic diner reviews auto-fill immediately.',
+    errGoogleMapsUrl: 'Please enter a valid Google Maps link (e.g. https://maps.app.goo.gl/... or https://www.google.com/maps/...).',
+    gmapsAutoFillTitle: 'Paste Google Maps Link to Auto-Fill',
+    gmapsAutoFillSubtitle: 'Fetches official name, address, Hoàn Kiếm zone, coordinates, hours, price, photos & real Google Maps reviews (never AI-generated).',
+    gmapsAutoFillBtn: 'Auto-Fill',
+    gmapsAutoFilling: 'Fetching Maps...',
+    gmapsAutoFillSuccess: 'Auto-filled verified spot data from Google Maps.',
+    gmapsAutoFillPartialNotice: 'Verified name, address, rating, hours & coordinates synced live. Add a photo URL/upload or price range if not listed publicly.',
+    gmapsReviewsBadge: 'Authentic Google Maps Diner Reviews',
+    gmapsNoFakeReviewsNote: '100% real Google Maps reviews — never AI-generated or fabricated.',
+    gmapsReviewsEmptyFreeNote: 'Live review snippets & full gallery for unlisted links require a Google Places API key on the server; zero AI or fake reviews are generated in Free mode.',
+    priceRangeLabel: 'Price Range (Optional)',
+    priceRangePlaceholder: 'e.g. 40.000 – 80.000 ₫',
+    openHoursLabel: 'Opening Hours',
+    openHoursPlaceholder: 'e.g. 07:00–22:00',
+    phoneLabel: 'Phone',
+    websiteLabel: 'Website',
+    photoGalleryLabel: 'Spot Photo & Gallery',
+    photoGalleryEmptyHint: 'Coordinate street-map preview is used automatically if no restaurant photo URL is set.'
   },
   reviewModal: {
     badge: 'Community Taste Ledger',
@@ -1223,9 +1257,26 @@ const VN_BUNDLE: TranslationBundle = {
     googleSignIn: 'Đăng nhập Google',
     errPermission: 'Chưa thể đồng bộ đám mây. Hãy đăng nhập Google hoặc thử lưu lại.',
     googleMapsLinkLabel: 'Liên kết Google Maps *',
-    googleMapsLinkPlaceholder: 'https://www.google.com/maps/place/... hoặc https://maps.app.goo.gl/...',
-    googleMapsLinkHint: 'Dán liên kết Google Maps hợp lệ cho địa điểm tại Hoàn Kiếm.',
-    errGoogleMapsUrl: 'Vui lòng nhập liên kết Google Maps hợp lệ (VD: https://maps.app.goo.gl/... hoặc https://www.google.com/maps/...).'
+    googleMapsLinkPlaceholder: 'https://maps.app.goo.gl/... hoặc https://www.google.com/maps/place/...',
+    googleMapsLinkHint: 'Chỉ cần dán link Google Maps — tên chuẩn, địa chỉ, khu vực, giờ mở cửa, giá, ảnh & đánh giá thật sẽ tự động điền.',
+    errGoogleMapsUrl: 'Vui lòng nhập liên kết Google Maps hợp lệ (VD: https://maps.app.goo.gl/... hoặc https://www.google.com/maps/...).',
+    gmapsAutoFillTitle: 'Dán link Google Maps để tự động điền chuẩn',
+    gmapsAutoFillSubtitle: 'Tự động lấy tên quán, địa chỉ, khu vực Hoàn Kiếm, tọa độ, giờ mở cửa, giá, hình ảnh & đánh giá thực tế (KHÔNG review ảo/AI).',
+    gmapsAutoFillBtn: 'Tự động điền',
+    gmapsAutoFilling: 'Đang lấy từ Maps...',
+    gmapsAutoFillSuccess: 'Đã tự động điền thông tin chuẩn từ Google Maps!',
+    gmapsAutoFillPartialNotice: 'Đã đồng bộ tên chuẩn, địa chỉ, điểm sao, giờ mở cửa & tọa độ từ Google Maps. Bạn có thể bổ sung ảnh hoặc khoảng giá bên dưới nếu quán chưa công khai.',
+    gmapsReviewsBadge: 'Đánh giá thực tế từ Google Maps',
+    gmapsNoFakeReviewsNote: 'Chỉ dùng đánh giá thật từ thực khách — tuyệt đối KHÔNG tạo review giả/AI.',
+    gmapsReviewsEmptyFreeNote: 'Ở chế độ miễn phí (chưa gắn Google Places API key), link quán mới chưa tải sẵn nội dung bình luận chi tiết & album ảnh từ Google; hệ thống tuyệt đối không tự tạo review ảo.',
+    priceRangeLabel: 'Khoảng giá thực tế (Tùy chọn)',
+    priceRangePlaceholder: 'VD: 40.000 – 80.000 ₫',
+    openHoursLabel: 'Giờ mở cửa',
+    openHoursPlaceholder: 'VD: 07:00–22:00',
+    phoneLabel: 'Số điện thoại',
+    websiteLabel: 'Website',
+    photoGalleryLabel: 'Hình ảnh quán & Album',
+    photoGalleryEmptyHint: 'Tự động dùng ảnh bản đồ theo tọa độ nếu chưa thêm ảnh quán.'
   },
   reviewModal: {
     badge: 'Sổ Tay Cộng Đồng',

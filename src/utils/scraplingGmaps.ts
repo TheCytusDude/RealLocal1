@@ -73,6 +73,8 @@ export function inferZoneFromAddress(
     ['cửa đông', 'Cửa Đông'],
     ['nhà thờ', 'Nhà Thờ'],
     ['lý quốc sư', 'Nhà Thờ'],
+    ['ấu triệu', 'Nhà Thờ'],
+    ['au trieu', 'Nhà Thờ'],
     ['hàng trống', 'Nhà Thờ'],
     ['tràng tiền', 'Tràng Tiền'],
     ['lê thạch', 'French Quarter'],
@@ -118,12 +120,13 @@ export function isAllowedImageUrl(url: unknown): url is string {
   return isSafeHttpUrl(trimmed) || /^\/[a-zA-Z0-9._\-\/]+$/.test(trimmed);
 }
 
-function sanitizeImageList(rawImages: unknown, primaryImageUrl: string | null): string[] {
+export function sanitizeImageList(rawImages: unknown, primaryImageUrl: string | null): string[] {
   const list: string[] = [];
   const seen = new Set<string>();
   const push = (candidate: unknown) => {
     if (!isAllowedImageUrl(candidate)) return;
-    const clean = candidate.trim().slice(0, 1200);
+    const clean = candidate.trim();
+    if (clean.length > 1200) return;
     if (!seen.has(clean)) {
       seen.add(clean);
       list.push(clean);
@@ -139,7 +142,7 @@ function sanitizeImageList(rawImages: unknown, primaryImageUrl: string | null): 
   return list;
 }
 
-function sanitizeRecentReviews(rawReviews: unknown): ScrapedReviewItem[] {
+export function sanitizeRecentReviews(rawReviews: unknown): ScrapedReviewItem[] {
   if (!Array.isArray(rawReviews)) return [];
   const out: ScrapedReviewItem[] = [];
   for (const item of rawReviews) {
@@ -150,13 +153,8 @@ function sanitizeRecentReviews(rawReviews: unknown): ScrapedReviewItem[] {
     if (!authorName || !comment || /https?:\/\/|youtu\.be|youtube\.com/i.test(comment)) continue;
     const ratingVal = Number(obj.rating);
     const rating = Number.isFinite(ratingVal) && ratingVal > 0 ? clampRating(ratingVal) : 5;
-    out.push({
-      id: typeof obj.id === 'string' ? obj.id.trim().slice(0, 80) : undefined,
+    const cleanReview: ScrapedReviewItem = {
       authorName,
-      authorMeta:
-        typeof obj.authorMeta === 'string' && obj.authorMeta.trim()
-          ? obj.authorMeta.trim().slice(0, 120)
-          : undefined,
       role: obj.role === 'Visitor' ? 'Visitor' : 'Local resident',
       rating,
       relativeTime:
@@ -164,7 +162,14 @@ function sanitizeRecentReviews(rawReviews: unknown): ScrapedReviewItem[] {
           ? obj.relativeTime.trim().slice(0, 80)
           : 'Google Maps',
       comment
-    });
+    };
+    if (typeof obj.id === 'string' && obj.id.trim()) {
+      cleanReview.id = obj.id.trim().slice(0, 80);
+    }
+    if (typeof obj.authorMeta === 'string' && obj.authorMeta.trim()) {
+      cleanReview.authorMeta = obj.authorMeta.trim().slice(0, 120);
+    }
+    out.push(cleanReview);
     if (out.length >= 10) break;
   }
   return out;

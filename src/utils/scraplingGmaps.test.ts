@@ -47,6 +47,7 @@ test('inferZoneFromAddress detects Hoàn Kiếm sub-districts accurately', () =>
   assert.equal(inferZoneFromAddress('47 Hàng Lược, Hoàn Kiếm', 21.0332, 105.8442), 'Phùng Hưng');
   assert.equal(inferZoneFromAddress('15D Hàng Cót, Hoàn Kiếm', 21.0384, 105.8472), 'Phùng Hưng');
   assert.equal(inferZoneFromAddress('52 P. Lý Quốc Sư, Hoàn Kiếm', 21.0293, 105.8492), 'Nhà Thờ');
+  assert.equal(inferZoneFromAddress('34 P. Ấu Triệu, Hoàn Kiếm, Hà Nội', 21.0289, 105.8486), 'Nhà Thờ');
   assert.equal(inferZoneFromAddress('10 P. Lê Thạch, French Quarter, Hoàn Kiếm', 21.0271, 105.8541), 'French Quarter');
   assert.equal(inferZoneFromAddress('99 Phố Bát Đàn', 21.0336, 105.8465), 'Old Quarter');
 });
