@@ -13,8 +13,8 @@ import {
   inferDishAndTaxonomy,
   mapGooglePlacesApiV1Enrichment,
   parseGoogleMapsEmbedHtml
-} from './src/utils/gmapsEmbedParser';
-import { inferZoneFromAddress } from './src/utils/scraplingGmaps';
+} from './src/utils/gmapsEmbedParser.ts';
+import { inferZoneFromAddress } from './src/utils/scraplingGmaps.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

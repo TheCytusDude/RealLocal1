@@ -1,4 +1,4 @@
-import {
+import type {
   Place,
   Review,
   FilterState,
@@ -12,7 +12,7 @@ import {
   MacroTotals,
   PortionMultiplier,
   Zone
-} from '../types';
+} from '../types.ts';
 
 export const HOAN_KIEM_BOUNDS = {
   minLat: 21.0200,

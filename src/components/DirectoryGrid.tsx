@@ -1,6 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
+  ChevronLeft,
+  ChevronRight,
   Eye,
   MapPin,
   ExternalLink,
@@ -21,7 +23,9 @@ import { getTranslations } from '../utils/i18n';
 import {
   computeCardSpotlight,
   computeCardTilt,
-  computeCarouselProgress,
+  computeCurvedRingCardStyle,
+  computeShortestRingDelta,
+  wrapRingIndex,
   MOTION_CURVE_OUT_EXPO,
   SPRING_SNAPPY
 } from '../utils/motion';
@@ -124,95 +128,152 @@ export function DirectoryGrid({
   const trackRef = useRef<HTMLDivElement | null>(null);
   const cardsContainerRef = useRef<HTMLDivElement | null>(null);
   const carouselProgressRef = useRef<HTMLDivElement | null>(null);
-  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const ringSlotRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useFlashlightGroup(cardsContainerRef, !isLoading && places.length > 0);
-  const programmaticScrollUntilRef = useRef<number>(0);
-  const targetIndexRef = useRef<number>(0);
+
+  const targetVirtualRef = useRef<number>(0);
+  const currentVirtualRef = useRef<number>(0);
+  const ringRafRef = useRef<number | null>(null);
   const wheelAccumRef = useRef<number>(0);
+  const wheelCooldownUntilRef = useRef<number>(0);
   const dragStateRef = useRef<{
     pointerDown: boolean;
     dragging: boolean;
     startX: number;
-    startScrollLeft: number;
+    startY: number;
+    startVirtual: number;
+    lastX: number;
+    lastTime: number;
+    velocityX: number;
   }>({
     pointerDown: false,
     dragging: false,
     startX: 0,
-    startScrollLeft: 0
+    startY: 0,
+    startVirtual: 0,
+    lastX: 0,
+    lastTime: 0,
+    velocityX: 0
   });
   const suppressCardClickRef = useRef<boolean>(false);
 
-  const syncCarouselProgress = () => {
-    const track = trackRef.current;
-    const bar = carouselProgressRef.current;
-    if (!track || !bar) return;
-    const progress = computeCarouselProgress(
-      track.scrollLeft,
-      track.scrollWidth,
-      track.clientWidth
-    );
-    const minSlice = places.length > 0 ? Math.max(0.04, 1 / Math.max(places.length, 1)) : 0;
-    const scale = Math.min(1, Math.max(minSlice, progress));
-    bar.style.transform = `scaleX(${scale})`;
+  const getRingViewportConfig = () => {
+    if (typeof window === 'undefined') {
+      return { radiusPx: 840, angleStepDeg: 23, maxVisibleArc: 3.35, dragStepPx: 220 };
+    }
+    const w = window.innerWidth;
+    if (w < 640) {
+      return { radiusPx: 500, angleStepDeg: 26, maxVisibleArc: 2.35, dragStepPx: 170 };
+    }
+    if (w < 1024) {
+      return { radiusPx: 700, angleStepDeg: 24, maxVisibleArc: 2.9, dragStepPx: 200 };
+    }
+    return { radiusPx: 840, angleStepDeg: 23, maxVisibleArc: 3.35, dragStepPx: 225 };
   };
 
-  useEffect(() => {
-    setActiveIndex(0);
-    targetIndexRef.current = 0;
-    wheelAccumRef.current = 0;
-    if (trackRef.current) {
-      trackRef.current.scrollTo({ left: 0, behavior: 'auto' });
+  const applyRingTransforms = (floatIdx: number) => {
+    const total = places.length;
+    const bar = carouselProgressRef.current;
+    if (bar) {
+      if (total <= 1) {
+        bar.style.transform = 'scaleX(1)';
+      } else {
+        const wrappedIdx = wrapRingIndex(Math.round(floatIdx), total);
+        const ratio = (wrappedIdx + 1) / total;
+        bar.style.transform = `scaleX(${Math.max(1 / total, Math.min(1, ratio))})`;
+      }
     }
-    requestAnimationFrame(syncCarouselProgress);
+
+    if (viewMode !== 'swipe' || total === 0) return;
+    const ringCfg = getRingViewportConfig();
+
+    for (let i = 0; i < total; i += 1) {
+      const slot = ringSlotRefs.current[i];
+      if (!slot) continue;
+      const delta = computeShortestRingDelta(i, floatIdx, total);
+      const style = computeCurvedRingCardStyle(delta, ringCfg);
+
+      slot.style.transform = `translate3d(calc(-50% + ${style.xPx}px), -50%, ${style.zPx}px) rotateY(${style.rotateYDeg}deg) scale(${style.scale})`;
+      slot.style.opacity = String(style.opacity);
+      slot.style.zIndex = String(style.zIndex);
+      slot.style.visibility = style.isVisible ? 'visible' : 'hidden';
+      slot.style.pointerEvents = style.isVisible ? 'auto' : 'none';
+      slot.dataset.ringCenter = style.isCenter ? 'true' : 'false';
+    }
+  };
+
+  const stopRingAnimation = () => {
+    if (ringRafRef.current !== null) {
+      cancelAnimationFrame(ringRafRef.current);
+      ringRafRef.current = null;
+    }
+  };
+
+  const startRingAnimation = () => {
+    if (ringRafRef.current !== null) return;
+    const step = () => {
+      const diff = targetVirtualRef.current - currentVirtualRef.current;
+      if (shouldReduceMotion || Math.abs(diff) < 0.002) {
+        currentVirtualRef.current = targetVirtualRef.current;
+        applyRingTransforms(currentVirtualRef.current);
+        ringRafRef.current = null;
+        return;
+      }
+      currentVirtualRef.current += diff * 0.19;
+      applyRingTransforms(currentVirtualRef.current);
+      ringRafRef.current = requestAnimationFrame(step);
+    };
+    ringRafRef.current = requestAnimationFrame(step);
+  };
+
+  useLayoutEffect(() => {
+    stopRingAnimation();
+    setActiveIndex(0);
+    targetVirtualRef.current = 0;
+    currentVirtualRef.current = 0;
+    wheelAccumRef.current = 0;
+    applyRingTransforms(0);
   }, [places.length, places[0]?.id, viewMode]);
 
-  const scrollToIndex = (index: number) => {
-    const bounded = Math.max(0, Math.min(places.length - 1, index));
-    targetIndexRef.current = bounded;
-    setActiveIndex(bounded);
-    const track = trackRef.current;
-    const targetCard = cardRefs.current[bounded];
-    if (track && targetCard) {
-      programmaticScrollUntilRef.current = Date.now() + 550;
-      const isMobile = window.innerWidth < 640;
-      const targetLeft = isMobile
-        ? Math.max(0, targetCard.offsetLeft - (track.clientWidth - targetCard.offsetWidth) / 2)
-        : Math.max(0, targetCard.offsetLeft);
-      track.scrollTo({
-        left: targetLeft,
-        behavior: 'smooth'
-      });
+  useEffect(() => {
+    const handleResize = () => {
+      applyRingTransforms(currentVirtualRef.current);
+    };
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      stopRingAnimation();
+    };
+  }, [places.length, viewMode]);
+
+  const rotateToVirtualStep = (nextVirtual: number) => {
+    const total = places.length;
+    if (total === 0) return;
+    const resolvedVirtual =
+      total <= 4 ? Math.max(0, Math.min(total - 1, Math.round(nextVirtual))) : Math.round(nextVirtual);
+    targetVirtualRef.current = resolvedVirtual;
+    const wrapped = wrapRingIndex(resolvedVirtual, total);
+    setActiveIndex(wrapped);
+
+    if (shouldReduceMotion) {
+      stopRingAnimation();
+      currentVirtualRef.current = resolvedVirtual;
+      applyRingTransforms(resolvedVirtual);
+    } else {
+      startRingAnimation();
     }
   };
 
-  const handleTrackScroll = () => {
-    syncCarouselProgress();
-    if (Date.now() < programmaticScrollUntilRef.current || dragStateRef.current.dragging) return;
-    const track = trackRef.current;
-    if (!track || places.length === 0) return;
+  const stepRingBy = (stepDelta: number) => {
+    rotateToVirtualStep(targetVirtualRef.current + stepDelta);
+  };
 
-    const isMobile = window.innerWidth < 640;
-    const anchorX = isMobile ? track.scrollLeft + track.clientWidth / 2 : track.scrollLeft + 24;
-    let closestIdx = 0;
-    let minDistance = Number.POSITIVE_INFINITY;
-
-    cardRefs.current.forEach((cardEl, idx) => {
-      if (!cardEl || idx >= places.length) return;
-      const cardPoint = isMobile
-        ? cardEl.offsetLeft + cardEl.offsetWidth / 2
-        : cardEl.offsetLeft;
-      const dist = Math.abs(cardPoint - anchorX);
-      if (dist < minDistance) {
-        minDistance = dist;
-        closestIdx = idx;
-      }
-    });
-
-    if (closestIdx !== activeIndex) {
-      setActiveIndex(closestIdx);
-      targetIndexRef.current = closestIdx;
-    }
+  const rotateToCardIndex = (cardIndex: number) => {
+    const total = places.length;
+    if (total === 0) return;
+    const delta = computeShortestRingDelta(cardIndex, currentVirtualRef.current, total);
+    rotateToVirtualStep(currentVirtualRef.current + delta);
   };
 
   useEffect(() => {
@@ -220,61 +281,67 @@ export function DirectoryGrid({
     if (!track || viewMode !== 'swipe' || places.length <= 1) return;
 
     const handleWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
-      if (e.deltaY === 0) return;
-
-      const atStart = targetIndexRef.current <= 0 && track.scrollLeft <= 2;
-      const atEnd =
-        targetIndexRef.current >= places.length - 1 ||
-        track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
-
-      if ((e.deltaY < 0 && atStart) || (e.deltaY > 0 && atEnd)) {
-        wheelAccumRef.current = 0;
-        return;
-      }
-
+      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 3) return;
       e.preventDefault();
 
-      if (Math.abs(e.deltaY) >= 40) {
+      const now = Date.now();
+      if (now < wheelCooldownUntilRef.current) return;
+
+      wheelAccumRef.current += e.deltaX;
+      if (Math.abs(wheelAccumRef.current) >= 42) {
+        const dir = wheelAccumRef.current > 0 ? 1 : -1;
         wheelAccumRef.current = 0;
-        scrollToIndex(targetIndexRef.current + (e.deltaY > 0 ? 1 : -1));
-      } else {
-        wheelAccumRef.current += e.deltaY;
-        if (Math.abs(wheelAccumRef.current) >= 40) {
-          const step = wheelAccumRef.current > 0 ? 1 : -1;
-          wheelAccumRef.current = 0;
-          scrollToIndex(targetIndexRef.current + step);
-        }
+        wheelCooldownUntilRef.current = now + 140;
+        stepRingBy(dir);
       }
     };
 
     track.addEventListener('wheel', handleWheel, { passive: false });
     return () => track.removeEventListener('wheel', handleWheel);
-  }, [viewMode, places.length]);
+  }, [viewMode, places.length, shouldReduceMotion]);
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
+    const handlePointerMove = (e: PointerEvent) => {
       const state = dragStateRef.current;
-      const track = trackRef.current;
-      if (!state.pointerDown || !track) return;
+      if (!state.pointerDown || viewMode !== 'swipe') return;
 
       const dx = e.clientX - state.startX;
-      if (!state.dragging && Math.abs(dx) > 6) {
-        state.dragging = true;
-        suppressCardClickRef.current = true;
-        setIsDragging(true);
+      const dy = e.clientY - state.startY;
+      if (!state.dragging) {
+        if (Math.abs(dx) > 7 && Math.abs(dx) >= Math.abs(dy)) {
+          state.dragging = true;
+          suppressCardClickRef.current = true;
+          stopRingAnimation();
+          setIsDragging(true);
+        } else if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) {
+          state.pointerDown = false;
+          return;
+        }
       }
 
       if (state.dragging) {
-        e.preventDefault();
-        track.scrollLeft = state.startScrollLeft - dx;
-        syncCarouselProgress();
+        const { dragStepPx } = getRingViewportConfig();
+        const now = performance.now();
+        const dt = Math.max(8, now - state.lastTime);
+        state.velocityX = (e.clientX - state.lastX) / dt;
+        state.lastX = e.clientX;
+        state.lastTime = now;
+
+        let nextFloat = state.startVirtual - dx / dragStepPx;
+        if (places.length <= 4) {
+          nextFloat = Math.max(-0.35, Math.min(places.length - 0.65, nextFloat));
+        }
+        currentVirtualRef.current = nextFloat;
+        targetVirtualRef.current = nextFloat;
+        applyRingTransforms(nextFloat);
+
+        const liveWrapped = wrapRingIndex(Math.round(nextFloat), places.length);
+        setActiveIndex((prev) => (prev === liveWrapped ? prev : liveWrapped));
       }
     };
 
-    const handleMouseUp = () => {
+    const handlePointerUp = () => {
       const state = dragStateRef.current;
-      const track = trackRef.current;
       if (!state.pointerDown) return;
 
       const wasDragging = state.dragging;
@@ -282,48 +349,44 @@ export function DirectoryGrid({
       state.dragging = false;
       setIsDragging(false);
 
-      if (wasDragging && track && places.length > 0) {
-        const isMobile = window.innerWidth < 640;
-        const anchorX = isMobile ? track.scrollLeft + track.clientWidth / 2 : track.scrollLeft + 24;
-        let closestIdx = 0;
-        let minDistance = Number.POSITIVE_INFINITY;
-
-        cardRefs.current.forEach((cardEl, idx) => {
-          if (!cardEl || idx >= places.length) return;
-          const cardPoint = isMobile
-            ? cardEl.offsetLeft + cardEl.offsetWidth / 2
-            : cardEl.offsetLeft;
-          const dist = Math.abs(cardPoint - anchorX);
-          if (dist < minDistance) {
-            minDistance = dist;
-            closestIdx = idx;
-          }
-        });
-
-        scrollToIndex(closestIdx);
+      if (wasDragging && places.length > 0) {
+        const flingOffset =
+          Math.abs(state.velocityX) > 0.35 ? (state.velocityX < 0 ? 0.45 : -0.45) : 0;
+        const snapped = Math.round(currentVirtualRef.current + flingOffset);
+        rotateToVirtualStep(snapped);
         setTimeout(() => {
           suppressCardClickRef.current = false;
-        }, 80);
+        }, 90);
       } else {
         suppressCardClickRef.current = false;
       }
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mouseup', handleMouseUp);
+    window.addEventListener('pointermove', handlePointerMove);
+    window.addEventListener('pointerup', handlePointerUp);
+    window.addEventListener('pointercancel', handlePointerUp);
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseup', handleMouseUp);
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerup', handlePointerUp);
+      window.removeEventListener('pointercancel', handlePointerUp);
     };
-  }, [places.length]);
+  }, [places.length, viewMode, shouldReduceMotion]);
 
-  const handleTrackMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (e.button !== 0 || viewMode !== 'swipe' || !trackRef.current) return;
+  const handleTrackPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0 || viewMode !== 'swipe' || places.length <= 1) return;
+    const targetEl = e.target as HTMLElement | null;
+    if (targetEl?.closest('a, button[data-testid^="popout-info-btn"], button[data-testid^="fill-placeholder-btn"]')) {
+      return;
+    }
     dragStateRef.current = {
       pointerDown: true,
       dragging: false,
       startX: e.clientX,
-      startScrollLeft: trackRef.current.scrollLeft
+      startY: e.clientY,
+      startVirtual: currentVirtualRef.current,
+      lastX: e.clientX,
+      lastTime: performance.now(),
+      velocityX: 0
     };
   };
 
@@ -344,32 +407,43 @@ export function DirectoryGrid({
   };
 
   const renderPlaceCard = (place: Place, index: number, isCarouselCard: boolean) => {
-    const cardWidthClass = isCarouselCard
-      ? 'w-[84vw] max-w-[340px] sm:w-[325px] md:w-[345px] shrink-0 snap-center sm:snap-start'
-      : 'w-full';
+    const cardWidthClass = isCarouselCard ? 'w-[264px] sm:w-[308px] md:w-[324px]' : 'w-full';
+    const isRingCenterCard = !isCarouselCard || index === activeIndex;
+    const ringDelta = isCarouselCard
+      ? Math.abs(computeShortestRingDelta(index, activeIndex, places.length))
+      : 0;
+    const isRingHidden = isCarouselCard && ringDelta > 3.35;
 
     if (place.isPlaceholder) {
       return (
         <div
           key={place.id}
-          ref={(el) => {
-            if (isCarouselCard) cardRefs.current[index] = el;
-          }}
-          tabIndex={0}
+          tabIndex={isRingHidden ? -1 : 0}
+          aria-hidden={isRingHidden || undefined}
           role="button"
           aria-label={`${t.openSlotTitle} #${place.pinNumber} · ${place.zone}`}
           data-testid={`place-card-${place.id}`}
           onClick={() => {
             if (suppressCardClickRef.current) return;
+            if (isCarouselCard && !isRingCenterCard) {
+              rotateToCardIndex(index);
+              return;
+            }
             onFillSlot(place);
           }}
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') {
               e.preventDefault();
+              if (isCarouselCard && !isRingCenterCard) {
+                rotateToCardIndex(index);
+                return;
+              }
               onFillSlot(place);
             }
           }}
-          className={`${cardWidthClass} group bg-[#f2f5f3]/80 hover:bg-white rounded-2xl border border-dashed border-[#bccabe] hover:border-[#007a4b] p-5 flex flex-col justify-between gap-4 cursor-pointer min-h-[290px] transition-colors`}
+          className={`${cardWidthClass} group bg-[#f2f5f3]/95 hover:bg-white rounded-2xl border border-dashed border-[#bccabe] hover:border-[#007a4b] p-5 flex flex-col justify-between gap-4 cursor-pointer min-h-[290px] transition-colors ${
+            isRingCenterCard ? 'shadow-beautiful-lg' : 'shadow-beautiful-sm'
+          }`}
         >
           <div className="flex items-center justify-between text-xs font-bold text-[#525e55]">
             <span className="text-[#006d43]">{place.zone}</span>
@@ -390,6 +464,7 @@ export function DirectoryGrid({
 
           <button
             type="button"
+            tabIndex={isRingHidden ? -1 : 0}
             data-testid={`fill-placeholder-btn-${place.id}`}
             onClick={(e) => {
               e.stopPropagation();
@@ -428,15 +503,17 @@ export function DirectoryGrid({
               : Math.min(index * 0.015, 0.09),
           ease: MOTION_CURVE_OUT_EXPO
         }}
-        ref={(el) => {
-          if (isCarouselCard) cardRefs.current[index] = el;
-        }}
-        tabIndex={0}
+        tabIndex={isRingHidden ? -1 : 0}
+        aria-hidden={isRingHidden || undefined}
         data-testid={`place-card-${place.id}`}
-        onPointerMove={handleCardPointerMove}
-        onPointerLeave={handleCardPointerLeave}
+        onPointerMove={isRingCenterCard ? handleCardPointerMove : undefined}
+        onPointerLeave={isRingCenterCard ? handleCardPointerLeave : undefined}
         onClick={() => {
           if (suppressCardClickRef.current) return;
+          if (isCarouselCard && !isRingCenterCard) {
+            rotateToCardIndex(index);
+            return;
+          }
           onSelectPlace(place.id, false);
           onOpenPlaceDetail(place);
         }}
@@ -444,12 +521,22 @@ export function DirectoryGrid({
           if (e.target !== e.currentTarget) return;
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
+            if (isCarouselCard && !isRingCenterCard) {
+              rotateToCardIndex(index);
+              return;
+            }
             onSelectPlace(place.id, false);
             onOpenPlaceDetail(place);
           }
         }}
-        className={`${cardWidthClass} group card-interactive flashlight-card shadow-beautiful-md bg-white rounded-2xl overflow-hidden flex flex-col cursor-pointer border ${
-          isSelected ? 'cc-border-gradient-active ring-2 ring-[#007a4b]/25' : 'border-[#dde5e0]'
+        className={`${cardWidthClass} group card-interactive flashlight-card bg-white rounded-2xl overflow-hidden flex flex-col cursor-pointer border ${
+          isRingCenterCard ? 'shadow-beautiful-lg' : 'shadow-beautiful-md'
+        } ${
+          isSelected
+            ? 'cc-border-gradient-active ring-2 ring-[#007a4b]/25'
+            : isCarouselCard && isRingCenterCard
+            ? 'border-[#007a4b]/40'
+            : 'border-[#dde5e0]'
         }`}
       >
         <span aria-hidden="true" className="flashlight-overlay" />
@@ -587,7 +674,7 @@ export function DirectoryGrid({
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             {viewMode === 'swipe' && places.length > 1 && (
-              <div className="hidden sm:flex items-center gap-1.5 mr-1">
+              <div className="flex items-center gap-1.5 mr-1">
                 <span
                   data-testid="swipe-counter"
                   className="text-xs font-bold text-[#525e55] tabular-nums px-1"
@@ -598,21 +685,21 @@ export function DirectoryGrid({
                   type="button"
                   data-testid="swipe-prev-btn"
                   aria-label={t.prevAria}
-                  disabled={activeIndex <= 0}
-                  onClick={() => scrollToIndex(activeIndex - 1)}
+                  disabled={places.length <= 4 && activeIndex <= 0}
+                  onClick={() => stepRingBy(-1)}
                   className="w-8 h-8 rounded-full bg-white border border-[#dde5e0] hover:border-[#007a4b] disabled:opacity-35 text-[#141a17] flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
                 >
-                  <span aria-hidden="true" className="material-symbols-outlined text-[18px]">chevron_left</span>
+                  <ChevronLeft aria-hidden="true" className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
                   data-testid="swipe-next-btn"
                   aria-label={t.nextAria}
-                  disabled={activeIndex >= places.length - 1}
-                  onClick={() => scrollToIndex(activeIndex + 1)}
+                  disabled={places.length <= 4 && activeIndex >= places.length - 1}
+                  onClick={() => stepRingBy(1)}
                   className="w-8 h-8 rounded-full bg-white border border-[#dde5e0] hover:border-[#007a4b] disabled:opacity-35 text-[#141a17] flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
                 >
-                  <span aria-hidden="true" className="material-symbols-outlined text-[18px]">chevron_right</span>
+                  <ChevronRight aria-hidden="true" className="w-4 h-4" />
                 </button>
               </div>
             )}
@@ -738,28 +825,73 @@ export function DirectoryGrid({
                   />
                 </div>
 
-                <div className="md:scroll-edge-fade-x">
+                {/* 3D Curved Carousel Ring Stage */}
+                <div className="relative">
+                  {/* Subtle curved floor ring arc grounding the 3D stage */}
                   <div
-                    ref={trackRef}
-                    data-testid="swipe-carousel-track"
-                    onScroll={handleTrackScroll}
-                    onMouseDown={handleTrackMouseDown}
-                    onKeyDown={(e) => {
-                      if (e.key === 'ArrowRight') {
-                        e.preventDefault();
-                        scrollToIndex(activeIndex + 1);
-                      } else if (e.key === 'ArrowLeft') {
-                        e.preventDefault();
-                        scrollToIndex(activeIndex - 1);
-                      }
-                    }}
-                    className={`relative flex gap-4 overflow-x-auto no-scrollbar pb-2 -mx-4 px-4 md:mx-0 md:px-0 md:pr-6 select-none ${
-                      isDragging
-                        ? 'snap-none scroll-auto cursor-grabbing'
-                        : 'snap-x snap-mandatory scroll-smooth cursor-grab'
-                    }`}
-                  >
-                    {places.map((place, idx) => renderPlaceCard(place, idx, true))}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-4 sm:inset-x-10 bottom-1 h-16 rounded-[100%] border-t border-[#007a4b]/20 bg-gradient-to-b from-[#007a4b]/[0.05] to-transparent"
+                  />
+
+                  {places.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        aria-label={t.prevAria}
+                        disabled={places.length <= 4 && activeIndex <= 0}
+                        onClick={() => stepRingBy(-1)}
+                        className="hidden md:flex items-center justify-center w-10 h-10 rounded-full bg-white/95 hover:bg-white border border-[#dde5e0] hover:border-[#007a4b] shadow-beautiful-md text-[#141a17] disabled:opacity-35 absolute left-2 top-1/2 -translate-y-1/2 z-30 cursor-pointer disabled:cursor-not-allowed transition-colors"
+                      >
+                        <ChevronLeft aria-hidden="true" className="w-5 h-5" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={t.nextAria}
+                        disabled={places.length <= 4 && activeIndex >= places.length - 1}
+                        onClick={() => stepRingBy(1)}
+                        className="hidden md:flex items-center justify-center w-10 h-10 rounded-full bg-white/95 hover:bg-white border border-[#dde5e0] hover:border-[#007a4b] shadow-beautiful-md text-[#141a17] disabled:opacity-35 absolute right-2 top-1/2 -translate-y-1/2 z-30 cursor-pointer disabled:cursor-not-allowed transition-colors"
+                      >
+                        <ChevronRight aria-hidden="true" className="w-5 h-5" />
+                      </button>
+                    </>
+                  )}
+
+                  <div className="scroll-edge-fade-x-both">
+                    <div
+                      ref={trackRef}
+                      data-testid="swipe-carousel-track"
+                      tabIndex={0}
+                      role="region"
+                      aria-roledescription="carousel"
+                      aria-label={t.heading}
+                      onPointerDown={handleTrackPointerDown}
+                      onKeyDown={(e) => {
+                        if (e.target !== e.currentTarget) return;
+                        if (e.key === 'ArrowRight') {
+                          e.preventDefault();
+                          stepRingBy(1);
+                        } else if (e.key === 'ArrowLeft') {
+                          e.preventDefault();
+                          stepRingBy(-1);
+                        }
+                      }}
+                      className={`relative w-full h-[430px] sm:h-[452px] overflow-hidden select-none touch-pan-y [perspective:1450px] [transform-style:preserve-3d] ${
+                        isDragging ? 'cursor-grabbing' : 'cursor-grab'
+                      }`}
+                    >
+                      {places.map((place, idx) => (
+                        <div
+                          key={place.id}
+                          ref={(el) => {
+                            ringSlotRefs.current[idx] = el;
+                          }}
+                          data-testid={`ring-slot-${place.id}`}
+                          className="absolute left-1/2 top-1/2 [transform-style:preserve-3d] will-change-[transform,opacity]"
+                        >
+                          {renderPlaceCard(place, idx, true)}
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </motion.div>

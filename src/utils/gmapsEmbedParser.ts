@@ -1,6 +1,6 @@
-import { MealType, PriceLevel, ScrapedReviewItem, Zone } from '../types';
-import { clampRating, clampToHoanKiemBounds, extractCleanFoodName } from './directory';
-import { inferZoneFromAddress } from './scraplingGmaps';
+import type { MealType, PriceLevel, ScrapedReviewItem, Zone } from '../types.ts';
+import { clampRating, clampToHoanKiemBounds, extractCleanFoodName } from './directory.ts';
+import { inferZoneFromAddress } from './scraplingGmaps.ts';
 
 export interface ParsedEmbedPlace {
   scrapedName: string;
