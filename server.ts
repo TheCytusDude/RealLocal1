@@ -5,7 +5,6 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { fetchGmapsPhoto, scrapeGmapsInput } from './src/server/gmapsService.ts';
-import { getViewsPayload, recordViewHit } from './src/server/viewsStore.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -44,18 +43,6 @@ interface CachedScrapeEntry {
 
 const scrapeCache = new Map<string, CachedScrapeEntry>();
 const inFlightScrapes = new Map<string, Promise<Record<string, unknown>>>();
-const sseClients = new Set<express.Response>();
-
-function broadcastViewsUpdate() {
-  const payload = `data: ${JSON.stringify(getViewsPayload(sseClients.size))}\n\n`;
-  for (const client of sseClients) {
-    try {
-      client.write(payload);
-    } catch {
-      sseClients.delete(client);
-    }
-  }
-}
 
 function findPythonExecutable(): string {
   if (fs.existsSync(VENV_PYTHON)) return VENV_PYTHON;
@@ -161,41 +148,6 @@ async function startServer() {
       pythonAvailable: fs.existsSync(VENV_PYTHON),
       scriptAvailable: fs.existsSync(SCRAPER_SCRIPT)
     });
-  });
-
-  app.get('/api/views', (_req, res) => {
-    res.json(getViewsPayload(sseClients.size));
-  });
-
-  app.get('/api/views/stream', (req, res) => {
-    res.setHeader('Content-Type', 'text/event-stream');
-    res.setHeader('Cache-Control', 'no-cache, no-transform');
-    res.setHeader('Connection', 'keep-alive');
-    res.flushHeaders?.();
-
-    sseClients.add(res);
-    res.write(`data: ${JSON.stringify(getViewsPayload(sseClients.size))}\n\n`);
-    broadcastViewsUpdate();
-
-    const heartbeat = setInterval(() => {
-      try {
-        res.write(': ping\n\n');
-      } catch {
-        clearInterval(heartbeat);
-      }
-    }, 25000);
-
-    req.on('close', () => {
-      clearInterval(heartbeat);
-      sseClients.delete(res);
-      broadcastViewsUpdate();
-    });
-  });
-
-  app.post('/api/views/hit', (req, res) => {
-    const payload = recordViewHit(req.body?.placeId, req.body?.baseViews, sseClients.size);
-    broadcastViewsUpdate();
-    res.json(payload);
   });
 
   app.get('/api/gmaps-photo', async (req, res) => {

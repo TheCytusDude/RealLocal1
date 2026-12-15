@@ -91,10 +91,8 @@ import { ReviewPopoutModal, ReviewPopoutTarget } from './components/ReviewPopout
 import { ReviewsTabView } from './components/ReviewsTabView';
 import { ToastContainer, ToastMessage } from './components/Toast';
 import { CommandPaletteModal } from './components/CommandPaletteModal';
-import LiveVisitors from './components/oversight/LiveVisitors';
 import {
   applyViewHit,
-  computeLiveSyncCounts,
   LiveViewsState,
   resolvePlaceViews
 } from './utils/views';
@@ -168,7 +166,6 @@ export default function App() {
   const [lang, setLang] = useState<Language>(() => getInitialLanguage());
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState<boolean>(false);
-  const [viewsPaused, setViewsPaused] = useState<boolean>(false);
   const [liveViews, setLiveViews] = useState<LiveViewsState>({
     totalViews: 4820,
     activeViewers: 1,
@@ -257,46 +254,6 @@ export default function App() {
     }, 30000);
     return () => clearInterval(timer);
   }, []);
-
-  // Real-time SSE subscription + initial guide view hit for live views
-  useEffect(() => {
-    if (viewsPaused) return;
-    let source: EventSource | null = null;
-    let cancelled = false;
-
-    fetch('/api/views/hit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({})
-    })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (!cancelled && data && typeof data.totalViews === 'number') {
-          setLiveViews(data as LiveViewsState);
-        }
-      })
-      .catch(() => {});
-
-    if (typeof EventSource !== 'undefined') {
-      source = new EventSource('/api/views/stream');
-      source.onmessage = (event) => {
-        if (cancelled) return;
-        try {
-          const parsed = JSON.parse(event.data) as LiveViewsState;
-          if (parsed && typeof parsed.totalViews === 'number') {
-            setLiveViews(parsed);
-          }
-        } catch {
-          // ignore malformed SSE frame
-        }
-      };
-    }
-
-    return () => {
-      cancelled = true;
-      source?.close();
-    };
-  }, [viewsPaused]);
 
   // Track Firebase Authentication state (verified Google accounts only; sign out anonymous/unverified sessions)
   useEffect(() => {
@@ -705,27 +662,11 @@ export default function App() {
     () => places.filter((p) => !p.isPlaceholder).length,
     [places]
   );
-  const liveSummary = useMemo(
-    () => computeLiveSyncCounts(places, reviews, liveViews),
-    [places, reviews, liveViews]
-  );
 
   const recordPlaceView = (place: Place) => {
     if (place.isPlaceholder) return;
     const currentBase = resolvePlaceViews(place, liveViews.placeViews);
     setLiveViews((prev) => applyViewHit(prev, place.id, currentBase));
-    fetch('/api/views/hit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ placeId: place.id, baseViews: currentBase })
-    })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (data && typeof data.totalViews === 'number') {
-          setLiveViews(data as LiveViewsState);
-        }
-      })
-      .catch(() => {});
   };
 
   // Toast Helper
@@ -1278,17 +1219,8 @@ export default function App() {
                 />
               </div>
 
-              {/* Quick Inline Review Form + Live Views Pulse (5 cols) */}
+              {/* Quick Inline Review Form (5 cols) */}
               <div className="lg:col-span-5 flex flex-col gap-4">
-                <LiveVisitors
-                  lang={lang}
-                  placeCount={filledStallCount}
-                  reviewCount={reviews.length}
-                  totalViews={liveSummary.totalViews}
-                  activeViewers={liveSummary.activeViewers}
-                  paused={viewsPaused}
-                  onTogglePause={() => setViewsPaused((p) => !p)}
-                />
                 <TasteNoteForm
                   lang={lang}
                   places={places}
