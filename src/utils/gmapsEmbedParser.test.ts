@@ -4,11 +4,14 @@ import {
   extractCandidateDecimalCidsFromEmbedHtml,
   extractHexCidFromMapsUrl,
   extractInitEmbedJsonArray,
+  extractMapsPreviewPlaceUrl,
   hexCidToDecimalString,
   inferDishAndTaxonomy,
   mapGooglePlacesApiV1Enrichment,
   parseGoogleMapsEmbedHtml,
-  parseReviewCountText
+  parseGoogleMapsPreviewJson,
+  parseReviewCountText,
+  upgradeGooglePhotoUrl
 } from './gmapsEmbedParser';
 
 const sampleRoot: unknown[] = new Array(22).fill(null);
@@ -229,4 +232,85 @@ test('extractCandidateDecimalCidsFromEmbedHtml ranks categorical search CIDs by 
   const nearNhaTho = extractCandidateDecimalCidsFromEmbedHtml(html, 21.0289, 105.8495);
   assert.equal(nearNhaTho[0], '1751924949385798969');
 });
+
+test('extractMapsPreviewPlaceUrl & upgradeGooglePhotoUrl extract clean Google Maps photos without avatars or video streams', () => {
+  const sampleHtml = `<link href="/maps/preview/place?authuser=0&amp;hl=vi&amp;q=Pho&amp;pb=!1m5" as="fetch">`;
+  assert.equal(
+    extractMapsPreviewPlaceUrl(sampleHtml),
+    'https://www.google.com/maps/preview/place?authuser=0&hl=vi&q=Pho&pb=!1m5'
+  );
+  assert.equal(extractMapsPreviewPlaceUrl('<html>/sorry/index</html>'), null);
+
+  assert.equal(
+    upgradeGooglePhotoUrl('https://lh3.googleusercontent.com/grass-cs/ABC123xyz=w203-h270-k-no'),
+    'https://lh3.googleusercontent.com/grass-cs/ABC123xyz=w800-h500-k-no'
+  );
+  assert.equal(
+    upgradeGooglePhotoUrl('https://lh3.googleusercontent.com/ogw/default-user=s83'),
+    null
+  );
+  assert.equal(
+    upgradeGooglePhotoUrl('https://lh3.googleusercontent.com/a-/ALV-UjV6ys=s120'),
+    null
+  );
+  assert.equal(
+    upgradeGooglePhotoUrl('https://lh3.googleusercontent.com/grass-cs/VID123=m18'),
+    null
+  );
+});
+
+test('parseGoogleMapsPreviewJson extracts real Google Maps photos, authentic diner reviews, and price range', () => {
+  const info: unknown[] = new Array(210).fill(null);
+  info[4] = [null, null, null, [null, '648 bài viết'], null, null, null, 4.1, 648];
+  info[9] = [null, null, 21.028885, 105.848626];
+  info[11] = 'Phở bò Tư Lùn';
+  info[13] = ['Nhà hàng phở'];
+  info[18] = 'Phở bò Tư Lùn, 34 P. Ấu Triệu, Hoàn Kiếm, Hà Nội, Việt Nam';
+  info[72] = [
+    [
+      ['id1', 10, 12, null, null, null, ['https://lh3.googleusercontent.com/grass-cs/PHOTO1=w86-h114-k-no']],
+      ['id2', 10, 10, null, null, null, ['https://lh3.googleusercontent.com/grass-cs/VID1=w203-h360-k-no'], null, null, null, null, null, null, null, null, null, null, null, null, null, 'Video']
+    ]
+  ];
+  info[51] = [
+    [
+      ['id3', 10, 12, null, null, null, ['https://lh3.googleusercontent.com/gps-cs-s/PHOTO2=w203-h152-k-no']]
+    ]
+  ];
+  info[175] = [
+    null, null, null, null, null, null, null, null, null,
+    [
+      [
+        [
+          [[
+            'rev1',
+            [null, null, null, null, [null, null, null, null, null, ['Hải Trịnh', null, null, null, null, null, null, null, null, null, ['Local Guide · 299 bài đánh giá']]], null, '3 tháng trước'],
+            [[4], null, null, null, null, null, null, null, null, null, null, null, null, null, null, [['Phở ở đây đậm vị, một bát rất đầy đặn và nhiều thịt.']]],
+            [],
+            ['1–100.000 ₫']
+          ]]
+        ]
+      ]
+    ]
+  ];
+  info[203] = [[['Thứ Ba', 2, [2026, 12, 15], [['06:30–10:00', [[6, 30], [10]]]], 0, 1]]];
+
+  const payload = `)]}'\n${JSON.stringify([null, null, null, null, null, null, info])}`;
+  const parsed = parseGoogleMapsPreviewJson(payload);
+  assert.ok(parsed);
+  assert.equal(parsed.scrapedName, 'Phở bò Tư Lùn');
+  assert.equal(parsed.address, '34 P. Ấu Triệu, Hoàn Kiếm, Hà Nội');
+  assert.equal(parsed.openHours, '06:30–10:00');
+  assert.equal(parsed.priceRange, '1–100.000 ₫');
+  assert.equal(parsed.priceLevel, 1);
+  assert.deepEqual(parsed.images, [
+    'https://lh3.googleusercontent.com/grass-cs/PHOTO1=w800-h500-k-no',
+    'https://lh3.googleusercontent.com/gps-cs-s/PHOTO2=w800-h500-k-no'
+  ]);
+  assert.equal(parsed.recentReviews.length, 1);
+  assert.equal(parsed.recentReviews[0].authorName, 'Hải Trịnh');
+  assert.equal(parsed.recentReviews[0].rating, 4);
+  assert.equal(parsed.recentReviews[0].role, 'Local resident');
+});
+
 

@@ -4,7 +4,7 @@ import { MapPinPlus } from 'lucide-react';
 import ctaEveningBg from '../assets/images/cta_hanoi_evening_1796900376582.jpg';
 import { Language, Place, ReviewerRole, Review } from '../types';
 import { REVIEW_CONSTRAINTS, formatFirestoreUserError } from '../firebase';
-import { clampRating, extractCleanFoodName, formatRating } from '../utils/directory';
+import { clampRating, formatRating } from '../utils/directory';
 import { getTranslations } from '../utils/i18n';
 import { MOTION_CURVE_OUT_EXPO } from '../utils/motion';
 import { InteractiveStarRating } from './InteractiveStarRating';
@@ -226,7 +226,7 @@ export function TasteNoteForm({
           >
             {reviewablePlaces.map((p) => (
               <option key={p.id} value={p.id}>
-                {p.name} ({formatRating(p.rating)} / 5.0 • {extractCleanFoodName(p.featuredDish || p.vietnameseDish)})
+                {p.name}
               </option>
             ))}
           </select>

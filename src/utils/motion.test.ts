@@ -8,7 +8,10 @@ import {
   computeCardSpotlight,
   runViewTransition,
   splitWordsForReveal,
-  computeFlashlightSample
+  computeFlashlightSample,
+  wrapRingIndex,
+  computeShortestRingDelta,
+  computeCurvedRingCardStyle
 } from './motion';
 
 test('computeScrollProgress: clamps between 0 and 1 and handles non-scrollable pages', () => {
@@ -110,5 +113,46 @@ test('computeCardTilt: computes bounded perspective tilt and resets safely on de
     rotateY: 0
   });
 });
+
+test('wrapRingIndex & computeShortestRingDelta: wraps circular indices cleanly', () => {
+  assert.equal(wrapRingIndex(-1, 36), 35);
+  assert.equal(wrapRingIndex(36, 36), 0);
+  assert.equal(wrapRingIndex(37, 36), 1);
+  assert.equal(wrapRingIndex(5, 0), 0);
+
+  // Shortest circular arc across seam between index 35 and 0
+  assert.equal(computeShortestRingDelta(35, 0, 36), -1);
+  assert.equal(computeShortestRingDelta(0, 35, 36), 1);
+  assert.equal(computeShortestRingDelta(1, 0, 36), 1);
+
+  // Small filtered sets (<= 4) stay linear instead of wrapping behind viewer
+  assert.equal(computeShortestRingDelta(2, 0, 3), 2);
+  assert.equal(computeShortestRingDelta(0, 2, 3), -2);
+});
+
+test('computeCurvedRingCardStyle: places center card forward and recedes peripheral cards along a 3D ring', () => {
+  const center = computeCurvedRingCardStyle(0, { radiusPx: 820, angleStepDeg: 23.5, maxVisibleArc: 3.35 });
+  assert.equal(center.xPx, 0);
+  assert.equal(center.zPx, 0);
+  assert.equal(center.rotateYDeg, 0);
+  assert.equal(center.opacity, 1);
+  assert.equal(center.isCenter, true);
+  assert.equal(center.isVisible, true);
+
+  const right1 = computeCurvedRingCardStyle(1, { radiusPx: 820, angleStepDeg: 23.5, maxVisibleArc: 3.35 });
+  const left1 = computeCurvedRingCardStyle(-1, { radiusPx: 820, angleStepDeg: 23.5, maxVisibleArc: 3.35 });
+  assert.ok(right1.xPx > 250 && right1.zPx < 0);
+  assert.equal(left1.xPx, -right1.xPx);
+  assert.equal(left1.zPx, right1.zPx);
+  assert.equal(right1.rotateYDeg, 23.5);
+  assert.equal(left1.rotateYDeg, -23.5);
+  assert.ok(right1.zIndex < center.zIndex);
+  assert.equal(right1.isCenter, false);
+
+  const farBack = computeCurvedRingCardStyle(4.2, { radiusPx: 820, angleStepDeg: 23.5, maxVisibleArc: 3.35 });
+  assert.equal(farBack.isVisible, false);
+  assert.equal(farBack.opacity, 0);
+});
+
 
 

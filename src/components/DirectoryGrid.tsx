@@ -1,12 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
   Eye,
   MapPin,
   ExternalLink,
   MessageSquarePlus,
+  Pencil,
   PlusCircle,
-  Star
+  Star,
+  Trash2,
+  X
 } from 'lucide-react';
 import { Language, Place } from '../types';
 import {
@@ -21,12 +24,12 @@ import { getTranslations } from '../utils/i18n';
 import {
   computeCardSpotlight,
   computeCardTilt,
-  computeCarouselProgress,
   MOTION_CURVE_OUT_EXPO,
   SPRING_SNAPPY
 } from '../utils/motion';
 import { formatMacroInline, formatViewCount, resolvePlaceViews } from '../utils/views';
 import { useFlashlightGroup } from '../utils/useFlashlightGroup';
+import { LiquidGlassCirclePlayer, type DeckCarouselItem } from './ui/liquid-glass-circle-carousel';
 
 const LOADED_IMAGE_URLS = new Set<string>();
 
@@ -81,11 +84,14 @@ interface DirectoryGridProps {
   lang: Language;
   places: Place[];
   placeViewsMap?: Record<string, number>;
+  manageablePlaceIds?: Set<string>;
   isLoading?: boolean;
   selectedPlaceId: string;
   onSelectPlace: (placeId: string, shouldScrollToMacro?: boolean) => void;
   onOpenPlaceDetail: (place: Place) => void;
   onWriteReview: (placeId: string) => void;
+  onEditPlace?: (place: Place) => void;
+  onDeletePlace?: (placeId: string) => Promise<void> | void;
   onOpenAddPlace: () => void;
   onFillSlot: (place: Place) => void;
   onOpenCommandPalette?: () => void;
@@ -96,11 +102,14 @@ export function DirectoryGrid({
   lang,
   places,
   placeViewsMap = {},
+  manageablePlaceIds,
   isLoading = false,
   selectedPlaceId,
   onSelectPlace,
   onOpenPlaceDetail,
   onWriteReview,
+  onEditPlace,
+  onDeletePlace,
   onOpenAddPlace: _onOpenAddPlace,
   onFillSlot,
   onOpenCommandPalette: _onOpenCommandPalette,
@@ -110,8 +119,9 @@ export function DirectoryGrid({
   const shouldReduceMotion = Boolean(useReducedMotion());
   const [viewMode, setViewMode] = useState<'swipe' | 'grid' | 'az'>('swipe');
   const [activeIndex, setActiveIndex] = useState<number>(0);
-  const [isDragging, setIsDragging] = useState<boolean>(false);
   const [activeAzLetter, setActiveAzLetter] = useState<string>('');
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const azGroups = useMemo(() => groupPlacesAlphabetically(places), [places]);
 
@@ -121,211 +131,47 @@ export function DirectoryGrid({
     }
   }, [azGroups, activeAzLetter]);
 
-  const trackRef = useRef<HTMLDivElement | null>(null);
   const cardsContainerRef = useRef<HTMLDivElement | null>(null);
-  const carouselProgressRef = useRef<HTMLDivElement | null>(null);
-  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  useFlashlightGroup(cardsContainerRef, !isLoading && places.length > 0);
-  const programmaticScrollUntilRef = useRef<number>(0);
-  const targetIndexRef = useRef<number>(0);
-  const wheelAccumRef = useRef<number>(0);
-  const dragStateRef = useRef<{
-    pointerDown: boolean;
-    dragging: boolean;
-    startX: number;
-    startScrollLeft: number;
-  }>({
-    pointerDown: false,
-    dragging: false,
-    startX: 0,
-    startScrollLeft: 0
-  });
-  const suppressCardClickRef = useRef<boolean>(false);
-
-  const syncCarouselProgress = () => {
-    const track = trackRef.current;
-    const bar = carouselProgressRef.current;
-    if (!track || !bar) return;
-    const progress = computeCarouselProgress(
-      track.scrollLeft,
-      track.scrollWidth,
-      track.clientWidth
-    );
-    const minSlice = places.length > 0 ? Math.max(0.04, 1 / Math.max(places.length, 1)) : 0;
-    const scale = Math.min(1, Math.max(minSlice, progress));
-    bar.style.transform = `scaleX(${scale})`;
-  };
+  useFlashlightGroup(cardsContainerRef, !isLoading && places.length > 0 && viewMode === 'grid');
 
   useEffect(() => {
     setActiveIndex(0);
-    targetIndexRef.current = 0;
-    wheelAccumRef.current = 0;
-    if (trackRef.current) {
-      trackRef.current.scrollTo({ left: 0, behavior: 'auto' });
-    }
-    requestAnimationFrame(syncCarouselProgress);
   }, [places.length, places[0]?.id, viewMode]);
 
-  const scrollToIndex = (index: number) => {
-    const bounded = Math.max(0, Math.min(places.length - 1, index));
-    targetIndexRef.current = bounded;
-    setActiveIndex(bounded);
-    const track = trackRef.current;
-    const targetCard = cardRefs.current[bounded];
-    if (track && targetCard) {
-      programmaticScrollUntilRef.current = Date.now() + 550;
-      const isMobile = window.innerWidth < 640;
-      const targetLeft = isMobile
-        ? Math.max(0, targetCard.offsetLeft - (track.clientWidth - targetCard.offsetWidth) / 2)
-        : Math.max(0, targetCard.offsetLeft);
-      track.scrollTo({
-        left: targetLeft,
-        behavior: 'smooth'
-      });
-    }
-  };
-
-  const handleTrackScroll = () => {
-    syncCarouselProgress();
-    if (Date.now() < programmaticScrollUntilRef.current || dragStateRef.current.dragging) return;
-    const track = trackRef.current;
-    if (!track || places.length === 0) return;
-
-    const isMobile = window.innerWidth < 640;
-    const anchorX = isMobile ? track.scrollLeft + track.clientWidth / 2 : track.scrollLeft + 24;
-    let closestIdx = 0;
-    let minDistance = Number.POSITIVE_INFINITY;
-
-    cardRefs.current.forEach((cardEl, idx) => {
-      if (!cardEl || idx >= places.length) return;
-      const cardPoint = isMobile
-        ? cardEl.offsetLeft + cardEl.offsetWidth / 2
-        : cardEl.offsetLeft;
-      const dist = Math.abs(cardPoint - anchorX);
-      if (dist < minDistance) {
-        minDistance = dist;
-        closestIdx = idx;
+  const swipeDeckItems = useMemo<DeckCarouselItem[]>(() => {
+    return places.map((place) => {
+      if (place.isPlaceholder) {
+        return {
+          id: place.id,
+          src: '',
+          title: `${t.openSlotTitle} #${place.pinNumber}`,
+          alt: `${t.openSlotTitle} #${place.pinNumber} · ${place.zone}`,
+          credit: place.zone,
+          meta: t.openSlotHint.replace('{zone}', place.zone),
+          badge: `${t.slotLabel} #${place.pinNumber}`,
+          badgeVariant: 'open-slot',
+          isPlaceholder: true,
+          testId: `place-card-${place.id}`
+        };
       }
+
+      const dishName = extractCleanFoodName(place.featuredDish || place.vietnameseDish);
+      const priceLabel = place.priceRange || formatPriceLevel(place.priceLevel).symbols;
+      const viewsCount = resolvePlaceViews(place, placeViewsMap);
+      return {
+        id: place.id,
+        src: place.imageUrl,
+        title: place.name,
+        alt: place.imagePrompt || place.name,
+        credit: `${dishName} · ${place.zone}`,
+        meta: `★ ${formatRating(place.rating)} (${place.reviewsCount.toLocaleString()}) · ${priceLabel} · ${formatViewCount(viewsCount)}`,
+        badge: isMustTryPlace(place.rating) ? t.mustTry : undefined,
+        badgeVariant: isMustTryPlace(place.rating) ? 'must-try' : 'default',
+        testId: `place-card-${place.id}`
+      };
     });
-
-    if (closestIdx !== activeIndex) {
-      setActiveIndex(closestIdx);
-      targetIndexRef.current = closestIdx;
-    }
-  };
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track || viewMode !== 'swipe' || places.length <= 1) return;
-
-    const handleWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
-      if (e.deltaY === 0) return;
-
-      const atStart = targetIndexRef.current <= 0 && track.scrollLeft <= 2;
-      const atEnd =
-        targetIndexRef.current >= places.length - 1 ||
-        track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
-
-      if ((e.deltaY < 0 && atStart) || (e.deltaY > 0 && atEnd)) {
-        wheelAccumRef.current = 0;
-        return;
-      }
-
-      e.preventDefault();
-
-      if (Math.abs(e.deltaY) >= 40) {
-        wheelAccumRef.current = 0;
-        scrollToIndex(targetIndexRef.current + (e.deltaY > 0 ? 1 : -1));
-      } else {
-        wheelAccumRef.current += e.deltaY;
-        if (Math.abs(wheelAccumRef.current) >= 40) {
-          const step = wheelAccumRef.current > 0 ? 1 : -1;
-          wheelAccumRef.current = 0;
-          scrollToIndex(targetIndexRef.current + step);
-        }
-      }
-    };
-
-    track.addEventListener('wheel', handleWheel, { passive: false });
-    return () => track.removeEventListener('wheel', handleWheel);
-  }, [viewMode, places.length]);
-
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      const state = dragStateRef.current;
-      const track = trackRef.current;
-      if (!state.pointerDown || !track) return;
-
-      const dx = e.clientX - state.startX;
-      if (!state.dragging && Math.abs(dx) > 6) {
-        state.dragging = true;
-        suppressCardClickRef.current = true;
-        setIsDragging(true);
-      }
-
-      if (state.dragging) {
-        e.preventDefault();
-        track.scrollLeft = state.startScrollLeft - dx;
-        syncCarouselProgress();
-      }
-    };
-
-    const handleMouseUp = () => {
-      const state = dragStateRef.current;
-      const track = trackRef.current;
-      if (!state.pointerDown) return;
-
-      const wasDragging = state.dragging;
-      state.pointerDown = false;
-      state.dragging = false;
-      setIsDragging(false);
-
-      if (wasDragging && track && places.length > 0) {
-        const isMobile = window.innerWidth < 640;
-        const anchorX = isMobile ? track.scrollLeft + track.clientWidth / 2 : track.scrollLeft + 24;
-        let closestIdx = 0;
-        let minDistance = Number.POSITIVE_INFINITY;
-
-        cardRefs.current.forEach((cardEl, idx) => {
-          if (!cardEl || idx >= places.length) return;
-          const cardPoint = isMobile
-            ? cardEl.offsetLeft + cardEl.offsetWidth / 2
-            : cardEl.offsetLeft;
-          const dist = Math.abs(cardPoint - anchorX);
-          if (dist < minDistance) {
-            minDistance = dist;
-            closestIdx = idx;
-          }
-        });
-
-        scrollToIndex(closestIdx);
-        setTimeout(() => {
-          suppressCardClickRef.current = false;
-        }, 80);
-      } else {
-        suppressCardClickRef.current = false;
-      }
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mouseup', handleMouseUp);
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseup', handleMouseUp);
-    };
-  }, [places.length]);
-
-  const handleTrackMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (e.button !== 0 || viewMode !== 'swipe' || !trackRef.current) return;
-    dragStateRef.current = {
-      pointerDown: true,
-      dragging: false,
-      startX: e.clientX,
-      startScrollLeft: trackRef.current.scrollLeft
-    };
-  };
+  }, [places, placeViewsMap, t]);
 
   const handleCardPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (shouldReduceMotion || e.pointerType === 'touch') return;
@@ -343,24 +189,34 @@ export function DirectoryGrid({
     e.currentTarget.style.setProperty('--tilt-y', '0deg');
   };
 
+  const handleConfirmDeleteCard = async (placeId: string) => {
+    if (!onDeletePlace || deletingId) return;
+    setDeletingId(placeId);
+    try {
+      await onDeletePlace(placeId);
+      setConfirmDeleteId(null);
+    } catch {
+      // Toast handled by caller
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
   const renderPlaceCard = (place: Place, index: number, isCarouselCard: boolean) => {
-    const cardWidthClass = isCarouselCard
-      ? 'w-[84vw] max-w-[340px] sm:w-[325px] md:w-[345px] shrink-0 snap-center sm:snap-start'
-      : 'w-full';
+    const cardWidthClass = 'w-full';
+    const isRingCenterCard = !isCarouselCard;
+    const isRingHidden = false;
 
     if (place.isPlaceholder) {
       return (
         <div
           key={place.id}
-          ref={(el) => {
-            if (isCarouselCard) cardRefs.current[index] = el;
-          }}
-          tabIndex={0}
+          tabIndex={isRingHidden ? -1 : 0}
+          aria-hidden={isRingHidden || undefined}
           role="button"
           aria-label={`${t.openSlotTitle} #${place.pinNumber} · ${place.zone}`}
           data-testid={`place-card-${place.id}`}
           onClick={() => {
-            if (suppressCardClickRef.current) return;
             onFillSlot(place);
           }}
           onKeyDown={(e) => {
@@ -369,7 +225,9 @@ export function DirectoryGrid({
               onFillSlot(place);
             }
           }}
-          className={`${cardWidthClass} group bg-[#f2f5f3]/80 hover:bg-white rounded-2xl border border-dashed border-[#bccabe] hover:border-[#007a4b] p-5 flex flex-col justify-between gap-4 cursor-pointer min-h-[290px] transition-colors`}
+          className={`${cardWidthClass} group bg-[#f2f5f3]/95 hover:bg-white rounded-2xl border border-dashed border-[#bccabe] hover:border-[#007a4b] p-5 flex flex-col justify-between gap-4 cursor-pointer min-h-[290px] transition-colors ${
+            isRingCenterCard ? 'shadow-beautiful-lg' : 'shadow-beautiful-sm'
+          }`}
         >
           <div className="flex items-center justify-between text-xs font-bold text-[#525e55]">
             <span className="text-[#006d43]">{place.zone}</span>
@@ -390,6 +248,7 @@ export function DirectoryGrid({
 
           <button
             type="button"
+            tabIndex={isRingHidden ? -1 : 0}
             data-testid={`fill-placeholder-btn-${place.id}`}
             onClick={(e) => {
               e.stopPropagation();
@@ -428,15 +287,12 @@ export function DirectoryGrid({
               : Math.min(index * 0.015, 0.09),
           ease: MOTION_CURVE_OUT_EXPO
         }}
-        ref={(el) => {
-          if (isCarouselCard) cardRefs.current[index] = el;
-        }}
-        tabIndex={0}
+        tabIndex={isRingHidden ? -1 : 0}
+        aria-hidden={isRingHidden || undefined}
         data-testid={`place-card-${place.id}`}
-        onPointerMove={handleCardPointerMove}
-        onPointerLeave={handleCardPointerLeave}
+        onPointerMove={isRingCenterCard ? handleCardPointerMove : undefined}
+        onPointerLeave={isRingCenterCard ? handleCardPointerLeave : undefined}
         onClick={() => {
-          if (suppressCardClickRef.current) return;
           onSelectPlace(place.id, false);
           onOpenPlaceDetail(place);
         }}
@@ -448,8 +304,14 @@ export function DirectoryGrid({
             onOpenPlaceDetail(place);
           }
         }}
-        className={`${cardWidthClass} group card-interactive flashlight-card shadow-beautiful-md bg-white rounded-2xl overflow-hidden flex flex-col cursor-pointer border ${
-          isSelected ? 'cc-border-gradient-active ring-2 ring-[#007a4b]/25' : 'border-[#dde5e0]'
+        className={`${cardWidthClass} group card-interactive flashlight-card bg-white rounded-2xl overflow-hidden flex flex-col cursor-pointer border ${
+          isRingCenterCard ? 'shadow-beautiful-lg' : 'shadow-beautiful-md'
+        } ${
+          isSelected
+            ? 'cc-border-gradient-active ring-2 ring-[#007a4b]/25'
+            : isCarouselCard && isRingCenterCard
+            ? 'border-[#007a4b]/40'
+            : 'border-[#dde5e0]'
         }`}
       >
         <span aria-hidden="true" className="flashlight-overlay" />
@@ -472,6 +334,82 @@ export function DirectoryGrid({
               </span>
             )}
           </div>
+
+          {manageablePlaceIds?.has(place.id) && (onEditPlace || onDeletePlace) && (
+            <div
+              className="relative z-10 flex items-center gap-1 ml-auto"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {confirmDeleteId === place.id && onDeletePlace ? (
+                <div className="flex items-center gap-1 bg-[#141a17]/90 backdrop-blur-sm p-1 rounded-xl border border-white/20 shadow-sm">
+                  <button
+                    type="button"
+                    tabIndex={isRingHidden ? -1 : 0}
+                    data-testid={`confirm-delete-place-btn-${place.id}`}
+                    disabled={deletingId === place.id}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      void handleConfirmDeleteCard(place.id);
+                    }}
+                    className="min-h-[28px] px-2.5 py-1 rounded-lg bg-[#ba1a1a] hover:bg-[#93000a] text-white font-bold text-[11px] inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    <Trash2 className="w-3 h-3" aria-hidden="true" />
+                    <span>{t.confirmDeleteSpot}</span>
+                  </button>
+                  <button
+                    type="button"
+                    tabIndex={isRingHidden ? -1 : 0}
+                    data-testid={`cancel-delete-place-btn-${place.id}`}
+                    disabled={deletingId === place.id}
+                    aria-label={t.cancelDeleteSpot}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setConfirmDeleteId(null);
+                    }}
+                    className="min-h-[28px] w-7 rounded-lg bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+              ) : (
+                <>
+                  {onEditPlace && (
+                    <button
+                      type="button"
+                      tabIndex={isRingHidden ? -1 : 0}
+                      data-testid={`edit-place-btn-${place.id}`}
+                      aria-label={`${t.editAria} ${place.name}`}
+                      title={t.editAria}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onEditPlace(place);
+                      }}
+                      className="w-7 h-7 rounded-lg bg-white/92 hover:bg-white text-[#141a17] border border-[#dde5e0]/80 shadow-xs flex items-center justify-center cursor-pointer"
+                    >
+                      <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                  )}
+                  {onDeletePlace && (
+                    <button
+                      type="button"
+                      tabIndex={isRingHidden ? -1 : 0}
+                      data-testid={`delete-place-btn-${place.id}`}
+                      aria-label={`${t.deleteSpot} ${place.name}`}
+                      title={t.deleteSpot}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setConfirmDeleteId(place.id);
+                      }}
+                      className="min-h-[28px] px-2 py-1 rounded-lg bg-white/95 hover:bg-[#ffdad6] text-[#93000a] border border-[#ffdad6] shadow-xs text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <Trash2 className="w-3 h-3" aria-hidden="true" />
+                      <span>{t.deleteSpot}</span>
+                    </button>
+                  )}
+                </>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Clean Card Body */}
@@ -586,36 +524,6 @@ export function DirectoryGrid({
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
-            {viewMode === 'swipe' && places.length > 1 && (
-              <div className="hidden sm:flex items-center gap-1.5 mr-1">
-                <span
-                  data-testid="swipe-counter"
-                  className="text-xs font-bold text-[#525e55] tabular-nums px-1"
-                >
-                  {activeIndex + 1} / {places.length}
-                </span>
-                <button
-                  type="button"
-                  data-testid="swipe-prev-btn"
-                  aria-label={t.prevAria}
-                  disabled={activeIndex <= 0}
-                  onClick={() => scrollToIndex(activeIndex - 1)}
-                  className="w-8 h-8 rounded-full bg-white border border-[#dde5e0] hover:border-[#007a4b] disabled:opacity-35 text-[#141a17] flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
-                >
-                  <span aria-hidden="true" className="material-symbols-outlined text-[18px]">chevron_left</span>
-                </button>
-                <button
-                  type="button"
-                  data-testid="swipe-next-btn"
-                  aria-label={t.nextAria}
-                  disabled={activeIndex >= places.length - 1}
-                  onClick={() => scrollToIndex(activeIndex + 1)}
-                  className="w-8 h-8 rounded-full bg-white border border-[#dde5e0] hover:border-[#007a4b] disabled:opacity-35 text-[#141a17] flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
-                >
-                  <span aria-hidden="true" className="material-symbols-outlined text-[18px]">chevron_right</span>
-                </button>
-              </div>
-            )}
 
             <div
               role="group"
@@ -731,37 +639,184 @@ export function DirectoryGrid({
                 {/* Tactile Recessed Capsule Progress Rail */}
                 <div className="cc-rail-track w-full" aria-hidden="true">
                   <div
-                    ref={carouselProgressRef}
                     data-testid="carousel-progress-bar"
-                    className="cc-rail-fill origin-left will-change-transform"
-                    style={{ transform: 'scaleX(0.04)' }}
+                    className="cc-rail-fill origin-left transition-transform duration-300 ease-[var(--ease-out-expo)]"
+                    style={{
+                      transform: `scaleX(${
+                        places.length <= 1
+                          ? 1
+                          : Math.max(1 / places.length, Math.min(1, (activeIndex + 1) / places.length))
+                      })`
+                    }}
                   />
                 </div>
 
-                <div className="md:scroll-edge-fade-x">
-                  <div
-                    ref={trackRef}
-                    data-testid="swipe-carousel-track"
-                    onScroll={handleTrackScroll}
-                    onMouseDown={handleTrackMouseDown}
-                    onKeyDown={(e) => {
-                      if (e.key === 'ArrowRight') {
-                        e.preventDefault();
-                        scrollToIndex(activeIndex + 1);
-                      } else if (e.key === 'ArrowLeft') {
-                        e.preventDefault();
-                        scrollToIndex(activeIndex - 1);
-                      }
-                    }}
-                    className={`relative flex gap-4 overflow-x-auto no-scrollbar pb-2 -mx-4 px-4 md:mx-0 md:px-0 md:pr-6 select-none ${
-                      isDragging
-                        ? 'snap-none scroll-auto cursor-grabbing'
-                        : 'snap-x snap-mandatory scroll-smooth cursor-grab'
-                    }`}
-                  >
-                    {places.map((place, idx) => renderPlaceCard(place, idx, true))}
-                  </div>
-                </div>
+                {/* Liquid Glass Circle Carousel Stage */}
+                <LiquidGlassCirclePlayer
+                  images={swipeDeckItems}
+                  label={t.heading}
+                  presentation="browse"
+                  autoPlay={false}
+                  wheelNavigation="horizontal"
+                  duration={Math.max(14, places.length * 1.1)}
+                  sceneTestId="swipe-carousel-track"
+                  prevTestId="swipe-prev-btn"
+                  nextTestId="swipe-next-btn"
+                  countTestId="swipe-counter"
+                  prevLabel={t.prevAria}
+                  nextLabel={t.nextAria}
+                  playLabel={lang === 'vn' ? 'Tự động xoay vòng' : 'Play tour'}
+                  pauseLabel={lang === 'vn' ? 'Tạm dừng xoay' : 'Pause tour'}
+                  replayLabel={lang === 'vn' ? 'Xoay lại từ đầu' : 'Replay tour'}
+                  emptySlotLabel={t.slotLabel}
+                  className="rounded-2xl border border-[#24483a]/30 shadow-beautiful-lg"
+                  style={
+                    {
+                      '--lgcircle-dc-field': '#0a1f19',
+                      '--lgcircle-dc-floor': '#1e4b3a',
+                      '--lgcircle-dc-ink': '#f2f9f7',
+                      '--lgcircle-dc-muted': '#b5d0c5',
+                      '--lgcircle-dc-focus': '#9bf0bc',
+                      '--lgcircle-dc-stage-height': 'clamp(280px, 40vw, 450px)'
+                    } as CSSProperties
+                  }
+                  onActiveChange={(idx) => setActiveIndex(idx)}
+                  onCardClick={(_idx, item) => {
+                    const target = places.find((p) => p.id === item.id);
+                    if (!target) return;
+                    if (target.isPlaceholder) {
+                      onFillSlot(target);
+                    } else {
+                      onSelectPlace(target.id, false);
+                      onOpenPlaceDetail(target);
+                    }
+                  }}
+                  renderCardFooter={(item, _idx, isActive) => {
+                    if (!item.badge || item.isPlaceholder) return null;
+                    return (
+                      <span
+                        className={`pointer-events-none absolute top-3 left-3 z-20 inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold tracking-wide text-white transition-opacity ${
+                          isActive ? 'opacity-100' : 'opacity-75'
+                        } cc-holo-badge`}
+                      >
+                        {item.badge}
+                      </span>
+                    );
+                  }}
+                  renderCaptionActions={(item) => {
+                    const spot = places.find((p) => p.id === item?.id);
+                    if (!spot) return null;
+
+                    if (spot.isPlaceholder) {
+                      return (
+                        <button
+                          type="button"
+                          data-testid={`fill-placeholder-btn-${spot.id}`}
+                          onClick={() => onFillSlot(spot)}
+                          className="btn-tactile min-h-[34px] px-3 py-1.5 rounded-xl bg-[#007a4b] hover:bg-[#00aa6c] text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <PlusCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>{t.addPlaceAndFood}</span>
+                        </button>
+                      );
+                    }
+
+                    const googleMapsUrl = buildGoogleMapsPlaceUrl(spot);
+                    const isManageable = Boolean(manageablePlaceIds?.has(spot.id) && (onEditPlace || onDeletePlace));
+
+                    return (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            onSelectPlace(spot.id, false);
+                            onOpenPlaceDetail(spot);
+                          }}
+                          className="btn-tactile min-h-[34px] px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/20 font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer backdrop-blur-sm"
+                        >
+                          <Eye className="w-3.5 h-3.5 text-[#9bf0bc]" aria-hidden="true" />
+                          <span>{t.detailsAndMacros}</span>
+                        </button>
+
+                        <a
+                          href={googleMapsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-testid={`card-ggmap-link-${spot.id}`}
+                          className="min-h-[34px] px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[#d8ebe3] border border-white/15 font-semibold text-xs inline-flex items-center gap-1 transition-colors"
+                        >
+                          <span>{t.mapLink}</span>
+                          <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                        </a>
+
+                        <button
+                          type="button"
+                          data-testid={`popout-info-btn-${spot.id}`}
+                          onClick={() => onWriteReview(spot.id)}
+                          className="min-h-[34px] px-3 py-1.5 rounded-xl bg-[#007a4b]/85 hover:bg-[#00aa6c] text-white border border-[#9bf0bc]/25 font-bold text-xs inline-flex items-center gap-1 cursor-pointer transition-colors"
+                        >
+                          <MessageSquarePlus className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>{t.reviewBtn}</span>
+                        </button>
+
+                        {isManageable && (
+                          confirmDeleteId === spot.id && onDeletePlace ? (
+                            <div className="inline-flex items-center gap-1 bg-black/50 p-1 rounded-xl border border-white/20">
+                              <button
+                                type="button"
+                                data-testid={`confirm-delete-place-btn-${spot.id}`}
+                                disabled={deletingId === spot.id}
+                                onClick={() => void handleConfirmDeleteCard(spot.id)}
+                                className="min-h-[28px] px-2.5 py-1 rounded-lg bg-[#ba1a1a] hover:bg-[#93000a] text-white font-bold text-[11px] inline-flex items-center gap-1 cursor-pointer"
+                              >
+                                <Trash2 className="w-3 h-3" aria-hidden="true" />
+                                <span>{t.confirmDeleteSpot}</span>
+                              </button>
+                              <button
+                                type="button"
+                                data-testid={`cancel-delete-place-btn-${spot.id}`}
+                                disabled={deletingId === spot.id}
+                                aria-label={t.cancelDeleteSpot}
+                                onClick={() => setConfirmDeleteId(null)}
+                                className="min-h-[28px] w-7 rounded-lg bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer"
+                              >
+                                <X className="w-3.5 h-3.5" aria-hidden="true" />
+                              </button>
+                            </div>
+                          ) : (
+                            <div className="inline-flex items-center gap-1.5">
+                              {onEditPlace && (
+                                <button
+                                  type="button"
+                                  data-testid={`edit-place-btn-${spot.id}`}
+                                  aria-label={`${t.editAria} ${spot.name}`}
+                                  title={t.editAria}
+                                  onClick={() => onEditPlace(spot)}
+                                  className="min-h-[34px] w-[34px] rounded-xl bg-white/12 hover:bg-white/25 text-white border border-white/20 flex items-center justify-center cursor-pointer"
+                                >
+                                  <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
+                                </button>
+                              )}
+                              {onDeletePlace && (
+                                <button
+                                  type="button"
+                                  data-testid={`delete-place-btn-${spot.id}`}
+                                  aria-label={`${t.deleteSpot} ${spot.name}`}
+                                  title={t.deleteSpot}
+                                  onClick={() => setConfirmDeleteId(spot.id)}
+                                  className="min-h-[34px] px-2.5 py-1 rounded-xl bg-[#ba1a1a]/85 hover:bg-[#93000a] text-white border border-white/15 font-bold text-xs inline-flex items-center gap-1 cursor-pointer"
+                                >
+                                  <Trash2 className="w-3 h-3" aria-hidden="true" />
+                                  <span>{t.deleteSpot}</span>
+                                </button>
+                              )}
+                            </div>
+                          )
+                        )}
+                      </>
+                    );
+                  }}
+                />
               </motion.div>
             ) : viewMode === 'grid' ? (
               <motion.div
@@ -953,6 +1008,51 @@ export function DirectoryGrid({
                                     <MessageSquarePlus aria-hidden="true" className="w-3.5 h-3.5" />
                                     <span>{t.reviewBtn}</span>
                                   </button>
+                                  {manageablePlaceIds?.has(place.id) && onDeletePlace && (
+                                    confirmDeleteId === place.id ? (
+                                      <div
+                                        className="flex items-center gap-1"
+                                        onClick={(e) => e.stopPropagation()}
+                                      >
+                                        <button
+                                          type="button"
+                                          data-testid={`confirm-delete-place-btn-${place.id}`}
+                                          disabled={deletingId === place.id}
+                                          onClick={(e) => {
+                                            e.stopPropagation();
+                                            void handleConfirmDeleteCard(place.id);
+                                          }}
+                                          className="px-2 py-1 rounded-md bg-[#ba1a1a] text-white font-bold text-[11px] cursor-pointer"
+                                        >
+                                          {t.confirmDeleteSpot}
+                                        </button>
+                                        <button
+                                          type="button"
+                                          data-testid={`cancel-delete-place-btn-${place.id}`}
+                                          onClick={(e) => {
+                                            e.stopPropagation();
+                                            setConfirmDeleteId(null);
+                                          }}
+                                          className="px-2 py-1 rounded-md bg-[#eaf0ec] text-[#141a17] font-bold text-[11px] cursor-pointer"
+                                        >
+                                          {t.cancelDeleteSpot}
+                                        </button>
+                                      </div>
+                                    ) : (
+                                      <button
+                                        type="button"
+                                        data-testid={`delete-place-btn-${place.id}`}
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          setConfirmDeleteId(place.id);
+                                        }}
+                                        className="font-bold text-[#ba1a1a] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                                      >
+                                        <Trash2 aria-hidden="true" className="w-3.5 h-3.5" />
+                                        <span>{t.deleteSpot}</span>
+                                      </button>
+                                    )
+                                  )}
                                 </div>
                               </div>
                             );

@@ -1,6 +1,6 @@
-import { MealType, PriceLevel, ScrapedReviewItem, Zone } from '../types';
-import { clampRating, clampToHoanKiemBounds, extractCleanFoodName } from './directory';
-import { inferZoneFromAddress } from './scraplingGmaps';
+import type { MealType, PriceLevel, ScrapedReviewItem, Zone } from '../types.ts';
+import { clampRating, clampToHoanKiemBounds, extractCleanFoodName } from './directory.ts';
+import { classifyReviewLanguage, inferZoneFromAddress } from './scraplingGmaps.ts';
 
 export interface ParsedEmbedPlace {
   scrapedName: string;
@@ -793,5 +793,311 @@ export function mapGooglePlacesApiV1Enrichment(
       typeof apiJson?.displayName?.text === 'string'
         ? apiJson.displayName.text.trim().slice(0, 120)
         : null
+  };
+}
+
+export interface ParsedPreviewEnrichment {
+  scrapedName: string | null;
+  address: string | null;
+  lat: number | null;
+  lng: number | null;
+  rating: number | null;
+  reviewCount: number | null;
+  googleReviewsText: string | null;
+  googleCategory: string | null;
+  openHours: string | null;
+  phone: string | null;
+  website: string | null;
+  priceRange: string | null;
+  priceLevel: PriceLevel | null;
+  images: string[];
+  recentReviews: ScrapedReviewItem[];
+}
+
+/**
+ * Extracts the pre-signed `/maps/preview/place?...` URL embedded in Google Maps place HTML.
+ */
+export function extractMapsPreviewPlaceUrl(html: string): string | null {
+  if (!html || html.includes('/sorry/')) return null;
+  const match = html.match(/\/maps\/preview\/place\?[^"'\\<>]+/);
+  if (!match?.[0]) return null;
+  const decoded = match[0].replace(/&amp;/g, '&').trim();
+  if (!decoded.startsWith('/maps/preview/place?')) return null;
+  return `https://www.google.com${decoded}`;
+}
+
+/**
+ * Normalizes and upgrades a Google-hosted venue photo URL (grass-cs, gps-cs-s, gpms-cs-s, /p/)
+ * to a clean 800x500 frame, rejecting avatars, default icons, and video streams.
+ */
+export function upgradeGooglePhotoUrl(rawUrl: string): string | null {
+  if (!rawUrl || typeof rawUrl !== 'string') return null;
+  const trimmed = rawUrl.trim().replace(/\\u003d/g, '=').replace(/\\u0026/g, '&');
+  if (!/^https:\/\/lh[3-6]\.googleusercontent\.com\//i.test(trimmed)) {
+    return null;
+  }
+  if (
+    /\/a-\/|\/a\/|\/ogw\/|default-user|maps\.gstatic\.com|=m\d+$|=mm\b/i.test(trimmed)
+  ) {
+    return null;
+  }
+  if (
+    !/googleusercontent\.com\/(?:grass-cs|gps-cs-s|gps-cs|gpms-cs-s|gpms-cs|p)\//i.test(
+      trimmed
+    )
+  ) {
+    return null;
+  }
+
+  const base = trimmed.replace(/=[ws]\d+[^"'\\\s<>]*$/i, '').replace(/=k-no$/i, '');
+  const upgraded = `${base}=w800-h500-k-no`;
+  return upgraded.length <= 1200 ? upgraded : null;
+}
+
+function collectPreviewPhotosFromInfo(info: unknown[]): string[] {
+  const candidates: string[] = [];
+  const seenBase = new Set<string>();
+
+  const pushCandidate = (raw: unknown) => {
+    if (typeof raw !== 'string') return;
+    const upgraded = upgradeGooglePhotoUrl(raw);
+    if (!upgraded) return;
+    const baseKey = upgraded.split('=')[0];
+    if (seenBase.has(baseKey)) return;
+    seenBase.add(baseKey);
+    candidates.push(upgraded);
+  };
+
+  const scanContainer = (node: unknown, depth = 0) => {
+    if (!node || depth > 5 || candidates.length >= 12) return;
+    if (Array.isArray(node)) {
+      if (
+        Array.isArray(node[6]) &&
+        typeof node[6][0] === 'string' &&
+        node[20] !== 'Video'
+      ) {
+        pushCandidate(node[6][0]);
+      }
+      for (const child of node) {
+        if (Array.isArray(child)) {
+          scanContainer(child, depth + 1);
+        }
+      }
+    }
+  };
+
+  // Prefer hero/gallery containers at info[72], info[51], and info[37] first
+  scanContainer(info[72]);
+  scanContainer(info[51]);
+  scanContainer(info[37]);
+
+  if (candidates.length === 0) {
+    const serialized = JSON.stringify([info[72], info[51], info[37]]).slice(0, 120000);
+    const matches =
+      serialized.match(
+        /https:\/\/lh[3-6]\.googleusercontent\.com\/(?:grass-cs|gps-cs-s|gps-cs|gpms-cs-s|gpms-cs|p)\/[A-Za-z0-9_\-=]+/g
+      ) || [];
+    for (const m of matches) {
+      pushCandidate(m);
+      if (candidates.length >= 8) break;
+    }
+  }
+
+  return candidates.slice(0, 8);
+}
+
+function inferPriceLevelFromVndText(priceText?: string | null): PriceLevel | null {
+  if (!priceText) return null;
+  const matches = priceText.match(/\d[\d.,]*/g) || [];
+  const rawNums = matches
+    .map((m) => Number(m.replace(/[^\d]/g, '')))
+    .filter((n) => Number.isFinite(n) && n > 0 && n <= 5000000);
+  const maxVal = rawNums.reduce((m, n) => Math.max(m, n), 0);
+  const nums = rawNums
+    .map((n) => (n < 1000 && maxVal >= 5000 ? n * 1000 : n))
+    .filter((n) => n >= 1000);
+  if (nums.length === 0) return null;
+  const avg = nums.reduce((a, b) => a + b, 0) / nums.length;
+  if (avg <= 75000) return 1;
+  if (avg <= 165000) return 2;
+  return 3;
+}
+
+function extractPriceRangeFromPreviewInfo(info: unknown[]): {
+  priceRange: string | null;
+  priceLevel: PriceLevel | null;
+} {
+  // Check structured price strings inside info[175] or info[4] (avoiding false "1 ₫" alone)
+  const hay = JSON.stringify([info[4], info[175]]).slice(0, 90000);
+  const rangeMatch = hay.match(
+    /(\d[\d.,]*\s*[–-]\s*\d[\d.,]{3,}\s*₫|\d[\d.,]{3,}\s*₫\s*[–-]\s*\d[\d.,]{3,}\s*₫)/
+  );
+  if (rangeMatch?.[1]) {
+    const normalized = rangeMatch[1]
+      .replace(/\u00a0/g, ' ')
+      .replace(/\s+/g, ' ')
+      .replace(/\s*-\s*/g, '–')
+      .trim()
+      .slice(0, 80);
+    return {
+      priceRange: normalized,
+      priceLevel: inferPriceLevelFromVndText(normalized)
+    };
+  }
+  return { priceRange: null, priceLevel: null };
+}
+
+function extractReviewsFromPreviewInfo(info: unknown[]): ScrapedReviewItem[] {
+  const revSection = Array.isArray(info[175]) ? info[175] : null;
+  const revGroup = Array.isArray(revSection?.[9]) && Array.isArray(revSection[9][0])
+    ? (revSection[9][0] as unknown[])
+    : [];
+  const candidateLists: unknown[][] = [];
+  if (Array.isArray(revGroup[0])) {
+    candidateLists.push(revGroup[0] as unknown[]);
+  }
+
+  const out: ScrapedReviewItem[] = [];
+  const seenAuthors = new Set<string>();
+
+  for (const list of candidateLists) {
+    for (const item of list) {
+      const r = Array.isArray(item) && Array.isArray(item[0]) ? item[0] : item;
+      if (!Array.isArray(r)) continue;
+      const head = Array.isArray(r[1]) ? r[1] : null;
+      const body = Array.isArray(r[2]) ? r[2] : null;
+      const authorBlock = Array.isArray(head?.[4]) && Array.isArray(head[4][5]) ? head[4][5] : null;
+      const authorName =
+        typeof authorBlock?.[0] === 'string' ? authorBlock[0].trim().slice(0, 80) : '';
+      const authorMeta =
+        Array.isArray(authorBlock?.[10]) && typeof authorBlock[10][0] === 'string'
+          ? authorBlock[10][0].trim().slice(0, 120)
+          : 'Google Maps Diner';
+      const relativeTime =
+        typeof head?.[6] === 'string' && head[6].trim()
+          ? head[6].trim().slice(0, 80)
+          : 'Google Maps';
+      const rawStars = Array.isArray(body?.[0]) ? Number(body[0][0]) : NaN;
+      const rating = Number.isFinite(rawStars) && rawStars > 0 ? clampRating(rawStars) : 5;
+      const rawComment =
+        Array.isArray(body?.[15]) &&
+        Array.isArray(body[15][0]) &&
+        typeof body[15][0][0] === 'string'
+          ? body[15][0][0].replace(/\s+/g, ' ').trim().slice(0, 1600)
+          : '';
+
+      if (!authorName || !rawComment || /https?:\/\/|youtu\.be|youtube\.com/i.test(rawComment)) {
+        continue;
+      }
+      if (seenAuthors.has(authorName)) continue;
+      seenAuthors.add(authorName);
+
+      const revLang = classifyReviewLanguage(rawComment);
+      out.push({
+        authorName,
+        authorMeta,
+        role: revLang === 'vn' ? 'Local resident' : 'Visitor',
+        rating,
+        relativeTime,
+        comment: rawComment
+      });
+      if (out.length >= 10) return out;
+    }
+  }
+  return out;
+}
+
+/**
+ * Parses Google Maps `/maps/preview/place` JSON (`)]}'\n[...]`) for real venue photos,
+ * authentic Google Maps diner reviews, price ranges, and schedules without an API key.
+ */
+export function parseGoogleMapsPreviewJson(rawBody: string): ParsedPreviewEnrichment | null {
+  if (!rawBody || rawBody.includes('/sorry/')) return null;
+  const cleaned = rawBody.replace(/^\)\]\}'\s*\n?/, '').trim();
+  if (!cleaned.startsWith('[')) return null;
+
+  let arr: unknown;
+  try {
+    arr = JSON.parse(cleaned);
+  } catch {
+    return null;
+  }
+  if (!Array.isArray(arr) || !Array.isArray(arr[6])) return null;
+  const info = arr[6] as unknown[];
+
+  const scrapedName =
+    typeof info[11] === 'string' && info[11].trim() ? info[11].trim().slice(0, 120) : null;
+  const rawAddr =
+    typeof info[18] === 'string'
+      ? info[18]
+      : typeof info[39] === 'string'
+      ? info[39]
+      : '';
+  let address = cleanStreetAddress(rawAddr);
+  if (scrapedName && address.toLowerCase().startsWith(`${scrapedName.toLowerCase()},`)) {
+    address = address.slice(scrapedName.length + 1).trim();
+  }
+
+  const coordsBlock = Array.isArray(info[9]) ? info[9] : null;
+  const rawLat = typeof coordsBlock?.[2] === 'number' ? coordsBlock[2] : null;
+  const rawLng = typeof coordsBlock?.[3] === 'number' ? coordsBlock[3] : null;
+
+  const ratingBlock = Array.isArray(info[4]) ? info[4] : null;
+  const ratingVal = typeof ratingBlock?.[7] === 'number' ? clampRating(ratingBlock[7]) : null;
+  const reviewCount =
+    typeof ratingBlock?.[8] === 'number' && Number.isFinite(ratingBlock[8])
+      ? Math.round(ratingBlock[8])
+      : null;
+  const googleReviewsText =
+    Array.isArray(ratingBlock?.[3]) && typeof ratingBlock[3][1] === 'string'
+      ? ratingBlock[3][1].trim().slice(0, 80)
+      : reviewCount != null
+      ? `${reviewCount.toLocaleString('vi-VN')} bài viết`
+      : null;
+
+  const googleCategory =
+    Array.isArray(info[13]) && typeof info[13][0] === 'string'
+      ? info[13][0].trim().slice(0, 100)
+      : null;
+
+  const openHours =
+    formatHoursFromEmbedSchedule(info[203]) || formatHoursFromEmbedSchedule(info[34]);
+  const images = collectPreviewPhotosFromInfo(info);
+  const recentReviews = extractReviewsFromPreviewInfo(info);
+  const { priceRange, priceLevel } = extractPriceRangeFromPreviewInfo(info);
+
+  let website: string | null = null;
+  if (Array.isArray(info[7]) && typeof info[7][0] === 'string') {
+    try {
+      const u = new URL(info[7][0]);
+      website = u.hostname.replace(/^www\./i, '').slice(0, 160);
+    } catch {
+      website = info[7][0].slice(0, 160);
+    }
+  }
+
+  const phone =
+    Array.isArray(info[178]) &&
+    Array.isArray(info[178][0]) &&
+    typeof info[178][0][0] === 'string'
+      ? info[178][0][0].trim().slice(0, 60)
+      : null;
+
+  return {
+    scrapedName,
+    address: address || null,
+    lat: rawLat,
+    lng: rawLng,
+    rating: ratingVal,
+    reviewCount,
+    googleReviewsText,
+    googleCategory,
+    openHours,
+    phone,
+    website,
+    priceRange,
+    priceLevel,
+    images,
+    recentReviews
   };
 }

@@ -270,4 +270,124 @@ export function computeCardTilt(
   return { rotateX: Object.is(rotateX, -0) ? 0 : rotateX, rotateY: Object.is(rotateY, -0) ? 0 : rotateY };
 }
 
+/**
+ * Wraps any continuous or negative index into `[0, total)`.
+ */
+export function wrapRingIndex(index: number, total: number): number {
+  if (!Number.isFinite(index) || !Number.isFinite(total) || total <= 0) return 0;
+  const mod = ((index % total) + total) % total;
+  return mod >= total ? 0 : mod;
+}
+
+/**
+ * Computes the shortest signed angular step distance between `itemIndex` and the
+ * continuous `currentFloatIndex` around a carousel ring. For small filtered sets
+ * (`total <= 4`), keeps a linear open arc so items do not wrap behind the front card.
+ */
+export function computeShortestRingDelta(
+  itemIndex: number,
+  currentFloatIndex: number,
+  total: number
+): number {
+  if (
+    !Number.isFinite(itemIndex) ||
+    !Number.isFinite(currentFloatIndex) ||
+    !Number.isFinite(total) ||
+    total <= 0
+  ) {
+    return 0;
+  }
+  if (total <= 4) {
+    return itemIndex - currentFloatIndex;
+  }
+  let delta = (((itemIndex - currentFloatIndex) % total) + total) % total;
+  if (delta > total / 2) {
+    delta -= total;
+  }
+  return delta;
+}
+
+export interface CurvedRingCardStyle {
+  xPx: number;
+  zPx: number;
+  rotateYDeg: number;
+  scale: number;
+  opacity: number;
+  zIndex: number;
+  isVisible: boolean;
+  isCenter: boolean;
+}
+
+/**
+ * Computes 3D cylindrical ring placement (X/Z arc offset, Y rotation, depth opacity,
+ * and z-order) for a card at continuous step distance `delta` from the front center.
+ */
+export function computeCurvedRingCardStyle(
+  delta: number,
+  options?: {
+    radiusPx?: number;
+    angleStepDeg?: number;
+    maxVisibleArc?: number;
+  }
+): CurvedRingCardStyle {
+  if (!Number.isFinite(delta)) {
+    return {
+      xPx: 0,
+      zPx: 0,
+      rotateYDeg: 0,
+      scale: 1,
+      opacity: 1,
+      zIndex: 100,
+      isVisible: true,
+      isCenter: true
+    };
+  }
+
+  const radiusPx = options?.radiusPx && options.radiusPx > 0 ? options.radiusPx : 820;
+  const angleStepDeg =
+    options?.angleStepDeg && options.angleStepDeg > 0 ? options.angleStepDeg : 23.5;
+  const maxVisibleArc =
+    options?.maxVisibleArc && options.maxVisibleArc > 0 ? options.maxVisibleArc : 3.35;
+
+  const absDelta = Math.abs(delta);
+  const isVisible = absDelta <= maxVisibleArc;
+  const isCenter = absDelta < 0.35;
+
+  const clampedDelta = Math.max(-maxVisibleArc - 0.5, Math.min(maxVisibleArc + 0.5, delta));
+  const thetaDeg = clampedDelta * angleStepDeg;
+  const thetaRad = (thetaDeg * Math.PI) / 180;
+
+  const xPx = Number((Math.sin(thetaRad) * radiusPx).toFixed(2));
+  const zPx = Number(((Math.cos(thetaRad) - 1) * radiusPx).toFixed(2));
+  const rotateYDeg = Number(thetaDeg.toFixed(2));
+  const scale = Number(Math.max(0.76, 1 - absDelta * 0.038).toFixed(4));
+
+  let opacity = 0;
+  if (isVisible) {
+    if (absDelta <= 1) {
+      opacity = 1 - absDelta * 0.06;
+    } else if (absDelta <= 2) {
+      opacity = 0.94 - (absDelta - 1) * 0.22;
+    } else {
+      const fadeSpan = Math.max(0.35, maxVisibleArc - 2);
+      opacity = Math.max(0, 0.72 * (1 - (absDelta - 2) / fadeSpan));
+    }
+  }
+  opacity = Number(Math.max(0, Math.min(1, opacity)).toFixed(3));
+
+  const zIndex = Math.max(1, Math.round(100 - absDelta * 22));
+
+  return {
+    xPx: Object.is(xPx, -0) ? 0 : xPx,
+    zPx: Object.is(zPx, -0) ? 0 : zPx,
+    rotateYDeg: Object.is(rotateYDeg, -0) ? 0 : rotateYDeg,
+    scale,
+    opacity,
+    zIndex,
+    isVisible,
+    isCenter
+  };
+}
+
+
 
