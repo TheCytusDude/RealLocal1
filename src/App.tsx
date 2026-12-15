@@ -93,6 +93,7 @@ import { ToastContainer, ToastMessage } from './components/Toast';
 import { CommandPaletteModal } from './components/CommandPaletteModal';
 import {
   applyViewHit,
+  computeLiveSyncCounts,
   LiveViewsState,
   resolvePlaceViews
 } from './utils/views';
@@ -661,6 +662,11 @@ export default function App() {
   const filledStallCount = useMemo(
     () => places.filter((p) => !p.isPlaceholder).length,
     [places]
+  );
+
+  const liveSummary = useMemo(
+    () => computeLiveSyncCounts(places, reviews, liveViews),
+    [places, reviews, liveViews]
   );
 
   const recordPlaceView = (place: Place) => {
