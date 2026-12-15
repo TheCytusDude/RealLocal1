@@ -12,7 +12,8 @@ import {
   Phone,
   Globe,
   Star,
-  Trash2,
+  Image as ImageIcon,
+  Upload,
   ShieldCheck,
   MessageSquareText
 } from 'lucide-react';
@@ -88,7 +89,38 @@ interface PlaceModalProps {
   onGoogleSignIn?: () => Promise<boolean | void> | boolean | void;
   onClose: () => void;
   onSave: (payload: PlaceFormPayload, editingId?: string) => Promise<void>;
-  onDelete?: (placeId: string) => Promise<void> | void;
+}
+
+async function compressImageFileToDataUri(file: File): Promise<string> {
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = () => reject(new Error('Image load failed'));
+      el.src = objectUrl;
+    });
+
+    const maxW = 800;
+    const ratio = img.width > maxW ? maxW / img.width : 1;
+    const width = Math.max(120, Math.round(img.width * ratio));
+    const height = Math.max(80, Math.round(img.height * ratio));
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('Canvas unavailable');
+    ctx.drawImage(img, 0, 0, width, height);
+
+    for (const q of [0.82, 0.65, 0.48]) {
+      const encoded = canvas.toDataURL('image/webp', q);
+      if (encoded.length <= 85000) return encoded;
+    }
+    const jpeg = canvas.toDataURL('image/jpeg', 0.55);
+    return jpeg.length <= 95000 ? jpeg : canvas.toDataURL('image/jpeg', 0.38);
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
 }
 
 export function PlaceModal({
@@ -98,8 +130,7 @@ export function PlaceModal({
   isAuthenticated = true,
   onGoogleSignIn,
   onClose,
-  onSave,
-  onDelete
+  onSave
 }: PlaceModalProps) {
   const t = getTranslations(lang).placeModal;
 
@@ -133,8 +164,6 @@ export function PlaceModal({
   const [mapsPartialNotice, setMapsPartialNotice] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
-  const [confirmDelete, setConfirmDelete] = useState(false);
-  const [isDeleting, setIsDeleting] = useState(false);
 
   const lastResolvedUrlRef = useRef<string>('');
 
@@ -153,8 +182,6 @@ export function PlaceModal({
     setMapsStatusMsg(null);
     setMapsPartialNotice(false);
     setIsFetchingMaps(false);
-    setConfirmDelete(false);
-    setIsDeleting(false);
 
     if (editingPlace) {
       const isBlankSlot = Boolean(editingPlace.isPlaceholder);
@@ -405,42 +432,15 @@ export function PlaceModal({
 
   if (!isOpen) return null;
 
-  const handleClearMapsLink = () => {
-    lastResolvedUrlRef.current = '';
-    setGoogleMapsUrl('');
-    setName('');
-    setFeaturedDish('');
-    setAddress('');
-    setOpenHours('');
-    setPhone('');
-    setWebsite('');
-    setPriceRange('');
-    setPriceLevel(1);
-    setRating(4.5);
-    setReviewCount(1);
-    setGoogleReviewsText('');
-    setGoogleCategory('');
-    setDishes([]);
-    setImageUrl('');
-    setGalleryImages([]);
-    setRecentReviews([]);
-    setMapsStatusMsg(null);
-    setMapsPartialNotice(false);
+  const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
     setErrorMessage(null);
-  };
-
-  const handleConfirmDeletePlace = async () => {
-    if (!editingPlace || !onDelete || isDeleting) return;
-    setErrorMessage(null);
-    setIsDeleting(true);
     try {
-      await onDelete(editingPlace.id);
-      onClose();
-    } catch (err) {
-      setErrorMessage(formatFirestoreUserError(err, t.errDelete, t.errPermission));
-      setConfirmDelete(false);
-    } finally {
-      setIsDeleting(false);
+      const compressed = await compressImageFileToDataUri(file);
+      setImageUrl(compressed);
+    } catch {
+      setErrorMessage(t.errImageProcess);
     }
   };
 
@@ -698,33 +698,17 @@ export function PlaceModal({
             </div>
 
             <div className="flex flex-col sm:flex-row gap-2">
-              <div className="relative flex-1">
-                <input
-                  id="place-gmaps-url-input"
-                  data-testid="place-gmaps-url-input"
-                  type="url"
-                  value={googleMapsUrl}
-                  onChange={(e) => setGoogleMapsUrl(e.target.value)}
-                  placeholder={t.googleMapsLinkPlaceholder}
-                  maxLength={600}
-                  className={`w-full min-h-[44px] pl-3.5 rounded-xl bg-white text-[#141a17] text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] ${
-                    googleMapsUrl.trim() ? 'pr-10' : 'pr-3.5'
-                  }`}
-                  required
-                />
-                {googleMapsUrl.trim() && (
-                  <button
-                    type="button"
-                    data-testid="place-gmaps-clear-btn"
-                    aria-label={t.clearLinkAria}
-                    title={t.clearLinkAria}
-                    onClick={handleClearMapsLink}
-                    className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg hover:bg-[#eaf0ec] text-[#525e55] hover:text-[#141a17] flex items-center justify-center cursor-pointer"
-                  >
-                    <X className="w-4 h-4" aria-hidden="true" />
-                  </button>
-                )}
-              </div>
+              <input
+                id="place-gmaps-url-input"
+                data-testid="place-gmaps-url-input"
+                type="url"
+                value={googleMapsUrl}
+                onChange={(e) => setGoogleMapsUrl(e.target.value)}
+                placeholder={t.googleMapsLinkPlaceholder}
+                maxLength={600}
+                className="flex-1 min-h-[44px] px-3.5 rounded-xl bg-white text-[#141a17] text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+                required
+              />
               <button
                 type="button"
                 data-testid="place-gmaps-autofill-btn"
@@ -749,7 +733,7 @@ export function PlaceModal({
             {mapsStatusMsg && (
               <div
                 data-testid="place-gmaps-status"
-                className="p-2.5 rounded-xl bg-[#e6f4ee] border border-[#00aa6c]/30 text-[11px] text-[#005c36] font-semibold flex flex-col gap-1.5"
+                className="p-2.5 rounded-xl bg-[#e6f4ee] border border-[#00aa6c]/30 text-[11px] text-[#005c36] font-semibold flex flex-col gap-1"
               >
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <span className="inline-flex items-center gap-1.5 font-bold">
@@ -764,31 +748,6 @@ export function PlaceModal({
                     </span>
                   </span>
                 </div>
-                {imageUrl && (
-                  <div
-                    data-testid="place-auto-photo-preview"
-                    className="flex items-center gap-2 pt-1 border-t border-[#00aa6c]/15"
-                  >
-                    <div className="flex items-center gap-1.5 shrink-0">
-                      {Array.from(new Set([imageUrl, ...galleryImages].filter(Boolean)))
-                        .slice(0, 4)
-                        .map((thumb, idx) => (
-                          <img
-                            key={`${thumb}-${idx}`}
-                            src={thumb}
-                            alt={name || 'Google Maps photo'}
-                            referrerPolicy="no-referrer"
-                            className="w-12 h-9 rounded-lg object-cover border border-white shadow-xs bg-white"
-                          />
-                        ))}
-                    </div>
-                    <span className="text-[11px] font-semibold text-[#005c36]">
-                      {galleryImages.length > 1
-                        ? t.autoSyncedPhotosCount.replace('{n}', String(galleryImages.length))
-                        : t.autoSyncedPhotoOne}
-                    </span>
-                  </div>
-                )}
                 {mapsPartialNotice && (
                   <span className="text-[11px] font-medium text-[#3d4a41]">
                     {t.gmapsAutoFillPartialNotice}
@@ -980,6 +939,77 @@ export function PlaceModal({
             </div>
           </div>
 
+          {/* 5. Spot Photo & Gallery */}
+          <div className="p-3.5 rounded-2xl bg-[#f2f5f3] border border-[#dde5e0] flex flex-col gap-2.5">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <span className="text-xs font-bold text-[#141a17] flex items-center gap-1.5">
+                <ImageIcon className="w-3.5 h-3.5 text-[#006d43]" aria-hidden="true" />
+                <span>{t.photoGalleryLabel}</span>
+              </span>
+              <label className="btn-tactile min-h-[34px] px-3 py-1 rounded-lg bg-white hover:bg-[#eaf0ec] border border-[#dde5e0] text-xs font-bold text-[#006d43] inline-flex items-center gap-1.5 cursor-pointer">
+                <Upload className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{t.uploadPhoto}</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={handlePhotoUpload}
+                  className="sr-only"
+                />
+              </label>
+            </div>
+
+            <div className="flex items-center gap-3">
+              {imageUrl && (
+                <img
+                  src={imageUrl}
+                  alt={name || 'Spot preview'}
+                  referrerPolicy="no-referrer"
+                  className="w-20 h-14 rounded-xl object-cover border border-[#dde5e0] shrink-0 bg-white"
+                />
+              )}
+              <input
+                id="place-image-url-input"
+                data-testid="place-image-url-input"
+                type="text"
+                value={imageUrl.startsWith('data:image/') ? '' : imageUrl}
+                onChange={(e) => setImageUrl(e.target.value)}
+                placeholder={
+                  imageUrl.startsWith('data:image/')
+                    ? t.coordAutoNotice
+                    : t.imageUrlPlaceholder
+                }
+                maxLength={1200}
+                className="flex-1 min-h-[40px] px-3 rounded-xl bg-white text-[#141a17] text-xs border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+              />
+            </div>
+
+            {galleryImages.length > 1 && (
+              <div className="flex items-center gap-2 overflow-x-auto pt-1">
+                {galleryImages.map((img, idx) => (
+                  <button
+                    key={`${img}-${idx}`}
+                    type="button"
+                    onClick={() => setImageUrl(img)}
+                    className={`w-14 h-10 rounded-lg overflow-hidden border-2 shrink-0 cursor-pointer ${
+                      imageUrl === img ? 'border-[#007a4b]' : 'border-transparent opacity-75'
+                    }`}
+                  >
+                    <img
+                      src={img}
+                      alt={`Gallery ${idx + 1}`}
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {!imageUrl && (
+              <span className="text-[11px] text-[#525e55]">{t.photoGalleryEmptyHint}</span>
+            )}
+          </div>
+
           {/* 6. Authentic Google Maps Reviews Preview (NEVER AI-generated) */}
           <div
             data-testid="place-reviews-preview"
@@ -1026,82 +1056,39 @@ export function PlaceModal({
             )}
           </div>
 
-          {/* Submit, Delete & Cancel Actions */}
-          <div className="pt-4 border-t border-[#eaf0ec] flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              {editingPlace && !editingPlace.isPlaceholder && onDelete && (
-                confirmDelete ? (
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-xs font-bold text-[#ba1a1a]">
-                      {t.confirmDeletePrompt}
-                    </span>
-                    <button
-                      type="button"
-                      data-testid="place-modal-confirm-delete-btn"
-                      disabled={isDeleting || isSaving}
-                      onClick={() => void handleConfirmDeletePlace()}
-                      className="btn-tactile min-h-[40px] px-3.5 py-2 rounded-xl bg-[#ba1a1a] hover:bg-[#93000a] disabled:opacity-60 text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>{isDeleting ? t.deleting : t.confirmDeleteBtn}</span>
-                    </button>
-                    <button
-                      type="button"
-                      disabled={isDeleting}
-                      onClick={() => setConfirmDelete(false)}
-                      className="btn-tactile min-h-[40px] px-3 py-2 rounded-xl bg-[#eaf0ec] hover:bg-[#dde5e0] text-[#141a17] font-bold text-xs cursor-pointer"
-                    >
-                      {t.cancel}
-                    </button>
-                  </div>
-                ) : (
-                  <button
-                    type="button"
-                    data-testid="place-modal-delete-btn"
-                    disabled={isSaving || isFetchingMaps}
-                    onClick={() => setConfirmDelete(true)}
-                    className="btn-tactile min-h-[44px] px-4 py-2.5 rounded-xl bg-[#ffdad6]/75 hover:bg-[#ffdad6] text-[#93000a] font-bold text-sm inline-flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <Trash2 className="w-4 h-4" aria-hidden="true" />
-                    <span>{t.deleteSpot}</span>
-                  </button>
-                )
+          {/* Submit & Cancel Actions */}
+          <div className="pt-4 border-t border-[#eaf0ec] flex items-center justify-end gap-3">
+            <button
+              type="button"
+              onClick={onClose}
+              className="btn-tactile min-h-[44px] px-5 py-2.5 rounded-xl bg-[#eaf0ec] hover:bg-[#dde5e0] text-[#141a17] font-bold text-sm cursor-pointer"
+            >
+              {t.cancel}
+            </button>
+            <button
+              type="submit"
+              data-testid="place-modal-submit-btn"
+              disabled={isSaving || isFetchingMaps}
+              className="cc-plunger-btn cta-primary-accent min-h-[44px] px-6 py-2.5 rounded-xl bg-[#007a4b] hover:bg-[#006d43] disabled:opacity-60 text-white font-bold text-sm flex items-center gap-2 cursor-pointer"
+            >
+              {isSaving ? (
+                <>
+                  <span className="w-4 h-4 rounded-full border-2 border-white border-t-transparent animate-spin" />
+                  <span>{t.saving}</span>
+                </>
+              ) : (
+                <>
+                  <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+                  <span>
+                    {editingPlace && editingPlace.isPlaceholder
+                      ? t.saveSlot
+                      : editingPlace
+                      ? t.updateSpot
+                      : t.saveSpot}
+                  </span>
+                </>
               )}
-            </div>
-
-            <div className="flex items-center gap-3 ml-auto">
-              <button
-                type="button"
-                onClick={onClose}
-                className="btn-tactile min-h-[44px] px-5 py-2.5 rounded-xl bg-[#eaf0ec] hover:bg-[#dde5e0] text-[#141a17] font-bold text-sm cursor-pointer"
-              >
-                {t.cancel}
-              </button>
-              <button
-                type="submit"
-                data-testid="place-modal-submit-btn"
-                disabled={isSaving || isFetchingMaps || isDeleting}
-                className="cc-plunger-btn cta-primary-accent min-h-[44px] px-6 py-2.5 rounded-xl bg-[#007a4b] hover:bg-[#006d43] disabled:opacity-60 text-white font-bold text-sm flex items-center gap-2 cursor-pointer"
-              >
-                {isSaving ? (
-                  <>
-                    <span className="w-4 h-4 rounded-full border-2 border-white border-t-transparent animate-spin" />
-                    <span>{t.saving}</span>
-                  </>
-                ) : (
-                  <>
-                    <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
-                    <span>
-                      {editingPlace && editingPlace.isPlaceholder
-                        ? t.saveSlot
-                        : editingPlace
-                        ? t.updateSpot
-                        : t.saveSpot}
-                    </span>
-                  </>
-                )}
-              </button>
-            </div>
+            </button>
           </div>
         </form>
       </div>

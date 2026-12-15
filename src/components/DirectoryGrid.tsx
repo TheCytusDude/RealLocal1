@@ -7,11 +7,8 @@ import {
   MapPin,
   ExternalLink,
   MessageSquarePlus,
-  Pencil,
   PlusCircle,
-  Star,
-  Trash2,
-  X
+  Star
 } from 'lucide-react';
 import { Language, Place } from '../types';
 import {
@@ -88,14 +85,11 @@ interface DirectoryGridProps {
   lang: Language;
   places: Place[];
   placeViewsMap?: Record<string, number>;
-  manageablePlaceIds?: Set<string>;
   isLoading?: boolean;
   selectedPlaceId: string;
   onSelectPlace: (placeId: string, shouldScrollToMacro?: boolean) => void;
   onOpenPlaceDetail: (place: Place) => void;
   onWriteReview: (placeId: string) => void;
-  onEditPlace?: (place: Place) => void;
-  onDeletePlace?: (placeId: string) => Promise<void> | void;
   onOpenAddPlace: () => void;
   onFillSlot: (place: Place) => void;
   onOpenCommandPalette?: () => void;
@@ -106,14 +100,11 @@ export function DirectoryGrid({
   lang,
   places,
   placeViewsMap = {},
-  manageablePlaceIds,
   isLoading = false,
   selectedPlaceId,
   onSelectPlace,
   onOpenPlaceDetail,
   onWriteReview,
-  onEditPlace,
-  onDeletePlace,
   onOpenAddPlace: _onOpenAddPlace,
   onFillSlot,
   onOpenCommandPalette: _onOpenCommandPalette,
@@ -125,8 +116,6 @@ export function DirectoryGrid({
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const [activeAzLetter, setActiveAzLetter] = useState<string>('');
-  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
-  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   const azGroups = useMemo(() => groupPlacesAlphabetically(places), [places]);
 
@@ -386,11 +375,7 @@ export function DirectoryGrid({
   const handleTrackPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.button !== 0 || viewMode !== 'swipe' || places.length <= 1) return;
     const targetEl = e.target as HTMLElement | null;
-    if (
-      targetEl?.closest(
-        'a, button[data-testid^="popout-info-btn"], button[data-testid^="fill-placeholder-btn"], button[data-testid^="edit-place-btn"], button[data-testid^="delete-place-btn"], button[data-testid^="confirm-delete-place-btn"], button[data-testid^="cancel-delete-place-btn"]'
-      )
-    ) {
+    if (targetEl?.closest('a, button[data-testid^="popout-info-btn"], button[data-testid^="fill-placeholder-btn"]')) {
       return;
     }
     dragStateRef.current = {
@@ -419,19 +404,6 @@ export function DirectoryGrid({
   const handleCardPointerLeave = (e: React.PointerEvent<HTMLDivElement>) => {
     e.currentTarget.style.setProperty('--tilt-x', '0deg');
     e.currentTarget.style.setProperty('--tilt-y', '0deg');
-  };
-
-  const handleConfirmDeleteCard = async (placeId: string) => {
-    if (!onDeletePlace || deletingId) return;
-    setDeletingId(placeId);
-    try {
-      await onDeletePlace(placeId);
-      setConfirmDeleteId(null);
-    } catch {
-      // Toast handled by caller
-    } finally {
-      setDeletingId(null);
-    }
   };
 
   const renderPlaceCard = (place: Place, index: number, isCarouselCard: boolean) => {
@@ -587,82 +559,6 @@ export function DirectoryGrid({
               </span>
             )}
           </div>
-
-          {manageablePlaceIds?.has(place.id) && (onEditPlace || onDeletePlace) && (
-            <div
-              className="relative z-10 flex items-center gap-1 ml-auto"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {confirmDeleteId === place.id && onDeletePlace ? (
-                <div className="flex items-center gap-1 bg-[#141a17]/90 backdrop-blur-sm p-1 rounded-xl border border-white/20 shadow-sm">
-                  <button
-                    type="button"
-                    tabIndex={isRingHidden ? -1 : 0}
-                    data-testid={`confirm-delete-place-btn-${place.id}`}
-                    disabled={deletingId === place.id}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      void handleConfirmDeleteCard(place.id);
-                    }}
-                    className="min-h-[28px] px-2.5 py-1 rounded-lg bg-[#ba1a1a] hover:bg-[#93000a] text-white font-bold text-[11px] inline-flex items-center gap-1 cursor-pointer"
-                  >
-                    <Trash2 className="w-3 h-3" aria-hidden="true" />
-                    <span>{t.confirmDeleteSpot}</span>
-                  </button>
-                  <button
-                    type="button"
-                    tabIndex={isRingHidden ? -1 : 0}
-                    data-testid={`cancel-delete-place-btn-${place.id}`}
-                    disabled={deletingId === place.id}
-                    aria-label={t.cancelDeleteSpot}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setConfirmDeleteId(null);
-                    }}
-                    className="min-h-[28px] w-7 rounded-lg bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer"
-                  >
-                    <X className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                </div>
-              ) : (
-                <>
-                  {onEditPlace && (
-                    <button
-                      type="button"
-                      tabIndex={isRingHidden ? -1 : 0}
-                      data-testid={`edit-place-btn-${place.id}`}
-                      aria-label={`${t.editAria} ${place.name}`}
-                      title={t.editAria}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onEditPlace(place);
-                      }}
-                      className="w-7 h-7 rounded-lg bg-white/92 hover:bg-white text-[#141a17] border border-[#dde5e0]/80 shadow-xs flex items-center justify-center cursor-pointer"
-                    >
-                      <Pencil className="w-3.5 h-3.5" aria-hidden="true" />
-                    </button>
-                  )}
-                  {onDeletePlace && (
-                    <button
-                      type="button"
-                      tabIndex={isRingHidden ? -1 : 0}
-                      data-testid={`delete-place-btn-${place.id}`}
-                      aria-label={`${t.deleteSpot} ${place.name}`}
-                      title={t.deleteSpot}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setConfirmDeleteId(place.id);
-                      }}
-                      className="min-h-[28px] px-2 py-1 rounded-lg bg-white/95 hover:bg-[#ffdad6] text-[#93000a] border border-[#ffdad6] shadow-xs text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
-                    >
-                      <Trash2 className="w-3 h-3" aria-hidden="true" />
-                      <span>{t.deleteSpot}</span>
-                    </button>
-                  )}
-                </>
-              )}
-            </div>
-          )}
         </div>
 
         {/* Clean Card Body */}
@@ -1189,51 +1085,6 @@ export function DirectoryGrid({
                                     <MessageSquarePlus aria-hidden="true" className="w-3.5 h-3.5" />
                                     <span>{t.reviewBtn}</span>
                                   </button>
-                                  {manageablePlaceIds?.has(place.id) && onDeletePlace && (
-                                    confirmDeleteId === place.id ? (
-                                      <div
-                                        className="flex items-center gap-1"
-                                        onClick={(e) => e.stopPropagation()}
-                                      >
-                                        <button
-                                          type="button"
-                                          data-testid={`confirm-delete-place-btn-${place.id}`}
-                                          disabled={deletingId === place.id}
-                                          onClick={(e) => {
-                                            e.stopPropagation();
-                                            void handleConfirmDeleteCard(place.id);
-                                          }}
-                                          className="px-2 py-1 rounded-md bg-[#ba1a1a] text-white font-bold text-[11px] cursor-pointer"
-                                        >
-                                          {t.confirmDeleteSpot}
-                                        </button>
-                                        <button
-                                          type="button"
-                                          data-testid={`cancel-delete-place-btn-${place.id}`}
-                                          onClick={(e) => {
-                                            e.stopPropagation();
-                                            setConfirmDeleteId(null);
-                                          }}
-                                          className="px-2 py-1 rounded-md bg-[#eaf0ec] text-[#141a17] font-bold text-[11px] cursor-pointer"
-                                        >
-                                          {t.cancelDeleteSpot}
-                                        </button>
-                                      </div>
-                                    ) : (
-                                      <button
-                                        type="button"
-                                        data-testid={`delete-place-btn-${place.id}`}
-                                        onClick={(e) => {
-                                          e.stopPropagation();
-                                          setConfirmDeleteId(place.id);
-                                        }}
-                                        className="font-bold text-[#ba1a1a] hover:underline inline-flex items-center gap-1 cursor-pointer"
-                                      >
-                                        <Trash2 aria-hidden="true" className="w-3.5 h-3.5" />
-                                        <span>{t.deleteSpot}</span>
-                                      </button>
-                                    )
-                                  )}
                                 </div>
                               </div>
                             );

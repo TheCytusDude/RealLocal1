@@ -1,10 +1,10 @@
-import type { GeoCoordinates, Zone } from '../types.ts';
+import { GeoCoordinates, Zone } from '../types';
 import {
   HOAN_KIEM_BOUNDS,
   HOAN_KIEM_MAP_CENTER,
   clampToHoanKiemBounds,
   isValidHoanKiemCoords
-} from './directory.ts';
+} from './directory';
 
 export type CoordinateImageMode = 'street-map' | 'satellite' | 'nearby-photo';
 

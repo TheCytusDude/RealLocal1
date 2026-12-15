@@ -1,4 +1,4 @@
-import type { MealType, Place, PriceLevel, Review, ScrapedReviewItem, SimpleFoodMacros, Zone } from '../types.ts';
+import { MealType, Place, PriceLevel, Review, ScrapedReviewItem, SimpleFoodMacros, Zone } from '../types';
 import {
   ALL_ZONES,
   VALID_ZONE_VALUES,
@@ -7,8 +7,8 @@ import {
   extractCleanFoodName,
   isRetiredPlace,
   latLngToSvgCoords
-} from './directory.ts';
-import { needsAutoCoordinateImage } from './coordinateImage.ts';
+} from './directory';
+import { needsAutoCoordinateImage } from './coordinateImage';
 
 export interface ScrapedGmapsPlace {
   id?: string | null;

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ChevronDown, Eye, Maximize2, Pencil, Star, Trash2 } from 'lucide-react';
+import { ChevronDown, Eye, Maximize2, Star } from 'lucide-react';
 import { Language, Place, Review } from '../types';
 import { formatViewCount } from '../utils/views';
 import {
@@ -32,12 +32,9 @@ interface PlaceDetailModalProps {
   place: Place | null;
   reviews: Review[];
   viewsCount?: number;
-  canManage?: boolean;
   onClose: () => void;
   onWriteReview: (placeId: string) => void;
   onFillSlot: (place: Place) => void;
-  onEditSpot?: (place: Place) => void;
-  onDeleteSpot?: (placeId: string) => Promise<void> | void;
   onOpenReviewPopout: (opts: { mode: 'single' | 'place'; placeId: string; reviewId?: string }) => void;
 }
 
@@ -46,12 +43,9 @@ export function PlaceDetailModal({
   place,
   reviews,
   viewsCount,
-  canManage = false,
   onClose,
   onWriteReview,
   onFillSlot,
-  onEditSpot,
-  onDeleteSpot,
   onOpenReviewPopout
 }: PlaceDetailModalProps) {
   const t = getTranslations(lang).placeDetail;
@@ -61,16 +55,12 @@ export function PlaceDetailModal({
   const [activePhotoUrl, setActivePhotoUrl] = useState<string>(place?.imageUrl || '');
   const [spotReviewSort, setSpotReviewSort] = useState<ReviewSortOrder>('recent');
   const [ingredientsOpen, setIngredientsOpen] = useState<boolean>(false);
-  const [confirmDelete, setConfirmDelete] = useState<boolean>(false);
-  const [isDeleting, setIsDeleting] = useState<boolean>(false);
 
   useEffect(() => {
     setSelectedDishIdx(0);
     setActivePhotoUrl(place?.imageUrl || '');
     setSpotReviewSort('recent');
     setIngredientsOpen(false);
-    setConfirmDelete(false);
-    setIsDeleting(false);
   }, [place?.id, place?.imageUrl]);
 
   useEffect(() => {
@@ -331,76 +321,11 @@ export function PlaceDetailModal({
         <div className="p-5 sm:p-7 overflow-y-auto flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left Column */}
           <div className="lg:col-span-6 flex flex-col gap-4">
-            <div className="flex items-center justify-between gap-2 flex-wrap">
+            <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-extrabold text-[#006d43] flex items-center gap-1.5">
                 <span aria-hidden="true" className="material-symbols-outlined text-[16px]">info</span>
                 {t.placeDetails}
               </span>
-
-              {canManage && !place.isPlaceholder && (onEditSpot || onDeleteSpot) && (
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  {onEditSpot && !confirmDelete && (
-                    <button
-                      type="button"
-                      data-testid="detail-edit-spot-btn"
-                      onClick={() => {
-                        onClose();
-                        onEditSpot(place);
-                      }}
-                      className="btn-tactile min-h-[32px] px-2.5 py-1 rounded-lg bg-[#f2f5f3] hover:bg-[#eaf0ec] border border-[#dde5e0] text-[#141a17] text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
-                    >
-                      <Pencil className="w-3.5 h-3.5 text-[#006d43]" aria-hidden="true" />
-                      <span>{t.edit}</span>
-                    </button>
-                  )}
-
-                  {onDeleteSpot && (
-                    confirmDelete ? (
-                      <>
-                        <button
-                          type="button"
-                          data-testid="detail-confirm-delete-spot-btn"
-                          disabled={isDeleting}
-                          onClick={async () => {
-                            if (isDeleting) return;
-                            setIsDeleting(true);
-                            try {
-                              await onDeleteSpot(place.id);
-                              onClose();
-                            } catch {
-                              setConfirmDelete(false);
-                            } finally {
-                              setIsDeleting(false);
-                            }
-                          }}
-                          className="btn-tactile min-h-[32px] px-2.5 py-1 rounded-lg bg-[#ba1a1a] hover:bg-[#93000a] disabled:opacity-60 text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>{t.confirmDeleteSpot}</span>
-                        </button>
-                        <button
-                          type="button"
-                          disabled={isDeleting}
-                          onClick={() => setConfirmDelete(false)}
-                          className="btn-tactile min-h-[32px] px-2.5 py-1 rounded-lg bg-[#eaf0ec] hover:bg-[#dde5e0] text-[#141a17] text-xs font-bold cursor-pointer"
-                        >
-                          {t.cancelDeleteSpot}
-                        </button>
-                      </>
-                    ) : (
-                      <button
-                        type="button"
-                        data-testid="detail-delete-spot-btn"
-                        onClick={() => setConfirmDelete(true)}
-                        className="btn-tactile min-h-[32px] px-2.5 py-1 rounded-lg bg-[#ffdad6]/75 hover:bg-[#ffdad6] text-[#93000a] text-xs font-bold inline-flex items-center gap-1 cursor-pointer"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>{t.deleteSpot}</span>
-                      </button>
-                    )
-                  )}
-                </div>
-              )}
             </div>
 
             {/* Key Facts Grid */}

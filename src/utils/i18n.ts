@@ -141,9 +141,6 @@ export interface TranslationBundle {
     reviewBtn: string;
     editAria: string;
     editPhotoAria: string;
-    deleteSpot: string;
-    confirmDeleteSpot: string;
-    cancelDeleteSpot: string;
     prevAria: string;
     nextAria: string;
     pickRandom: string;
@@ -279,9 +276,6 @@ export interface TranslationBundle {
     popoutGoogleMaps: string;
     directions: string;
     writeReview: string;
-    deleteSpot: string;
-    confirmDeleteSpot: string;
-    cancelDeleteSpot: string;
   };
   placeModal: {
     registryBadge: string;
@@ -379,14 +373,6 @@ export interface TranslationBundle {
     websiteLabel: string;
     photoGalleryLabel: string;
     photoGalleryEmptyHint: string;
-    clearLinkAria: string;
-    deleteSpot: string;
-    confirmDeletePrompt: string;
-    confirmDeleteBtn: string;
-    deleting: string;
-    autoSyncedPhotosCount: string;
-    autoSyncedPhotoOne: string;
-    errDelete: string;
   };
   reviewModal: {
     badge: string;
@@ -491,9 +477,6 @@ export interface TranslationBundle {
     reviewDeleteErr: string;
     popupClosed: string;
     verifyEmailRequired: string;
-    placeDeleted: string;
-    slotCleared: string;
-    placeDeleteErr: string;
   };
 }
 
@@ -610,9 +593,6 @@ const EN_BUNDLE: TranslationBundle = {
     reviewBtn: 'Review',
     editAria: 'Edit',
     editPhotoAria: 'Edit photo for',
-    deleteSpot: 'Delete spot',
-    confirmDeleteSpot: 'Confirm',
-    cancelDeleteSpot: 'Cancel',
     prevAria: 'Previous place',
     nextAria: 'Next place',
     pickRandom: 'Pick for me'
@@ -747,10 +727,7 @@ const EN_BUNDLE: TranslationBundle = {
     openGoogleMaps: 'Open in Google Maps',
     popoutGoogleMaps: 'Open in Google Maps',
     directions: 'Turn-by-Turn Directions',
-    writeReview: 'Write Review',
-    deleteSpot: 'Delete spot',
-    confirmDeleteSpot: 'Confirm delete',
-    cancelDeleteSpot: 'Cancel'
+    writeReview: 'Write Review'
   },
   placeModal: {
     registryBadge: 'Hoàn Kiếm Culinary Registry',
@@ -836,10 +813,10 @@ const EN_BUNDLE: TranslationBundle = {
     gmapsAutoFillBtn: 'Auto-Fill',
     gmapsAutoFilling: 'Fetching Maps...',
     gmapsAutoFillSuccess: 'Auto-filled verified spot data from Google Maps.',
-    gmapsAutoFillPartialNotice: 'Verified name, address, rating, hours & coordinates synced live. Street-map preview is used automatically if no Google Maps photo is publicly listed.',
+    gmapsAutoFillPartialNotice: 'Verified name, address, rating, hours & coordinates synced live. Add a photo URL/upload or price range if not listed publicly.',
     gmapsReviewsBadge: 'Authentic Google Maps Diner Reviews',
     gmapsNoFakeReviewsNote: '100% real Google Maps reviews — never AI-generated or fabricated.',
-    gmapsReviewsEmptyFreeNote: 'No public review snippets were returned for this Google Maps link yet; zero AI or fake reviews are generated.',
+    gmapsReviewsEmptyFreeNote: 'Live review snippets & full gallery for unlisted links require a Google Places API key on the server; zero AI or fake reviews are generated in Free mode.',
     priceRangeLabel: 'Price Range (Optional)',
     priceRangePlaceholder: 'e.g. 40.000 – 80.000 ₫',
     openHoursLabel: 'Opening Hours',
@@ -847,15 +824,7 @@ const EN_BUNDLE: TranslationBundle = {
     phoneLabel: 'Phone',
     websiteLabel: 'Website',
     photoGalleryLabel: 'Spot Photo & Gallery',
-    photoGalleryEmptyHint: 'Coordinate street-map preview is used automatically if no restaurant photo URL is set.',
-    clearLinkAria: 'Clear Google Maps link and reset form',
-    deleteSpot: 'Delete Spot',
-    confirmDeletePrompt: 'Remove this spot from the guide?',
-    confirmDeleteBtn: 'Confirm Delete',
-    deleting: 'Deleting...',
-    autoSyncedPhotosCount: '{n} real Google Maps photos synced',
-    autoSyncedPhotoOne: 'Google Maps photo synced automatically',
-    errDelete: 'Unable to delete this spot right now. Please try again.'
+    photoGalleryEmptyHint: 'Coordinate street-map preview is used automatically if no restaurant photo URL is set.'
   },
   reviewModal: {
     badge: 'Community Taste Ledger',
@@ -959,10 +928,7 @@ const EN_BUNDLE: TranslationBundle = {
     reviewDeleted: 'Your review has been removed.',
     reviewDeleteErr: 'Unable to delete review right now.',
     popupClosed: 'Google Sign-In popup was closed or blocked.',
-    verifyEmailRequired: 'Please verify your email or sign in with Google before saving changes.',
-    placeDeleted: 'Spot removed from directory.',
-    slotCleared: 'Spot removed and slot reset to Open Slot.',
-    placeDeleteErr: 'Unable to delete this spot right now.'
+    verifyEmailRequired: 'Please verify your email or sign in with Google before saving changes.'
   }
 };
 
@@ -1079,9 +1045,6 @@ const VN_BUNDLE: TranslationBundle = {
     reviewBtn: 'Đánh giá',
     editAria: 'Chỉnh sửa',
     editPhotoAria: 'Chỉnh sửa ảnh cho',
-    deleteSpot: 'Xóa quán',
-    confirmDeleteSpot: 'Xác nhận',
-    cancelDeleteSpot: 'Hủy',
     prevAria: 'Địa điểm trước',
     nextAria: 'Địa điểm tiếp theo',
     pickRandom: 'Chọn ngẫu nhiên'
@@ -1216,10 +1179,7 @@ const VN_BUNDLE: TranslationBundle = {
     openGoogleMaps: 'Open in Google Maps',
     popoutGoogleMaps: 'Mở trên Google Maps',
     directions: 'Chỉ đường chi tiết',
-    writeReview: 'Viết đánh giá',
-    deleteSpot: 'Xóa quán',
-    confirmDeleteSpot: 'Xác nhận xóa',
-    cancelDeleteSpot: 'Hủy'
+    writeReview: 'Viết đánh giá'
   },
   placeModal: {
     registryBadge: 'Danh Bạ Ẩm Thực Hoàn Kiếm',
@@ -1305,10 +1265,10 @@ const VN_BUNDLE: TranslationBundle = {
     gmapsAutoFillBtn: 'Tự động điền',
     gmapsAutoFilling: 'Đang lấy từ Maps...',
     gmapsAutoFillSuccess: 'Đã tự động điền thông tin chuẩn từ Google Maps!',
-    gmapsAutoFillPartialNotice: 'Đã đồng bộ tên chuẩn, địa chỉ, điểm sao, giờ mở cửa & tọa độ từ Google Maps. Ảnh thực tế hoặc ảnh bản đồ tọa độ sẽ tự động gắn vào quán.',
+    gmapsAutoFillPartialNotice: 'Đã đồng bộ tên chuẩn, địa chỉ, điểm sao, giờ mở cửa & tọa độ từ Google Maps. Bạn có thể bổ sung ảnh hoặc khoảng giá bên dưới nếu quán chưa công khai.',
     gmapsReviewsBadge: 'Đánh giá thực tế từ Google Maps',
     gmapsNoFakeReviewsNote: 'Chỉ dùng đánh giá thật từ thực khách — tuyệt đối KHÔNG tạo review giả/AI.',
-    gmapsReviewsEmptyFreeNote: 'Link quán này chưa trả về bình luận chi tiết công khai; hệ thống tuyệt đối không tự tạo review ảo/AI.',
+    gmapsReviewsEmptyFreeNote: 'Ở chế độ miễn phí (chưa gắn Google Places API key), link quán mới chưa tải sẵn nội dung bình luận chi tiết & album ảnh từ Google; hệ thống tuyệt đối không tự tạo review ảo.',
     priceRangeLabel: 'Khoảng giá thực tế (Tùy chọn)',
     priceRangePlaceholder: 'VD: 40.000 – 80.000 ₫',
     openHoursLabel: 'Giờ mở cửa',
@@ -1316,15 +1276,7 @@ const VN_BUNDLE: TranslationBundle = {
     phoneLabel: 'Số điện thoại',
     websiteLabel: 'Website',
     photoGalleryLabel: 'Hình ảnh quán & Album',
-    photoGalleryEmptyHint: 'Tự động dùng ảnh bản đồ theo tọa độ nếu chưa thêm ảnh quán.',
-    clearLinkAria: 'Xóa link Google Maps và làm mới ô nhập',
-    deleteSpot: 'Xóa quán',
-    confirmDeletePrompt: 'Xóa quán này khỏi danh bạ / ô?',
-    confirmDeleteBtn: 'Xác nhận xóa',
-    deleting: 'Đang xóa...',
-    autoSyncedPhotosCount: 'Đã tự động lấy {n} ảnh thực tế từ Google Maps',
-    autoSyncedPhotoOne: 'Đã tự động gắn ảnh quán từ Google Maps',
-    errDelete: 'Chưa thể xóa quán này lúc này. Vui lòng thử lại.'
+    photoGalleryEmptyHint: 'Tự động dùng ảnh bản đồ theo tọa độ nếu chưa thêm ảnh quán.'
   },
   reviewModal: {
     badge: 'Sổ Tay Cộng Đồng',
@@ -1428,10 +1380,7 @@ const VN_BUNDLE: TranslationBundle = {
     reviewDeleted: 'Đã xóa đánh giá của bạn.',
     reviewDeleteErr: 'Không thể xóa đánh giá lúc này.',
     popupClosed: 'Cửa sổ đăng nhập Google đã bị đóng hoặc chặn.',
-    verifyEmailRequired: 'Vui lòng xác minh email hoặc đăng nhập Google trước khi lưu thay đổi.',
-    placeDeleted: 'Đã xóa quán khỏi danh bạ.',
-    slotCleared: 'Đã xóa quán và đưa ô về trạng thái trống.',
-    placeDeleteErr: 'Chưa thể xóa quán này lúc này.'
+    verifyEmailRequired: 'Vui lòng xác minh email hoặc đăng nhập Google trước khi lưu thay đổi.'
   }
 };
 

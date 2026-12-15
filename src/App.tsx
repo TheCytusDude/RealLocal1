@@ -696,26 +696,6 @@ export default function App() {
     [places]
   );
 
-  const canonicalSeedIds = useMemo(
-    () => new Set(INITIAL_PLACES.filter((p) => !p.isPlaceholder).map((p) => p.id)),
-    []
-  );
-
-  const manageablePlaceIds = useMemo(() => {
-    const ids = new Set<string>();
-    for (const p of localPlaces) {
-      if (!p.isPlaceholder && !canonicalSeedIds.has(p.id)) {
-        ids.add(p.id);
-      }
-    }
-    for (const p of firestorePlaces) {
-      if (!p.isPlaceholder && !canonicalSeedIds.has(p.id)) {
-        ids.add(p.id);
-      }
-    }
-    return ids;
-  }, [localPlaces, firestorePlaces, canonicalSeedIds]);
-
   // Filtered & sorted places
   const filteredPlaces = useMemo(() => {
     return filterPlaces(places, filters);
@@ -1008,81 +988,6 @@ export default function App() {
     );
   };
 
-  // Delete Custom Place or Reset Filled Open Slot back to Open Slot
-  const handleDeletePlace = async (placeId: string) => {
-    if (canonicalSeedIds.has(placeId)) {
-      return;
-    }
-
-    const user = getVerifiedGoogleUser();
-    const seededSlot = INITIAL_PLACES.find((p) => p.id === placeId && p.isPlaceholder);
-    const existsInCloud = firestorePlaces.some((p) => p.id === placeId && !p.isPlaceholder);
-
-    if (existsInCloud && !user) {
-      showToast(tToasts.signInRequiredPlace, 'info');
-      throw new Error(tToasts.signInRequiredPlace);
-    }
-
-    if (existsInCloud && user) {
-      try {
-        await deleteDoc(doc(db, 'places', placeId));
-      } catch (err) {
-        const msg = (err instanceof Error ? err.message : String(err)).toLowerCase();
-        if (seededSlot && (msg.includes('permission') || msg.includes('insufficient'))) {
-          await setDoc(doc(db, 'places', placeId), {
-            name: '',
-            featuredDish: '',
-            address: '',
-            zone: seededSlot.zone,
-            coordinates: seededSlot.geoCoordinates,
-            svgCoordinates: seededSlot.coordinates,
-            filters: {
-              establishmentType: 'Restaurants',
-              mealTypes: [],
-              cuisines: [],
-              dietary: [],
-              dishes: [],
-              badges: []
-            },
-            avgRating: 0,
-            reviewCount: 0,
-            imageUrl: '',
-            topQuote: '',
-            priceLevel: 1,
-            pinNumber: seededSlot.pinNumber,
-            isPlaceholder: true,
-            createdAt: serverTimestamp()
-          });
-        } else {
-          showToast(tToasts.placeDeleteErr, 'info');
-          handleFirestoreError(err, OperationType.DELETE, `places/${placeId}`);
-          return;
-        }
-      }
-    }
-
-    setLocalPlaces((prev) => {
-      const next = prev.filter((p) => p.id !== placeId);
-      try {
-        if (typeof window !== 'undefined' && window.localStorage) {
-          window.localStorage.setItem(LOCAL_PLACES_STORAGE_KEY, JSON.stringify(next));
-        }
-      } catch {
-        // Ignore storage errors
-      }
-      return next;
-    });
-
-    if (detailModalPlaceId === placeId) {
-      setDetailModalPlaceId(null);
-    }
-    if (selectedPlaceId === placeId) {
-      setSelectedPlaceId('place-1');
-    }
-
-    showToast(seededSlot ? tToasts.slotCleared : tToasts.placeDeleted, 'info');
-  };
-
   // Save Review (Real-Time Firestore Create or Update)
   const handleSaveReview = async (payload: ReviewFormPayload, editingReviewId?: string) => {
     const user = getVerifiedGoogleUser();
@@ -1326,7 +1231,6 @@ export default function App() {
             lang={lang}
             places={filteredPlaces}
             placeViewsMap={liveViews.placeViews}
-            manageablePlaceIds={manageablePlaceIds}
             isLoading={placesLoading && places.length === 0}
             selectedPlaceId={selectedPlaceId}
             onSelectPlace={handleSelectPlace}
@@ -1336,11 +1240,6 @@ export default function App() {
               recordPlaceView(place);
             }}
             onWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
-            onEditPlace={(place) => {
-              setEditingPlace(place);
-              setPlaceModalOpen(true);
-            }}
-            onDeletePlace={handleDeletePlace}
             onOpenAddPlace={() => {
               setEditingPlace(null);
               setPlaceModalOpen(true);
@@ -1451,7 +1350,6 @@ export default function App() {
             return target ? resolvePlaceViews(target, liveViews.placeViews) : undefined;
           })()
         }
-        canManage={Boolean(detailModalPlaceId && manageablePlaceIds.has(detailModalPlaceId))}
         onClose={() => setDetailModalPlaceId(null)}
         onWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
         onOpenReviewPopout={(opts) => setReviewPopoutTarget({ open: true, ...opts })}
@@ -1459,11 +1357,6 @@ export default function App() {
           setEditingPlace(place);
           setPlaceModalOpen(true);
         }}
-        onEditSpot={(place) => {
-          setEditingPlace(place);
-          setPlaceModalOpen(true);
-        }}
-        onDeleteSpot={handleDeletePlace}
       />
 
       {/* In-App Pop-out Review Modal */}
@@ -1496,11 +1389,6 @@ export default function App() {
           setEditingPlace(null);
         }}
         onSave={handleSavePlace}
-        onDelete={
-          editingPlace && manageablePlaceIds.has(editingPlace.id)
-            ? handleDeletePlace
-            : undefined
-        }
       />
 
       {/* Write / Edit Review Modal */}

@@ -8,15 +8,13 @@ import {
   cleanStreetAddress,
   extractCandidateDecimalCidsFromEmbedHtml,
   extractHexCidFromMapsUrl,
-  extractMapsPreviewPlaceUrl,
   extractPlaceQueryFromMapsUrl,
   hexCidToDecimalString,
   inferDishAndTaxonomy,
   mapGooglePlacesApiV1Enrichment,
-  parseGoogleMapsEmbedHtml,
-  parseGoogleMapsPreviewJson
-} from './src/utils/gmapsEmbedParser.ts';
-import { inferZoneFromAddress } from './src/utils/scraplingGmaps.ts';
+  parseGoogleMapsEmbedHtml
+} from './src/utils/gmapsEmbedParser';
+import { inferZoneFromAddress } from './src/utils/scraplingGmaps';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -647,65 +645,6 @@ async function fetchLiveGoogleMapsEmbed(targetInput: string, originalMapsUrl?: s
   return null;
 }
 
-const DESKTOP_CHROME_UA =
-  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
-
-async function fetchGooglePageText(pageUrl: string, timeoutMs = 8000): Promise<string | null> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const resp = await fetch(pageUrl, {
-      signal: controller.signal,
-      redirect: 'follow',
-      headers: {
-        'User-Agent': DESKTOP_CHROME_UA,
-        'Accept-Language': 'vi-VN,vi;q=0.9,en;q=0.8'
-      }
-    });
-    if (!resp.ok) return null;
-    return await resp.text();
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-async function fetchLiveGoogleMapsPreviewEnrichment(
-  targetUrl: string,
-  decimalCid?: string | null
-) {
-  const pageCandidates: string[] = [];
-  if (/^https?:\/\/[^/]*google\.[^/]+\/maps\/place\//i.test(targetUrl)) {
-    try {
-      const parsed = new URL(targetUrl);
-      if (!parsed.searchParams.has('hl')) {
-        parsed.searchParams.set('hl', 'vi');
-      }
-      pageCandidates.push(parsed.toString());
-    } catch {
-      pageCandidates.push(targetUrl);
-    }
-  }
-  if (decimalCid && /^\d{8,25}$/.test(decimalCid)) {
-    pageCandidates.push(`https://www.google.com/maps?cid=${decimalCid}&hl=vi`);
-  }
-
-  for (const pageUrl of pageCandidates) {
-    const html = await fetchGooglePageText(pageUrl, 8500);
-    if (!html) continue;
-    const previewUrl = extractMapsPreviewPlaceUrl(html);
-    if (!previewUrl) continue;
-    const previewBody = await fetchGooglePageText(previewUrl, 8500);
-    if (!previewBody) continue;
-    const parsed = parseGoogleMapsPreviewJson(previewBody);
-    if (parsed && (parsed.images.length > 0 || parsed.recentReviews.length > 0 || parsed.scrapedName)) {
-      return parsed;
-    }
-  }
-  return null;
-}
-
 async function fetchPlacesApiV1Details(googlePlaceId: string) {
   const apiKey = getServerGoogleMapsApiKey();
   if (!apiKey || !googlePlaceId) return null;
@@ -941,66 +880,32 @@ async function startServer() {
         return;
       }
 
-      // Enrich in parallel: Free Google Maps /maps/preview/place (real photos, diner reviews, VND price range)
-      // plus optional Google Places API (New) if a server API key is configured.
-      const [previewEnrichment, placesApiEnrichment] = await Promise.all([
-        fetchLiveGoogleMapsPreviewEnrichment(effectiveTarget, embedPlace.decimalCid),
-        embedPlace.googlePlaceId
-          ? fetchPlacesApiV1Details(embedPlace.googlePlaceId)
-          : Promise.resolve(null)
-      ]);
-
-      const mergedImages =
-        placesApiEnrichment?.images?.length
-          ? placesApiEnrichment.images
-          : previewEnrichment?.images?.length
-          ? previewEnrichment.images
-          : [];
-      const mergedReviews =
-        placesApiEnrichment?.recentReviews?.length
-          ? placesApiEnrichment.recentReviews
-          : previewEnrichment?.recentReviews?.length
-          ? previewEnrichment.recentReviews
-          : [];
+      // Optionally enrich with Google Places API (New) if server key is configured (live photos, price range, real reviews)
+      const placesApiEnrichment = embedPlace.googlePlaceId
+        ? await fetchPlacesApiV1Details(embedPlace.googlePlaceId)
+        : null;
 
       const mergedLive = {
         ...embedPlace,
         forceReplaceFromLink: true,
-        scrapedName: placesApiEnrichment?.scrapedName || embedPlace.scrapedName || previewEnrichment?.scrapedName,
-        address: placesApiEnrichment?.address || embedPlace.address || previewEnrichment?.address,
-        rating: placesApiEnrichment?.rating ?? embedPlace.rating ?? previewEnrichment?.rating,
-        reviewCount: placesApiEnrichment?.reviewCount ?? embedPlace.reviewCount ?? previewEnrichment?.reviewCount,
-        googleReviewsText:
-          placesApiEnrichment?.googleReviewsText ||
-          embedPlace.googleReviewsText ||
-          previewEnrichment?.googleReviewsText,
-        googleCategory:
-          placesApiEnrichment?.googleCategory ||
-          embedPlace.googleCategory ||
-          previewEnrichment?.googleCategory,
-        openHours:
-          placesApiEnrichment?.openHours || embedPlace.openHours || previewEnrichment?.openHours,
-        phone: placesApiEnrichment?.phone || embedPlace.phone || previewEnrichment?.phone,
-        website: placesApiEnrichment?.website || embedPlace.website || previewEnrichment?.website,
-        priceRange:
-          placesApiEnrichment?.priceRange ||
-          previewEnrichment?.priceRange ||
-          embedPlace.priceRange,
-        priceLevel:
-          placesApiEnrichment?.priceLevel ??
-          previewEnrichment?.priceLevel ??
-          embedPlace.priceLevel,
-        images: mergedImages,
-        imageUrl: mergedImages[0] || null,
-        recentReviews: mergedReviews,
+        scrapedName: placesApiEnrichment?.scrapedName || embedPlace.scrapedName,
+        address: placesApiEnrichment?.address || embedPlace.address,
+        rating: placesApiEnrichment?.rating ?? embedPlace.rating,
+        reviewCount: placesApiEnrichment?.reviewCount ?? embedPlace.reviewCount,
+        googleReviewsText: placesApiEnrichment?.googleReviewsText || embedPlace.googleReviewsText,
+        googleCategory: placesApiEnrichment?.googleCategory || embedPlace.googleCategory,
+        openHours: placesApiEnrichment?.openHours || embedPlace.openHours,
+        phone: placesApiEnrichment?.phone || embedPlace.phone,
+        website: placesApiEnrichment?.website || embedPlace.website,
+        priceRange: placesApiEnrichment?.priceRange || embedPlace.priceRange,
+        priceLevel: placesApiEnrichment?.priceLevel ?? embedPlace.priceLevel,
+        images: placesApiEnrichment?.images?.length ? placesApiEnrichment.images : [],
+        imageUrl: placesApiEnrichment?.images?.[0] || null,
+        recentReviews: placesApiEnrichment?.recentReviews?.length ? placesApiEnrichment.recentReviews : [],
         googleMapsUrl: /^https?:\/\//i.test(effectiveTarget)
           ? effectiveTarget
           : embedPlace.googleMapsUrl,
-        scraperEngine: placesApiEnrichment
-          ? 'GoogleMapsPlacesAPI+Embed'
-          : previewEnrichment?.images?.length
-          ? 'GoogleMapsPreview+EmbedLive'
-          : 'GoogleMapsEmbedLive'
+        scraperEngine: placesApiEnrichment ? 'GoogleMapsPlacesAPI+Embed' : 'GoogleMapsEmbedLive'
       };
 
       const payload = {
