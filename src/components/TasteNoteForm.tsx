@@ -226,7 +226,7 @@ export function TasteNoteForm({
           >
             {reviewablePlaces.map((p) => (
               <option key={p.id} value={p.id}>
-                {p.name} ({formatRating(p.rating)} / 5.0 • {extractCleanFoodName(p.featuredDish || p.vietnameseDish)})
+                {p.name} ({extractCleanFoodName(p.featuredDish || p.vietnameseDish)})
               </option>
             ))}
           </select>
