@@ -261,51 +261,9 @@ export function ReviewModal({
               onChange={(val) => setRating(clampRating(val))}
               lang={lang}
               testId="modal-star-rating"
+              sliderId="modal-review-rating-slider"
+              showScore={false}
             />
-            <div className="flex items-center gap-3">
-              <input
-                id="modal-review-rating-slider"
-                type="range"
-                min="0"
-                max="5"
-                step="0.1"
-                value={rating}
-                onChange={(e) => setRating(clampRating(Number(e.target.value)))}
-                className="flex-1 accent-[#00aa6c] cursor-pointer h-2 rounded-lg"
-                aria-label="Rating from 0.0 to 5.0"
-              />
-              <input
-                type="number"
-                min="0"
-                max="5"
-                step="0.1"
-                value={rating}
-                onChange={(e) => setRating(clampRating(Number(e.target.value)))}
-                aria-label="Exact rating score between 0.0 and 5.0"
-                className="w-20 min-h-[40px] px-2.5 rounded-xl bg-[#f2f5f3] text-[#141a17] font-extrabold text-xs border border-[#dde5e0] text-center focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
-              />
-            </div>
-            <div className="flex flex-wrap items-center gap-1.5">
-              {[0.0, 1.0, 2.0, 3.0, 4.0, 4.5, 5.0].map((val) => {
-                const isSelected = Math.abs(rating - val) < 0.05;
-                return (
-                  <button
-                    key={val}
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() => setRating(val)}
-                    aria-label={`Rate ${val.toFixed(1)} out of 5.0`}
-                    className={`min-w-[44px] min-h-[38px] px-2.5 rounded-xl flex items-center justify-center font-bold text-xs transition-colors duration-150 cursor-pointer border ${
-                      isSelected
-                        ? 'bg-[#007a4b] text-white border-[#007a4b] shadow-xs'
-                        : 'bg-[#f2f5f3] text-[#3d4a41] border-[#dde5e0] hover:bg-[#eaf0ec]'
-                    }`}
-                  >
-                    ● {val.toFixed(1)}
-                  </button>
-                );
-              })}
-            </div>
           </div>
 
           {/* Author Name */}

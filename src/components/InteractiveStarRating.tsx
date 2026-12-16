@@ -59,6 +59,7 @@ export function InteractiveStarRating({
   const activeTierLabel = tierLabels[roundedTier] || t.tier0;
 
   const iconDims = size === 'sm' ? 'w-5 h-5' : 'w-7 h-7';
+  const sliderIconDims = size === 'sm' ? 'w-6 h-6' : 'w-7 h-7';
   const btnDims = size === 'sm' ? 'w-8 h-8' : 'w-10 h-10';
 
   const handleSelectStar = (starIndex: number) => {
@@ -99,16 +100,16 @@ export function InteractiveStarRating({
             return (
               <span
                 key={starIndex}
-                className={`relative inline-block w-6 h-6 shrink-0 transition-transform duration-200 ease-[var(--ease-pop)] ${
+                className={`relative inline-block ${sliderIconDims} shrink-0 transition-transform duration-200 ease-[var(--ease-pop)] ${
                   !shouldReduceMotion && isHoveredOrActive ? 'scale-110' : 'scale-100'
                 }`}
                 aria-hidden="true"
               >
-                <Star className="w-6 h-6 text-[#d6ccc6] fill-[#e5ece7] transition-colors duration-150" />
+                <Star className={`${sliderIconDims} text-[#d6ccc6] fill-[#e5ece7] transition-colors duration-150`} />
                 {fillRatio > 0 && (
                   <span className={`absolute inset-y-0 left-0 overflow-hidden ${widthClass}`}>
                     <Star
-                      className={`w-6 h-6 shrink-0 transition-colors duration-150 ${
+                      className={`${sliderIconDims} shrink-0 transition-colors duration-150 ${
                         isHoveredOrActive
                           ? 'text-[#e08e00] fill-[#f59e0b]'
                           : 'text-[#d97706] fill-[#fbbf24]'
