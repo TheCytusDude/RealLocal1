@@ -84,6 +84,7 @@ import { TasteLedger } from './components/TasteLedger';
 import { TasteNoteForm } from './components/TasteNoteForm';
 import { Footer } from './components/Footer';
 import { TrailsModal } from './components/TrailsModal';
+import { LegalModal, LegalTab } from './components/LegalModal';
 import { PlaceModal, PlaceFormPayload } from './components/PlaceModal';
 import { PlaceDetailModal } from './components/PlaceDetailModal';
 import { ReviewModal, ReviewFormPayload } from './components/ReviewModal';
@@ -146,6 +147,7 @@ export default function App() {
   const [reviewFilter, setReviewFilter] = useState<'all' | ReviewerRole>('all');
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [activeModal, setActiveModal] = useState<ActiveModal>(null);
+  const [legalModal, setLegalModal] = useState<LegalTab | null>(null);
 
   // Community CRUD Modal States
   const [placeModalOpen, setPlaceModalOpen] = useState<boolean>(false);
@@ -1335,6 +1337,7 @@ export default function App() {
           setPlaceModalOpen(true);
         }}
         onOpenModal={(modal) => setActiveModal(modal)}
+        onOpenLegalModal={(tab) => setLegalModal(tab)}
         onSelectZone={(zone) =>
           handleFilterChange({
             ...filters,
@@ -1354,6 +1357,14 @@ export default function App() {
           const found = places.find((p) => p.id === spotId);
           if (found) recordPlaceView(found);
         }}
+      />
+
+      {/* Bilingual Privacy Policy & Terms of Service Modal */}
+      <LegalModal
+        lang={lang}
+        activeTab={legalModal}
+        onChangeTab={(tab) => setLegalModal(tab)}
+        onClose={() => setLegalModal(null)}
       />
 
       {/* Pop-Out Place Specific Information, Food Macros & Map Modal */}

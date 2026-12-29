@@ -3,12 +3,14 @@ import { Check, Mail, MapPin } from 'lucide-react';
 import { ActiveModal, Language, Zone } from '../types';
 import { getTranslations } from '../utils/i18n';
 import { BrandLogo } from './BrandLogo';
+import { LegalTab } from './LegalModal';
 
 interface FooterProps {
   lang: Language;
   onOpenWriteReview?: () => void;
   onOpenAddPlace?: () => void;
   onOpenModal?: (modal: ActiveModal) => void;
+  onOpenLegalModal?: (tab: LegalTab) => void;
   onSelectZone?: (zone: Zone) => void;
 }
 
@@ -19,6 +21,7 @@ export function Footer({
   onOpenWriteReview,
   onOpenAddPlace,
   onOpenModal,
+  onOpenLegalModal,
   onSelectZone
 }: FooterProps) {
   const t = getTranslations(lang).footer;
@@ -226,7 +229,27 @@ export function Footer({
         <div className="pt-6 border-t border-white/15 flex flex-col gap-2 text-xs text-[#eff3f0]/70">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-2">
             <span>{t.copyright}</span>
-            <span>Hoàn Kiếm, Hà Nội</span>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => onOpenLegalModal?.('privacy')}
+                data-testid="footer-privacy-btn"
+                className="underline decoration-white/30 underline-offset-2 hover:text-white transition-colors cursor-pointer"
+              >
+                {lang === 'vn' ? 'Chính sách bảo mật' : 'Privacy Policy'}
+              </button>
+              <span aria-hidden="true" className="opacity-40">·</span>
+              <button
+                type="button"
+                onClick={() => onOpenLegalModal?.('terms')}
+                data-testid="footer-terms-btn"
+                className="underline decoration-white/30 underline-offset-2 hover:text-white transition-colors cursor-pointer"
+              >
+                {lang === 'vn' ? 'Điều khoản sử dụng' : 'Terms of Service'}
+              </button>
+              <span aria-hidden="true" className="opacity-40 hidden sm:inline">·</span>
+              <span className="hidden sm:inline">Hoàn Kiếm, Hà Nội</span>
+            </div>
           </div>
           <p className="text-[11px] text-[#eff3f0]/55 text-center sm:text-left leading-relaxed">
             {lang === 'vn'
