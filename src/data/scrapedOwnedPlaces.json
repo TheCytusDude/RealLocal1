@@ -127,7 +127,13 @@
       "protein": 6,
       "carbs": 26,
       "fat": 10
-    }
+    },
+    "whyFamous": "Birthplace of Hanoi’s iconic egg coffee and part of the city’s historic “four pillars” of coffee.",
+    "whyFamousVn": "Là nơi khai sinh cà phê trứng Hà Nội và nằm trong “tứ trụ” cà phê cổ (Nhân – Nhĩ – Dĩ – Giảng).",
+    "famousSince": "Since 1946; busiest on mornings and weekends inside the narrow alley at 39 Nguyễn Hữu Huân.",
+    "famousSinceVn": "Từ năm 1946; đông nhất buổi sáng và cuối tuần trong con ngõ sâu 39 Nguyễn Hữu Huân.",
+    "whatMakesItSpecial": "Silky, non-fishy whipped egg-yolk cream served in a warm water bath over bold Vietnamese robusta.",
+    "whatMakesItSpecialVn": "Lớp kem lòng đỏ trứng đánh bông mịn không tanh đặt trong bát nước ấm để giữ nhiệt hòa cùng robusta đậm vị."
   },
   {
     "id": "place-2",
@@ -256,7 +262,13 @@
       "protein": 32,
       "carbs": 60,
       "fat": 12
-    }
+    },
+    "whyFamous": "One of the Old Quarter’s most talked-about traditional beef phở stalls, known for its signature morning queue.",
+    "whyFamousVn": "Một trong những hàng phở bò gia truyền được nhắc tên nhiều nhất phố cổ với cảnh xếp hàng dài đặc trưng.",
+    "famousSince": "Decades-old family recipe; peaks from 06:30–09:00 AM and again at dinner.",
+    "famousSinceVn": "Giữ công thức gia truyền nhiều thập kỷ; đông nhất từ 06:30–09:00 sáng và khung giờ tối.",
+    "whatMakesItSpecial": "Self-service counter tradition with crystal-clear bone broth and freshly hand-sliced beef.",
+    "whatMakesItSpecialVn": "Khách tự xếp hàng gọi món, bưng tô về bàn; nước dùng trong thanh, đậm mùi xương ninh cùng thịt bò thái tay tươi."
   },
   {
     "id": "place-4",
@@ -385,7 +397,13 @@
       "protein": 34,
       "carbs": 70,
       "fat": 25
-    }
+    },
+    "whyFamous": "Long-standing bún chả house at Hàng Mành known for generous servings and crispy crab spring rolls.",
+    "whyFamousVn": "Quán bún chả lâu đời ngay đầu ngõ Hàng Mành, nổi tiếng với suất đầy đặn và nem cua bể chiên giòn.",
+    "famousSince": "Popular for decades in the Old Quarter; busiest during the 11:30 AM–1:30 PM lunch rush.",
+    "famousSinceVn": "Nổi tiếng nhiều thập kỷ trên phố cổ; cao điểm nhất vào bữa trưa 11:30–13:30.",
+    "whatMakesItSpecial": "Charcoal-grilled pork belly and patties with warm sweet-savory dipping broth and crab-filled fried spring rolls.",
+    "whatMakesItSpecialVn": "Thịt ba chỉ và chả viên nướng than hoa cháy cạnh thơm khói, chấm nước mắm ấm ăn cùng nem cua bể đầy nhân."
   },
   {
     "id": "place-6",
@@ -512,7 +530,13 @@
       "protein": 22,
       "carbs": 32,
       "fat": 8
-    }
+    },
+    "whyFamous": "Go-to sidewalk dried beef salad spot along Hàng Bạc Street just steps from Hoàn Kiếm Lake.",
+    "whyFamousVn": "Hàng nộm bò khô vỉa hè quen thuộc trên phố Hàng Bạc ngay gần Hồ Hoàn Kiếm.",
+    "famousSince": "Long-time lakeside snack staple; liveliest from late afternoon into the evening after 4:00 PM.",
+    "famousSinceVn": "Gắn với thói quen ăn vặt quanh Bờ Hồ nhiều năm; nhộn nhịp nhất buổi chiều tối sau 16:00.",
+    "whatMakesItSpecial": "Crunchy shredded green papaya balanced with spiced beef jerky, tendon, roasted peanuts, and tangy-sweet dressing.",
+    "whatMakesItSpecialVn": "Đu đủ xanh bào sợi giòn hòa cùng bò khô cay ngọt, gân bò, lạc rang và nước trộn chua ngọt cân vị."
   },
   {
     "id": "place-7",
@@ -639,7 +663,13 @@
       "protein": 30,
       "carbs": 64,
       "fat": 20
-    }
+    },
+    "whyFamous": "Neighborhood favorite tucked inside Ngõ Trạm alley with approachable prices and a local vibe.",
+    "whyFamousVn": "Quán bún chả quen mặt của dân địa phương ẩn trong ngõ Trạm, giá mềm và ít ồn ào du lịch.",
+    "famousSince": "Word-of-mouth regular haunt for years; busiest around midday.",
+    "famousSinceVn": "Được thực khách quanh phố cổ truyền tai nhiều năm; đông nhất vào khung trưa.",
+    "whatMakesItSpecial": "Juicy grilled pork marinated in balanced garlic-fish sauce rather than overly sweet glazes.",
+    "whatMakesItSpecialVn": "Thịt nướng mềm mọng, không bị khô xác, tẩm mắm tỏi vừa miệng và nước chấm nóng hổi."
   },
   {
     "id": "place-8",
@@ -768,7 +798,13 @@
       "protein": 24,
       "carbs": 50,
       "fat": 14
-    }
+    },
+    "whyFamous": "Well-known crispy eel glass noodle specialist right on Chân Cầm near St. Joseph’s Cathedral.",
+    "whyFamousVn": "Địa chỉ miến lươn giòn trứ danh ở góc phố Chân Cầm ngay gần khu Nhà Thờ Lớn.",
+    "famousSince": "Established favorite around the Cathedral quarter; popular for lunch and light dinners.",
+    "famousSinceVn": "Nổi tiếng lâu năm quanh khu Lý Quốc Sư – Chân Cầm; hợp nhất cho bữa trưa và tối nhẹ.",
+    "whatMakesItSpecial": "Crisp, clean-tasting fried eel paired with Vietnamese coriander, fried shallots, and light eel-bone broth.",
+    "whatMakesItSpecialVn": "Lươn chiên giòn rụm không tanh, ăn kèm rau răm, hành phi thơm và nước dùng ninh xương lươn ngọt thanh."
   },
   {
     "id": "place-9",
@@ -895,7 +931,13 @@
       "protein": 3,
       "carbs": 48,
       "fat": 4
-    }
+    },
+    "whyFamous": "One of the original fruit-salad shops that turned tiny Tố Tịch alley into Hanoi’s “fruit street.”",
+    "whyFamousVn": "Tiệm hoa quả dầm & sinh tố đầu tiên khiến con phố nhỏ Tố Tịch trở thành “phố hoa quả dầm”.",
+    "famousSince": "Generations-old student hangout; busiest late afternoon through late evening.",
+    "famousSinceVn": "Quen thuộc với nhiều thế hệ học sinh, sinh viên Hà Nội; đông nhất buổi chiều tối và đêm mát.",
+    "whatMakesItSpecial": "Freshly cut tropical fruit topped with condensed milk, light coconut cream, and shaved ice.",
+    "whatMakesItSpecialVn": "Hoa quả tươi cắt tại chỗ rưới sữa đặc, nước cốt dừa béo nhẹ và đá bào mát lạnh giải nhiệt nhanh."
   },
   {
     "id": "place-11",
@@ -1021,7 +1063,13 @@
       "protein": 24,
       "carbs": 44,
       "fat": 17
-    }
+    },
+    "whyFamous": "No-frills local stall serving classic Hanoi pork-offal rice porridge on Thuốc Bắc Street.",
+    "whyFamousVn": "Quán cháo lòng bình dân giữ vị Hà Nội truyền thống trên phố Thuốc Bắc.",
+    "famousSince": "Long-time neighborhood morning and lunch staple for Old Quarter locals.",
+    "famousSinceVn": "Phục vụ cư dân phố cổ nhiều năm; ngon và đông nhất vào buổi sáng sớm và bữa trưa.",
+    "whatMakesItSpecial": "Velvety bone-broth congee with carefully cleaned, crisp offal, cracked pepper, and fresh herbs.",
+    "whatMakesItSpecialVn": "Cháo sánh nhuyễn nấu từ nước xương, topping lòng sạch giòn không hôi, ăn nóng với tiêu và rau thơm."
   },
   {
     "id": "place-12",
@@ -1151,7 +1199,13 @@
       "protein": 7,
       "carbs": 44,
       "fat": 15
-    }
+    },
+    "whyFamous": "Popular warm butter-coffee bun shop along bustling Hàng Gai, great for grab-and-go snacking.",
+    "whyFamousVn": "Tiệm bánh bơ cà phê nướng nóng ngay trục phố đi bộ Hàng Gai rất dễ ghé mua mang đi.",
+    "famousSince": "Long-standing grab-and-go favorite; busiest when fresh batches come out in the evening.",
+    "famousSinceVn": "Được giới trẻ và khách du lịch ưa chuộng nhiều năm; thơm nhất khi ra lò buổi chiều tối.",
+    "whatMakesItSpecial": "Crisp roasted-coffee crust encasing a fluffy bun with a melting salted-butter center.",
+    "whatMakesItSpecialVn": "Vỏ ngoài giòn thơm mùi cà phê rang cháy nhẹ, bên trong mềm xốp nhân bơ mặn béo ngậy."
   },
   {
     "id": "place-18",
@@ -1280,7 +1334,13 @@
       "protein": 6,
       "carbs": 62,
       "fat": 5
-    }
+    },
+    "whyFamous": "Iconic traditional sweet soup and sticky rice stall at the corner of Bát Đàn.",
+    "whyFamousVn": "Quán xôi chè truyền thống nổi tiếng ngay đầu phố Bát Đàn – Hàng Bồ.",
+    "famousSince": "Multi-generational Old Quarter sweet stall; shines brightest in the afternoon and cooler evenings.",
+    "famousSinceVn": "Được truyền qua nhiều thế hệ bán quà vặt phố cổ; hợp nhất buổi chiều và tối mùa thu – đông.",
+    "whatMakesItSpecial": "Restrained, classic Hanoi sweetness featuring delicate mung-bean chè hoa cau and warm ginger dumplings.",
+    "whatMakesItSpecialVn": "Vị ngọt thanh kiểu Hà Nội xưa (không gắt đường), nổi bật với xôi vò chè hoa cau và bánh trôi tàu nóng."
   },
   {
     "id": "place-19",
@@ -1409,7 +1469,13 @@
       "protein": 16,
       "carbs": 48,
       "fat": 11
-    }
+    },
+    "whyFamous": "Beloved sidewalk rib porridge stall remembered by locals around Hàng Điếu for late-night bites.",
+    "whyFamousVn": "Hàng cháo sườn vỉa hè gắn với kỷ niệm ăn khuya của nhiều người dân quanh phố Hàng Điếu.",
+    "famousSince": "Years-long neighborhood fixture; peaks during evening and late-night hours.",
+    "famousSinceVn": "Phục vụ đều đặn nhiều năm; đông nhất vào buổi tối và đêm muộn.",
+    "whatMakesItSpecial": "Silky ground-rice porridge topped with soft pork rib bits, savory floss, crispy fried dough, and white pepper.",
+    "whatMakesItSpecialVn": "Bột gạo xay mịn quánh nóng, ăn cùng sườn sụn, ruốc bông và quẩy cắt giòn rắc tiêu cay."
   },
   {
     "id": "place-21",
@@ -1539,7 +1605,13 @@
       "protein": 36,
       "carbs": 66,
       "fat": 35
-    }
+    },
+    "whyFamous": "Well-situated Indian restaurant on Hàng Bông near the Cathedral, popular with travelers around Hoàn Kiếm.",
+    "whyFamousVn": "Nhà hàng Ấn Độ nằm gần ngã tư Hàng Bông – Nhà Thờ, thuận tiện cho khách tìm món Ấn quanh Bờ Hồ.",
+    "famousSince": "Consistently visited by international diners; busiest during dinner service.",
+    "famousSinceVn": "Được khách du lịch quốc tế đánh giá ổn định nhiều năm; đông nhất khung giờ ăn tối.",
+    "whatMakesItSpecial": "Creamy, aromatic butter chicken paired with blistered, freshly baked garlic naan.",
+    "whatMakesItSpecialVn": "Butter Chicken béo mịn thơm gia vị cân bằng ăn kèm bánh Garlic Naan nướng nóng dẻo cạnh."
   },
   {
     "id": "place-22",
@@ -1667,7 +1739,13 @@
       "protein": 14,
       "carbs": 48,
       "fat": 21
-    }
+    },
+    "whyFamous": "Landmark pillow-dumpling stall along Lý Quốc Sư just steps from St. Joseph’s Cathedral.",
+    "whyFamousVn": "Quán bánh gối – bánh rán mặn trứ danh nằm ngay cạnh khu Nhà Thờ Lớn trên phố Lý Quốc Sư.",
+    "famousSince": "Long-time Cathedral-area snack stop; peaks between 4:00 PM and 7:30 PM.",
+    "famousSinceVn": "Tụ điểm ăn vặt quen thuộc của giới trẻ và khách dạo phố Nhà Thờ nhiều năm; đông nhất từ 16:00–19:30.",
+    "whatMakesItSpecial": "Light, blistered crispy pastry packed with pork, wood-ear mushroom, glass noodles, and quail egg.",
+    "whatMakesItSpecialVn": "Vỏ bánh chiên vàng giòn phồng không ngấm dầu, nhân đầy thịt mộc nhĩ miến trứng cút, chấm nước mắm đu đủ."
   },
   {
     "id": "place-23",
@@ -1795,7 +1873,13 @@
       "protein": 4,
       "carbs": 19,
       "fat": 5
-    }
+    },
+    "whyFamous": "Modern specialty coffee roaster right beside the Hanoi Post Office and Hoàn Kiếm Lake.",
+    "whyFamousVn": "Không gian specialty coffee hiện đại ngay sát Bưu điện Hà Nội và Hồ Hoàn Kiếm.",
+    "famousSince": "A favorite daytime stop for specialty-coffee fans exploring the lakeside French Quarter.",
+    "famousSinceVn": "Thu hút dân mê cà phê và khách làm việc sáng – chiều quanh khu French Quarter.",
+    "whatMakesItSpecial": "Carefully roasted single-origin pour-overs alongside balanced Vietnamese milk coffees in a calm space.",
+    "whatMakesItSpecialVn": "Hạt rang nhẹ rõ nốt hương quả, có các dòng pour-over và cà phê sữa cân bằng trong không gian thoáng sạch."
   },
   {
     "id": "place-24",
@@ -1922,7 +2006,13 @@
       "protein": 6,
       "carbs": 27,
       "fat": 11
-    }
+    },
+    "whyFamous": "Hidden rooftop cafe tucked behind a silk shop on Hàng Gai overlooking Hoàn Kiếm Lake.",
+    "whyFamousVn": "Quán cà phê tầng cao giấu sau cửa hàng lụa trên phố Hàng Gai với tầm nhìn toàn cảnh Hồ Hoàn Kiếm.",
+    "famousSince": "Long-famous vantage point above the lake; most magical around late-afternoon sunset.",
+    "famousSinceVn": "Nổi tiếng nhiều năm với du khách tìm góc ngắm Bờ Hồ từ trên cao; đẹp nhất lúc hoàng hôn.",
+    "whatMakesItSpecial": "Historic tube-house passage leading to a panoramic lakefront balcony served with creamy egg coffee.",
+    "whatMakesItSpecialVn": "Lối đi xuyên qua căn nhà ống cổ kính lên ban công thoáng nhìn thẳng mặt hồ cùng ly cà phê trứng béo mịn."
   },
   {
     "id": "place-25",
@@ -2052,7 +2142,13 @@
       "protein": 48,
       "carbs": 42,
       "fat": 46
-    }
+    },
+    "whyFamous": "Seventh-floor fine-dining restaurant on Hàng Dầu featuring sweeping views over Hoàn Kiếm Lake.",
+    "whyFamousVn": "Nhà hàng fine dining tầng 7 trên phố Hàng Dầu có tầm nhìn bao quát mặt Hồ Hoàn Kiếm.",
+    "famousSince": "Popular evening destination for special occasions and dusk views over the Old Quarter.",
+    "famousSinceVn": "Lựa chọn hàng đầu cho bữa tối kỷ niệm và ngắm phố cổ lên đèn.",
+    "whatMakesItSpecial": "Refined Euro-Vietnamese plating (Wagyu steak, seared black cod) paired with rare elevated lake views.",
+    "whatMakesItSpecialVn": "Kết hợp kỹ thuật ẩm thực Âu – Việt tinh tế với nguyên liệu cao cấp (bò Wagyu, cá tuyết áp chảo) và view hồ."
   },
   {
     "id": "place-26",
@@ -2181,7 +2277,13 @@
       "protein": 28,
       "carbs": 18,
       "fat": 8
-    }
+    },
+    "whyFamous": "Iconic hot-snail stall at the corner of Đinh Liệt, one of the busiest gateways off Hoàn Kiếm Lake.",
+    "whyFamousVn": "Quán ốc nóng trứ danh đầu phố Đinh Liệt – nút giao nhộn nhịp nhất sát Bờ Hồ.",
+    "famousSince": "Old Quarter street-snack legend for years; busiest late afternoon through night, especially in cool weather.",
+    "famousSinceVn": "Nổi tiếng nhiều năm trong giới ăn vặt phố cổ; đông nhất từ xế chiều tới tối muộn, đặc biệt ngày se lạnh.",
+    "whatMakesItSpecial": "Signature fragrant dipping sauce packed with lemongrass, ginger, chili, and calamansi zest.",
+    "whatMakesItSpecialVn": "Nước chấm ốc sả ớt gừng quất đậm đà thơm nức — yếu tố được thực khách nhắc đến nhiều nhất khi tới quán."
   },
   {
     "id": "place-28",
@@ -2310,7 +2412,13 @@
       "protein": 7,
       "carbs": 64,
       "fat": 5
-    }
+    },
+    "whyFamous": "Classic sticky-rice and sweet-soup shop along Gia Ngư food lane near Hoàn Kiếm Lake.",
+    "whyFamousVn": "Cửa hàng xôi chè truyền thống nhỏ xinh ngay ngõ chợ ẩm thực Gia Ngư gần Bờ Hồ.",
+    "famousSince": "Long-time neighborhood favorite; briskest in the morning and mid-afternoon.",
+    "famousSinceVn": "Phục vụ cư dân và du khách quanh hồ nhiều năm; đắt khách nhất buổi sáng và xế chiều.",
+    "whatMakesItSpecial": "Fragrant green-rice xôi cốm and lightly sweetened mung-bean soup balanced without heaviness.",
+    "whatMakesItSpecialVn": "Xôi cốm dẻo thơm hương lá sen và chè hoa cau thanh mát nấu vừa độ, không ngấy."
   },
   {
     "id": "place-29",
@@ -2463,7 +2571,13 @@
     "description": "Wholesome plant-based Vietnamese rice sets and comforting vegan classics crafted from fresh mushrooms and seasonal greens.",
     "descriptionVn": "Cơm chay và các món Việt thuần chay thanh đạm, nêm nếm tinh tế từ rau củ nấm tươi trong không gian yên tĩnh giữa phố cổ.",
     "history": "Hanoi’s vegetarian tradition draws from centuries-old Red River Delta Buddhist cooking, favoring natural sweetness from mushrooms, tofu, lotus seeds, and seasonal greens.",
-    "historyVn": "Ẩm thực chay Hà Nội bắt nguồn từ truyền thống Phật giáo lâu đời vùng đồng bằng sông Hồng, đề cao vị ngọt thanh tự nhiên từ nấm, đậu phụ, hạt sen và rau củ theo mùa thay vì lạm dụng gia vị."
+    "historyVn": "Ẩm thực chay Hà Nội bắt nguồn từ truyền thống Phật giáo lâu đời vùng đồng bằng sông Hồng, đề cao vị ngọt thanh tự nhiên từ nấm, đậu phụ, hạt sen và rau củ theo mùa thay vì lạm dụng gia vị.",
+    "whyFamous": "Cozy plant-based eatery on Hàng Vôi near the lake, appreciated by vegan and non-vegan diners alike.",
+    "whyFamousVn": "Quán chay ấm cúng trên phố Hàng Vôi gần Hồ Hoàn Kiếm, được cả người ăn mặn yêu thích.",
+    "famousSince": "Steady lunch and dinner haven for calm plant-based meals near Hoàn Kiếm Lake.",
+    "famousSinceVn": "Điểm dừng nhẹ bụng quen thuộc khu vực quanh Bờ Hồ vào bữa trưa và bữa tối.",
+    "whatMakesItSpecial": "Vietnamese comfort dishes reimagined plant-based using fresh mushrooms, tofu, and natural seasonings.",
+    "whatMakesItSpecialVn": "Biến tấu món Việt truyền thống thuần chay giữ trọn vị thanh tự nhiên từ nấm, đậu và rau củ tươi."
   },
   {
     "id": "place-33",
@@ -2617,7 +2731,13 @@
       "protein": 5,
       "carbs": 31,
       "fat": 14
-    }
+    },
+    "whyFamous": "Indochine-styled luxury cafe sitting directly on Nhà Thờ Street facing St. Joseph’s Cathedral.",
+    "whyFamousVn": "Không gian cà phê sang trọng phong cách Đông Dương ngay mặt phố Nhà Thờ nhìn sang Nhà Thờ Lớn.",
+    "famousSince": "Standout daytime-to-evening gathering spot right across from the Cathedral facade.",
+    "famousSinceVn": "Tụ điểm gặp gỡ và check-in nổi bật nhất trục phố Nhà Thờ vào cả ban ngày lẫn buổi tối.",
+    "whatMakesItSpecial": "Upscale colonial-inspired interiors paired with polished Vietnamese dishes and pandan-coconut egg coffee.",
+    "whatMakesItSpecialVn": "Kết hợp thiết kế nội thất cao cấp với món Việt chỉn chu và điểm nhấn cà phê trứng lá dừa thơm béo."
   },
   {
     "id": "place-34",
@@ -2767,7 +2887,13 @@
       "protein": 38,
       "carbs": 54,
       "fat": 27
-    }
+    },
+    "whyFamous": "Standout name along Hàng Nón’s late-dining strip, famous for crispy garlic-fried Muscovy duck.",
+    "whyFamousVn": "Cái tên nổi bật trong “tuyến phố ăn đêm” Hàng Nón với món ngan cháy tỏi trứ danh.",
+    "famousSince": "Strong local and group draw from 6:00 PM through late evening.",
+    "famousSinceVn": "Rất đông khách địa phương và nhóm bạn vào buổi tối và đêm sau 18:00.",
+    "whatMakesItSpecial": "Golden, garlic-crusted tender duck paired with savory bamboo-shoot duck noodle soup.",
+    "whatMakesItSpecialVn": "Thịt ngan tẩm ướp đậm, cháy tỏi vàng giòn thơm phức ăn kèm bún măng ngan nước đậm vị."
   },
   {
     "id": "place-38",
@@ -2848,7 +2974,13 @@
       "protein": 26,
       "carbs": 54,
       "fat": 12
-    }
+    },
+    "whyFamous": "Rare evening stall preserving traditional Hanoi bún thang and chicken phở at Hàng Thiếc.",
+    "whyFamousVn": "Một trong số ít hàng bún thang – phở gà bán tối giữ vị thanh tao kiểu xưa ở góc phố Hàng Thiếc.",
+    "famousSince": "Evening-only ritual (5:30 PM–10:00 PM); beloved for warming late dinners.",
+    "famousSinceVn": "Mở bán đều đặn buổi tối (17:30–22:00); hợp cho bữa tối ấm bụng giữa phố cổ.",
+    "whatMakesItSpecial": "Delicate clear broth with generous shredded toppings over a modest portion of noodles.",
+    "whatMakesItSpecialVn": "Nước dùng trong thanh dịu (có thể nêm thêm chút mắm), bún ít nhưng topping thái sợi đầy đặn cả bát."
   },
   {
     "id": "place-40",
@@ -2929,7 +3061,13 @@
       "protein": 26,
       "carbs": 56,
       "fat": 18
-    }
+    },
+    "whyFamous": "Well-regarded pork-ball and taro-stem noodle soup spot along historic Bát Đàn Street.",
+    "whyFamousVn": "Hàng bún mọc dọc mùng có tiếng trên trục phố Bát Đàn lâu đời của khu phố cổ.",
+    "famousSince": "Long-time breakfast and lunch regular; freshest between 7:00 AM and 1:00 PM.",
+    "famousSinceVn": "Quen thuộc với dân công sở và cư dân phố cổ; ngon nhất vào khung 07:00–13:00.",
+    "whatMakesItSpecial": "Peppery handmade pork meatballs, crisp taro stem, and naturally sweet pork-bone broth.",
+    "whatMakesItSpecialVn": "Mọc nặn tay thơm mùi hạt tiêu bắc, dọc mùng giòn mát và nước dùng xương heo ngọt tự nhiên."
   },
   {
     "id": "place-41",
@@ -3011,7 +3149,13 @@
       "protein": 28,
       "carbs": 55,
       "fat": 15
-    }
+    },
+    "whyFamous": "Cult-favorite duck noodle stall tucked in Trung Yên alley, widely buzzed about for bold flavors.",
+    "whyFamousVn": "Quán bún ngan huyền thoại trong ngõ Trung Yên, từng nổi tiếng cả trên mạng xã hội vì hương vị đậm đà.",
+    "famousSince": "Consistently busy from lunch into afternoon; off-peak visits offer a calmer experience.",
+    "famousSinceVn": "Tấp nập khách từ trưa tới chiều; có thể đi khung giờ vắng để thưởng thức thoải mái hơn.",
+    "whatMakesItSpecial": "Rich, clean duck broth with thick tender slices, braised dried bamboo shoots, and plump blood jelly.",
+    "whatMakesItSpecialVn": "Nước dùng sóng sánh đậm ngọt không hôi mùi ngan, thịt ngan cắt dày mềm, măng khô thấm vị và tiết căng."
   },
   {
     "id": "place-45",
@@ -3091,7 +3235,13 @@
       "protein": 18,
       "carbs": 54,
       "fat": 15
-    }
+    },
+    "whyFamous": "Tightly packed hand-steamed rice-roll shop at 40 Hàng Tre just off Hoàn Kiếm Lake.",
+    "whyFamousVn": "Tiệm bánh cuốn nóng tráng tay kín chỗ mỗi sáng tại số 40 Hàng Tre gần Bờ Hồ.",
+    "famousSince": "Long praised by local foodies; best visited early before its tiny seating fills up.",
+    "famousSinceVn": "Được cả Foody và thực khách địa phương khen ngợi nhiều năm; nên đi sớm kẻo hết bàn.",
+    "whatMakesItSpecial": "Silky thin rice sheets generously stuffed with fragrant shiitake and pork, with an egg-filled option.",
+    "whatMakesItSpecialVn": "Vỏ bánh mỏng mềm, nhân thịt nhiều nấm hương thơm ngậy; có thêm tùy chọn bánh cuốn trứng hấp dẫn."
   },
   {
     "id": "place-47",
@@ -3173,7 +3323,13 @@
       "protein": 14,
       "carbs": 46,
       "fat": 10
-    }
+    },
+    "whyFamous": "Famed sidewalk rib porridge stall at the Hàng Bông – Lý Quốc Sư corner near the Cathedral.",
+    "whyFamousVn": "Hàng cháo sườn vỉa hè nổi tiếng ngay ngã tư Hàng Bông – Lý Quốc Sư cạnh khu Nhà Thờ.",
+    "famousSince": "Serves morning (6:30–10:00 AM) and afternoon (2:00–6:30 PM) snack windows.",
+    "famousSinceVn": "Mở 2 khung sáng (06:30–10:00) và chiều (14:00–18:30); rất hợp ăn nhẹ khi dạo phố.",
+    "whatMakesItSpecial": "Smooth velvety porridge paired with freshly refilled fried dough sticks at street-friendly prices.",
+    "whatMakesItSpecialVn": "Cháo sánh mịn nấu kỹ, quẩy mềm giòn refill liên tục, giá bình dân chỉ 15–30k/bát đầy topping."
   },
   {
     "id": "place-49",
@@ -3246,7 +3402,13 @@
       "protein": 30,
       "carbs": 58,
       "fat": 12
-    }
+    },
+    "whyFamous": "Approachable traditional beef phở option right along central Tràng Tiền Street.",
+    "whyFamousVn": "Địa chỉ phở bò truyền thống giá vừa túi tiền ngay trên tuyến phố Tràng Tiền sầm uất.",
+    "famousSince": "Convenient everyday breakfast and lunch stop for workers near the lake.",
+    "famousSinceVn": "Điểm ăn nhanh quen thuộc cho người làm việc quanh Bờ Hồ vào buổi sáng và trưa.",
+    "whatMakesItSpecial": "Classic aromatic beef broth at noticeably friendlier pricing than nearby tourist-facing spots.",
+    "whatMakesItSpecialVn": "Nước dùng đậm mùi bò kiểu Hà Nội cổ điển và mức giá mềm hơn mặt bằng chung khu Tràng Tiền."
   },
   {
     "id": "place-50",
@@ -3327,7 +3489,13 @@
       "protein": 33,
       "carbs": 58,
       "fat": 17
-    }
+    },
+    "whyFamous": "Heritage lakeside phở brand woven into Hoàn Kiếm’s history for over 70 years.",
+    "whyFamousVn": "Thương hiệu phở lâu đời gắn với ký ức Bờ Hồ suốt hơn 70 năm (từng ở 61 Đinh Tiên Hoàng).",
+    "famousSince": "Founded in 1954; iconic among longtime locals and curious first-time visitors alike.",
+    "famousSinceVn": "Ra đời từ năm 1954; nổi tiếng cả với người Hà Nội lớn tuổi lẫn du khách muốn thử vị xưa.",
+    "whatMakesItSpecial": "Distinctively rich, aromatic beef broth and tender seared-or-rare slices served piping hot.",
+    "whatMakesItSpecialVn": "Nước dùng béo thơm đặc trưng, thịt bò tái chín mềm và kỹ thuật chần phở giữ độ nóng sâu."
   },
   {
     "id": "place-51",
@@ -3407,7 +3575,13 @@
       "protein": 29,
       "carbs": 57,
       "fat": 11
-    }
+    },
+    "whyFamous": "Living symbol of Hanoi’s “held-bowl” phở culture where diners eat perched on low stools.",
+    "whyFamousVn": "Biểu tượng văn hóa “phở bưng” độc đáo của phố cổ: khách ngồi ghế thấp bưng tô trên tay.",
+    "famousSince": "Long-standing Hàng Trống ritual; great for an authentic early-morning or evening bowl.",
+    "famousSinceVn": "Gắn với nhịp sống phố Hàng Trống nhiều năm; hợp trải nghiệm sáng sớm hoặc tối muộn.",
+    "whatMakesItSpecial": "Table-free street setup with light, subtly sweet old-school broth and soft fried dough sticks.",
+    "whatMakesItSpecialVn": "Không bàn ăn cầu kỳ, nước dùng thanh ngọt nhẹ đúng chất phở cổ và quẩy mềm thơm."
   },
   {
     "id": "place-53",
@@ -3486,7 +3660,13 @@
       "protein": 36,
       "carbs": 46,
       "fat": 28
-    }
+    },
+    "whyFamous": "Accessible sidewalk chả cá spot along Phùng Hưng offering classic train-line street atmosphere.",
+    "whyFamousVn": "Quán chả cá vỉa hè giá dễ tiếp cận có góc ngồi ngắm tàu hỏa chạy qua trên phố Phùng Hưng.",
+    "famousSince": "Open for lunch (11:00 AM–2:00 PM) and dinner (6:00–10:00 PM); liveliest on weekends.",
+    "famousSinceVn": "Mở 2 ca trưa (11:00–14:00) và tối (18:00–22:00); đông nhất vào cuối tuần.",
+    "whatMakesItSpecial": "Fragrant turmeric grilled fish and crisp fish tripe with full herbs and peanuts at half restaurant prices.",
+    "whatMakesItSpecialVn": "Cá nướng chắc thơm kèm lòng cá giòn, bún, lạc rang, thì là đầy đặn với mức giá mềm hơn nhà hàng lớn."
   },
   {
     "id": "place-58",
@@ -3570,7 +3750,13 @@
       "protein": 17,
       "carbs": 66,
       "fat": 12
-    }
+    },
+    "whyFamous": "Modern vegan spot widely praised on HappyCow and by health-conscious diners near the lake.",
+    "whyFamousVn": "Nhà hàng thuần chay hiện đại được cả HappyCow và cộng đồng ăn lành mạnh quanh Bờ Hồ yêu thích.",
+    "famousSince": "Founded in 2021; open daily 10:00 AM–9:30 PM with a calm, restorative atmosphere.",
+    "famousSinceVn": "Thành lập từ năm 2021; mở xuyên ngày 10:00–21:30 trong không gian thoáng nhẹ.",
+    "whatMakesItSpecial": "Whole-food vegan bowls, brown-rice noodles, stuffed phở rolls, and house-made nut milks.",
+    "whatMakesItSpecialVn": "Thực đơn thực dưỡng cân bằng với bún gạo lứt, phở cuốn nhiều nhân, sữa hạt tươi và món tráng miệng nhẹ."
   },
   {
     "id": "place-60",
@@ -3654,7 +3840,13 @@
       "protein": 34,
       "carbs": 74,
       "fat": 28
-    }
+    },
+    "whyFamous": "Highly rated, value-friendly Indian dining room tucked on quiet Hàng Phèn Street.",
+    "whyFamousVn": "Một trong những nhà hàng Ấn Độ đạt điểm đánh giá cao và giá hợp lý tại phố Hàng Phèn.",
+    "famousSince": "Open daily 11:00 AM–10:30 PM; favored by Old Quarter travelers seeking bold spice.",
+    "famousSinceVn": "Mở cửa hàng ngày 11:00–22:30; rất được du khách quốc tế lưu trú quanh phố cổ tin chọn.",
+    "whatMakesItSpecial": "Generous portions, deeply spiced curries and biryanis, and friendlier pricing than peers.",
+    "whatMakesItSpecialVn": "Khẩu phần lớn, gia vị Ấn đậm chuẩn vị và mức giá mềm hơn nhiều quán Ấn lân cận."
   },
   {
     "id": "place-62",
@@ -3738,7 +3930,13 @@
       "protein": 35,
       "carbs": 72,
       "fat": 31
-    }
+    },
+    "whyFamous": "Established Halal-certified Indian restaurant on Hàng Nón covering vegetarian, vegan, and meat menus.",
+    "whyFamousVn": "Nhà hàng Ấn Độ chứng nhận Halal lâu năm ở phố Hàng Nón, phục vụ cả đồ chay, thuần chay và mặn.",
+    "famousSince": "Serving since 2014; reliable, welcoming spot for groups and Halal-seeking diners.",
+    "famousSinceVn": "Hoạt động từ năm 2014; điểm đến tin cậy của khách du lịch gia đình quanh Hồ Hoàn Kiếm.",
+    "whatMakesItSpecial": "Calm, spotless dining room pairing crispy samosas and pakoras with richly layered curries.",
+    "whatMakesItSpecialVn": "Không gian sạch, yên tĩnh hiếm thấy trong phố cổ cùng samosa, veg pakora giòn và cà ri đậm đà."
   },
   {
     "id": "place-63",
@@ -3821,7 +4019,13 @@
       "protein": 3,
       "carbs": 29,
       "fat": 7
-    }
+    },
+    "whyFamous": "Cultural Hanoi icon featured in TasteAtlas’s Top 100 legendary ice cream shops worldwide.",
+    "whyFamousVn": "Biểu tượng ẩm thực Hà Nội lọt Top 100 quán kem huyền thoại thế giới của TasteAtlas.",
+    "famousSince": "Established in 1958; liveliest during evening strolls and weekends around the lake.",
+    "famousSinceVn": "Ra đời từ năm 1958; nhộn nhịp nhất mỗi buổi chiều tối và dịp cuối tuần quanh phố đi bộ.",
+    "whatMakesItSpecial": "Distinctively chewy-smooth ice cream in nostalgic Vietnamese flavors: young green rice, mung bean, and coconut.",
+    "whatMakesItSpecialVn": "Kết cấu kem dẻo mịn đặc trưng với các vị thuần Việt như cốm xanh non, đậu xanh và dừa tươi sợi."
   },
   {
     "id": "place-67",
@@ -3904,7 +4108,13 @@
       "protein": 2,
       "carbs": 24,
       "fat": 2
-    }
+    },
+    "whyFamous": "Quintessential Hanoi sidewalk culture: plastic stools directly facing St. Joseph’s Cathedral.",
+    "whyFamousVn": "Nét văn hóa vỉa hè đặc trưng bậc nhất Hà Nội: ngồi ghế nhựa nhìn thẳng mặt tiền Nhà Thờ Lớn.",
+    "famousSince": "Iconic hangout since the 2000s; liveliest in cool late afternoons and weekend evenings.",
+    "famousSinceVn": "Bùng nổ thành trào lưu từ thập niên 2000; đông vui nhất buổi chiều mát và tối cuối tuần.",
+    "whatMakesItSpecial": "Simple 25k iced lemon tea and sunflower seeds elevated by unbeatable gothic cathedral views.",
+    "whatMakesItSpecialVn": "Không cầu kỳ máy lạnh, trải nghiệm chính là ly trà chanh 25k, đĩa hướng dương và view nhà thờ cổ."
   },
   {
     "id": "place-68",
@@ -3993,7 +4203,13 @@
       }
     ],
     "scrapedAt": "2026-12-29T11:42:52.914Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "whyFamous": "Flagship Lý Quốc Sư phở spot recognized with a Michelin Bib Gourmand near the Cathedral.",
+    "whyFamousVn": "Thương hiệu phở phố Lý Quốc Sư được Michelin Bib Gourmand vinh danh, rất gần Nhà Thờ Lớn.",
+    "famousSince": "Consistently buzzing with locals and international visitors from early morning to night.",
+    "famousSinceVn": "Luôn tấp nập thực khách Việt lẫn quốc tế suốt cả ngày từ sáng sớm tới tối.",
+    "whatMakesItSpecial": "Bright, spacious Old Quarter interior serving remarkably clean, balanced bone broth.",
+    "whatMakesItSpecialVn": "Không gian sạch rộng hiếm có ở phố cổ, nước dùng xương trong thanh và thịt bò tái chín thái đều."
   },
   {
     "id": "place-69",
@@ -4081,7 +4297,13 @@
       }
     ],
     "scrapedAt": "2026-12-29T11:42:52.914Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "whyFamous": "Signless morning phở stall on Ấu Triệu beside the Cathedral, awarded Michelin Bib Gourmand.",
+    "whyFamousVn": "Hàng phở sáng “không biển hiệu” trên phố Ấu Triệu sát vách Nhà Thờ Lớn, đạt Michelin Bib Gourmand.",
+    "famousSince": "Rooted in the 4-generation Tư Lùn lineage since the 1940s; peaks early before 9:30 AM.",
+    "famousSinceVn": "Gắn với dòng phở Tư Lùn hơn 4 đời từ thập niên 1940; ngon nhất buổi sáng sớm trước 09:30.",
+    "whatMakesItSpecial": "Full-bodied, slightly cloudy bone broth paired with hand-pounded tender rare beef.",
+    "whatMakesItSpecialVn": "Nước dùng hơi đục béo đậm xương hiếm gặp cùng miếng thịt bò tái đập mềm mọng."
   },
   {
     "id": "place-70",
@@ -4169,7 +4391,13 @@
       }
     ],
     "scrapedAt": "2026-12-29T11:42:52.914Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "whyFamous": "One of Hanoi’s original grilled fermented-pork alleys right beside St. Joseph’s Cathedral.",
+    "whyFamousVn": "Con ngõ nem chua nướng đầu tiên quanh Nhà Thờ Lớn — “điểm hẹn ăn vặt” quen thuộc của giới trẻ Hà Nội.",
+    "famousSince": "Decades-favorite youth hangout; packed from 4:00 PM into late evening.",
+    "famousSinceVn": "Nổi tiếng từ nhiều năm trong cộng đồng học sinh – sinh viên; đông nhất từ 16:00 đến tối muộn.",
+    "whatMakesItSpecial": "Charcoal-seared outside yet chewy inside, paired with fiery chili sauce and tart green mango.",
+    "whatMakesItSpecialVn": "Nem nướng than hoa bên ngoài xém thơm, bên trong dẻo dai chấm tương ớt cay nồng kèm xoài xanh."
   },
   {
     "id": "place-71",
@@ -4260,7 +4488,13 @@
       }
     ],
     "scrapedAt": "2026-12-29T11:42:52.914Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "whyFamous": "One of Cộng Cà Phê’s most scenic branches with a balcony looking straight at the Cathedral.",
+    "whyFamousVn": "Chi nhánh Cộng Cà Phê có vị trí đẹp nhất nhì phố Nhà Thờ với ban công nhìn thẳng tháp chuông cổ.",
+    "famousSince": "Popular all day, reaching peak atmosphere once the Cathedral lights come on at dusk.",
+    "famousSinceVn": "Thu hút đông khách du lịch và bạn trẻ cả ngày, đặc biệt khi phố Nhà Thờ lên đèn.",
+    "whatMakesItSpecial": "Nostalgic retro-military decor paired with their signature frosty coconut coffee slush.",
+    "whatMakesItSpecialVn": "Phong cách retro bao cấp độc đáo kết hợp ly cà phê cốt dừa đá xay béo thơm mát lạnh."
   },
   {
     "id": "place-72",
@@ -4350,7 +4584,13 @@
       }
     ],
     "scrapedAt": "2026-12-29T11:42:52.914Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "whyFamous": "Tiny bánh mì counter at 54 Lý Quốc Sư beloved by travelers for speed, flavor, and low price.",
+    "whyFamousVn": "Tiệm bánh mì nhỏ ngay số 54 Lý Quốc Sư được khách du lịch quốc tế truyền tai vì ngon – nhanh – rẻ.",
+    "famousSince": "Steady morning and lunch mini-queue; ideal grab-and-go meal near the Cathedral.",
+    "famousSinceVn": "Thường có hàng khách đứng đợi buổi sáng và trưa; tiện mang đi khi dạo quanh Nhà Thờ.",
+    "whatMakesItSpecial": "Crisp toasted baguette stuffed generously with egg, pate, and savory grilled pork.",
+    "whatMakesItSpecialVn": "Vỏ bánh giòn nóng ép lại vừa tay, nhân trứng pate thịt nướng đầy đặn, hợp vị cả khách Việt và Tây."
   },
   {
     "id": "place-73",
@@ -4438,7 +4678,13 @@
       }
     ],
     "scrapedAt": "2026-12-29T11:42:52.914Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "whyFamous": "Celebrated cartilage-rib porridge stall tucked inside Ngõ Huyện just behind the Cathedral.",
+    "whyFamousVn": "Hàng cháo sườn sụn trứ danh trong ngõ nhỏ Ngõ Huyện ngay phía sau Nhà Thờ Lớn.",
+    "famousSince": "Long-time afternoon and evening favorite among locals; busiest near dusk.",
+    "famousSinceVn": "Điểm ăn xế và tối quen thuộc của người Hà Nội nhiều năm; đông nhất lúc chiều muộn.",
+    "whatMakesItSpecial": "Tender pork cartilage lending subtle crunch inside ultra-smooth ground rice porridge.",
+    "whatMakesItSpecialVn": "Sườn sụn hầm nhừ giòn sần sật hòa trong cháo gạo xay nhuyễn mịn và quẩy ruốc thơm."
   },
   {
     "id": "place-74",
@@ -4528,7 +4774,13 @@
       }
     ],
     "scrapedAt": "2026-12-29T11:42:52.914Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "whyFamous": "Atmospheric second-floor cafe inside a French colonial villa on Chân Cầm Street.",
+    "whyFamousVn": "Quán cà phê nằm trên tầng 2 biệt thự Pháp cổ phố Chân Cầm với cầu thang gỗ đầy chất hoài niệm.",
+    "famousSince": "Favorite calm afternoon hideout for reading and admiring vintage colonial architecture.",
+    "famousSinceVn": "Được yêu thích cho những buổi chiều yên tĩnh đọc sách, ngắm nắng xuyên qua khung cửa sổ cổ.",
+    "whatMakesItSpecial": "Distinctive cinnamon-kissed egg coffee offering a warm aromatic twist on the Hanoi classic.",
+    "whatMakesItSpecialVn": "Cà phê trứng quế có mùi thơm ấm rất riêng, khác hẳn vị cà phê trứng truyền thống ở Giảng hay Đinh."
   },
   {
     "id": "place-75",
@@ -4618,7 +4870,13 @@
       }
     ],
     "scrapedAt": "2026-12-29T11:42:52.914Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "whyFamous": "Renowned chicken phở institution on Phủ Doãn near the Cathedral, honored with Michelin Bib Gourmand.",
+    "whyFamousVn": "Thương hiệu phở gà nổi tiếng phố Phủ Doãn ngay sát khu vực Nhà Thờ, từng góp mặt trong danh sách Michelin Bib Gourmand.",
+    "famousSince": "Famous morning through late-night chicken phở destination.",
+    "famousSinceVn": "Phục vụ sáng và đặc biệt đông vào buổi tối muộn; hợp cả ăn sáng lẫn ăn đêm.",
+    "whatMakesItSpecial": "Crisp-skinned free-range chicken customizable by cut, especially addictive as dry-tossed phở gà trộn.",
+    "whatMakesItSpecialVn": "Thịt gà ta da vàng giòn ngọt chắc, có thể chọn từng phần (đùi, cánh, lườn) và ăn khô trộn cực cuốn."
   },
   {
     "id": "place-76",
@@ -4710,7 +4968,13 @@
       }
     ],
     "scrapedAt": "2026-12-29T11:42:52.914Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "whyFamous": "Legendary second-floor egg coffee room on Đinh Tiên Hoàng overlooking Hoàn Kiếm Lake.",
+    "whyFamousVn": "Quán cà phê trứng tầng 2 lâu đời ngay mặt đường Đinh Tiên Hoàng với ban công nhìn thẳng ra Hồ Hoàn Kiếm.",
+    "famousSince": "Beloved by generations of locals; balcony seats shine in early morning and late afternoon.",
+    "famousSinceVn": "Gắn bó với ký ức nhiều thế hệ người Hà Nội; đẹp nhất khi ngồi sát ban công sáng sớm hoặc chiều muộn.",
+    "whatMakesItSpecial": "Historic narrow stairwell opening into an unpretentious vintage room with rich, velvety egg coffee.",
+    "whatMakesItSpecialVn": "Cầu thang tối nhỏ đậm chất Hà Nội xưa mở ra không gian mộc mạc với cốc cà phê trứng sánh đặc đậm vị."
   },
   {
     "id": "place-77",
@@ -4798,6 +5062,12 @@
       }
     ],
     "scrapedAt": "2026-12-29T11:42:52.914Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "whyFamous": "Hidden alley bún chả gem at 74 Hàng Quạt near Hoàn Kiếm Lake, prized for authentic local flavor.",
+    "whyFamousVn": "Hàng bún chả giấu mình trong ngõ nhỏ 74 Hàng Quạt gần Hồ Hoàn Kiếm, được mệnh danh là một trong những quán đậm chất địa phương nhất.",
+    "famousSince": "Lunch-focused local ritual (roughly 10:00 AM–2:00 PM) that fills up rapidly.",
+    "famousSinceVn": "Thường chỉ bán buổi trưa (khoảng 10:00–14:00) và đông kín bàn nhanh chóng.",
+    "whatMakesItSpecial": "Smoky, caramelized charcoal-grilled pork paired with tightly balanced sweet-savory dipping broth.",
+    "whatMakesItSpecialVn": "Miếng thịt nướng cháy cạnh ngậy thơm mùi than hoa, nước chấm chua ngọt đậm vị hài hòa hiếm có."
   }
 ]

@@ -71,6 +71,12 @@ export interface Place {
   descriptionVn?: string;
   history?: string;
   historyVn?: string;
+  whyFamous?: string;
+  whyFamousVn?: string;
+  famousSince?: string;
+  famousSinceVn?: string;
+  whatMakesItSpecial?: string;
+  whatMakesItSpecialVn?: string;
   address: string;
   zone: Zone;
   avgRating: number;

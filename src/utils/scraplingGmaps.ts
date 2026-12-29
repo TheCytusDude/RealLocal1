@@ -43,6 +43,12 @@ export interface ScrapedGmapsPlace {
   descriptionVn?: string;
   history?: string;
   historyVn?: string;
+  whyFamous?: string;
+  whyFamousVn?: string;
+  famousSince?: string;
+  famousSinceVn?: string;
+  whatMakesItSpecial?: string;
+  whatMakesItSpecialVn?: string;
   simpleMacros?: SimpleFoodMacros;
   imageUrl?: string | null;
   images?: string[];
@@ -551,6 +557,16 @@ export function mergeScrapedDataIntoPlace(
     priceRange: scraped.priceRange || place.priceRange || undefined,
     priceLevel: scraped.priceLevel ?? place.priceLevel,
     simpleMacros: scraped.simpleMacros ?? place.simpleMacros,
+    description: scraped.description ?? place.description,
+    descriptionVn: scraped.descriptionVn ?? place.descriptionVn,
+    history: scraped.history ?? place.history,
+    historyVn: scraped.historyVn ?? place.historyVn,
+    whyFamous: scraped.whyFamous ?? place.whyFamous,
+    whyFamousVn: scraped.whyFamousVn ?? place.whyFamousVn,
+    famousSince: scraped.famousSince ?? place.famousSince,
+    famousSinceVn: scraped.famousSinceVn ?? place.famousSinceVn,
+    whatMakesItSpecial: scraped.whatMakesItSpecial ?? place.whatMakesItSpecial,
+    whatMakesItSpecialVn: scraped.whatMakesItSpecialVn ?? place.whatMakesItSpecialVn,
     googleReviewsText: nextGoogleReviewsText,
     recentReviews: scrapedRecentReviews.length > 0 ? scrapedRecentReviews : place.recentReviews,
     googleMapsUrl: scraped.googleMapsUrl || place.googleMapsUrl

@@ -139,6 +139,9 @@ export function TasteLedger({
         </div>
       </div>
 
+      {/* Filter rows — hidden when there are no web-user reviews yet */}
+      {webUserReviews.length > 0 && (
+        <>
       {/* Role Filter (All Web Users / Hanoi Locals / Visitors) + Language Filter */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div
@@ -265,6 +268,8 @@ export function TasteLedger({
           </select>
         </div>
       </div>
+        </>
+      )}
 
       {/* Reviews Cards List */}
       <div ref={ledgerStreamRef} className="flex flex-col gap-3" id="reviews-stream">
@@ -300,7 +305,7 @@ export function TasteLedger({
               {t.webUserEmptyBody}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2">
-              {ratingFilter !== 'all' || reviewLang !== 'all' || activeFilter !== 'all' ? (
+              {(ratingFilter !== 'all' || reviewLang !== 'all' || activeFilter !== 'all') && (
                 <button
                   type="button"
                   onClick={() => {
@@ -311,15 +316,6 @@ export function TasteLedger({
                   className="btn-tactile min-h-[36px] px-4 py-1.5 rounded-xl bg-white hover:bg-[#e3eae5] text-[#24483a] border border-[#1e382c]/15 font-bold text-xs cursor-pointer"
                 >
                   {t.tierAll}
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={onOpenWriteReview}
-                  className="btn-tactile min-h-[38px] px-4 py-2 rounded-xl bg-[#24483a] hover:bg-[#173529] text-[#eff3f0] font-bold text-xs cursor-pointer inline-flex items-center gap-1.5"
-                >
-                  <MessageSquarePlus className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{t.writeReview}</span>
                 </button>
               )}
 

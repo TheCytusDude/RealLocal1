@@ -3,14 +3,10 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   ArrowUpDown,
   ChevronDown,
-  Flame,
   MapPin,
   RotateCcw,
   SlidersHorizontal,
-  Sparkles,
   Star,
-  Utensils,
-  Wallet,
   X
 } from 'lucide-react';
 import {
@@ -124,6 +120,7 @@ export function FilterBar({
     (filters.badge ? 1 : 0);
 
   const hasFoodFilter = advancedActiveCount > 0;
+  const drawerActiveCount = advancedActiveCount + (filters.zone !== 'all' ? 1 : 0);
 
   const getPriceLabel = (level: PriceLevel): string => {
     if (level === 1) return t.priceLevel1;
@@ -340,14 +337,13 @@ export function FilterBar({
       id="filter-section"
       className="w-full bg-white border-b border-[#dde5e0]"
     >
-      <div className="max-w-7xl mx-auto px-4 md:px-6 py-2.5 flex flex-col gap-2.5">
-        {/* Primary Filter Row */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2">
-          {/* Status Segmented Control */}
+      <div className="max-w-7xl mx-auto px-4 md:px-6 py-2.5 flex flex-col gap-2">
+        {/* Status segmented control shown ONLY when blank/open slots exist */}
+        {openSlotCount > 0 && (
           <div
             role="group"
             aria-label="Filter by spot status"
-            className="cc-capsule-track grid grid-cols-3 sm:inline-flex p-1 rounded-xl bg-[#f3eae5] border border-[#e3d9d3] gap-1 shrink-0"
+            className="cc-capsule-track grid grid-cols-3 sm:inline-flex w-fit p-1 rounded-xl bg-[#f3eae5] border border-[#e3d9d3] gap-1 shrink-0"
           >
             {(
               [
@@ -364,7 +360,7 @@ export function FilterBar({
                   data-testid={`status-filter-${opt.value}`}
                   aria-pressed={isActive}
                   onClick={() => handleStatusChange(opt.value)}
-                  className={`relative btn-tactile min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer tabular-nums ${
+                  className={`relative btn-tactile min-h-[36px] px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer tabular-nums ${
                     isActive
                       ? 'text-white'
                       : 'text-[#3d4a41] hover:text-[#141a17] hover:bg-white/70'
@@ -390,11 +386,71 @@ export function FilterBar({
               );
             })}
           </div>
+        )}
 
-          {/* Sort Dropdown + More Filters Button */}
-          <div className="grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-nowrap items-center gap-2 flex-1 lg:justify-end">
-            <div className="min-w-0 flex items-center gap-1.5 bg-[#f2f5f3] border border-[#dde5e0] rounded-xl px-3 min-h-[44px] focus-within:border-[#007a4b]">
-              <ArrowUpDown aria-hidden="true" className="w-4 h-4 text-[#006d43] shrink-0" />
+        {/* Single Unified Toolbar: Segmented Toggle Group + Sort + Filters */}
+        <div className="flex items-center justify-between gap-2">
+          <div
+            data-testid="quick-food-strip"
+            role="group"
+            aria-label={t.signatureDish}
+            className="relative scroll-edge-fade-x flex-1 min-w-0 overflow-x-auto no-scrollbar pr-4"
+          >
+            <div className="inline-flex items-center p-1 rounded-full bg-[#f2f5f3] border border-[#e3eae5] gap-0.5">
+              <button
+                type="button"
+                data-testid="quick-food-all"
+                aria-pressed={!hasFoodFilter}
+                onClick={handleClearFoodFilters}
+                className={`btn-tactile shrink-0 min-h-[30px] px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${
+                  !hasFoodFilter
+                    ? 'bg-[#006d43] text-white shadow-xs'
+                    : 'text-[#3d4a41] hover:text-[#141a17]'
+                }`}
+              >
+                {lang === 'vn' ? 'Tất cả' : 'All'}
+              </button>
+
+              {(['Phở', 'Bún chả', 'Cà phê trứng'] as const).map((dish) => {
+                const isActive = filters.dish === dish;
+                return (
+                  <button
+                    key={dish}
+                    type="button"
+                    data-testid={`quick-dish-${dish}`}
+                    aria-pressed={isActive}
+                    onClick={() => handleDishToggle(dish)}
+                    className={`btn-tactile shrink-0 min-h-[30px] px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${
+                      isActive
+                        ? 'bg-[#006d43] text-white shadow-xs'
+                        : 'text-[#3d4a41] hover:text-[#141a17]'
+                    }`}
+                  >
+                    {dish}
+                  </button>
+                );
+              })}
+
+              <button
+                type="button"
+                data-testid="quick-dietary-Vegetarian Friendly"
+                aria-pressed={filters.dietary === 'Vegetarian Friendly'}
+                onClick={() => handleDietaryToggle('Vegetarian Friendly')}
+                className={`btn-tactile shrink-0 min-h-[30px] px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${
+                  filters.dietary === 'Vegetarian Friendly'
+                    ? 'bg-[#006d43] text-white shadow-xs'
+                    : 'text-[#3d4a41] hover:text-[#141a17]'
+                }`}
+              >
+                {lang === 'vn' ? 'Chay' : 'Vegetarian'}
+              </button>
+            </div>
+          </div>
+
+          {/* Right: Compact Sort + Filters + Clear */}
+          <div className="flex items-center gap-1.5 shrink-0">
+            <div className="relative flex items-center gap-1 bg-[#f2f5f3] border border-[#e3eae5] rounded-full px-2.5 min-h-[36px] focus-within:border-[#007a4b]">
+              <ArrowUpDown aria-hidden="true" className="w-3.5 h-3.5 text-[#006d43] shrink-0" />
               <label htmlFor="directory-sort-select" className="sr-only">
                 {t.sortFeatured}
               </label>
@@ -404,9 +460,9 @@ export function FilterBar({
                 data-testid="sort-select"
                 value={filters.sortBy ?? 'default'}
                 onChange={(e) => handleSortChange(e.target.value as SortOption)}
-                className="w-full bg-transparent text-xs sm:text-sm font-bold text-[#141a17] focus:outline-none cursor-pointer py-2"
+                className="max-w-[96px] sm:max-w-none bg-transparent text-xs font-bold text-[#141a17] focus:outline-none cursor-pointer py-1 truncate"
               >
-                <option value="default">{t.sortFeatured}</option>
+                <option value="default">{lang === 'vn' ? 'Nổi bật' : 'Featured'}</option>
                 <option value="rating-desc">{t.sortRating}</option>
                 <option value="reviews-desc">{t.sortReviews}</option>
                 <option value="price-asc">{t.sortPrice}</option>
@@ -418,22 +474,25 @@ export function FilterBar({
               data-testid="more-filters-btn"
               aria-expanded={drawerOpen}
               onClick={() => setDrawerOpen((prev) => !prev)}
-              className={`btn-tactile min-h-[44px] px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
-                drawerOpen || advancedActiveCount > 0
-                  ? 'bg-[#007a4b]/10 border-[#007a4b] text-[#006d43]'
-                  : 'bg-white border-[#dde5e0] text-[#141a17] hover:bg-[#f2f5f3]'
+              className={`btn-tactile min-h-[36px] px-3 py-1 rounded-full border text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer shrink-0 transition-colors ${
+                drawerOpen || drawerActiveCount > 0
+                  ? 'bg-[#e8f6ef] border-[#007a4b] text-[#006d43]'
+                  : 'bg-[#f2f5f3] border-[#e3eae5] text-[#141a17] hover:bg-[#e7ede9]'
               }`}
             >
-              <SlidersHorizontal aria-hidden="true" className="w-4 h-4" />
-              <span>{t.moreFilters}</span>
-              {advancedActiveCount > 0 && (
-                <span className="px-1.5 py-0.5 rounded-md bg-[#006d43] text-white text-[11px] font-extrabold tabular-nums">
-                  {advancedActiveCount}
+              <SlidersHorizontal aria-hidden="true" className="w-3.5 h-3.5" />
+              <span>{lang === 'vn' ? 'Bộ lọc' : 'Filters'}</span>
+              {drawerActiveCount > 0 && (
+                <span
+                  data-testid="filters-count-badge"
+                  className="px-1.5 py-0.5 rounded-full bg-[#006d43] text-white text-[10px] font-extrabold tabular-nums leading-none"
+                >
+                  {drawerActiveCount}
                 </span>
               )}
               <ChevronDown
                 aria-hidden="true"
-                className={`w-4 h-4 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                className={`w-3.5 h-3.5 transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                   drawerOpen ? 'rotate-180' : ''
                 }`}
               />
@@ -443,186 +502,14 @@ export function FilterBar({
               <button
                 type="button"
                 data-testid="clear-filters-btn"
+                aria-label={t.clear}
                 onClick={onResetFilters}
-                className="btn-tactile col-span-2 sm:col-span-1 min-h-[44px] px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-[#006d43] hover:bg-[#f2f5f3] flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer"
+                className="btn-tactile min-h-[36px] px-2.5 py-1 rounded-full text-xs font-bold text-[#006d43] hover:bg-[#f2f5f3] flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer shrink-0"
               >
                 <RotateCcw aria-hidden="true" className="w-3.5 h-3.5" />
-                <span>
-                  {t.clear} ({activeCount})
-                </span>
+                <span className="hidden sm:inline">{t.clear}</span>
               </button>
             )}
-          </div>
-        </div>
-
-        {/* Instant Food Quick-Filter Strip */}
-        <div
-          data-testid="quick-food-strip"
-          role="group"
-          aria-label={t.signatureDish}
-          className="relative scroll-edge-fade-x flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5 pb-0.5 pr-7"
-        >
-          <button
-            type="button"
-            data-testid="quick-food-all"
-            aria-pressed={!hasFoodFilter}
-            onClick={handleClearFoodFilters}
-            className={`btn-tactile shrink-0 min-h-[34px] px-2.5 py-1 rounded-lg border text-xs font-bold whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer ${
-              !hasFoodFilter
-                ? 'bg-[#006d43] border-[#006d43] text-white shadow-xs'
-                : 'bg-[#f2f5f3] border-[#dde5e0] text-[#3d4a41] hover:bg-[#e5ece7]'
-            }`}
-          >
-            <Utensils aria-hidden="true" className="w-3.5 h-3.5" />
-            <span>{t.quickFoodAll}</span>
-          </button>
-
-          {(['Phở', 'Bún chả', 'Bánh mì', 'Cà phê trứng', 'Nộm'] as const).map((dish) => {
-            const isActive = filters.dish === dish;
-            return (
-              <button
-                key={dish}
-                type="button"
-                data-testid={`quick-dish-${dish}`}
-                aria-pressed={isActive}
-                onClick={() => handleDishToggle(dish)}
-                className={`btn-tactile shrink-0 min-h-[34px] px-2.5 py-1 rounded-lg border text-xs font-bold whitespace-nowrap cursor-pointer ${
-                  isActive
-                    ? 'bg-[#006d43] border-[#006d43] text-white shadow-xs'
-                    : 'bg-white border-[#dde5e0] text-[#3d4a41] hover:bg-[#f2f5f3]'
-                }`}
-              >
-                {dish}
-              </button>
-            );
-          })}
-
-          <span aria-hidden="true" className="h-4 w-px bg-[#dde5e0] mx-0.5 shrink-0" />
-
-          {(['Seafood', 'Dessert', 'Bakery', 'Healthy'] as const).map((cuisine) => {
-            const isActive = filters.cuisine === cuisine;
-            return (
-              <button
-                key={cuisine}
-                type="button"
-                data-testid={`quick-cuisine-${cuisine}`}
-                aria-pressed={isActive}
-                onClick={() => handleCuisineToggle(cuisine)}
-                className={`btn-tactile shrink-0 min-h-[34px] px-2.5 py-1 rounded-lg border text-xs font-bold whitespace-nowrap cursor-pointer ${
-                  isActive
-                    ? 'bg-[#006d43] border-[#006d43] text-white shadow-xs'
-                    : 'bg-white border-[#dde5e0] text-[#3d4a41] hover:bg-[#f2f5f3]'
-                }`}
-              >
-                {translateCuisineLabel(cuisine, lang)}
-              </button>
-            );
-          })}
-
-          {(['Vegetarian Friendly', 'Halal'] as const).map((dietary) => {
-            const isActive = filters.dietary === dietary;
-            return (
-              <button
-                key={dietary}
-                type="button"
-                data-testid={`quick-dietary-${dietary}`}
-                aria-pressed={isActive}
-                onClick={() => handleDietaryToggle(dietary)}
-                className={`btn-tactile shrink-0 min-h-[34px] px-2.5 py-1 rounded-lg border text-xs font-bold whitespace-nowrap cursor-pointer ${
-                  isActive
-                    ? 'bg-[#006d43] border-[#006d43] text-white shadow-xs'
-                    : 'bg-white border-[#dde5e0] text-[#3d4a41] hover:bg-[#f2f5f3]'
-                }`}
-              >
-                {translateDietaryLabel(dietary, lang)}
-              </button>
-            );
-          })}
-
-          <span aria-hidden="true" className="h-4 w-px bg-[#dde5e0] mx-0.5 shrink-0" />
-
-          <button
-            type="button"
-            data-testid="quick-price-1"
-            aria-pressed={filters.priceLevel === 1}
-            onClick={() => handlePriceToggle(1)}
-            className={`btn-tactile shrink-0 min-h-[34px] px-2.5 py-1 rounded-lg border text-xs font-bold whitespace-nowrap inline-flex items-center gap-1 cursor-pointer ${
-              filters.priceLevel === 1
-                ? 'bg-[#006d43] border-[#006d43] text-white shadow-xs'
-                : 'bg-white border-[#dde5e0] text-[#3d4a41] hover:bg-[#f2f5f3]'
-            }`}
-          >
-            <Wallet aria-hidden="true" className="w-3.5 h-3.5" />
-            <span>{t.priceLevel1}</span>
-          </button>
-
-          <button
-            type="button"
-            data-testid="quick-macro-high-protein"
-            aria-pressed={filters.macroFocus === 'high-protein'}
-            onClick={() => handleMacroToggle('high-protein')}
-            className={`btn-tactile shrink-0 min-h-[34px] px-2.5 py-1 rounded-lg border text-xs font-bold whitespace-nowrap inline-flex items-center gap-1 cursor-pointer ${
-              filters.macroFocus === 'high-protein'
-                ? 'bg-[#006d43] border-[#006d43] text-white shadow-xs'
-                : 'bg-white border-[#dde5e0] text-[#3d4a41] hover:bg-[#f2f5f3]'
-            }`}
-          >
-            <Flame aria-hidden="true" className="w-3.5 h-3.5" />
-            <span>{t.macroHighProtein}</span>
-          </button>
-
-          <button
-            type="button"
-            data-testid="quick-macro-light-kcal"
-            aria-pressed={filters.macroFocus === 'light-kcal'}
-            onClick={() => handleMacroToggle('light-kcal')}
-            className={`btn-tactile shrink-0 min-h-[34px] px-2.5 py-1 rounded-lg border text-xs font-bold whitespace-nowrap inline-flex items-center gap-1 cursor-pointer ${
-              filters.macroFocus === 'light-kcal'
-                ? 'bg-[#006d43] border-[#006d43] text-white shadow-xs'
-                : 'bg-white border-[#dde5e0] text-[#3d4a41] hover:bg-[#f2f5f3]'
-            }`}
-          >
-            <Sparkles aria-hidden="true" className="w-3.5 h-3.5" />
-            <span>{t.macroLight}</span>
-          </button>
-
-          <button
-            type="button"
-            data-testid="quick-macro-low-carb"
-            aria-pressed={filters.macroFocus === 'low-carb'}
-            onClick={() => handleMacroToggle('low-carb')}
-            className={`btn-tactile shrink-0 min-h-[34px] px-2.5 py-1 rounded-lg border text-xs font-bold whitespace-nowrap cursor-pointer ${
-              filters.macroFocus === 'low-carb'
-                ? 'bg-[#006d43] border-[#006d43] text-white shadow-xs'
-                : 'bg-white border-[#dde5e0] text-[#3d4a41] hover:bg-[#f2f5f3]'
-            }`}
-          >
-            {t.macroLowCarb}
-          </button>
-
-          <span aria-hidden="true" className="h-4 w-px bg-[#dde5e0] mx-0.5 shrink-0" />
-
-          {/* Compact Zone Selector integrated into the slim strip */}
-          <div className="relative shrink-0 flex items-center gap-1.5 bg-[#f2f5f3] border border-[#dde5e0] rounded-lg px-2.5 min-h-[34px] focus-within:border-[#007a4b]">
-            <MapPin aria-hidden="true" className="w-3.5 h-3.5 text-[#006d43] shrink-0" />
-            <label htmlFor="zone-filter-select" className="sr-only">
-              {t.allZones}
-            </label>
-            <select
-              id="zone-filter-select"
-              data-testid="zone-filter-select"
-              aria-label={t.allZones}
-              value={filters.zone}
-              onChange={(e) => handleZoneChange(e.target.value as 'all' | Zone)}
-              className="bg-transparent text-xs font-bold text-[#141a17] focus:outline-none cursor-pointer py-1"
-            >
-              <option value="all">{t.allZones}</option>
-              {ALL_ZONES.map((z) => (
-                <option key={z.value} value={z.value}>
-                  {formatZoneOptionLabel(z, lang)}
-                </option>
-              ))}
-            </select>
           </div>
         </div>
 
@@ -646,8 +533,9 @@ export function FilterBar({
                     <button
                       key={pill.key}
                       type="button"
+                      aria-label={`${lang === 'vn' ? 'Bỏ lọc' : 'Remove filter'}: ${pill.label}`}
                       onClick={pill.onClear}
-                      className="btn-tactile inline-flex items-center gap-1 min-h-[32px] px-2.5 py-1 rounded-lg bg-[#e8f6ef] text-[#006d43] hover:bg-[#d5efe2] text-xs font-bold whitespace-nowrap cursor-pointer"
+                      className="btn-tactile inline-flex items-center gap-1 min-h-[30px] px-2.5 py-1 rounded-full bg-[#e8f6ef] text-[#006d43] hover:bg-[#d5efe2] text-xs font-bold whitespace-nowrap cursor-pointer"
                     >
                       <span>{pill.label}</span>
                       <X aria-hidden="true" className="w-3.5 h-3.5" />
@@ -672,8 +560,33 @@ export function FilterBar({
               className="overflow-hidden"
             >
               <div className="pt-3 pb-1 border-t border-[#e5ece7] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-              {/* Column 1: Signature Dishes & Meal Periods */}
+              {/* Column 1: Zone, Signature Dishes & Meal Periods */}
               <div className="flex flex-col gap-4">
+                <div className="flex flex-col gap-2">
+                  <span className="text-xs font-bold text-[#525e55]">{t.zoneChipPrefix}</span>
+                  <div className="relative flex items-center gap-2 bg-[#f2f5f3] border border-[#e3eae5] rounded-full px-3 min-h-[38px] focus-within:border-[#007a4b]">
+                    <MapPin aria-hidden="true" className="w-3.5 h-3.5 text-[#006d43] shrink-0" />
+                    <label htmlFor="zone-filter-select" className="sr-only">
+                      {t.allZones}
+                    </label>
+                    <select
+                      id="zone-filter-select"
+                      data-testid="zone-filter-select"
+                      aria-label={t.allZones}
+                      value={filters.zone}
+                      onChange={(e) => handleZoneChange(e.target.value as 'all' | Zone)}
+                      className="w-full bg-transparent text-xs font-bold text-[#141a17] focus:outline-none cursor-pointer py-1"
+                    >
+                      <option value="all">{t.allZones}</option>
+                      {ALL_ZONES.map((z) => (
+                        <option key={z.value} value={z.value}>
+                          {formatZoneOptionLabel(z, lang)}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
                 <div className="flex flex-col gap-2">
                   <span className="text-xs font-bold text-[#525e55]">{t.signatureDish}</span>
                   <div className="flex flex-wrap gap-1.5">

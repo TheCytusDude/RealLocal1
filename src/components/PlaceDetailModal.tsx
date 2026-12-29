@@ -424,36 +424,98 @@ export function PlaceDetailModal({
             </div>
 
             {/* Bilingual Dish Description & History / Fun Facts */}
-            {(place.descriptionVn || place.description || place.historyVn || place.history) && (
-              <div className="flex flex-col gap-2">
-                {(place.descriptionVn || place.description) && (
+            {(place.descriptionVn ||
+              place.description ||
+              place.whatMakesItSpecialVn ||
+              place.whatMakesItSpecial ||
+              place.historyVn ||
+              place.history ||
+              place.whyFamousVn ||
+              place.whyFamous ||
+              place.famousSinceVn ||
+              place.famousSince) && (
+              <div className="flex flex-col gap-2.5">
+                {(place.descriptionVn ||
+                  place.description ||
+                  place.whatMakesItSpecialVn ||
+                  place.whatMakesItSpecial) && (
                   <div
                     data-testid="modal-dish-description"
-                    className="p-3.5 rounded-xl bg-[#eef8f3] border border-[#cde7da] text-[13px] leading-relaxed text-[#14261e]"
+                    className="p-3.5 rounded-xl bg-[#eef8f3] border border-[#cde7da] text-[13px] leading-relaxed text-[#14261e] flex flex-col gap-2"
                   >
-                    <span className="font-extrabold text-[#006d43] mr-1.5">
-                      {lang === 'vn' ? 'Về món ăn:' : 'About the dish:'}
-                    </span>
-                    {lang === 'vn'
-                      ? place.descriptionVn || place.description
-                      : place.description || place.descriptionVn}
+                    {(place.descriptionVn || place.description) && (
+                      <p>
+                        <span className="font-extrabold text-[#006d43] mr-1.5">
+                          {lang === 'vn' ? 'Về món ăn:' : 'About the dish:'}
+                        </span>
+                        {lang === 'vn'
+                          ? place.descriptionVn || place.description
+                          : place.description || place.descriptionVn}
+                      </p>
+                    )}
+
+                    {(place.whatMakesItSpecialVn || place.whatMakesItSpecial) && (
+                      <p className="pt-2 border-t border-[#cde7da]/80 text-[12.5px]">
+                        <span className="font-extrabold text-[#006d43] mr-1.5">
+                          {lang === 'vn' ? 'Điểm đặc biệt:' : 'What makes it special:'}
+                        </span>
+                        {lang === 'vn'
+                          ? place.whatMakesItSpecialVn || place.whatMakesItSpecial
+                          : place.whatMakesItSpecial || place.whatMakesItSpecialVn}
+                      </p>
+                    )}
                   </div>
                 )}
 
-                {(place.historyVn || place.history) && (
+                {(place.historyVn ||
+                  place.history ||
+                  place.whyFamousVn ||
+                  place.whyFamous ||
+                  place.famousSinceVn ||
+                  place.famousSince) && (
                   <div
                     data-testid="modal-dish-history"
-                    className="p-3.5 rounded-xl bg-[#fbf8f1] border border-[#e8dec5] text-[12.5px] leading-relaxed text-[#2f2818]"
+                    className="p-3.5 rounded-xl bg-[#fbf8f1] border border-[#e8dec5] text-[12.5px] leading-relaxed text-[#2f2818] flex flex-col gap-2"
                   >
-                    <span className="font-extrabold text-[#7d5a10] mr-1.5 inline-flex items-center gap-1">
-                      <span aria-hidden="true" className="material-symbols-outlined text-[15px]">
-                        history_edu
-                      </span>
-                      {lang === 'vn' ? 'Lịch sử & Fun fact:' : 'Origin & Fun fact:'}
-                    </span>
-                    {lang === 'vn'
-                      ? place.historyVn || place.history
-                      : place.history || place.historyVn}
+                    {(place.historyVn || place.history) && (
+                      <p>
+                        <span className="font-extrabold text-[#7d5a10] mr-1.5 inline-flex items-center gap-1">
+                          <span aria-hidden="true" className="material-symbols-outlined text-[15px]">
+                            history_edu
+                          </span>
+                          {lang === 'vn' ? 'Lịch sử & Fun facts:' : 'Origin & Fun facts:'}
+                        </span>
+                        {lang === 'vn'
+                          ? place.historyVn || place.history
+                          : place.history || place.historyVn}
+                      </p>
+                    )}
+
+                    {((place.whyFamousVn || place.whyFamous) ||
+                      (place.famousSinceVn || place.famousSince)) && (
+                      <div className="pt-2 border-t border-[#e8dec5] flex flex-col gap-1.5 text-[12px]">
+                        {(place.whyFamousVn || place.whyFamous) && (
+                          <p>
+                            <span className="font-extrabold text-[#7d5a10] mr-1.5">
+                              {lang === 'vn' ? 'Vì sao nổi tiếng:' : 'Why it is famous:'}
+                            </span>
+                            {lang === 'vn'
+                              ? place.whyFamousVn || place.whyFamous
+                              : place.whyFamous || place.whyFamousVn}
+                          </p>
+                        )}
+                        {(place.famousSinceVn || place.famousSince) && (
+                          <p>
+                            <span className="font-extrabold text-[#7d5a10] mr-1.5">
+                              {lang === 'vn' ? 'Thời điểm nổi bật:' : 'Era & peak time:'}
+                            </span>
+                            {lang === 'vn'
+                              ? place.famousSinceVn || place.famousSince
+                              : place.famousSince || place.famousSinceVn}
+                          </p>
+                        )}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>

@@ -85,7 +85,6 @@ import { HeroSection } from './components/HeroSection';
 import { FilterBar } from './components/FilterBar';
 import { DirectoryGrid } from './components/DirectoryGrid';
 import { TasteLedger } from './components/TasteLedger';
-import { TasteNoteForm } from './components/TasteNoteForm';
 import { Footer } from './components/Footer';
 import type { LegalTab } from './components/LegalModal';
 import type { PlaceFormPayload } from './components/PlaceModal';
@@ -583,6 +582,12 @@ export default function App() {
         descriptionVn: sp.descriptionVn || undefined,
         history: sp.history || undefined,
         historyVn: sp.historyVn || undefined,
+        whyFamous: sp.whyFamous || undefined,
+        whyFamousVn: sp.whyFamousVn || undefined,
+        famousSince: sp.famousSince || undefined,
+        famousSinceVn: sp.famousSinceVn || undefined,
+        whatMakesItSpecial: sp.whatMakesItSpecial || undefined,
+        whatMakesItSpecialVn: sp.whatMakesItSpecialVn || undefined,
         address: sp.address || 'Hoàn Kiếm, Hà Nội',
         zone: zoneVal,
         avgRating: ratingVal,
@@ -724,6 +729,12 @@ export default function App() {
           descriptionVn: withDaily.descriptionVn || scrapedMatch?.descriptionVn || undefined,
           history: withDaily.history || scrapedMatch?.history || undefined,
           historyVn: withDaily.historyVn || scrapedMatch?.historyVn || undefined,
+          whyFamous: withDaily.whyFamous || scrapedMatch?.whyFamous || undefined,
+          whyFamousVn: withDaily.whyFamousVn || scrapedMatch?.whyFamousVn || undefined,
+          famousSince: withDaily.famousSince || scrapedMatch?.famousSince || undefined,
+          famousSinceVn: withDaily.famousSinceVn || scrapedMatch?.famousSinceVn || undefined,
+          whatMakesItSpecial: withDaily.whatMakesItSpecial || scrapedMatch?.whatMakesItSpecial || undefined,
+          whatMakesItSpecialVn: withDaily.whatMakesItSpecialVn || scrapedMatch?.whatMakesItSpecialVn || undefined,
           pinNumber: resolvedPinNumber,
           imageUrl: resolvedImage,
           embedMapUrl,
@@ -741,6 +752,12 @@ export default function App() {
         descriptionVn: withDaily.descriptionVn || scrapedMatch?.descriptionVn || undefined,
         history: withDaily.history || scrapedMatch?.history || undefined,
         historyVn: withDaily.historyVn || scrapedMatch?.historyVn || undefined,
+        whyFamous: withDaily.whyFamous || scrapedMatch?.whyFamous || undefined,
+        whyFamousVn: withDaily.whyFamousVn || scrapedMatch?.whyFamousVn || undefined,
+        famousSince: withDaily.famousSince || scrapedMatch?.famousSince || undefined,
+        famousSinceVn: withDaily.famousSinceVn || scrapedMatch?.famousSinceVn || undefined,
+        whatMakesItSpecial: withDaily.whatMakesItSpecial || scrapedMatch?.whatMakesItSpecial || undefined,
+        whatMakesItSpecialVn: withDaily.whatMakesItSpecialVn || scrapedMatch?.whatMakesItSpecialVn || undefined,
         pinNumber: resolvedPinNumber,
         imageUrl: resolvedImage,
         embedMapUrl,
@@ -937,7 +954,12 @@ export default function App() {
   // Require signed-in, email-verified Google user before Firestore writes
   const getVerifiedGoogleUser = (): User | null => {
     const user = auth.currentUser;
-    if (!user || user.isAnonymous || !user.emailVerified) {
+    if (
+      !user ||
+      user.isAnonymous ||
+      !user.emailVerified ||
+      !user.providerData?.some((p) => p.providerId === 'google.com')
+    ) {
       return null;
     }
     return user;
@@ -1175,20 +1197,6 @@ export default function App() {
     );
   };
 
-  // Inline TasteNoteForm submission handler
-  const handleInlineSubmitReview = async (
-    newRevData: Omit<Review, 'id' | 'time' | 'isCurrentUser' | 'authorName'>
-  ) => {
-    await handleSaveReview({
-      placeId: newRevData.placeId,
-      placeName: newRevData.placeName,
-      authorName: newRevData.author,
-      role: newRevData.role,
-      rating: newRevData.rating,
-      comment: newRevData.comment
-    });
-  };
-
   // Delete Review
   const handleDeleteReview = async (reviewId: string) => {
     const user = getVerifiedGoogleUser();
@@ -1269,7 +1277,10 @@ export default function App() {
   };
 
   const isAuthenticated = Boolean(
-    currentUser && !currentUser.isAnonymous && currentUser.emailVerified
+    currentUser &&
+      !currentUser.isAnonymous &&
+      currentUser.emailVerified &&
+      currentUser.providerData?.some((p) => p.providerId === 'google.com')
   );
   const defaultAuthorName =
     isAuthenticated
@@ -1412,46 +1423,24 @@ export default function App() {
           <section className="section-corner-marks w-full py-8 md:py-12 border-t border-[#dde5e0]" id="reviews-section">
             <span aria-hidden="true" className="section-corner-mark tl" />
             <span aria-hidden="true" className="section-corner-mark tr" />
-            <div className="max-w-7xl mx-auto px-4 md:px-6">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              {/* Ledger Feed (7 cols) — Strictly prioritizes Web-User Community Reviews */}
-              <div className="lg:col-span-7">
-                <TasteLedger
-                  lang={lang}
-                  reviews={webUserReviews}
-                  totalAllReviewsCount={reviews.length}
-                  isLoading={reviewsLoading && webUserReviews.length === 0}
-                  currentUserUid={isAuthenticated ? currentUser?.uid : null}
-                  activeFilter={reviewFilter}
-                  onChangeFilter={(filter) => setReviewFilter(filter)}
-                  onOpenWriteReview={() => handleOpenWriteReviewModal()}
-                  onEditReview={(rev) => {
-                    setEditingReview(rev);
-                    setReviewModalPlaceId(rev.placeId);
-                    setReviewModalOpen(true);
-                  }}
-                  onDeleteReview={handleDeleteReview}
-                />
-              </div>
-
-              {/* Quick Inline Review Form (5 cols) */}
-              <div className="lg:col-span-5 flex flex-col gap-4">
-                <TasteNoteForm
-                  lang={lang}
-                  places={places}
-                  selectedPlaceId={selectedPlaceId}
-                  isGoogleAuth={isAuthenticated}
-                  userDisplayName={currentUser?.displayName || currentUser?.email}
-                  onGoogleSignIn={handleGoogleSignIn}
-                  onSubmitReview={handleInlineSubmitReview}
-                  onOpenAddPlace={() => {
-                    setEditingPlace(null);
-                    setPlaceModalOpen(true);
-                  }}
-                />
-              </div>
+            <div className="max-w-4xl mx-auto px-4 md:px-6">
+              <TasteLedger
+                lang={lang}
+                reviews={webUserReviews}
+                totalAllReviewsCount={reviews.length}
+                isLoading={reviewsLoading && webUserReviews.length === 0}
+                currentUserUid={isAuthenticated ? currentUser?.uid : null}
+                activeFilter={reviewFilter}
+                onChangeFilter={(filter) => setReviewFilter(filter)}
+                onOpenWriteReview={() => handleOpenWriteReviewModal()}
+                onEditReview={(rev) => {
+                  setEditingReview(rev);
+                  setReviewModalPlaceId(rev.placeId);
+                  setReviewModalOpen(true);
+                }}
+                onDeleteReview={handleDeleteReview}
+              />
             </div>
-          </div>
         </section>
         </div>
       </main>

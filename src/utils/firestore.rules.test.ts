@@ -34,8 +34,8 @@ function isSignedIn(auth: AuthContext | null): auth is AuthContext {
   return Boolean(
     auth &&
       auth.uid &&
-      auth.provider !== 'anonymous' &&
-      auth.emailVerified !== false
+      auth.provider === 'google.com' &&
+      auth.emailVerified === true
   );
 }
 
@@ -554,6 +554,39 @@ test('Rule #10: Google Maps gallery images (<= 8) and authentic recentReviews (<
       validAuth
     ),
     'PERMISSION_DENIED'
+  );
+});
+
+test('reviews: requires google.com sign-in provider (rejects password even if emailVerified)', () => {
+  const passwordVerifiedAuth: AuthContext = {
+    uid: 'pw-user-1',
+    provider: 'password',
+    emailVerified: true
+  };
+  const anonAuth: AuthContext = {
+    uid: 'anon-user-1',
+    provider: 'anonymous',
+    emailVerified: true
+  };
+  const reviewData = {
+    placeId: 'place-1',
+    placeName: 'Café Giảng',
+    uid: 'pw-user-1',
+    authorName: 'Test User',
+    isAnonymous: false,
+    role: 'Visitor',
+    rating: 4.5,
+    comment: 'Great traditional Hanoi egg coffee near Hoan Kiem.'
+  };
+
+  assert.equal(evaluateCreateReview('rev-pw', reviewData, passwordVerifiedAuth), 'PERMISSION_DENIED');
+  assert.equal(
+    evaluateCreateReview('rev-anon', { ...reviewData, uid: 'anon-user-1' }, anonAuth),
+    'PERMISSION_DENIED'
+  );
+  assert.equal(
+    evaluateCreateReview('rev-google', { ...reviewData, uid: validAuth.uid }, validAuth),
+    'ALLOWED'
   );
 });
 

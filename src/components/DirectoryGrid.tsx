@@ -19,7 +19,6 @@ import {
 } from '../utils/directory';
 import { getTranslations } from '../utils/i18n';
 import { MOTION_CURVE_OUT_EXPO, SPRING_SNAPPY } from '../utils/motion';
-import { formatMacroInline } from '../utils/views';
 
 const LazyTripadvisorOsmMap = lazy(() =>
   import('./TripadvisorOsmMap').then((mod) => ({ default: mod.TripadvisorOsmMap }))
@@ -251,7 +250,6 @@ export function DirectoryGrid({
                           : place.avgRating || 0;
                       const reviewTotal = place.reviewCount || place.reviewsCount || 0;
                       const priceInfo = formatPriceLevel(place.priceLevel);
-                      const macroInline = formatMacroInline(place);
 
                       if (place.isPlaceholder) {
                         return (
@@ -325,24 +323,12 @@ export function DirectoryGrid({
                               <h3 className="font-extrabold text-sm text-[#141a17] truncate mt-0.5">
                                 {place.name}
                               </h3>
-                              <p className="text-[11px] font-semibold text-[#141a17] truncate">
+                              <p className="text-[11px] font-semibold text-[#3d4a41] truncate mt-0.5">
                                 {extractCleanFoodName(place.featuredDish || place.vietnameseDish || place.address)}
                               </p>
-                              {(place.descriptionVn || place.description) && (
-                                <p className="text-[10.5px] leading-snug text-[#525e55] line-clamp-1 mt-0.5">
-                                  {lang === 'vn'
-                                    ? place.descriptionVn || place.description
-                                    : place.description || place.descriptionVn}
-                                </p>
-                              )}
-                              {macroInline && (
-                                <p className="text-[10px] font-bold text-[#334139] tabular-nums truncate mt-0.5">
-                                  {macroInline}
-                                </p>
-                              )}
                             </div>
 
-                            <div className="flex items-center justify-between gap-2 mt-1">
+                            <div className="flex items-center justify-between gap-2 mt-1.5">
                               <span className="text-[11px] font-semibold text-[#525e55] truncate tabular-nums">
                                 {place.priceRange || priceInfo.symbols} · {place.address.split(',')[0]}
                               </span>
@@ -354,7 +340,7 @@ export function DirectoryGrid({
                                 }}
                                 className="text-[11px] font-bold text-[#006d43] hover:underline shrink-0 cursor-pointer"
                               >
-                                {t.detailsAndMacros} →
+                                {lang === 'vn' ? 'Chi tiết →' : 'Details →'}
                               </button>
                             </div>
                           </div>
@@ -507,7 +493,6 @@ export function DirectoryGrid({
 
                             const priceInfo = formatPriceLevel(place.priceLevel);
                             const googleMapsUrl = buildGoogleMapsPlaceUrl(place);
-                            const macroInline = formatMacroInline(place);
                             return (
                               <div
                                 key={place.id}
@@ -545,14 +530,6 @@ export function DirectoryGrid({
                                     <span className="font-bold text-[#006d43] tabular-nums">
                                       {place.priceRange || priceInfo.symbols}
                                     </span>
-                                    {macroInline && (
-                                      <>
-                                        <span aria-hidden="true">·</span>
-                                        <span className="text-[11px] font-semibold text-[#43574c] tabular-nums">
-                                          {macroInline}
-                                        </span>
-                                      </>
-                                    )}
                                   </div>
                                 </div>
 

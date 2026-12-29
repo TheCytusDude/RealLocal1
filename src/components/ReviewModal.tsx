@@ -1,9 +1,11 @@
 import { useState, useEffect, useMemo } from 'react';
+import { ShieldCheck } from 'lucide-react';
 import { Language, Place, Review, ReviewerRole } from '../types';
 import { REVIEW_CONSTRAINTS, formatFirestoreUserError } from '../firebase';
 import { clampRating, extractCleanFoodName, formatRating } from '../utils/directory';
 import { getTranslations } from '../utils/i18n';
 import { InteractiveStarRating } from './InteractiveStarRating';
+import { GoogleSignInButton } from './GoogleSignInButton';
 import { validateReviewText } from '../utils/reviewModeration';
 
 export interface ReviewFormPayload {
@@ -23,7 +25,7 @@ interface ReviewModalProps {
   editingReview?: Review | null;
   defaultAuthorName?: string;
   isAuthenticated?: boolean;
-  onGoogleSignIn?: () => void;
+  onGoogleSignIn?: () => Promise<boolean | void> | boolean | void;
   onClose: () => void;
   onSave: (payload: ReviewFormPayload, editingReviewId?: string) => Promise<void>;
 }
@@ -142,7 +144,7 @@ export function ReviewModal({
 
   return (
     <div
-      className="modal-backdrop-enter fixed inset-0 z-50 bg-[#141a17]/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+      className="modal-backdrop-enter fixed inset-0 z-50 bg-[#141a17]/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -150,9 +152,12 @@ export function ReviewModal({
       data-testid="review-modal"
     >
       <div
-        className="modal-panel-enter relative overflow-hidden bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-beautiful-lg border border-[#dde5e0] my-8"
+        className="modal-panel-enter relative overflow-hidden bg-white rounded-t-3xl sm:rounded-2xl max-w-lg w-full p-5 sm:p-7 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-beautiful-lg border border-[#dde5e0] my-0 sm:my-8 max-h-[92dvh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
+        <div aria-hidden="true" className="sm:hidden w-full flex justify-center -mt-2 mb-3">
+          <span className="w-10 h-1 rounded-full bg-[#c9d4cd]" />
+        </div>
         {isSaving && (
           <div
             className="absolute top-0 left-0 right-0 h-1 bg-[#dde5e0] overflow-hidden"
@@ -191,6 +196,44 @@ export function ReviewModal({
           </div>
         )}
 
+        {!isAuthenticated ? (
+          <div
+            data-testid="review-google-auth-gate"
+            className="py-6 px-3 flex flex-col items-center text-center gap-4"
+          >
+            <span className="w-12 h-12 rounded-2xl bg-[#e6f4ee] text-[#006d43] flex items-center justify-center">
+              <ShieldCheck className="w-6 h-6" aria-hidden="true" />
+            </span>
+            <div className="space-y-1.5 max-w-sm">
+              <h4 className="font-extrabold text-base sm:text-lg text-[#141a17]">
+                {lang === 'vn'
+                  ? 'Đăng nhập Google để viết đánh giá'
+                  : 'Sign in with Google to write a review'}
+              </h4>
+              <p className="text-xs sm:text-sm text-[#45544c] leading-relaxed">
+                {lang === 'vn'
+                  ? 'Để giữ đánh giá minh bạch và hạn chế spam, chỉ tài khoản Google đã xác thực mới có thể đăng bình luận hoặc đánh giá quán.'
+                  : 'To keep reviews authentic and spam-free, please sign in with a verified Google account before posting.'}
+              </p>
+            </div>
+            {onGoogleSignIn && (
+              <GoogleSignInButton
+                dataTestId="review-modal-google-signin-btn"
+                lang={lang}
+                idleLabel={lang === 'vn' ? 'Tiếp tục với Google' : 'Continue with Google'}
+                compactIdleLabel={lang === 'vn' ? 'Đăng nhập Google' : 'Sign in'}
+                onSignIn={onGoogleSignIn}
+              />
+            )}
+            <button
+              type="button"
+              onClick={onClose}
+              className="btn-tactile min-h-[40px] px-5 py-2 rounded-xl bg-[#f2f5f3] hover:bg-[#e5ece7] text-[#3d4a41] font-bold text-xs cursor-pointer"
+            >
+              {t.cancel}
+            </button>
+          </div>
+        ) : (
         <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
           {/* Target Spot Select */}
           <div className="flex flex-col gap-1.5">
@@ -202,7 +245,7 @@ export function ReviewModal({
               value={placeId}
               onChange={(e) => setPlaceId(e.target.value)}
               disabled={Boolean(editingReview)}
-              className="min-h-[44px] px-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] cursor-pointer disabled:opacity-60"
+              className="min-h-[44px] px-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-base sm:text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] cursor-pointer disabled:opacity-60"
             >
               {reviewablePlaces.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -284,7 +327,7 @@ export function ReviewModal({
               onChange={(e) => setAuthorName(e.target.value)}
               maxLength={REVIEW_CONSTRAINTS.AUTHOR_MAX_LEN}
               placeholder={t.displayNamePlaceholder}
-              className="min-h-[44px] px-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+              className="min-h-[44px] px-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-base sm:text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
               required
             />
           </div>
@@ -301,24 +344,24 @@ export function ReviewModal({
               onChange={(e) => setComment(e.target.value)}
               maxLength={REVIEW_CONSTRAINTS.COMMENT_MAX_LEN}
               placeholder={t.notesPlaceholder}
-              className="p-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] resize-none"
+              className="p-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-base sm:text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] resize-none"
               required
             />
           </div>
 
           {/* Actions */}
-          <div className="pt-3 border-t border-[#eaf0ec] flex items-center justify-end gap-3">
+          <div className="pt-3 border-t border-[#eaf0ec] flex items-center justify-end gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="btn-tactile min-h-[44px] px-5 py-2.5 rounded-xl bg-[#eaf0ec] hover:bg-[#dde5e0] text-[#141a17] font-bold text-sm cursor-pointer"
+              className="btn-tactile flex-1 sm:flex-none min-h-[44px] px-5 py-2.5 rounded-xl bg-[#eaf0ec] hover:bg-[#dde5e0] text-[#141a17] font-bold text-sm cursor-pointer"
             >
               {t.cancel}
             </button>
             <button
               type="submit"
               disabled={isSaving || !isAuthenticated}
-              className="cc-plunger-btn cta-primary-accent min-h-[44px] px-6 py-2.5 rounded-xl bg-[#007a4b] hover:bg-[#006d43] disabled:opacity-60 text-white font-bold text-sm flex items-center gap-2 cursor-pointer"
+              className="cc-plunger-btn cta-primary-accent flex-1 sm:flex-none min-h-[44px] px-6 py-2.5 rounded-xl bg-[#007a4b] hover:bg-[#006d43] disabled:opacity-60 text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer"
             >
               {isSaving ? (
                 <>
@@ -334,6 +377,7 @@ export function ReviewModal({
             </button>
           </div>
         </form>
+        )}
       </div>
     </div>
   );
