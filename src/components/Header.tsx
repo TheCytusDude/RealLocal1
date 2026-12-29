@@ -120,14 +120,14 @@ export function Header({
           <div
             role="group"
             aria-label="Language mode"
-            className="cc-capsule-track inline-flex p-0.5 rounded-full bg-[#1e382c]/8 border border-[#1e382c]/12 shrink-0"
+            className="inline-flex items-center p-0.5 rounded-full bg-[#1e382c]/10 border border-[#1e382c]/15 shrink-0 h-8 sm:h-9"
           >
             <button
               type="button"
               data-testid="lang-toggle-en"
               onClick={() => onChangeLang('en')}
               aria-pressed={lang === 'en'}
-              className={`relative min-h-[28px] px-2.5 py-0.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors ${
+              className={`relative h-7 sm:h-8 min-w-[34px] px-2 sm:px-2.5 rounded-full text-[11px] sm:text-xs font-extrabold leading-none flex items-center justify-center cursor-pointer transition-colors ${
                 lang === 'en' ? 'text-[#eff3f0]' : 'text-[#1e382c] hover:text-[#24483a]'
               }`}
             >
@@ -146,7 +146,7 @@ export function Header({
               data-testid="lang-toggle-vn"
               onClick={() => onChangeLang('vn')}
               aria-pressed={lang === 'vn'}
-              className={`relative min-h-[28px] px-2.5 py-0.5 rounded-full text-xs font-extrabold cursor-pointer transition-colors ${
+              className={`relative h-7 sm:h-8 min-w-[34px] px-2 sm:px-2.5 rounded-full text-[11px] sm:text-xs font-extrabold leading-none flex items-center justify-center cursor-pointer transition-colors ${
                 lang === 'vn' ? 'text-[#eff3f0]' : 'text-[#1e382c] hover:text-[#24483a]'
               }`}
             >
@@ -174,33 +174,35 @@ export function Header({
             </span>
           </button>
 
-          {isAuthenticated ? (
-            <div className="flex items-center gap-1.5">
-              {userEmail && (
-                <span className="hidden xl:inline text-xs font-semibold text-[#43574c] max-w-[120px] truncate">
-                  {userEmail}
-                </span>
-              )}
-              <button
-                type="button"
-                onClick={onLogout}
-                className="btn-tactile min-h-[34px] flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/85 hover:bg-white text-[#1e382c] border border-[#1e382c]/15 text-xs font-bold cursor-pointer whitespace-nowrap shrink-0"
-                aria-label={t.logout}
-              >
-                <LogOut aria-hidden="true" className="w-3.5 h-3.5 text-[#24483a]" />
-                <span className="hidden sm:inline">{t.logout}</span>
-              </button>
-            </div>
-          ) : (
-            <GoogleSignInButton
-              dataTestId="header-google-signin-btn"
-              lang={lang}
-              idleLabel={t.signInGoogle}
-              compactIdleLabel={t.signInShort}
-              variant="header"
-              onSignIn={onGoogleSignIn}
-            />
-          )}
+          <div className="hidden sm:flex items-center">
+            {isAuthenticated ? (
+              <div className="flex items-center gap-1.5">
+                {userEmail && (
+                  <span className="hidden xl:inline text-xs font-semibold text-[#43574c] max-w-[120px] truncate">
+                    {userEmail}
+                  </span>
+                )}
+                <button
+                  type="button"
+                  onClick={onLogout}
+                  className="btn-tactile min-h-[34px] flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white/85 hover:bg-white text-[#1e382c] border border-[#1e382c]/15 text-xs font-bold cursor-pointer whitespace-nowrap shrink-0"
+                  aria-label={t.logout}
+                >
+                  <LogOut aria-hidden="true" className="w-3.5 h-3.5 text-[#24483a]" />
+                  <span>{t.logout}</span>
+                </button>
+              </div>
+            ) : (
+              <GoogleSignInButton
+                dataTestId="header-google-signin-btn"
+                lang={lang}
+                idleLabel={t.signInGoogle}
+                compactIdleLabel={t.signInShort}
+                variant="header"
+                onSignIn={onGoogleSignIn}
+              />
+            )}
+          </div>
 
           {/* Mobile Menu Toggle */}
           <button
@@ -272,6 +274,36 @@ export function Header({
               <MapPinPlus aria-hidden="true" className="w-4 h-4" />
               <span>{t.addSpot}</span>
             </button>
+
+            <div className="pt-2 mt-1 border-t border-[#1e382c]/10 flex items-center justify-between gap-2">
+              {isAuthenticated ? (
+                <>
+                  <span className="text-xs font-semibold text-[#43574c] truncate">
+                    {userEmail || (lang === 'vn' ? 'Đã đăng nhập' : 'Signed in')}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      onLogout();
+                    }}
+                    className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-[#1e382c] border border-[#1e382c]/15 text-xs font-bold cursor-pointer shrink-0"
+                  >
+                    <LogOut aria-hidden="true" className="w-3.5 h-3.5 text-[#24483a]" />
+                    <span>{t.logout}</span>
+                  </button>
+                </>
+              ) : (
+                <GoogleSignInButton
+                  dataTestId="mobile-google-signin-btn"
+                  lang={lang}
+                  idleLabel={t.signInGoogle}
+                  compactIdleLabel={t.signInShort}
+                  variant="header"
+                  onSignIn={onGoogleSignIn}
+                />
+              )}
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

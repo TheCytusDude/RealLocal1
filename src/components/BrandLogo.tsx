@@ -24,7 +24,7 @@ export function BrandLogo({
   }, []);
 
   const sizeClass =
-    size === 'sm' ? 'h-9 sm:h-[44px]' : 'h-11 sm:h-[50px]';
+    size === 'sm' ? 'h-8 sm:h-[42px]' : 'h-10 sm:h-[50px]';
 
   const surfaceClass =
     variant === 'dark'
