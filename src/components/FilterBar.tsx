@@ -452,7 +452,7 @@ export function FilterBar({
           data-testid="quick-food-strip"
           role="group"
           aria-label={t.signatureDish}
-          className="scroll-edge-fade-x flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5 pb-0.5 pr-7"
+          className="relative scroll-edge-fade-x flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5 pb-0.5 pr-7"
         >
           <button
             type="button"
@@ -581,7 +581,7 @@ export function FilterBar({
           <span aria-hidden="true" className="h-4 w-px bg-[#dde5e0] mx-0.5 shrink-0" />
 
           {/* Compact Zone Selector integrated into the slim strip */}
-          <div className="shrink-0 flex items-center gap-1.5 bg-[#f2f5f3] border border-[#dde5e0] rounded-lg px-2.5 min-h-[34px] focus-within:border-[#007a4b]">
+          <div className="relative shrink-0 flex items-center gap-1.5 bg-[#f2f5f3] border border-[#dde5e0] rounded-lg px-2.5 min-h-[34px] focus-within:border-[#007a4b]">
             <MapPin aria-hidden="true" className="w-3.5 h-3.5 text-[#006d43] shrink-0" />
             <label htmlFor="zone-filter-select" className="sr-only">
               {t.allZones}
