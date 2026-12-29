@@ -7,13 +7,11 @@ import {
   formatRating,
   formatPriceLevel,
   isMustTryPlace,
-  getPlaceEmbedMapUrl,
-  buildGoogleMapsPlaceUrl,
-  buildGoogleMapsDirectionsUrl,
   getSimpleDishMacrosForPlace,
   getPlaceMacroProfiles,
   extractCleanFoodName
 } from '../utils/directory';
+import { PlaceDetailOsmMap } from './PlaceDetailOsmMap';
 import {
   classifyReviewLanguage,
   ReviewSortOrder,
@@ -153,9 +151,6 @@ export function PlaceDetailModal({
   const bubbles = getRatingBubbles(place.rating);
   const priceInfo = formatPriceLevel(place.priceLevel);
   const isMustTry = isMustTryPlace(place.rating);
-  const embedMapUrl = getPlaceEmbedMapUrl(place);
-  const googleMapsUrl = buildGoogleMapsPlaceUrl(place);
-  const directionsUrl = buildGoogleMapsDirectionsUrl(place);
   const allSpotReviews = reviews.filter((r) => r.placeId === place.id);
   const langScopedSpotReviews = sortAndFilterReviews(allSpotReviews, {
     sortBy: spotReviewSort,
@@ -690,54 +685,8 @@ export function PlaceDetailModal({
             </button>
           </div>
 
-          {/* Embedded Map & Actions */}
-          <div className="flex flex-col gap-3 pt-2 border-t border-[#e5ece7]">
-            <span className="text-xs font-extrabold text-[#006d43] flex items-center gap-1.5 min-w-0">
-              <span aria-hidden="true" className="material-symbols-outlined text-[16px] shrink-0">map</span>
-              <span className="truncate">{t.embeddedMap} — {place.name}</span>
-            </span>
-
-            <div className="photo-frame-inset w-full aspect-[16/10] min-h-[260px] rounded-2xl overflow-hidden border border-[#dde5e0] bg-[#f2f5f3]">
-              <iframe
-                key={`${place.id}-${embedMapUrl}`}
-                src={embedMapUrl}
-                title={`Google Map - ${place.name}`}
-                data-testid={`modal-embed-iframe-${place.id}`}
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="eager"
-                referrerPolicy="strict-origin-when-cross-origin"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-              <a
-                href={directionsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-testid="modal-directions-google-maps-btn"
-                className="btn-tactile min-h-[44px] px-4 py-2.5 rounded-xl bg-[#f2f5f3] hover:bg-[#eaf0ec] text-[#141a17] border border-[#dde5e0] font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span aria-hidden="true" className="material-symbols-outlined text-[17px] text-[#006d43]">
-                  directions
-                </span>
-                <span>{t.directions}</span>
-              </a>
-
-              <a
-                href={googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-testid="modal-open-google-maps-btn"
-                className="cc-plunger-btn min-h-[44px] px-4 py-2.5 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span aria-hidden="true" className="material-symbols-outlined text-[17px]">open_in_new</span>
-                <span>{t.popoutGoogleMaps}</span>
-              </a>
-            </div>
-          </div>
+          {/* Interactive OpenStreetMap / Mapbox Mini-Map & In-App Walking Directions */}
+          <PlaceDetailOsmMap lang={lang} place={place} />
         </div>
       </div>
     </div>

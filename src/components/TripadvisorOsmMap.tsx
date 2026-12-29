@@ -25,6 +25,7 @@ import {
   getRatingBubbles,
   isMustTryPlace
 } from '../utils/directory';
+import { fetchWalkingRoute } from '../utils/osmRouting';
 
 export type OsmMapStyleId = 'positron' | 'liberty' | 'mapbox';
 
@@ -141,124 +142,65 @@ export function TripadvisorOsmMap({
     if (!dest || !map) return;
 
     setRouteLoading(true);
-    let origin: [number, number] = [105.8506, 21.0286]; // Hồ Hoàn Kiếm / Nhà Thờ Lớn center fallback
-    let usedFallbackOrigin = true;
-
-    if (typeof navigator !== 'undefined' && navigator.geolocation) {
-      try {
-        const pos = await new Promise<GeolocationPosition>((resolve, reject) => {
-          navigator.geolocation.getCurrentPosition(resolve, reject, {
-            enableHighAccuracy: true,
-            timeout: 4500,
-            maximumAge: 60000
-          });
-        });
-        const distDeg = Math.hypot(
-          pos.coords.longitude - dest[0],
-          pos.coords.latitude - dest[1]
-        );
-        // Only use GPS when user is reasonably near Hanoi (< ~0.15 deg ~ 16km)
-        if (distDeg < 0.15) {
-          origin = [pos.coords.longitude, pos.coords.latitude];
-          usedFallbackOrigin = false;
-        }
-      } catch {
-        // Silently fall back to Hoàn Kiếm center
-      }
-    }
-
     try {
-      let geometry: { type: 'LineString'; coordinates: [number, number][] } | null = null;
-      let distanceM = 0;
-      let durationS = 0;
-      let provider: 'Mapbox' | 'OSRM' = 'OSRM';
+      const result = await fetchWalkingRoute(dest);
+      if (mapRef.current !== map) return;
 
-      if (MAPBOX_TOKEN) {
-        const mbUrl = `https://api.mapbox.com/directions/v5/mapbox/walking/${origin[0]},${origin[1]};${dest[0]},${dest[1]}?geometries=geojson&overview=full&access_token=${encodeURIComponent(
-          MAPBOX_TOKEN
-        )}`;
-        const mbRes = await fetch(mbUrl);
-        if (mbRes.ok) {
-          const mbData = await mbRes.json();
-          const first = mbData?.routes?.[0];
-          if (first?.geometry?.coordinates?.length) {
-            geometry = first.geometry;
-            distanceM = Number(first.distance || 0);
-            durationS = Number(first.duration || 0);
-            provider = 'Mapbox';
+      const applyLayers = () => {
+        if (mapRef.current !== map) return;
+        clearRouteOverlay();
+
+        map.addSource('reallocal-route-source', {
+          type: 'geojson',
+          data: {
+            type: 'Feature',
+            properties: {},
+            geometry: result.geometry
           }
-        }
-      }
-
-      if (!geometry) {
-        const osrmUrl = `https://router.project-osrm.org/route/v1/foot/${origin[0]},${origin[1]};${dest[0]},${dest[1]}?overview=full&geometries=geojson`;
-        const osrmRes = await fetch(osrmUrl);
-        if (osrmRes.ok) {
-          const osrmData = await osrmRes.json();
-          const first = osrmData?.routes?.[0];
-          if (first?.geometry?.coordinates?.length) {
-            geometry = first.geometry;
-            distanceM = Number(first.distance || 0);
-            durationS = Number(first.duration || 0);
-            provider = 'OSRM';
+        });
+        map.addLayer({
+          id: 'reallocal-route-casing',
+          type: 'line',
+          source: 'reallocal-route-source',
+          layout: { 'line-join': 'round', 'line-cap': 'round' },
+          paint: { 'line-color': '#ffffff', 'line-width': 7, 'line-opacity': 0.92 }
+        });
+        map.addLayer({
+          id: 'reallocal-route-line',
+          type: 'line',
+          source: 'reallocal-route-source',
+          layout: { 'line-join': 'round', 'line-cap': 'round' },
+          paint: {
+            'line-color': '#007a4b',
+            'line-width': 4,
+            'line-dasharray': [1.2, 1.2]
           }
-        }
+        });
+
+        const dotEl = document.createElement('div');
+        dotEl.className = 'w-3.5 h-3.5 rounded-full bg-[#2563eb] border-2 border-white shadow-md';
+        originMarkerRef.current = new maplibregl.Marker({ element: dotEl })
+          .setLngLat(result.origin)
+          .addTo(map);
+
+        const bounds = new maplibregl.LngLatBounds(result.origin, result.origin);
+        result.geometry.coordinates.forEach((pt) => bounds.extend(pt));
+        map.fitBounds(bounds, { padding: { top: 64, bottom: 190, left: 48, right: 48 }, maxZoom: 16.5, duration: 600 });
+
+        setRouteInfo({
+          placeId: target.id,
+          distanceM: result.distanceM,
+          durationMin: result.durationMin,
+          usedFallbackOrigin: result.usedFallbackOrigin,
+          provider: result.provider
+        });
+      };
+
+      if (map.isStyleLoaded()) {
+        applyLayers();
+      } else {
+        map.once('load', applyLayers);
       }
-
-      if (!geometry) {
-        // Straight-line fallback so button always gives immediate feedback
-        geometry = { type: 'LineString', coordinates: [origin, dest] };
-        const dx = (dest[0] - origin[0]) * 103000;
-        const dy = (dest[1] - origin[1]) * 111000;
-        distanceM = Math.round(Math.hypot(dx, dy));
-        durationS = distanceM / 1.3;
-      }
-
-      clearRouteOverlay();
-      map.addSource('reallocal-route-source', {
-        type: 'geojson',
-        data: {
-          type: 'Feature',
-          properties: {},
-          geometry
-        }
-      });
-      map.addLayer({
-        id: 'reallocal-route-casing',
-        type: 'line',
-        source: 'reallocal-route-source',
-        layout: { 'line-join': 'round', 'line-cap': 'round' },
-        paint: { 'line-color': '#ffffff', 'line-width': 7, 'line-opacity': 0.92 }
-      });
-      map.addLayer({
-        id: 'reallocal-route-line',
-        type: 'line',
-        source: 'reallocal-route-source',
-        layout: { 'line-join': 'round', 'line-cap': 'round' },
-        paint: {
-          'line-color': '#007a4b',
-          'line-width': 4,
-          'line-dasharray': [1.2, 1.2]
-        }
-      });
-
-      const dotEl = document.createElement('div');
-      dotEl.className = 'w-3.5 h-3.5 rounded-full bg-[#2563eb] border-2 border-white shadow-md';
-      originMarkerRef.current = new maplibregl.Marker({ element: dotEl })
-        .setLngLat(origin)
-        .addTo(map);
-
-      const bounds = new maplibregl.LngLatBounds(origin, origin);
-      geometry.coordinates.forEach((pt) => bounds.extend(pt));
-      map.fitBounds(bounds, { padding: { top: 64, bottom: 190, left: 48, right: 48 }, maxZoom: 16.5, duration: 600 });
-
-      setRouteInfo({
-        placeId: target.id,
-        distanceM: Math.round(distanceM),
-        durationMin: Math.max(1, Math.round(durationS / 60)),
-        usedFallbackOrigin,
-        provider
-      });
     } catch {
       // ignore network errors silently
     } finally {
