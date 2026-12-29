@@ -9,6 +9,7 @@ import { getTranslations } from '../utils/i18n';
 import { MOTION_CURVE_OUT_EXPO } from '../utils/motion';
 import { InteractiveStarRating } from './InteractiveStarRating';
 import { GoogleSignInButton } from './GoogleSignInButton';
+import { validateReviewText } from '../utils/reviewModeration';
 
 interface TasteNoteFormProps {
   lang: Language;
@@ -83,6 +84,11 @@ export function TasteNoteForm({
 
     if (!trimmedComment) {
       setErrorMessage(t.errComment);
+      return;
+    }
+    const moderationErr = validateReviewText(trimmedComment, lang);
+    if (moderationErr) {
+      setErrorMessage(moderationErr);
       return;
     }
     if (!trimmedAuthor) {

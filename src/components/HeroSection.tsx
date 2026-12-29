@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, ArrowUpRight, Search, Star, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, MapPinPlus, Search, Star, X } from 'lucide-react';
 import heroDuskBg from '../assets/images/hero_hoankiem_dusk_1796900377233.jpg';
 import { Language, Place } from '../types';
 import { extractCleanFoodName } from '../utils/directory';
@@ -15,6 +15,7 @@ interface HeroSectionProps {
   liveSummary?: LiveSyncSummary;
   places?: Place[];
   onSelectSpot?: (placeId: string) => void;
+  onOpenAddPlace?: () => void;
 }
 
 const QUICK_PROMPTS: Array<{ query: string; labelEn: string; labelVn: string }> = [
@@ -31,7 +32,8 @@ export function HeroSection({
   onSearchChange,
   onClearSearch,
   places = [],
-  onSelectSpot
+  onSelectSpot,
+  onOpenAddPlace
 }: HeroSectionProps) {
   const t = getTranslations(lang).hero;
   const shouldReduceMotion = Boolean(useReducedMotion());
@@ -140,12 +142,13 @@ export function HeroSection({
           {minimalSubtitle}
         </p>
 
-        {/* Single Clean Search Pill */}
+        {/* Search Pill + Inline Add Spot Button */}
+        <div className="relative w-full max-w-2xl mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
         <form
           ref={searchWrapperRef}
           onSubmit={handleSubmit}
           data-testid="hero-search-bar"
-          className="relative w-full max-w-xl mt-6"
+          className="relative flex-1 min-w-0"
         >
           <div
             className={`flex items-center gap-1.5 rounded-full bg-white p-1.5 pl-4 shadow-[0_12px_36px_-12px_rgba(0,0,0,0.45)] border transition-colors ${
@@ -278,6 +281,19 @@ export function HeroSection({
             )}
           </AnimatePresence>
         </form>
+
+        {onOpenAddPlace && (
+          <button
+            type="button"
+            data-testid="hero-add-spot-btn"
+            onClick={onOpenAddPlace}
+            className="h-[52px] sm:h-[54px] px-4 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-sm text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors cursor-pointer whitespace-nowrap"
+          >
+            <MapPinPlus aria-hidden="true" className="w-4 h-4 shrink-0" />
+            <span>{lang === 'vn' ? 'Thêm quán' : 'Add Spot'}</span>
+          </button>
+        )}
+        </div>
 
         {/* Quiet Quick-Dish Pills (single-row swipe on mobile) */}
         <div className="mt-4 w-full flex items-center gap-2 overflow-x-auto no-scrollbar sm:flex-wrap sm:justify-center pb-0.5">

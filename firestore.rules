@@ -124,7 +124,8 @@ service cloud.firestore {
         data.isAnonymous is bool && data.isAnonymous == false &&
         data.role in ['Local resident', 'Visitor'] &&
         data.rating is number && data.rating >= 0 && data.rating <= 5 &&
-        data.comment is string && data.comment.size() >= 1 && data.comment.size() <= 1000;
+        data.comment is string && data.comment.size() >= 10 && data.comment.size() <= 1000 &&
+        !data.comment.matches('(?i).*(https?://|www\\.|bit\\.ly|tinyurl\\.com|t\\.me|zalo\\.me|[a-z0-9-]+\\.(com|net|org|vn|io|xyz|click|info|shop)).*');
     }
 
     function isValidContributor(data) {
@@ -136,7 +137,7 @@ service cloud.firestore {
         ]) &&
         data.uid is string && data.uid == request.auth.uid &&
         data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80 &&
-        data.role in ['Local Guide', 'Food Reviewer', 'Community Admin'] &&
+        data.role in ['Local Guide', 'Food Reviewer'] &&
         data.badges is list && data.badges.size() <= 10 &&
         (data.badges.size() == 0 || data.badges[0] is string) &&
         data.verifiedReviewsCount is number && data.verifiedReviewsCount >= 0 &&
@@ -149,21 +150,22 @@ service cloud.firestore {
 
     match /places/{placeId} {
       allow read: if true;
-      allow create, update: if isSignedIn() && isValidId(placeId) && isValidPlace(incoming());
+      allow create: if isSignedIn() && isValidId(placeId) && isValidPlace(incoming()) && ('uid' in incoming()) && incoming().uid == request.auth.uid;
+      allow update: if isSignedIn() && isValidId(placeId) && isValidPlace(incoming()) && ('uid' in existing()) && existing().uid == request.auth.uid && incoming().uid == existing().uid;
       allow delete: if isSignedIn() && isValidId(placeId) && ('uid' in existing()) && existing().uid == request.auth.uid;
     }
 
     match /reviews/{reviewId} {
       allow read: if true;
       allow create: if isSignedIn() && isValidId(reviewId) && isValidReview(incoming());
-      allow update: if isSignedIn() && isValidId(reviewId) && existing().uid == request.auth.uid && isValidReview(incoming());
+      allow update: if isSignedIn() && isValidId(reviewId) && existing().uid == request.auth.uid && incoming().uid == existing().uid && isValidReview(incoming());
       allow delete: if isSignedIn() && isValidId(reviewId) && existing().uid == request.auth.uid;
     }
 
     match /contributors/{contributorId} {
       allow read: if true;
       allow create: if isSignedIn() && isValidId(contributorId) && isValidContributor(incoming());
-      allow update: if isSignedIn() && isValidId(contributorId) && existing().uid == request.auth.uid && isValidContributor(incoming());
+      allow update: if isSignedIn() && isValidId(contributorId) && existing().uid == request.auth.uid && incoming().uid == existing().uid && isValidContributor(incoming());
       allow delete: if isSignedIn() && isValidId(contributorId) && existing().uid == request.auth.uid;
     }
   }

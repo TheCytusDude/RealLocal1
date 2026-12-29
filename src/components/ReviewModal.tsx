@@ -4,6 +4,7 @@ import { REVIEW_CONSTRAINTS, formatFirestoreUserError } from '../firebase';
 import { clampRating, extractCleanFoodName, formatRating } from '../utils/directory';
 import { getTranslations } from '../utils/i18n';
 import { InteractiveStarRating } from './InteractiveStarRating';
+import { validateReviewText } from '../utils/reviewModeration';
 
 export interface ReviewFormPayload {
   placeId: string;
@@ -107,6 +108,11 @@ export function ReviewModal({
     }
     if (!trimmedComment) {
       setErrorMessage(t.errComment);
+      return;
+    }
+    const moderationErr = validateReviewText(trimmedComment, lang);
+    if (moderationErr) {
+      setErrorMessage(moderationErr);
       return;
     }
 

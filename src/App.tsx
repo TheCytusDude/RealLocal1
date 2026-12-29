@@ -1271,6 +1271,10 @@ export default function App() {
           onClearSearch={handleClearSearch}
           liveSummary={liveSummary}
           places={places}
+          onOpenAddPlace={() => {
+            setEditingPlace(null);
+            setPlaceModalOpen(true);
+          }}
           onSelectSpot={(spotId) => {
             handleSelectPlace(spotId);
             setDetailModalPlaceId(spotId);
