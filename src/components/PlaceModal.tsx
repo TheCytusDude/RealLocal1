@@ -652,7 +652,7 @@ export function PlaceModal({
 
   return (
     <div
-      className="modal-backdrop-enter fixed inset-0 z-[60] bg-[#141a17]/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+      className="modal-backdrop-enter fixed inset-0 z-[60] bg-[#141a17]/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -660,9 +660,13 @@ export function PlaceModal({
       data-testid="place-modal"
     >
       <div
-        className="modal-panel-enter relative overflow-hidden bg-white rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-beautiful-lg border border-[#dde5e0] my-8 max-h-[92vh] overflow-y-auto"
+        className="modal-panel-enter relative overflow-hidden bg-white rounded-t-3xl sm:rounded-2xl max-w-2xl w-full p-5 sm:p-7 shadow-beautiful-lg border border-[#dde5e0] my-0 sm:my-8 max-h-[92dvh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Mobile grab handle */}
+        <div aria-hidden="true" className="sm:hidden w-full flex justify-center -mt-2 mb-3">
+          <span className="w-10 h-1 rounded-full bg-[#c9d4cd]" />
+        </div>
         {(isSaving || isFetchingMaps) && (
           <div
             className="absolute top-0 left-0 right-0 h-1 bg-[#dde5e0] overflow-hidden"
@@ -747,11 +751,11 @@ export function PlaceModal({
                 onChange={(e) => setGoogleMapsUrl(e.target.value)}
                 placeholder={
                   lang === 'vn'
-                    ? 'Tùy chọn: dán link Google Maps (hoặc nhập tên + địa chỉ bên dưới)'
-                    : 'Optional: paste Google Maps link (or enter name + address below)'
+                    ? 'Tùy chọn: dán link Google Maps'
+                    : 'Optional: paste Google Maps link'
                 }
                 maxLength={600}
-                className="flex-1 min-h-[44px] px-3.5 rounded-xl bg-white text-[#141a17] text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+                className="flex-1 min-h-[44px] px-3.5 rounded-xl bg-white text-[#141a17] text-base sm:text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
               />
               <button
                 type="button"
@@ -815,7 +819,7 @@ export function PlaceModal({
                 onChange={(e) => setName(e.target.value)}
                 placeholder={t.spotNamePlaceholder}
                 maxLength={120}
-                className="min-h-[44px] px-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+                className="min-h-[44px] px-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-base sm:text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
                 required
               />
             </div>
@@ -836,7 +840,7 @@ export function PlaceModal({
                 onChange={(e) => setFeaturedDish(e.target.value)}
                 placeholder={t.featuredDishPlaceholder}
                 maxLength={160}
-                className="min-h-[44px] px-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+                className="min-h-[44px] px-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-base sm:text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
                 required
               />
             </div>
@@ -856,7 +860,7 @@ export function PlaceModal({
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder={t.streetAddressPlaceholder}
                 maxLength={200}
-                className="min-h-[44px] px-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+                className="min-h-[44px] px-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-base sm:text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
                 required
               />
             </div>
@@ -1123,11 +1127,11 @@ export function PlaceModal({
           )}
 
           {/* Submit & Cancel Actions */}
-          <div className="pt-4 border-t border-[#eaf0ec] flex items-center justify-end gap-3">
+          <div className="pt-4 border-t border-[#eaf0ec] flex items-center justify-end gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="btn-tactile min-h-[44px] px-5 py-2.5 rounded-xl bg-[#eaf0ec] hover:bg-[#dde5e0] text-[#141a17] font-bold text-sm cursor-pointer"
+              className="btn-tactile flex-1 sm:flex-none min-h-[46px] px-5 py-2.5 rounded-xl bg-[#eaf0ec] hover:bg-[#dde5e0] text-[#141a17] font-bold text-sm cursor-pointer"
             >
               {t.cancel}
             </button>
@@ -1135,7 +1139,7 @@ export function PlaceModal({
               type="submit"
               data-testid="place-modal-submit-btn"
               disabled={isSaving || isFetchingMaps}
-              className="cc-plunger-btn cta-primary-accent min-h-[44px] px-6 py-2.5 rounded-xl bg-[#007a4b] hover:bg-[#006d43] disabled:opacity-60 text-white font-bold text-sm flex items-center gap-2 cursor-pointer"
+              className="cc-plunger-btn cta-primary-accent flex-1 sm:flex-none min-h-[46px] px-6 py-2.5 rounded-xl bg-[#007a4b] hover:bg-[#006d43] disabled:opacity-60 text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer"
             >
               {isSaving ? (
                 <>

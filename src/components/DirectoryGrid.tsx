@@ -769,12 +769,12 @@ export function DirectoryGrid({
                 transition={{ duration: shouldReduceMotion ? 0 : 0.16, ease: MOTION_CURVE_OUT_EXPO }}
                 className="flex flex-col gap-3"
               >
-                {/* Mobile List / Map Switcher */}
-                <div className="flex lg:hidden items-center justify-between gap-2 bg-white border border-[#dde5e0] rounded-xl p-1">
+                {/* Mobile List / Map Switcher (sticky thumb bar) */}
+                <div className="sticky top-[62px] z-20 flex lg:hidden items-center justify-between gap-2 bg-white/95 backdrop-blur-md border border-[#dde5e0] rounded-xl p-1 shadow-xs">
                   <button
                     type="button"
                     onClick={() => setMobileMapPane('map')}
-                    className={`flex-1 h-9 rounded-lg text-xs font-bold transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 ${
+                    className={`flex-1 min-h-[42px] rounded-lg text-xs font-bold transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 ${
                       mobileMapPane === 'map'
                         ? 'bg-[#006d43] text-white'
                         : 'text-[#45544c] hover:bg-[#f2f5f3]'
@@ -786,7 +786,7 @@ export function DirectoryGrid({
                   <button
                     type="button"
                     onClick={() => setMobileMapPane('list')}
-                    className={`flex-1 h-9 rounded-lg text-xs font-bold transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 ${
+                    className={`flex-1 min-h-[42px] rounded-lg text-xs font-bold transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 ${
                       mobileMapPane === 'list'
                         ? 'bg-[#006d43] text-white'
                         : 'text-[#45544c] hover:bg-[#f2f5f3]'

@@ -101,7 +101,7 @@ export function HeroSection({
   return (
     <section
       data-testid="hero-section"
-      className="relative w-full min-h-[380px] sm:min-h-[420px] flex items-center justify-center pt-24 pb-12 sm:pt-28 sm:pb-14 px-4 md:px-6 bg-[#141a17]"
+      className="relative w-full min-h-[320px] sm:min-h-[410px] flex items-center justify-center pt-20 pb-8 sm:pt-28 sm:pb-14 px-4 md:px-6 bg-[#141a17]"
     >
       {/* Calm atmospheric backdrop with simple gradient scrim */}
       <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -172,13 +172,13 @@ export function HeroSection({
               }}
               placeholder={
                 lang === 'vn'
-                  ? 'Tìm món ăn hoặc tên quán (vd: phở, bún chả, cà phê)...'
-                  : 'Search dishes or spots (e.g. phở, bún chả, coffee)...'
+                  ? 'Tìm món ăn hoặc tên quán...'
+                  : 'Search dishes or spots...'
               }
               aria-label={t.searchAria}
               aria-expanded={isFocused}
               data-testid="hero-search-input"
-              className="flex-1 min-w-0 h-10 bg-transparent text-sm text-[#141a17] placeholder:text-[#66736b] focus:outline-none"
+              className="flex-1 min-w-0 h-11 sm:h-10 bg-transparent text-base sm:text-sm text-[#141a17] placeholder:text-[#66736b] focus:outline-none"
             />
 
             <AnimatePresence>
@@ -279,15 +279,15 @@ export function HeroSection({
           </AnimatePresence>
         </form>
 
-        {/* Quiet Quick-Dish Pills */}
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+        {/* Quiet Quick-Dish Pills (single-row swipe on mobile) */}
+        <div className="mt-4 w-full flex items-center gap-2 overflow-x-auto no-scrollbar sm:flex-wrap sm:justify-center pb-0.5">
           {QUICK_PROMPTS.map((item, idx) => (
             <button
               key={item.query}
               type="button"
               data-testid={idx === 0 ? 'hero-animated-prompt' : undefined}
               onClick={() => handleApplyQuickPrompt(item.query)}
-              className="px-3 py-1 rounded-full bg-white/12 hover:bg-white/22 border border-white/20 text-[#f8faf9] text-xs font-medium backdrop-blur-xs transition-colors cursor-pointer"
+              className="shrink-0 whitespace-nowrap px-3 py-1.5 sm:py-1 rounded-full bg-white/12 hover:bg-white/22 border border-white/20 text-[#f8faf9] text-xs font-medium backdrop-blur-xs transition-colors cursor-pointer"
             >
               {lang === 'vn' ? item.labelVn : item.labelEn}
             </button>
