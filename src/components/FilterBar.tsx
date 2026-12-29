@@ -5,7 +5,6 @@ import {
   ChevronDown,
   Flame,
   MapPin,
-  RefreshCw,
   RotateCcw,
   SlidersHorizontal,
   Sparkles,
@@ -15,7 +14,6 @@ import {
   X
 } from 'lucide-react';
 import {
-  DailySyncSnapshot,
   FilterState,
   Place,
   Zone,
@@ -50,9 +48,6 @@ interface FilterBarProps {
   filledCount: number;
   openSlotCount: number;
   matchingCount: number;
-  dailySync?: DailySyncSnapshot | null;
-  dailySyncLoading?: boolean;
-  onRefreshDailySync?: () => void;
   onFilterChange: (filters: FilterState) => void;
   onResetFilters: () => void;
 }
@@ -105,9 +100,6 @@ export function FilterBar({
   filledCount,
   openSlotCount,
   matchingCount,
-  dailySync,
-  dailySyncLoading = false,
-  onRefreshDailySync,
   onFilterChange,
   onResetFilters
 }: FilterBarProps) {
@@ -774,48 +766,8 @@ export function FilterBar({
                 </div>
               </div>
 
-              {/* Column 3: Real-Time Price Budget, Food Macros (Daily Firecrawl Sync) & Rating/Badges */}
+              {/* Column 3: Real-Time Price Budget, Food Macros & Rating/Badges */}
               <div className="flex flex-col gap-4">
-                {/* Daily Live Sync Status Header */}
-                <div
-                  data-testid="daily-sync-status-bar"
-                  className="p-2.5 rounded-xl bg-[#eef8f3] border border-[#cde7da] flex items-center justify-between gap-2 text-[11px]"
-                >
-                  <div className="min-w-0">
-                    <div className="font-extrabold text-[#006d43] truncate">
-                      {dailySync?.engine === 'firecrawl' ? t.dailySyncFirecrawl : t.dailySyncBadge}
-                    </div>
-                    <div className="text-[#45544c] tabular-nums truncate">
-                      {dailySync?.date
-                        ? `${dailySync.date}${
-                            dailySync.updatedCount > 0
-                              ? lang === 'vn'
-                                ? ` · ${dailySync.updatedCount} quán cập nhật`
-                                : ` · ${dailySync.updatedCount} live updates`
-                              : ''
-                          }`
-                        : lang === 'vn'
-                        ? 'Đồng bộ giá & macro hằng ngày'
-                        : 'Daily verified VND & macro data'}
-                    </div>
-                  </div>
-                  {onRefreshDailySync && (
-                    <button
-                      type="button"
-                      disabled={dailySyncLoading}
-                      onClick={onRefreshDailySync}
-                      data-testid="daily-sync-refresh-btn"
-                      className="btn-tactile shrink-0 min-h-[30px] px-2.5 py-1 rounded-lg bg-white hover:bg-[#e6f4ee] border border-[#cde7da] text-[#006d43] font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-60"
-                    >
-                      <RefreshCw
-                        aria-hidden="true"
-                        className={`w-3 h-3 ${dailySyncLoading ? 'animate-spin' : ''}`}
-                      />
-                      <span>{dailySyncLoading ? t.dailySyncRefreshing : t.dailySyncRefreshBtn}</span>
-                    </button>
-                  )}
-                </div>
-
                 {/* Price Tier + Real-Time VND Budget Cap */}
                 <div className="flex flex-col gap-2">
                   <div className="flex items-center justify-between gap-2">

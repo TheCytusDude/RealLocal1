@@ -221,7 +221,6 @@ export default function App() {
     reviewId: string;
   }>({ active: false, reviewLang: 'all', source: 'all', placeId: '', reviewId: '' });
   const [dailySync, setDailySync] = useState<DailySyncSnapshot | null>(null);
-  const [dailySyncLoading, setDailySyncLoading] = useState<boolean>(false);
 
   const [lang, setLang] = useState<Language>(() => getInitialLanguage());
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
@@ -274,12 +273,10 @@ export default function App() {
     }
   }, []);
 
-  // Non-blocking Daily Real-Time Price & Macro sync (Firecrawl / Live verified)
-  const loadDailySync = useCallback(async (forceRefresh = false): Promise<DailySyncSnapshot | null> => {
-    setDailySyncLoading(true);
+  // Silent background Daily Real-Time Price & Macro sync (Firecrawl / Vercel Cron)
+  const loadDailySync = useCallback(async (): Promise<DailySyncSnapshot | null> => {
     try {
-      const endpoint = forceRefresh ? '/api/daily-sync?refresh=1' : '/api/daily-sync';
-      const resp = await fetch(endpoint);
+      const resp = await fetch('/api/daily-sync');
       const contentType = resp.headers.get('content-type') || '';
       if (!resp.ok || !contentType.includes('application/json')) return null;
       const json = (await resp.json()) as DailySyncSnapshot & { ok?: boolean };
@@ -291,14 +288,12 @@ export default function App() {
     } catch {
       // Offline or static preview fallback; keep bundled verified data cleanly
       return null;
-    } finally {
-      setDailySyncLoading(false);
     }
   }, []);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      void loadDailySync(false);
+      void loadDailySync();
     }, 350);
     return () => window.clearTimeout(timer);
   }, [loadDailySync]);
@@ -1383,26 +1378,6 @@ export default function App() {
             filledCount={filledStallCount}
             openSlotCount={places.length - filledStallCount}
             matchingCount={filteredPlaces.length}
-            dailySync={dailySync}
-            dailySyncLoading={dailySyncLoading}
-            onRefreshDailySync={() => {
-              void loadDailySync(true).then((snapshot) => {
-                if (snapshot) {
-                  showToast(
-                    lang === 'vn'
-                      ? `Đã cập nhật dữ liệu giá & macro (${snapshot.date})!`
-                      : `Synced daily prices & macros (${snapshot.date})!`
-                  );
-                } else {
-                  showToast(
-                    lang === 'vn'
-                      ? 'API đồng bộ hằng ngày chưa sẵn sàng — đang dùng dữ liệu đã kiểm chứng.'
-                      : 'Daily sync endpoint unavailable — using verified baseline data.',
-                    'info'
-                  );
-                }
-              });
-            }}
             onFilterChange={handleFilterChange}
             onResetFilters={handleResetFilters}
           />
