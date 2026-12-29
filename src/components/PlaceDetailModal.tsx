@@ -174,7 +174,7 @@ export function PlaceDetailModal({
 
   return (
     <div
-      className="modal-backdrop-enter fixed inset-0 z-50 bg-[#141a17]/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+      className="modal-backdrop-enter fixed inset-0 z-50 bg-[#141a17]/45 backdrop-blur-[2px] flex items-end lg:items-stretch lg:justify-end"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -182,11 +182,19 @@ export function PlaceDetailModal({
       data-testid="place-detail-modal"
     >
       <div
-        className="modal-panel-enter bg-white rounded-3xl max-w-5xl w-full shadow-beautiful-lg border border-[#dde5e0] overflow-hidden my-6 max-h-[92vh] flex flex-col"
+        className="modal-panel-enter bg-white w-full max-h-[92vh] lg:max-h-full lg:h-full lg:max-w-[600px] rounded-t-3xl lg:rounded-none lg:rounded-l-2xl shadow-[0_0_48px_rgba(20,26,23,0.22)] border-t lg:border-t-0 lg:border-l border-[#dde5e0] overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Mobile Bottom Sheet Grab Handle */}
+        <div
+          aria-hidden="true"
+          className="lg:hidden w-full flex justify-center pt-2.5 pb-1 bg-[#141a17] shrink-0"
+        >
+          <span className="w-10 h-1 rounded-full bg-white/35" />
+        </div>
+
         {/* Top Hero Image & Badges Header */}
-        <div className="relative min-h-[220px] sm:min-h-[248px] w-full bg-[#141a17] shrink-0 flex flex-col justify-between p-4 sm:p-5 gap-4 sm:gap-6 overflow-hidden">
+        <div className="relative min-h-[200px] sm:min-h-[224px] w-full bg-[#141a17] shrink-0 flex flex-col justify-between p-4 sm:p-5 gap-4 overflow-hidden">
           <img
             key={heroImageSrc}
             src={heroImageSrc}
@@ -317,10 +325,10 @@ export function PlaceDetailModal({
           </div>
         )}
 
-        {/* Scrollable Body */}
-        <div className="p-5 sm:p-7 overflow-y-auto flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Left Column */}
-          <div className="lg:col-span-6 flex flex-col gap-4">
+        {/* Scrollable Body (clean single-column Swiss editorial flow for Drawer/Sheet) */}
+        <div className="p-4 sm:p-6 overflow-y-auto flex-1 flex flex-col gap-5">
+          {/* Primary Column */}
+          <div className="flex flex-col gap-4">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-extrabold text-[#006d43] flex items-center gap-1.5">
                 <span aria-hidden="true" className="material-symbols-outlined text-[16px]">info</span>
@@ -682,8 +690,8 @@ export function PlaceDetailModal({
             </button>
           </div>
 
-          {/* Right Column: Minimal Live Google Map + Turn-by-Turn Directions + Open in Google Maps ONLY */}
-          <div className="lg:col-span-6 flex flex-col gap-3">
+          {/* Embedded Map & Actions */}
+          <div className="flex flex-col gap-3 pt-2 border-t border-[#e5ece7]">
             <span className="text-xs font-extrabold text-[#006d43] flex items-center gap-1.5 min-w-0">
               <span aria-hidden="true" className="material-symbols-outlined text-[16px] shrink-0">map</span>
               <span className="truncate">{t.embeddedMap} — {place.name}</span>

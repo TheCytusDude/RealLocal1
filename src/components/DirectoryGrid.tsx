@@ -845,23 +845,24 @@ export function DirectoryGrid({
                           onClick={() => onSelectPlace(place.id)}
                           className={`w-full rounded-xl p-2.5 border transition-all cursor-pointer flex gap-3 ${
                             isSelected
-                              ? 'bg-[#eef8f3] border-[#00aa6c] shadow-[0_4px_14px_rgba(0,109,67,0.12)]'
+                              ? 'bg-[#f1faf5] border-[#00aa6c] ring-1 ring-[#00aa6c]/25'
                               : isHovered
-                              ? 'bg-white border-[#007a4b] shadow-sm'
-                              : 'bg-white border-[#dde5e0] hover:border-[#9eb5a6]'
+                              ? 'bg-white border-[#007a4b]'
+                              : 'bg-white border-[#e2e9e4] hover:border-[#9eb5a6]'
                           }`}
                           data-testid={`map-list-item-${place.id}`}
                         >
-                          <div className="relative w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-[#eef3f0]">
+                          <div className="relative w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-[#eef3f0] ring-1 ring-inset ring-black/5">
                             <img
                               src={place.imageUrl}
                               alt={place.name}
                               loading="lazy"
+                              decoding="async"
                               referrerPolicy="no-referrer"
                               className="w-full h-full object-cover"
                             />
                             {isMustTryPlace(ratingVal) && (
-                              <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-[#00aa6c] text-white text-[9px] font-extrabold uppercase">
+                              <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-[#006d43]/95 backdrop-blur-xs text-white text-[9px] font-extrabold uppercase tracking-wide">
                                 {t.mustTry}
                               </span>
                             )}
@@ -870,13 +871,13 @@ export function DirectoryGrid({
                           <div className="min-w-0 flex-1 flex flex-col justify-between">
                             <div>
                               <div className="flex items-center justify-between gap-2">
-                                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#007a4b] truncate">
+                                <span className="text-[10px] font-extrabold uppercase tracking-[0.06em] text-[#006d43] truncate">
                                   {place.zone}
                                 </span>
-                                <span className="inline-flex items-center gap-0.5 text-[11px] font-extrabold text-[#141a17] tabular-nums shrink-0">
-                                  <Star className="w-3 h-3 fill-[#00aa6c] text-[#00aa6c]" />
+                                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-[#f2f7f4] text-[10.5px] font-extrabold text-[#141a17] tabular-nums shrink-0">
+                                  <Star className="w-2.5 h-2.5 fill-[#00aa6c] text-[#00aa6c]" />
                                   {formatRating(ratingVal)}
-                                  <span className="font-normal text-[#525e55]">
+                                  <span className="font-medium text-[#525e55]">
                                     ({reviewTotal.toLocaleString()})
                                   </span>
                                 </span>

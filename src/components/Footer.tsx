@@ -222,10 +222,17 @@ export function Footer({
           </div>
         </div>
 
-        {/* Bottom Divider & Legal Line */}
-        <div className="pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#eff3f0]/70">
-          <span>{t.copyright}</span>
-          <span>Hoàn Kiếm, Hà Nội</span>
+        {/* Bottom Divider, Data Attribution & Legal Line */}
+        <div className="pt-6 border-t border-white/15 flex flex-col gap-2 text-xs text-[#eff3f0]/70">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>{t.copyright}</span>
+            <span>Hoàn Kiếm, Hà Nội</span>
+          </div>
+          <p className="text-[11px] text-[#eff3f0]/55 text-center sm:text-left leading-relaxed">
+            {lang === 'vn'
+              ? 'Bản đồ © OpenStreetMap contributors · OpenFreeMap. Giờ mở cửa, giá cả, thông tin chay/Halal và đánh giá do cộng đồng tổng hợp — vui lòng xác nhận trực tiếp tại quán nếu bạn có dị ứng thực phẩm.'
+              : 'Map data © OpenStreetMap contributors · OpenFreeMap. Hours, prices, dietary tags, and ratings are community-curated and may change — please verify directly with vendors for allergens.'}
+          </p>
         </div>
       </div>
     </footer>

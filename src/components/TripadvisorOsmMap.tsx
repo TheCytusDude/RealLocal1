@@ -120,6 +120,11 @@ export function TripadvisorOsmMap({
     return mappablePlaces.find((m) => m.place.id === id)?.place || null;
   }, [mappablePlaces, selectedPlaceId]);
 
+  const hoveredPlace = useMemo(() => {
+    if (!hoveredPlaceId || hoveredPlaceId === selectedPlaceId) return null;
+    return mappablePlaces.find((m) => m.place.id === hoveredPlaceId)?.place || null;
+  }, [mappablePlaces, hoveredPlaceId, selectedPlaceId]);
+
   const copy = useMemo(
     () =>
       lang === 'vn'
@@ -403,13 +408,13 @@ export function TripadvisorOsmMap({
       {/* MapLibre GL Canvas */}
       <div ref={containerRef} className="w-full h-full" />
 
-      {/* Top-Left Floating Toolbar: Style Switcher + 3D + Fit Bounds */}
+      {/* Top-Left Floating Toolbar: Style Switcher + 3D + Fit Bounds (Liquid Glass + Swiss hairline) */}
       <div className="absolute top-3 left-3 z-20 flex flex-wrap items-center gap-1.5 max-w-[calc(100%-64px)]">
         <div className="relative">
           <button
             type="button"
             onClick={() => setStyleMenuOpen((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-white/95 backdrop-blur-md border border-[#d6e0d9] shadow-sm text-[11px] font-bold text-[#141a17] hover:border-[#007a4b] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-white/82 backdrop-blur-md border border-white/70 ring-1 ring-[#141a17]/10 shadow-[0_4px_16px_rgba(20,26,23,0.10)] text-[11px] font-bold text-[#141a17] hover:bg-white/95 transition-colors cursor-pointer"
             data-testid="osm-style-trigger"
           >
             <Layers className="w-3.5 h-3.5 text-[#007a4b]" />
@@ -477,10 +482,10 @@ export function TripadvisorOsmMap({
           onClick={() => setIs3D((prev) => !prev)}
           aria-pressed={is3D}
           title={copy.toggle3D}
-          className={`inline-flex items-center gap-1 h-8 px-2.5 rounded-lg backdrop-blur-md border shadow-sm text-[11px] font-bold transition-colors cursor-pointer ${
+          className={`inline-flex items-center gap-1 h-8 px-2.5 rounded-lg backdrop-blur-md border shadow-[0_4px_16px_rgba(20,26,23,0.10)] text-[11px] font-bold transition-colors cursor-pointer ${
             is3D
-              ? 'bg-[#006d43] border-[#006d43] text-white'
-              : 'bg-white/95 border-[#d6e0d9] text-[#141a17] hover:border-[#007a4b]'
+              ? 'bg-[#006d43]/95 border-[#006d43] text-white'
+              : 'bg-white/82 border-white/70 ring-1 ring-[#141a17]/10 text-[#141a17] hover:bg-white/95'
           }`}
           data-testid="osm-3d-toggle"
         >
@@ -492,13 +497,51 @@ export function TripadvisorOsmMap({
           type="button"
           onClick={handleResetBounds}
           title={copy.resetView}
-          className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg bg-white/95 backdrop-blur-md border border-[#d6e0d9] shadow-sm text-[11px] font-bold text-[#141a17] hover:border-[#007a4b] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg bg-white/82 backdrop-blur-md border border-white/70 ring-1 ring-[#141a17]/10 shadow-[0_4px_16px_rgba(20,26,23,0.10)] text-[11px] font-bold text-[#141a17] hover:bg-white/95 transition-colors cursor-pointer tabular-nums"
           data-testid="osm-fit-bounds"
         >
           <Crosshair className="w-3.5 h-3.5 text-[#007a4b]" />
           <span className="hidden sm:inline">{mappablePlaces.length}</span>
         </button>
       </div>
+
+      {/* Compact Hover Card (appears when hovering a different pin/row than the active preview card) */}
+      {hoveredPlace && (
+        <div
+          role="status"
+          aria-live="polite"
+          data-testid="osm-hover-card"
+          className="pointer-events-none hidden sm:flex items-center gap-2.5 absolute top-14 left-3 z-20 w-[268px] p-2 rounded-xl bg-white/88 backdrop-blur-md border border-white/80 ring-1 ring-[#141a17]/10 shadow-[0_8px_24px_rgba(20,26,23,0.14)]"
+        >
+          <img
+            src={hoveredPlace.imageUrl}
+            alt=""
+            referrerPolicy="no-referrer"
+            className="w-11 h-11 rounded-lg object-cover shrink-0 bg-[#eef3f0]"
+          />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-1.5">
+              <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#007a4b] truncate">
+                {hoveredPlace.zone}
+              </span>
+              <span className="inline-flex items-center gap-0.5 text-[10.5px] font-extrabold text-[#141a17] tabular-nums shrink-0">
+                <Star className="w-2.5 h-2.5 fill-[#00aa6c] text-[#00aa6c]" />
+                {formatRating(
+                  typeof hoveredPlace.rating === 'number' && hoveredPlace.rating > 0
+                    ? hoveredPlace.rating
+                    : hoveredPlace.avgRating || 0
+                )}
+              </span>
+            </div>
+            <div className="text-xs font-extrabold text-[#141a17] truncate">
+              {hoveredPlace.name}
+            </div>
+            <div className="text-[10.5px] text-[#45544c] truncate">
+              {extractCleanFoodName(hoveredPlace.featuredDish || hoveredPlace.vietnameseDish || hoveredPlace.address)}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Subtle Map Provider Badge (top-left second row on narrow or bottom-left when preview closed) */}
       {!previewOpen && (
@@ -507,10 +550,10 @@ export function TripadvisorOsmMap({
         </div>
       )}
 
-      {/* Tripadvisor-style Floating Mini Preview Card */}
+      {/* Tripadvisor-style Floating Mini Preview Card (Liquid Glass + Swiss alignment) */}
       {activePlace && previewOpen && (
         <div
-          className="absolute bottom-3 left-3 right-3 sm:right-auto sm:w-[340px] z-20 rounded-2xl bg-white/98 backdrop-blur-md border border-[#d6e0d9] shadow-[0_12px_32px_rgba(20,26,23,0.16)] overflow-hidden"
+          className="absolute bottom-3 left-3 right-3 sm:right-auto sm:w-[348px] z-20 rounded-2xl bg-white/90 backdrop-blur-md border border-white/80 ring-1 ring-[#141a17]/10 shadow-[0_12px_32px_rgba(20,26,23,0.16)] overflow-hidden"
           data-testid="osm-preview-card"
         >
           <div className="flex gap-3 p-3">
