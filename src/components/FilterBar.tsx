@@ -577,12 +577,37 @@ export function FilterBar({
             <Sparkles aria-hidden="true" className="w-3.5 h-3.5" />
             <span>{t.macroLight}</span>
           </button>
+
+          <span aria-hidden="true" className="h-4 w-px bg-[#dde5e0] mx-0.5 shrink-0" />
+
+          {/* Compact Zone Selector integrated into the slim strip */}
+          <div className="shrink-0 flex items-center gap-1.5 bg-[#f2f5f3] border border-[#dde5e0] rounded-lg px-2.5 min-h-[34px] focus-within:border-[#007a4b]">
+            <MapPin aria-hidden="true" className="w-3.5 h-3.5 text-[#006d43] shrink-0" />
+            <label htmlFor="zone-filter-select" className="sr-only">
+              {t.allZones}
+            </label>
+            <select
+              id="zone-filter-select"
+              data-testid="zone-filter-select"
+              aria-label={t.allZones}
+              value={filters.zone}
+              onChange={(e) => handleZoneChange(e.target.value as 'all' | Zone)}
+              className="bg-transparent text-xs font-bold text-[#141a17] focus:outline-none cursor-pointer py-1"
+            >
+              <option value="all">{t.allZones}</option>
+              {ALL_ZONES.map((z) => (
+                <option key={z.value} value={z.value}>
+                  {formatZoneOptionLabel(z, lang)}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
-        {/* Unified Hoàn Kiếm Zones Selector & Visual Quarter Strip */}
+        {/* Removed verbose visual zone card strip for a cleaner minimalist layout */}
         <div
           data-testid="zone-accordion-strips"
-          className="pt-1.5 border-t border-[#eaf0ec] flex flex-col gap-1.5"
+          className="hidden"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#525e55]">
@@ -591,27 +616,6 @@ export function FilterBar({
             </span>
 
             <div className="flex items-center gap-1.5 ml-auto">
-              <div className="flex items-center gap-1.5 bg-[#f2f5f3] border border-[#dde5e0] rounded-lg px-2.5 min-h-[34px] focus-within:border-[#007a4b]">
-                <label htmlFor="zone-filter-select" className="sr-only">
-                  {t.allZones}
-                </label>
-                <select
-                  id="zone-filter-select"
-                  data-testid="zone-filter-select"
-                  aria-label={t.allZones}
-                  value={filters.zone}
-                  onChange={(e) => handleZoneChange(e.target.value as 'all' | Zone)}
-                  className="bg-transparent text-xs font-bold text-[#141a17] focus:outline-none cursor-pointer py-1 max-w-[195px] sm:max-w-none"
-                >
-                  <option value="all">{t.allZones}</option>
-                  {ALL_ZONES.map((z) => (
-                    <option key={z.value} value={z.value}>
-                      {formatZoneOptionLabel(z, lang)}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
               {filters.zone !== 'all' && (
                 <button
                   type="button"

@@ -78,8 +78,8 @@ export function Header({
   return (
     <header className="fixed top-0 left-0 right-0 z-40 px-2.5 sm:px-5 pt-2 sm:pt-3 pointer-events-none">
       <div
-        className={`ev-nav-pill max-w-6xl mx-auto rounded-full px-3 sm:px-5 h-12 sm:h-14 flex items-center justify-between gap-2 pointer-events-auto relative overflow-hidden transition-shadow duration-300 ${
-          isScrolled ? 'shadow-[0_14px_34px_-14px_rgba(0,0,0,0.2)]' : ''
+        className={`max-w-6xl mx-auto rounded-full px-3 sm:px-5 h-12 sm:h-14 flex items-center justify-between gap-2 pointer-events-auto relative overflow-hidden bg-white/90 backdrop-blur-md border border-[#141a17]/10 transition-shadow duration-200 ${
+          isScrolled ? 'shadow-md' : 'shadow-xs'
         }`}
       >
         {/* Zone 1: Brand Wordmark + Smooth Logo Emblem */}

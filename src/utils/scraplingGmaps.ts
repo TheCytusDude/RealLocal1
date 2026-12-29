@@ -550,6 +550,7 @@ export function mergeScrapedDataIntoPlace(
     googleCategory: scraped.googleCategory || place.googleCategory || undefined,
     priceRange: scraped.priceRange || place.priceRange || undefined,
     priceLevel: scraped.priceLevel ?? place.priceLevel,
+    simpleMacros: scraped.simpleMacros ?? place.simpleMacros,
     googleReviewsText: nextGoogleReviewsText,
     recentReviews: scrapedRecentReviews.length > 0 ? scrapedRecentReviews : place.recentReviews,
     googleMapsUrl: scraped.googleMapsUrl || place.googleMapsUrl

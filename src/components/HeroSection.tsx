@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, ArrowUpRight, MapPin, Search, Star, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Search, Star, X } from 'lucide-react';
 import heroDuskBg from '../assets/images/hero_hoankiem_dusk_1796900377233.jpg';
 import { Language, Place } from '../types';
 import { extractCleanFoodName } from '../utils/directory';
 import { getTranslations } from '../utils/i18n';
-import { computeHeroScrollTransform, splitWordsForReveal } from '../utils/motion';
 import { LiveSyncSummary } from '../utils/views';
 
 interface HeroSectionProps {
@@ -18,64 +17,13 @@ interface HeroSectionProps {
   onSelectSpot?: (placeId: string) => void;
 }
 
-const ANIMATED_SEARCH_PROMPTS: Array<{ query: string; en: string; vn: string }> = [
-  { query: 'Phở', en: 'Phở Bát Đàn · 49 Bát Đàn', vn: 'Phở Gia Truyền Bát Đàn · 49 Bát Đàn' },
-  { query: 'Cà phê trứng', en: 'Cà phê trứng Giảng · 39 Nguyễn Hữu Huân', vn: 'Cà phê trứng Giảng · Nguyễn Hữu Huân' },
-  { query: 'Bún chả', en: 'Bún chả Đắc Kim · Hàng Mành', vn: 'Bún chả than hoa Hàng Mành' },
-  { query: 'Bánh mì', en: 'Bánh mì 25 · 25 Hàng Cá', vn: 'Bánh mì 25 · Phố Hàng Cá' },
-  { query: 'Đồ chay', en: 'Tiệm Chay Lá · Vegetarian Cuisine', vn: 'Tiệm Chay Lá · Đồ chay phố cổ' },
-  { query: 'Halal', en: 'Halal Food Station & Kachi Kitchen', vn: 'Đồ ăn Halal (Hàng Cót & Hàng Đậu)' },
-  { query: 'Ốc', en: 'Ốc Nóng Hà Trang · Đinh Liệt', vn: 'Ốc Nóng Hà Trang · Đinh Liệt' },
-  { query: 'Bánh gối', en: 'Bánh gối Lý Quốc Sư · Nhà Thờ', vn: 'Bánh gối Lý Quốc Sư · Nhà Thờ' }
+const QUICK_PROMPTS: Array<{ query: string; labelEn: string; labelVn: string }> = [
+  { query: 'Phở', labelEn: 'Phở', labelVn: 'Phở' },
+  { query: 'Bún chả', labelEn: 'Bún chả', labelVn: 'Bún chả' },
+  { query: 'Cà phê trứng', labelEn: 'Egg coffee', labelVn: 'Cà phê trứng' },
+  { query: 'Bánh gối', labelEn: 'Bánh gối', labelVn: 'Bánh gối' },
+  { query: 'Ốc', labelEn: 'Snails', labelVn: 'Ốc nóng' }
 ];
-
-function useTypewriter(phrases: string[], active: boolean, reducedMotion: boolean): string {
-  const [text, setText] = useState('');
-  const [phraseIdx, setPhraseIdx] = useState(0);
-  const [phase, setPhase] = useState<'typing' | 'pausing' | 'erasing'>('typing');
-
-  useEffect(() => {
-    setText('');
-    setPhraseIdx(0);
-    setPhase('typing');
-  }, [phrases]);
-
-  useEffect(() => {
-    if (!active || phrases.length === 0) return;
-    if (reducedMotion) {
-      setText(phrases[0] || '');
-      return;
-    }
-
-    const current = phrases[phraseIdx % phrases.length] || '';
-    let timeoutId = 0;
-
-    if (phase === 'typing') {
-      if (text.length < current.length) {
-        timeoutId = window.setTimeout(() => {
-          setText(current.slice(0, text.length + 1));
-        }, 46);
-      } else {
-        timeoutId = window.setTimeout(() => setPhase('pausing'), 1700);
-      }
-    } else if (phase === 'pausing') {
-      timeoutId = window.setTimeout(() => setPhase('erasing'), 400);
-    } else {
-      if (text.length > 0) {
-        timeoutId = window.setTimeout(() => {
-          setText(current.slice(0, text.length - 1));
-        }, 22);
-      } else {
-        setPhraseIdx((prev) => (prev + 1) % phrases.length);
-        setPhase('typing');
-      }
-    }
-
-    return () => window.clearTimeout(timeoutId);
-  }, [active, phrases, phraseIdx, phase, text, reducedMotion]);
-
-  return text;
-}
 
 export function HeroSection({
   lang,
@@ -89,39 +37,8 @@ export function HeroSection({
   const shouldReduceMotion = Boolean(useReducedMotion());
 
   const [isFocused, setIsFocused] = useState(false);
-  const [isTypingActive, setIsTypingActive] = useState(false);
-
-  const sectionRef = useRef<HTMLElement>(null);
   const searchWrapperRef = useRef<HTMLFormElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const typingTimerRef = useRef<number | null>(null);
-  const pointerFrameRef = useRef<number>(0);
-
-  const featuredPlaces = useMemo(
-    () => places.filter((p) => !p.isPlaceholder && Boolean(p.imageUrl)).slice(0, 6),
-    [places]
-  );
-
-  const [activeSlide, setActiveSlide] = useState(0);
-
-  useEffect(() => {
-    if (featuredPlaces.length <= 1) return;
-    const timer = window.setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % featuredPlaces.length);
-    }, 7000);
-    return () => window.clearInterval(timer);
-  }, [featuredPlaces.length]);
-
-  const typewriterPhrases = useMemo(
-    () => ANIMATED_SEARCH_PROMPTS.map((item) => (lang === 'vn' ? item.vn : item.en)),
-    [lang]
-  );
-
-  const ghostText = useTypewriter(
-    typewriterPhrases,
-    searchQuery.length === 0,
-    shouldReduceMotion
-  );
 
   useEffect(() => {
     if (!isFocused) return;
@@ -137,80 +54,15 @@ export function HeroSection({
     return () => document.removeEventListener('pointerdown', handlePointerDown);
   }, [isFocused]);
 
-  useEffect(() => {
-    return () => {
-      if (typingTimerRef.current) window.clearTimeout(typingTimerRef.current);
-      if (pointerFrameRef.current) window.cancelAnimationFrame(pointerFrameRef.current);
-    };
-  }, []);
-
-  // Scroll-triggered bounded depth parallax on hero backdrop
-  useEffect(() => {
-    const node = sectionRef.current;
-    if (!node) return;
-    if (shouldReduceMotion) {
-      node.style.setProperty('--sy', '0px');
-      node.style.setProperty('--sscale', '1.03');
-      return;
-    }
-
-    let rafId = 0;
-    const syncParallax = () => {
-      rafId = 0;
-      const { translateY, scale } = computeHeroScrollTransform(window.scrollY, {
-        factor: 0.12,
-        maxTranslatePx: 44,
-        baseScale: 1.03,
-        maxScale: 1.075
-      });
-      node.style.setProperty('--sy', `${translateY}px`);
-      node.style.setProperty('--sscale', String(scale));
-    };
-
-    const onScroll = () => {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(syncParallax);
-      }
-    };
-
-    syncParallax();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', onScroll);
-    };
-  }, [shouldReduceMotion]);
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (shouldReduceMotion || e.pointerType === 'touch') return;
-    const node = sectionRef.current;
-    if (!node) return;
-    const rect = node.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5) * 2;
-    const ny = ((e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5) * 2;
-
-    if (pointerFrameRef.current) {
-      window.cancelAnimationFrame(pointerFrameRef.current);
-    }
-    pointerFrameRef.current = window.requestAnimationFrame(() => {
-      node.style.setProperty('--px', nx.toFixed(3));
-      node.style.setProperty('--py', ny.toFixed(3));
-    });
-  };
-
-  const handlePointerLeave = () => {
-    const node = sectionRef.current;
-    if (!node) return;
-    node.style.setProperty('--px', '0');
-    node.style.setProperty('--py', '0');
-  };
+  const activeSpotCount = useMemo(
+    () => places.filter((p) => !p.isPlaceholder).length,
+    [places]
+  );
 
   const liveMatches = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const activeSpots = places.filter((p) => !p.isPlaceholder);
-    if (!q) {
-      return activeSpots.slice(0, 5);
-    }
+    if (!q) return activeSpots.slice(0, 5);
     return activeSpots
       .filter((p) => {
         const name = p.name.toLowerCase();
@@ -229,15 +81,6 @@ export function HeroSection({
       .slice(0, 5);
   }, [places, searchQuery]);
 
-  const handleSearchInput = (val: string) => {
-    onSearchChange(val);
-    setIsTypingActive(true);
-    if (typingTimerRef.current) window.clearTimeout(typingTimerRef.current);
-    typingTimerRef.current = window.setTimeout(() => {
-      setIsTypingActive(false);
-    }, 1100);
-  };
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setIsFocused(false);
@@ -250,206 +93,148 @@ export function HeroSection({
     document.getElementById('directory-grid')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const activeHeroPlace =
-    featuredPlaces.length > 0 ? featuredPlaces[activeSlide % featuredPlaces.length] : undefined;
-
-  const featuredStripSpots = useMemo(() => {
-    const active = places.filter((p) => !p.isPlaceholder && Boolean(p.name.trim()));
-    return active.slice(0, 10);
-  }, [places]);
+  const minimalSubtitle =
+    lang === 'vn'
+      ? `${activeSpotCount || 35} quán bản địa quanh Hồ Hoàn Kiếm & Nhà Thờ Lớn — giá, macro và đánh giá thực tế.`
+      : `${activeSpotCount || 35} local spots around Hoàn Kiếm Lake & St. Joseph’s Cathedral — real prices, macros & reviews.`;
 
   return (
     <section
-      ref={sectionRef}
       data-testid="hero-section"
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      className="hz-hero w-full min-h-[580px] sm:min-h-[640px] lg:min-h-[680px] flex flex-col justify-between pt-24 pb-0 sm:pt-28 border-b border-[#1e382c]/20"
+      className="relative w-full min-h-[380px] sm:min-h-[420px] flex items-center justify-center pt-24 pb-12 sm:pt-28 sm:pb-14 px-4 md:px-6 bg-[#141a17]"
     >
-      {/* Clipped Atmospheric Backdrop Layer (never clips dropdown!) */}
-      <div className="hz-bg" aria-hidden="true">
+      {/* Calm atmospheric backdrop with simple gradient scrim */}
+      <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
         <img
           src={heroDuskBg}
           alt={
             lang === 'vn'
               ? 'Phố ẩm thực Hoàn Kiếm lúc hoàng hôn'
-              : 'Hoàn Kiếm Old Quarter lantern alley at dusk'
+              : 'Hoàn Kiếm Old Quarter at dusk'
           }
           data-testid="hero-backdrop-img"
           decoding="async"
           referrerPolicy="no-referrer"
-          className="hz-photo"
+          className="w-full h-full object-cover object-center scale-[1.01]"
         />
-        <div className="hz-rays" />
-        <div className="hz-grid" data-typing={isTypingActive ? 'true' : 'false'} />
-        <div className="hz-shade" />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(16, 24, 20, 0.56) 0%, rgba(16, 24, 20, 0.72) 100%)'
+          }}
+        />
       </div>
 
-      {/* Centered Editorial Copy + Horizon Frosted Search Panel */}
-      <div className="relative z-20 max-w-3xl w-full mx-auto my-auto px-4 md:px-6 pb-8 pt-2 flex flex-col items-center text-center gap-4">
-        <h1
-          aria-label={t.title}
-          className="hero-title-slab font-extrabold text-3xl sm:text-5xl md:text-[56px] text-[#f6f1ea] tracking-tight leading-[1.06] max-w-2xl"
-        >
-          {shouldReduceMotion ? (
-            t.title
-          ) : (
-            <span key={lang} aria-hidden="true" className="text-[51px] leading-[59.3667px]">
-              {splitWordsForReveal(t.title).map((word, wordIdx, words) => (
-                <span key={`${lang}-${wordIdx}`} className="word-reveal-mask">
-                  <span
-                    className="word-reveal-word"
-                    style={{ '--word-index': wordIdx } as React.CSSProperties}
-                  >
-                    {word}
-                  </span>
-                  {wordIdx < words.length - 1 ? '\u00A0' : ''}
-                </span>
-              ))}
-            </span>
-          )}
-        </h1>
-
-        <p className="hero-stagger-3 text-[#d8cfc4] text-sm sm:text-base max-w-xl leading-relaxed">
-          {t.subtitle}
+      {/* Minimal Centered Editorial Stack */}
+      <div className="relative z-20 max-w-2xl w-full mx-auto flex flex-col items-center text-center">
+        <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#d5e0d9] mb-3">
+          {lang === 'vn' ? 'Hoàn Kiếm · Nhà Thờ Lớn' : 'Hoàn Kiếm · Cathedral Quarter'}
         </p>
 
-        {/* Horizon Animated Search Bar */}
+        <h1 className="font-extrabold text-3xl sm:text-5xl text-[#f8faf9] tracking-[-0.025em] leading-[1.08] max-w-xl">
+          {t.title}
+        </h1>
+
+        <p className="mt-3 text-sm sm:text-[15px] text-[#dce4df] max-w-lg leading-relaxed">
+          {minimalSubtitle}
+        </p>
+
+        {/* Single Clean Search Pill */}
         <form
           ref={searchWrapperRef}
           onSubmit={handleSubmit}
           data-testid="hero-search-bar"
-          className="hero-stagger-4 relative w-full max-w-2xl mt-2"
+          className="relative w-full max-w-xl mt-6"
         >
           <div
-            data-focused={isFocused ? 'true' : 'false'}
-            className="hz-panel shadow-beautiful-lg p-2 sm:p-2.5"
+            className={`flex items-center gap-1.5 rounded-full bg-white p-1.5 pl-4 shadow-[0_12px_36px_-12px_rgba(0,0,0,0.45)] border transition-colors ${
+              isFocused ? 'border-[#007a4b] ring-2 ring-[#007a4b]/25' : 'border-white/80'
+            }`}
           >
-            {/* 4 Corner Brackets */}
-            <span aria-hidden="true" className="hz-c hz-c1" />
-            <span aria-hidden="true" className="hz-c hz-c2" />
-            <span aria-hidden="true" className="hz-c hz-c3" />
-            <span aria-hidden="true" className="hz-c hz-c4" />
+            <Search
+              aria-hidden="true"
+              className="w-4 h-4 text-[#525e55] shrink-0"
+            />
 
-            {/* Input Row */}
-            <div className="flex items-center gap-2">
-              <div className="relative flex-1 min-w-0 flex items-center">
-                <Search
-                  aria-hidden="true"
-                  className={`w-4 h-4 sm:w-[18px] sm:h-[18px] absolute left-3 z-20 pointer-events-none transition-colors duration-200 ${
-                    isFocused ? 'text-[#ffb257]' : 'text-[#c2b9ae]'
-                  }`}
-                />
+            <input
+              ref={inputRef}
+              type="text"
+              value={searchQuery}
+              onFocus={() => setIsFocused(true)}
+              onChange={(e) => onSearchChange(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.nativeEvent.isComposing) return;
+                if (e.key === 'Escape') {
+                  if (searchQuery) onClearSearch();
+                  setIsFocused(false);
+                }
+              }}
+              placeholder={
+                lang === 'vn'
+                  ? 'Tìm món ăn hoặc tên quán (vd: phở, bún chả, cà phê)...'
+                  : 'Search dishes or spots (e.g. phở, bún chả, coffee)...'
+              }
+              aria-label={t.searchAria}
+              aria-expanded={isFocused}
+              data-testid="hero-search-input"
+              className="flex-1 min-w-0 h-10 bg-transparent text-sm text-[#141a17] placeholder:text-[#66736b] focus:outline-none"
+            />
 
-                {/* Smooth Typewriter Ghost Placeholder (when empty) */}
-                {searchQuery.length === 0 && (
-                  <div
-                    aria-hidden="true"
-                    onClick={() => inputRef.current?.focus()}
-                    className="hz-ghost absolute inset-y-0 left-9 sm:left-10 right-8 flex items-center text-left text-sm sm:text-base text-[#aeb9b2]/85 pointer-events-none select-none overflow-hidden whitespace-nowrap"
-                  >
-                    <span className="truncate">{ghostText || t.searchPlaceholder}</span>
-                  </div>
-                )}
+            <AnimatePresence>
+              {searchQuery && (
+                <motion.button
+                  key="hero-search-clear-btn"
+                  type="button"
+                  initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.85 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85 }}
+                  transition={{ duration: 0.14 }}
+                  onClick={onClearSearch}
+                  aria-label={t.clearSearchAria}
+                  data-testid="hero-search-clear"
+                  className="w-8 h-8 rounded-full text-[#525e55] hover:text-[#141a17] hover:bg-[#eff3f0] flex items-center justify-center cursor-pointer shrink-0"
+                >
+                  <X className="w-4 h-4" />
+                </motion.button>
+              )}
+            </AnimatePresence>
 
-                <input
-                  ref={inputRef}
-                  type="text"
-                  value={searchQuery}
-                  onFocus={() => setIsFocused(true)}
-                  onChange={(e) => handleSearchInput(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Escape') {
-                      if (searchQuery) {
-                        onClearSearch();
-                      }
-                      setIsFocused(false);
-                    }
-                  }}
-                  placeholder=""
-                  aria-label={t.searchAria}
-                  aria-expanded={isFocused}
-                  data-testid="hero-search-input"
-                  className="relative z-10 w-full min-w-0 h-11 sm:h-12 pl-9 sm:pl-10 pr-9 bg-transparent text-sm sm:text-base text-[#f6f1ea] focus:outline-none focus-visible:outline-none"
-                />
-
-                <AnimatePresence>
-                  {searchQuery && (
-                    <motion.button
-                      key="hero-search-clear-btn"
-                      type="button"
-                      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.85 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85 }}
-                      transition={{ duration: 0.14 }}
-                      onClick={onClearSearch}
-                      aria-label={t.clearSearchAria}
-                      data-testid="hero-search-clear"
-                      className="absolute right-1 z-20 w-8 h-8 rounded-lg text-[#c2b9ae] hover:text-[#f6f1ea] hover:bg-white/10 flex items-center justify-center cursor-pointer"
-                    >
-                      <X className="w-4 h-4" />
-                    </motion.button>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              <button
-                type="submit"
-                className="hz-go cc-plunger-btn cc-plunger-amber h-11 sm:h-12 px-4 sm:px-5 rounded-xl font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 shrink-0 cursor-pointer"
-              >
-                <span>{t.findSpot}</span>
-                <ArrowRight aria-hidden="true" className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Subtle Dish Shortcut Strip inside Panel */}
-            <div className="mt-2 pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 px-1">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-xs font-semibold text-[#cdd6d0] mr-0.5">
-                  {t.quickHintLabel}
-                </span>
-                {ANIMATED_SEARCH_PROMPTS.slice(0, 6).map((item, idx) => (
-                  <button
-                    key={item.query}
-                    type="button"
-                    data-testid={idx === 0 ? 'hero-animated-prompt' : undefined}
-                    onClick={() => handleApplyQuickPrompt(item.query)}
-                    className="px-2.5 py-1 rounded-md bg-white/8 hover:bg-[#ffb257]/20 border border-white/12 hover:border-[#ffb257]/55 text-[#f8faf9] hover:text-[#ffb257] text-xs font-semibold transition-colors cursor-pointer"
-                  >
-                    {item.query}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <button
+              type="submit"
+              className="h-10 px-4 sm:px-5 rounded-full bg-[#006d43] hover:bg-[#005736] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer"
+            >
+              <span>{t.findSpot}</span>
+              <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
+            </button>
           </div>
 
-          {/* Smooth Non-Clipped Live Suggestions Dropdown */}
+          {/* Clean Live Suggestions Dropdown */}
           <AnimatePresence>
             {isFocused && (
               <motion.div
                 key="hero-search-suggestions"
                 data-testid="hero-search-suggestions"
-                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -6, scale: 0.99 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.99 }}
-                transition={{ duration: shouldReduceMotion ? 0 : 0.18, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 rounded-2xl bg-[#ffffff] text-[#141a17] border border-[#e2dcd1] shadow-beautiful-lg p-2.5 text-left"
+                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                transition={{ duration: shouldReduceMotion ? 0 : 0.15 }}
+                className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 rounded-2xl bg-white text-[#141a17] border border-[#dde5e0] shadow-xl p-2 text-left"
               >
-                <div className="flex items-center justify-between px-2 pb-1.5 border-b border-[#e4ebe6]">
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#43574c]">
+                <div className="flex items-center justify-between px-2.5 pb-1.5 border-b border-[#edf1ee]">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#525e55]">
                     {searchQuery.trim() ? t.suggestionsLabel : t.popularSearchesLabel}
                   </span>
                   <button
                     type="button"
                     onClick={() => setIsFocused(false)}
-                    aria-label={t.clearSearchAria}
-                    className="text-[11px] font-bold text-[#43574c] hover:text-[#141a17] px-1.5 py-0.5 rounded cursor-pointer"
+                    className="text-[11px] font-semibold text-[#525e55] hover:text-[#141a17] px-1.5 py-0.5 rounded cursor-pointer"
                   >
                     ESC
                   </button>
                 </div>
 
-                <div className="mt-1 flex flex-col divide-y divide-[#e4ebe6]">
+                <div className="mt-1 flex flex-col">
                   {liveMatches.length > 0 ? (
                     liveMatches.map((spot) => (
                       <button
@@ -464,27 +249,27 @@ export function HeroSection({
                             handleApplyQuickPrompt(spot.name);
                           }
                         }}
-                        className="w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-xl hover:bg-[#eff3f0] text-left transition-colors cursor-pointer"
+                        className="w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-xl hover:bg-[#f2f5f3] text-left transition-colors cursor-pointer"
                       >
                         <div className="min-w-0 flex-1">
-                          <div className="text-xs sm:text-sm font-bold text-[#1e382c] truncate">
+                          <div className="text-sm font-semibold text-[#141a17] truncate">
                             {spot.name}
                           </div>
-                          <div className="text-[11px] text-[#43574c] truncate">
+                          <div className="text-xs text-[#525e55] truncate">
                             {extractCleanFoodName(spot.featuredDish)} · {spot.zone}
                           </div>
                         </div>
-                        <div className="flex items-center gap-2 shrink-0">
-                          <span className="inline-flex items-center gap-0.5 text-xs font-bold text-[#24483a] tabular-nums">
-                            <Star aria-hidden="true" className="w-3 h-3 fill-[#24483a] text-[#24483a]" />
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <span className="inline-flex items-center gap-0.5 text-xs font-bold text-[#006d43] tabular-nums">
+                            <Star aria-hidden="true" className="w-3 h-3 fill-[#006d43] text-[#006d43]" />
                             {spot.rating.toFixed(1)}
                           </span>
-                          <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 text-[#43574c]" />
+                          <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 text-[#525e55]" />
                         </div>
                       </button>
                     ))
                   ) : (
-                    <div className="px-2.5 py-3 text-xs font-semibold text-[#43574c] text-center">
+                    <div className="px-2.5 py-3 text-xs text-[#525e55] text-center">
                       {t.noSearchMatches}
                     </div>
                   )}
@@ -494,48 +279,21 @@ export function HeroSection({
           </AnimatePresence>
         </form>
 
-      </div>
-
-      {/* Pinned Static Culinary Spot Strip */}
-      {featuredStripSpots.length > 0 ? (
-        <div
-          data-testid="hero-culinary-strip"
-          className="relative z-10 w-full border-t border-white/10 bg-[#0e1311]/75 backdrop-blur-sm py-2.5"
-        >
-          <div className="max-w-7xl mx-auto px-4 md:px-6 overflow-x-auto no-scrollbar scroll-edge-fade-x">
-            <div className="flex items-center gap-6 py-0.5 w-max">
-              {featuredStripSpots.map((spot) => (
-                <button
-                  key={`spot-strip-${spot.id}`}
-                  type="button"
-                  onClick={() => onSelectSpot?.(spot.id)}
-                  className="inline-flex items-center gap-2 text-xs text-[#e1e7e3] hover:text-[#ffb257] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  <span className="font-bold text-[#f8faf9]">{spot.name}</span>
-                  <span aria-hidden="true" className="text-white/30">·</span>
-                  <span className="text-[#aeb9b2]">{extractCleanFoodName(spot.featuredDish)}</span>
-                  <span aria-hidden="true" className="text-white/30">·</span>
-                  <span className="text-[#9bf0bc] font-semibold">{spot.zone}</span>
-                  <span aria-hidden="true" className="ml-2 text-white/20">•</span>
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      ) : (
-        activeHeroPlace && (
-          <div className="hidden sm:flex relative z-10 justify-end pb-4 pr-6 items-center gap-2">
+        {/* Quiet Quick-Dish Pills */}
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+          {QUICK_PROMPTS.map((item, idx) => (
             <button
+              key={item.query}
               type="button"
-              onClick={() => onSelectSpot?.(activeHeroPlace.id)}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#121815]/75 hover:bg-[#121815]/90 backdrop-blur-sm border border-white/15 text-xs font-semibold text-[#f8faf9] transition-colors cursor-pointer"
+              data-testid={idx === 0 ? 'hero-animated-prompt' : undefined}
+              onClick={() => handleApplyQuickPrompt(item.query)}
+              className="px-3 py-1 rounded-full bg-white/12 hover:bg-white/22 border border-white/20 text-[#f8faf9] text-xs font-medium backdrop-blur-xs transition-colors cursor-pointer"
             >
-              <MapPin className="w-3 h-3 text-[#ffb257]" aria-hidden="true" />
-              <span className="max-w-[200px] truncate">{activeHeroPlace.name}</span>
+              {lang === 'vn' ? item.labelVn : item.labelEn}
             </button>
-          </div>
-        )
-      )}
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

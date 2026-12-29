@@ -103,8 +103,44 @@ const DEFAULT_GMAPS_SPOT_IMAGE =
   'https://lh3.googleusercontent.com/grass-cs/AL4_8WgFwCVlsbL05cem4Co-wD874yAH5GyuicOmU_LAAhrDG01ghKi0uAC5Q5bYHcVqe3hxY1XpdufmPD1s8pnXJv_m-DbwfpxgyaR3AFIsj1GKxde03dr6ETau-yyaFLy73F2cDIpqJmjZWjpS=w800-h500-k-no';
 
 const SCRAPED_OWNED_PLACES = scrapedOwnedPlacesJson as ScrapedGmapsPlace[];
+const SCRAPED_OWNED_IDS = new Set<string>(
+  SCRAPED_OWNED_PLACES.map((sp) => sp.id).filter((id): id is string => Boolean(id))
+);
 const LOCAL_PLACES_STORAGE_KEY = 'reallocal_hoankiem_local_places';
-const RETIRED_PLACE_IDS = new Set<string>(['place-15']);
+const RETIRED_PLACE_IDS = new Set<string>([
+  'place-15',
+  'place-3',
+  'place-5',
+  'place-10',
+  'place-13',
+  'place-14',
+  'place-16',
+  'place-17',
+  'place-20',
+  'place-27',
+  'place-30',
+  'place-31',
+  'place-32',
+  'place-35',
+  'place-36',
+  'place-37',
+  'place-39',
+  'place-42',
+  'place-43',
+  'place-44',
+  'place-46',
+  'place-48',
+  'place-52',
+  'place-54',
+  'place-55',
+  'place-56',
+  'place-57',
+  'place-59',
+  'place-61',
+  'place-64',
+  'place-65',
+  'place-66'
+]);
 
 function extractTimestampMs(val: unknown): number | undefined {
   if (val && typeof val === 'object' && 'toMillis' in val && typeof (val as { toMillis: () => number }).toMillis === 'function') {
@@ -448,6 +484,9 @@ export default function App() {
     const baseMap = new Map<string, Place>();
 
     for (const p of INITIAL_PLACES) {
+      if (RETIRED_PLACE_IDS.has(p.id) || (SCRAPED_OWNED_IDS.size > 0 && !SCRAPED_OWNED_IDS.has(p.id))) {
+        continue;
+      }
       baseMap.set(p.id, {
         ...p,
         embedMapUrl: p.isPlaceholder ? undefined : getPlaceEmbedMapUrl(p),
@@ -511,6 +550,7 @@ export default function App() {
         priceLevel: priceLv,
         openHours: sp.openHours || undefined,
         priceRange: sp.priceRange || undefined,
+        simpleMacros: sp.simpleMacros,
         phone: sp.phone || undefined,
         website: sp.website || undefined,
         googleCategory: sp.googleCategory || undefined,

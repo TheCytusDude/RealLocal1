@@ -40,6 +40,7 @@ import {
   resolveCoordinateImage
 } from '../utils/coordinateImage';
 import {
+  inferZoneFromAddress,
   isAllowedImageUrl,
   sanitizeImageList,
   sanitizeRecentReviews,
@@ -164,6 +165,7 @@ export function PlaceModal({
   const [mapsPartialNotice, setMapsPartialNotice] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
+  const [showMoreDetails, setShowMoreDetails] = useState(false);
 
   const lastResolvedUrlRef = useRef<string>('');
 
@@ -182,6 +184,7 @@ export function PlaceModal({
     setMapsStatusMsg(null);
     setMapsPartialNotice(false);
     setIsFetchingMaps(false);
+    setShowMoreDetails(Boolean(editingPlace));
 
     if (editingPlace) {
       const isBlankSlot = Boolean(editingPlace.isPlaceholder);
@@ -385,7 +388,13 @@ export function PlaceModal({
 
   const fetchAndPopulateFromMapsLink = async (rawUrl: string) => {
     const trimmed = rawUrl.trim();
-    if (!isValidGoogleMapsUrl(trimmed)) {
+    const fallbackQuery = `${name.trim()} ${address.trim()}`.trim();
+    const lookupInput = trimmed || (fallbackQuery ? `${fallbackQuery}, Hoàn Kiếm, Hà Nội` : '');
+    if (!lookupInput) {
+      setErrorMessage(t.errGoogleMapsUrl);
+      return null;
+    }
+    if (trimmed && !isValidGoogleMapsUrl(trimmed)) {
       setErrorMessage(t.errGoogleMapsUrl);
       return null;
     }
@@ -397,7 +406,7 @@ export function PlaceModal({
       const resp = await fetch('/api/scrape-gmaps', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ input: trimmed })
+        body: JSON.stringify({ input: lookupInput })
       });
       const json = (await resp.json()) as {
         ok?: boolean;
@@ -408,7 +417,9 @@ export function PlaceModal({
         setErrorMessage(json?.error || t.gmapImportInvalid);
         return null;
       }
-      return await applyScrapedPlaceToForm(json.place, trimmed);
+      const applied = await applyScrapedPlaceToForm(json.place, trimmed || lookupInput);
+      if (applied) setShowMoreDetails(true);
+      return applied;
     } catch {
       setErrorMessage(t.gmapImportInvalid);
       return null;
@@ -449,16 +460,15 @@ export function PlaceModal({
     setErrorMessage(null);
 
     const trimmedMapsUrl = googleMapsUrl.trim();
-    if (!isValidGoogleMapsUrl(trimmedMapsUrl)) {
+    if (trimmedMapsUrl && !isValidGoogleMapsUrl(trimmedMapsUrl)) {
       setErrorMessage(t.errGoogleMapsUrl);
       return;
     }
 
     let resolvedSnapshot: Awaited<ReturnType<typeof applyScrapedPlaceToForm>> = null;
     if (
-      trimmedMapsUrl !== lastResolvedUrlRef.current ||
-      !name.trim() ||
-      !address.trim()
+      trimmedMapsUrl &&
+      (trimmedMapsUrl !== lastResolvedUrlRef.current || !name.trim() || !address.trim())
     ) {
       resolvedSnapshot = await fetchAndPopulateFromMapsLink(trimmedMapsUrl);
     }
@@ -466,8 +476,24 @@ export function PlaceModal({
     const effectiveName = (resolvedSnapshot?.name || name).trim();
     const effectiveDish = (resolvedSnapshot?.featuredDish || featuredDish).trim();
     const effectiveAddress = (resolvedSnapshot?.address || address).trim();
-    const effectiveZone = resolvedSnapshot?.zone || zone;
-    const effectiveMapsUrl = (resolvedSnapshot?.googleMapsUrl || trimmedMapsUrl).slice(0, 600);
+    const fallbackCoords = resolveCoordsFromGoogleMapsLinkOrZone(
+      resolvedSnapshot?.googleMapsUrl || trimmedMapsUrl,
+      zone
+    );
+    const effectiveZone =
+      resolvedSnapshot?.zone ||
+      inferZoneFromAddress(effectiveAddress, fallbackCoords.lat, fallbackCoords.lng, zone);
+    const autoSearchMapsUrl =
+      effectiveName || effectiveAddress
+        ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+            `${effectiveName} ${effectiveAddress} Hà Nội`.trim()
+          )}`
+        : '';
+    const effectiveMapsUrl = (
+      resolvedSnapshot?.googleMapsUrl ||
+      trimmedMapsUrl ||
+      autoSearchMapsUrl
+    ).slice(0, 600);
 
     if (!effectiveName) {
       setErrorMessage(t.errName);
@@ -489,10 +515,6 @@ export function PlaceModal({
 
     const effectiveLat = resolvedSnapshot?.lat ?? coords.lat;
     const effectiveLng = resolvedSnapshot?.lng ?? coords.lng;
-    const fallbackCoords = resolveCoordsFromGoogleMapsLinkOrZone(
-      effectiveMapsUrl,
-      effectiveZone
-    );
     const safeCoords = clampToHoanKiemBounds(
       Number.isFinite(effectiveLat) ? effectiveLat : fallbackCoords.lat,
       Number.isFinite(effectiveLng) ? effectiveLng : fallbackCoords.lng
@@ -634,9 +656,9 @@ export function PlaceModal({
         {/* Modal Header */}
         <div className="flex items-start justify-between gap-4 mb-5 pb-4 border-b border-[#eaf0ec]">
           <div>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#00aa6c]/15 text-[#006d43] font-bold text-xs mb-1">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#00aa6c]/12 text-[#006d43] font-semibold text-xs mb-1">
               <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-              {t.registryBadge}
+              {lang === 'vn' ? 'Hoàn Kiếm · Nhà Thờ Lớn' : 'Hoàn Kiếm · Cathedral'}
             </span>
             <h3 id="place-modal-title" className="font-extrabold text-xl sm:text-2xl text-[#141a17]">
               {editingPlace && editingPlace.isPlaceholder
@@ -704,15 +726,18 @@ export function PlaceModal({
                 type="url"
                 value={googleMapsUrl}
                 onChange={(e) => setGoogleMapsUrl(e.target.value)}
-                placeholder={t.googleMapsLinkPlaceholder}
+                placeholder={
+                  lang === 'vn'
+                    ? 'Tùy chọn: dán link Google Maps (hoặc nhập tên + địa chỉ bên dưới)'
+                    : 'Optional: paste Google Maps link (or enter name + address below)'
+                }
                 maxLength={600}
                 className="flex-1 min-h-[44px] px-3.5 rounded-xl bg-white text-[#141a17] text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
-                required
               />
               <button
                 type="button"
                 data-testid="place-gmaps-autofill-btn"
-                disabled={isFetchingMaps || !googleMapsUrl.trim()}
+                disabled={isFetchingMaps || (!googleMapsUrl.trim() && !(name.trim() && address.trim()))}
                 onClick={() => void fetchAndPopulateFromMapsLink(googleMapsUrl)}
                 className="btn-tactile min-h-[44px] px-4 py-2 rounded-xl bg-[#007a4b] hover:bg-[#006d43] disabled:opacity-55 text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
               >
@@ -837,8 +862,28 @@ export function PlaceModal({
             </div>
           </div>
 
-          {/* 4. Price Tier, Price Range & Hours / Contact */}
-          <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
+          {/* Minimal Progressive Disclosure Toggle for Optional Details */}
+          <button
+            type="button"
+            data-testid="place-modal-toggle-details"
+            aria-expanded={showMoreDetails}
+            onClick={() => setShowMoreDetails((prev) => !prev)}
+            className="w-full min-h-[42px] px-3.5 py-2 rounded-xl bg-[#f2f5f3] hover:bg-[#e7efea] border border-[#dde5e0] text-xs font-bold text-[#1e382c] flex items-center justify-between cursor-pointer transition-colors"
+          >
+            <span>
+              {lang === 'vn'
+                ? 'Thông tin bổ sung (giá, giờ mở cửa, ảnh, đánh giá)'
+                : 'More details (price, hours, photos, reviews)'}
+            </span>
+            <span className="text-[#006d43] font-extrabold">
+              {showMoreDetails ? (lang === 'vn' ? 'Ẩn ▲' : 'Hide ▲') : (lang === 'vn' ? 'Mở ▼' : 'Show ▼')}
+            </span>
+          </button>
+
+          {showMoreDetails && (
+            <div className="flex flex-col gap-4">
+              {/* 4. Price Tier, Price Range & Hours / Contact */}
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
             <div className="sm:col-span-5 flex flex-col gap-1.5">
               <span className="text-xs font-bold text-[#141a17]">{t.priceLevel}</span>
               <div className="grid grid-cols-3 gap-1.5" role="group" aria-label={t.priceLevel}>
@@ -1055,6 +1100,8 @@ export function PlaceModal({
               </p>
             )}
           </div>
+            </div>
+          )}
 
           {/* Submit & Cancel Actions */}
           <div className="pt-4 border-t border-[#eaf0ec] flex items-center justify-end gap-3">
