@@ -423,7 +423,6 @@ export function PlaceModal({
         return null;
       }
       const applied = await applyScrapedPlaceToForm(json.place, trimmed || lookupInput);
-      if (applied) setShowMoreDetails(true);
       return applied;
     } catch {
       setErrorMessage(t.gmapImportInvalid);
@@ -885,25 +884,28 @@ export function PlaceModal({
             </div>
           </div>
 
-          {/* Minimal Progressive Disclosure Toggle for Optional Details */}
-          <button
-            type="button"
-            data-testid="place-modal-toggle-details"
-            aria-expanded={showMoreDetails}
-            onClick={() => setShowMoreDetails((prev) => !prev)}
-            className="w-full min-h-[42px] px-3.5 py-2 rounded-xl bg-[#f2f5f3] hover:bg-[#e7efea] border border-[#dde5e0] text-xs font-bold text-[#1e382c] flex items-center justify-between cursor-pointer transition-colors"
-          >
-            <span>
-              {lang === 'vn'
-                ? 'Thông tin bổ sung (giá, giờ mở cửa, ảnh, đánh giá)'
-                : 'More details (price, hours, photos, reviews)'}
-            </span>
-            <span className="text-[#006d43] font-extrabold">
-              {showMoreDetails ? (lang === 'vn' ? 'Ẩn ▲' : 'Hide ▲') : (lang === 'vn' ? 'Mở ▼' : 'Show ▼')}
-            </span>
-          </button>
+          {/* Hide manual More details completely when adding a new spot (autofill saves everything automatically).
+              Only show manual editing fields when editing an existing place. */}
+          {editingPlace && (
+            <>
+              <button
+                type="button"
+                data-testid="place-modal-toggle-details"
+                aria-expanded={showMoreDetails}
+                onClick={() => setShowMoreDetails((prev) => !prev)}
+                className="w-full min-h-[42px] px-3.5 py-2 rounded-xl bg-[#f2f5f3] hover:bg-[#e7efea] border border-[#dde5e0] text-xs font-bold text-[#1e382c] flex items-center justify-between cursor-pointer transition-colors"
+              >
+                <span>
+                  {lang === 'vn'
+                    ? 'Chỉnh sửa thông tin bổ sung (giá, giờ mở cửa, ảnh, đánh giá)'
+                    : 'Edit extra details (price, hours, photos, reviews)'}
+                </span>
+                <span className="text-[#006d43] font-extrabold">
+                  {showMoreDetails ? (lang === 'vn' ? 'Ẩn ▲' : 'Hide ▲') : (lang === 'vn' ? 'Mở ▼' : 'Show ▼')}
+                </span>
+              </button>
 
-          {showMoreDetails && (
+              {showMoreDetails && (
             <div className="flex flex-col gap-4">
               {/* 4. Price Tier, Price Range & Hours / Contact */}
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
@@ -1124,6 +1126,8 @@ export function PlaceModal({
             )}
           </div>
             </div>
+          )}
+            </>
           )}
 
           {/* Submit & Cancel Actions */}
