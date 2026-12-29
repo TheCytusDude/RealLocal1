@@ -1,0 +1,6 @@
+{
+  "firestore": {
+    "database": "ai-studio-remixreallocalho-b6f437f7-c34a-4496-804b-56f4a669e73a",
+    "rules": "firestore.rules"
+  }
+}
