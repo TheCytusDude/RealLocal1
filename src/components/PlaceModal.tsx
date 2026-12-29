@@ -168,6 +168,7 @@ export function PlaceModal({
   const [showMoreDetails, setShowMoreDetails] = useState(false);
 
   const lastResolvedUrlRef = useRef<string>('');
+  const lastResolvedNameRef = useRef<string>('');
 
   useEffect(() => {
     if (!isOpen) return;
@@ -185,6 +186,7 @@ export function PlaceModal({
     setMapsPartialNotice(false);
     setIsFetchingMaps(false);
     setShowMoreDetails(Boolean(editingPlace));
+    lastResolvedNameRef.current = editingPlace?.name?.trim().toLowerCase() || '';
 
     if (editingPlace) {
       const isBlankSlot = Boolean(editingPlace.isPlaceholder);
@@ -388,7 +390,7 @@ export function PlaceModal({
 
   const fetchAndPopulateFromMapsLink = async (rawUrl: string) => {
     const trimmed = rawUrl.trim();
-    const fallbackQuery = `${name.trim()} ${address.trim()}`.trim();
+    const fallbackQuery = [name.trim(), address.trim()].filter(Boolean).join(' ');
     const lookupInput = trimmed || (fallbackQuery ? `${fallbackQuery}, Hoàn Kiếm, Hà Nội` : '');
     if (!lookupInput) {
       setErrorMessage(t.errGoogleMapsUrl);
@@ -397,6 +399,9 @@ export function PlaceModal({
     if (trimmed && !isValidGoogleMapsUrl(trimmed)) {
       setErrorMessage(t.errGoogleMapsUrl);
       return null;
+    }
+    if (!trimmed && name.trim()) {
+      lastResolvedNameRef.current = name.trim().toLowerCase();
     }
 
     setErrorMessage(null);
@@ -440,6 +445,20 @@ export function PlaceModal({
     }, 450);
     return () => window.clearTimeout(timer);
   }, [isOpen, googleMapsUrl]);
+
+  // Auto-trigger lookup when user types just the restaurant name (no URL or address needed)
+  useEffect(() => {
+    if (!isOpen || editingPlace) return;
+    if (googleMapsUrl.trim()) return;
+    const trimmedName = name.trim();
+    if (trimmedName.length < 3) return;
+    if (trimmedName.toLowerCase() === lastResolvedNameRef.current) return;
+
+    const timer = window.setTimeout(() => {
+      void fetchAndPopulateFromMapsLink('');
+    }, 800);
+    return () => window.clearTimeout(timer);
+  }, [isOpen, editingPlace, name, googleMapsUrl]);
 
   if (!isOpen) return null;
 
@@ -737,7 +756,7 @@ export function PlaceModal({
               <button
                 type="button"
                 data-testid="place-gmaps-autofill-btn"
-                disabled={isFetchingMaps || (!googleMapsUrl.trim() && !(name.trim() && address.trim()))}
+                disabled={isFetchingMaps || (!googleMapsUrl.trim() && name.trim().length < 2)}
                 onClick={() => void fetchAndPopulateFromMapsLink(googleMapsUrl)}
                 className="btn-tactile min-h-[44px] px-4 py-2 rounded-xl bg-[#007a4b] hover:bg-[#006d43] disabled:opacity-55 text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
               >
