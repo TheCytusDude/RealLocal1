@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowRight, ArrowUpRight, MapPinPlus, Search, Star, X } from 'lucide-react';
-import heroDuskBg from '../assets/images/hero_hoankiem_dusk_1796900377233.jpg';
+import heroDuskBg from '../assets/images/hero_hoankiem_dusk.webp';
 import { Language, Place } from '../types';
 import { extractCleanFoodName } from '../utils/directory';
 import { getTranslations } from '../utils/i18n';
@@ -97,8 +97,8 @@ export function HeroSection({
 
   const minimalSubtitle =
     lang === 'vn'
-      ? `${activeSpotCount || 35} quán bản địa quanh Hồ Hoàn Kiếm & Nhà Thờ Lớn — giá, macro và đánh giá thực tế.`
-      : `${activeSpotCount || 35} local spots around Hoàn Kiếm Lake & St. Joseph’s Cathedral — real prices, macros & reviews.`;
+      ? `${activeSpotCount || 45} quán bản địa quanh Hồ Hoàn Kiếm & Nhà Thờ Lớn — giá, macro và đánh giá thực tế.`
+      : `${activeSpotCount || 45} local spots around Hoàn Kiếm Lake & St. Joseph’s Cathedral — real prices, macros & reviews.`;
 
   return (
     <section
@@ -115,6 +115,7 @@ export function HeroSection({
               : 'Hoàn Kiếm Old Quarter at dusk'
           }
           data-testid="hero-backdrop-img"
+          fetchPriority="high"
           decoding="async"
           referrerPolicy="no-referrer"
           className="w-full h-full object-cover object-center scale-[1.01]"

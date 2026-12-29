@@ -684,7 +684,11 @@ export function TripadvisorOsmMap({
                 <div className="min-w-0">
                   <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#007a4b] truncate">
                     {activePlace.zone}
-                    {priceInfo ? ` · ${priceInfo.symbols}` : ''}
+                    {activePlace.priceRange
+                      ? ` · ${activePlace.priceRange}`
+                      : priceInfo
+                      ? ` · ${priceInfo.symbols}`
+                      : ''}
                   </div>
                   <button
                     type="button"
@@ -725,7 +729,7 @@ export function TripadvisorOsmMap({
                   {formatRating(ratingValue)}
                 </span>
                 <span className="text-[11px] text-[#525e55] tabular-nums">
-                  ({reviewCount.toLocaleString()})
+                  ({reviewCount.toLocaleString(lang === 'vn' ? 'vi-VN' : 'en-US')})
                 </span>
               </div>
 

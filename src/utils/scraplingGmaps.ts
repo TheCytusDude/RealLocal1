@@ -614,6 +614,7 @@ export function buildLiveScrapedReviews(places: Place[]): Review[] {
           author: authorName,
           isAnonymous: false,
           role: rev.role,
+          source: 'google-maps',
           rating: clampRating(rev.rating),
           comment,
           time: `Google Maps • ${rev.relativeTime || 'Verified'}`,
@@ -632,6 +633,23 @@ export function buildLiveScrapedReviews(places: Place[]): Review[] {
 export type ReviewSortOrder = 'recent' | 'worst-to-best' | 'best-to-worst';
 export type ReviewRatingFilter = 'all' | 'low' | 'mid' | 'high';
 export type ReviewLanguageFilter = 'all' | 'vn' | 'en';
+export type ReviewSourceFilter = 'all' | 'web-user' | 'google-maps';
+
+export function isWebUserReview(review: Pick<Review, 'id' | 'source' | 'uid'>): boolean {
+  if (review.source === 'web-user') return true;
+  if (review.source === 'google-maps') return false;
+  return Boolean(review.uid) && !review.id.startsWith('gmaps-');
+}
+
+export function prioritizeWebUserReviews(reviews: Review[]): Review[] {
+  const webUsers: Review[] = [];
+  const placeReviews: Review[] = [];
+  for (const rev of reviews) {
+    if (isWebUserReview(rev)) webUsers.push(rev);
+    else placeReviews.push(rev);
+  }
+  return [...webUsers, ...placeReviews];
+}
 
 const VN_PROPER_NOUNS_IN_ENGLISH =
   /\b(hoàn kiếm|hà nội|phố cổ|hồ gươm|café giảng|giảng|phở bò|phở|bát đàn|bún chả|đắc kim|hàng mành|bánh mì|hàng cá|long vi dung|nộm bò khô|hàng bạc|chả cá|lý thường kiệt|chân cầm|tố tịch|tạ hiện|thuốc bắc|hàng gai|tôn thất thiệp|lý nam đế|quế hoa|ngô gạch|hàng lược|hàng điếu|hàng giầy|lê duẩn|hàng bông|lý quốc sư|lê thạch|hàng dầu|đinh liệt|gia ngư|phạm bằng|yến phương|thắng béo|lê thịnh|hà trang|nem nướng|bánh gối|bánh trôi tàu|xôi chè|ốc nóng)\b/gi;
@@ -749,11 +767,15 @@ export function computeReviewLanguageCounts(reviews: Review[]): {
 
 export function buildReviewsTabHref(params: {
   languageFilter?: ReviewLanguageFilter;
+  source?: ReviewSourceFilter;
   placeId?: string;
   reviewId?: string;
 }): string {
   const search = new URLSearchParams();
   search.set('reviewsTab', '1');
+  if (params.source && params.source !== 'all') {
+    search.set('source', params.source);
+  }
   if (params.languageFilter && params.languageFilter !== 'all') {
     search.set('reviewLang', params.languageFilter);
   }

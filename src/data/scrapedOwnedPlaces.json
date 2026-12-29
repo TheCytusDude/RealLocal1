@@ -1799,7 +1799,7 @@
   },
   {
     "id": "place-24",
-    "pinNumber": 15,
+    "pinNumber": 36,
     "ownedName": "Cafe Phố Cổ",
     "featuredDish": "Cà phê trứng & Cacao trứng",
     "forceReplaceFromLink": false,
@@ -3905,5 +3905,899 @@
       "carbs": 24,
       "fat": 2
     }
+  },
+  {
+    "id": "place-68",
+    "pinNumber": 68,
+    "ownedName": "Phở 10 Lý Quốc Sư",
+    "scrapedName": "Phở 10 Lý Quốc Sư",
+    "featuredDish": "Phở bò tái chín",
+    "address": "10 P. Lý Quốc Sư, Hoàn Kiếm, Hà Nội",
+    "zone": "Nhà Thờ",
+    "lat": 21.0305,
+    "lng": 105.8488,
+    "rating": 4.1,
+    "reviewCount": 12922,
+    "googleReviewsText": "12.922 bài viết",
+    "googleCategory": "Nhà hàng phở",
+    "openHours": "06:00–21:45",
+    "phone": "024 3825 7338",
+    "website": "pho10lyquocsu.com.vn",
+    "priceRange": "65.000 – 95.000 ₫",
+    "priceLevel": 2,
+    "cuisines": [
+      "Vietnamese",
+      "Soups",
+      "Street Food"
+    ],
+    "mealTypes": [
+      "Breakfast",
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Phở",
+      "Phở bò tái chín"
+    ],
+    "badges": [
+      "Heritage Legend"
+    ],
+    "description": "Famous Michelin Bib Gourmand beef pho parlor steps from St. Joseph’s Cathedral, serving clear aromatic marrow broth with tender rare and brisket cuts.",
+    "descriptionVn": "Quán phở bò nổi tiếng đạt Michelin Bib Gourmand chỉ cách Nhà Thờ Lớn vài bước chân, phục vụ nước dùng xương trong ngọt thanh cùng thịt tái chín mềm.",
+    "history": "Revived the iconic Lý Quốc Sư pho lineage at No. 10, drawing both international visitors and morning commuters since the 2000s.",
+    "historyVn": "Gắn liền với thương hiệu phở phố Lý Quốc Sư trứ danh, quán số 10 luôn tấp nập thực khách trong và ngoài nước xếp hàng mỗi sáng.",
+    "simpleMacros": {
+      "dishName": "Phở bò tái chín",
+      "calories": 455,
+      "protein": 28,
+      "carbs": 64,
+      "fat": 9
+    },
+    "googleMapsUrl": "https://www.google.com/maps?cid=17916388403015504363",
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhhqXkWjtJJs-PZEvuoGHVpq1ZmaXUKavgvh1tAY0Tv03xTyYI3FnwuXjGePMzlO59hNR-KCjd4cDTXnNReyqK-cZuZ2DDW5vWNCsJV7WYBk6IvffGEXVbCuKl_oeAdEm4vYaJCpY3c8SGN=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WhhqXkWjtJJs-PZEvuoGHVpq1ZmaXUKavgvh1tAY0Tv03xTyYI3FnwuXjGePMzlO59hNR-KCjd4cDTXnNReyqK-cZuZ2DDW5vWNCsJV7WYBk6IvffGEXVbCuKl_oeAdEm4vYaJCpY3c8SGN=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wida96EA1mOgqUE0GDaQkYvnrTAlaNaJl4-YxjfJ_x4vyfN3lNCrR4Ij3I-Fksubxq4Plmq4LkoRpLC2EouxedvQKw9oog9zZdZtwM6D5AzXksI-iVkq-ibZeAOYsthFA6UhvR_x2Ke_zY=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wj8fu1emonmSfPABk4vLH_twR1Bswv3Qr6ORI3bKWIq2U191X88HIU1DfQxrY95sV88CFLbKCPX4Ur6hm-s24qQ9cokBrt9aqxShf8b4134bq0dP2m30ZLeEGsYjQaXKb_ShAZoXCHSVKm2=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Whwl4C-ko3RbyDTfseh7A4DrpWesQvO9mS-NJIrAOKhnUtmWQBpZTtBVAvEX2rCcXtvUo8tMvt0ZlgfAc-oyJd1jZy_8sLAANkG-bHhwuxHlUi1BJhBaRePYly0dqZZ06YWtgtYSD4NScqy=w800-h500-k-no"
+    ],
+    "recentReviews": [
+      {
+        "authorName": "Hải Âu Lang Thang",
+        "role": "Local resident",
+        "rating": 4,
+        "relativeTime": "3 tuần trước",
+        "comment": "Phở 10 Lý Quốc Sư là một trong những địa chỉ nổi tiếng khi nhắc đến phở Hà Nội, lúc nào cũng thu hút khá đông thực khách, đặc biệt là khách du lịch. Quán có không gian tương đối rộng, phục vụ nhanh dù lượng khách ra vào liên tục. Mình gọi một bát phở bò, phần bánh phở mềm, nước dùng nóng hổi, thơm và có vị ngọt thanh từ xương bò. Thịt bò được thái vừa miếng, khá mềm, có độ tươi và giữ được vị ngọt tự nhiên. Nước dùng là điểm tạo nên sức hấp dẫn của món ăn, vị đậm đà nhưng không quá gắt, ăn đến cuối bát vẫn cảm thấy dễ chịu. Có thể thêm chút chanh, giấm tỏi và tương ớt để điều chỉnh hương vị theo sở thích. Rau thơm ăn kèm cũng giúp bát phở thêm tròn vị. Giá cả có phần cao hơn một số quán phở bình dân, nhưng nhìn chung phù hợp với độ nổi tiếng và vị trí trung tâm của quán. Vì khá đông khách nên đôi khi phải xếp hàng chờ bàn, nhất là vào giờ cao điểm. Nếu có dịp ghé Hà Nội và muốn thử một địa chỉ phở nổi tiếng, Phở 10 Lý Quốc Sư là cái tên đáng để trải nghiệm. Đây cũng là nơi phù hợp để giới thiệu với bạn bè hoặc khách du lịch muốn khám phá ẩm thực truyền thống của thủ đô."
+      },
+      {
+        "authorName": "Lan Chi Ngo Thi",
+        "role": "Local resident",
+        "rating": 5,
+        "relativeTime": "2 tuần trước",
+        "comment": "Phải xếp hàng nhé, lúc nào cũng đông! Phục vụ nhanh. Phở ngon nhưng để nhớ sâu sắc và muốn trở lại ăn tiếp (chấp nhận xếp hàng lâu) thì sẽ do dự một tí 😊"
+      },
+      {
+        "authorName": "Hasi",
+        "role": "Local resident",
+        "rating": 2,
+        "relativeTime": "một tuần trước",
+        "comment": "Mất 30 phút xếp hàng không sao, ăn tô phở nghe quảng cáo nhiều thực tế thất vọng, công tâm góp ý nước nhạt nhẽo, không vị. Giá 75k tô bình thường là đắt. Các quán nhỏ quanh Hà Nội vẫn ngon hơn."
+      },
+      {
+        "authorName": "Tiên Nguyễn",
+        "role": "Local resident",
+        "rating": 3,
+        "relativeTime": "2 tuần trước",
+        "comment": "Phở bình thường, không hợp gu mình, người nước ngoài xếp hàng siêu dài.\n\nGiá khá cao. Không gian chật hơi ồn."
+      }
+    ],
+    "scrapedAt": "2026-12-29T11:42:52.914Z",
+    "scraperEngine": "Playwright/GoogleMapsLive"
+  },
+  {
+    "id": "place-69",
+    "pinNumber": 69,
+    "ownedName": "Phở bò Tư Lùn Ấu Triệu",
+    "scrapedName": "Phở bò Tư Lùn",
+    "featuredDish": "Phở bò tái chín nước đục",
+    "address": "34 P. Ấu Triệu, Hoàn Kiếm, Hà Nội",
+    "zone": "Nhà Thờ",
+    "lat": 21.0289,
+    "lng": 105.8486,
+    "rating": 4.1,
+    "reviewCount": 652,
+    "googleReviewsText": "652 bài viết",
+    "googleCategory": "Nhà hàng phở",
+    "openHours": "06:30–10:00",
+    "phone": null,
+    "website": null,
+    "priceRange": "60.000 – 90.000 ₫",
+    "priceLevel": 2,
+    "cuisines": [
+      "Vietnamese",
+      "Soups",
+      "Street Food"
+    ],
+    "mealTypes": [
+      "Breakfast"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Phở",
+      "Phở bò Tư Lùn"
+    ],
+    "badges": [
+      "Local Favorite",
+      "Heritage Legend"
+    ],
+    "description": "Unmarked morning-only beef pho kitchen tucked right beside St. Joseph’s Cathedral, prized for its rich cloudy marrow broth and pounded rare beef.",
+    "descriptionVn": "Quán phở sáng không biển hiệu nằm sát vách Nhà Thờ Lớn trên phố Ấu Triệu, nổi tiếng với nước dùng ninh xương đậm đà hơi đục và thịt bò tái đập.",
+    "history": "Part of the 4-generation Tư Lùn pho family lineage dating back to the 1940s; recognized by Michelin Bib Gourmand Hanoi.",
+    "historyVn": "Thuộc dòng họ phở Tư Lùn hơn 4 đời từ thập niên 1940 và được vinh danh Michelin Bib Gourmand Hà Nội.",
+    "simpleMacros": {
+      "dishName": "Phở bò tái chín",
+      "calories": 480,
+      "protein": 30,
+      "carbs": 62,
+      "fat": 12
+    },
+    "googleMapsUrl": "https://www.google.com/maps?cid=10573862001389999103",
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8WinQcKqvbXJij1xsvhEVntJ9kzaVN8F6R17-gwm61GocQbB3UbzW0GDyo071CWBEbq_ayE5clQoYwhXshFjaaahiWh1O8vrMUi5bAV5I8VaokoS5JhhKCwbjenyF5j4RRNVGsOdtg=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WinQcKqvbXJij1xsvhEVntJ9kzaVN8F6R17-gwm61GocQbB3UbzW0GDyo071CWBEbq_ayE5clQoYwhXshFjaaahiWh1O8vrMUi5bAV5I8VaokoS5JhhKCwbjenyF5j4RRNVGsOdtg=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WjXgeAubLd5Ed1q16AuWD2S9DPVEtAIevRAtv6CAVBTqZiVw3lXxl0P9RBNbl0761pgXG6i5xhWnyDdIoGKKhyiZsgbE5esurUCx82Co6ztgXGOHOCHjEYOwx5b5rlKnWaxMsxDCJoIDKE=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Whq95CukRokWUlS8eCtu2AJgw-aD9nadzMHOjuITsHK6rTiG9jcOPov3Uk1GuEVjuKWfWXtahPVHLTAz3qfe4onucaFn9WviwR-JkCbvDleYghzVDRNW8c7Nbneh9_itvuBwl0SYLUYTt8=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WjP4kcm8yVFLqUBFQe5iNcWUduQdi8a4pCJh5NCHpCKRR_ZMVbTyw8tYPyTAsEVORQTm7LD1KYpG-qSQ6Tdg9PTDSrhR6nk7DAgbu9KwcfjHPoXR_11HiX0-w2WEdb_nYB5d0hEcrWnhCSK=w800-h500-k-no"
+    ],
+    "recentReviews": [
+      {
+        "authorName": "GOAT",
+        "role": "Local resident",
+        "rating": 4,
+        "relativeTime": "4 tháng trước",
+        "comment": "Quán phở tại Hà Nội có chất lượng món ở mức cũng đã mở lậ năm, nước dùng thiên đậm, không gian chật và mức giá cao so với mặt bằng chung.\nMón ăn:\nPhở tái chín (75.000 VNĐ/bát):,\nTopping & Bánh phở: Lượng bánh và thịt đều nhiều. Bò tái làm theo kiểu băm nhuyễn nên thịt bị vụn, thẩm mỹ chưa bắt mắt\n\nKhông gian: Chật hẹp, nằm sâu trong nhà hơi bí khi lượng khách ra vào rất đông\nD Ra món rất nhanh, tốc độ dọn  bàn xoay vòng khách liên tục (vừa ăn xong là có nhân viên thu dọn ngay).\nThanh toán: Linh hoạt cả tiền mặt và chuyển khoản ngân hàng.\n\nNên ghé sớm trong khung giờ 07:00 – 08:00, sau giờ này quán rất đông và dễ phải chờ/ngồi ghép chật chội."
+      },
+      {
+        "authorName": "Hải Trịnh",
+        "role": "Local resident",
+        "rating": 4,
+        "relativeTime": "3 tháng trước",
+        "comment": "Phở ở đây đậm vị, mặn hơn những nơi khác một chút. Một bát rất đầy đặn và nhiều thịt.\n\nKhông gian nằm sâu trong nhà, ít quạt nên hơi nóng một chút. Quán có được bình chọn trong líat michelin nên cũng đáng để thử khi du lịch. Tuy nhiên giá hơi cao hơn so với mặt bằng những quán khác. 90.000/ bát (thời điểm đánh giá là tháng 9/2026)\n\nPhục vụ nhanh chóng, gọi món là có ngay."
+      },
+      {
+        "authorName": "Lê Phạm Thu Quỳnh",
+        "role": "Local resident",
+        "rating": 5,
+        "relativeTime": "3 tuần trước",
+        "comment": "Đồ ăn ngon, rất đầy đặn, nước dùng vừa. Các cô làm nhanh lắm mỗi tội đi sáng Cn đông đen ;))) phải xếp hàng 10-15p và ngòi ghép là chính, ăn cx hơi nóng vì ko coa điều hoà"
+      },
+      {
+        "authorName": "Ngo Tung",
+        "role": "Local resident",
+        "rating": 4,
+        "relativeTime": "6 tháng trước",
+        "comment": "Cũng là 1 trong những thương hiệu phở nổi tiếng Hà Nội. Chỗ ngồi nhỏ, hơi nóng vì đặt sâu trong nhà và ít quạt.\nNước phở khá đậm vị, phải nặn 2 miếng chanh lớn và 1 thìa giấm mới giảm bớt được độ đậm vị. Thịt và bánh nhiều, giá khá cao so với mặt bằng chung.\nPhục vụ khá nhanh, khách ăn xong chưa kịp thả đũa đã có ng tới dọn bát, lau bàn để chờ khách mới.\nBác chủ quán tính tiền nhanh, dễ thương, chủ yếu sử dụng tiền mặt, ko cà thẻ 🤣"
+      }
+    ],
+    "scrapedAt": "2026-12-29T11:42:52.914Z",
+    "scraperEngine": "Playwright/GoogleMapsLive"
+  },
+  {
+    "id": "place-70",
+    "pinNumber": 70,
+    "ownedName": "Nem Chua Nướng 10 Ấu Triệu",
+    "scrapedName": "Quán Nem Chua Nướng Cô Phượng",
+    "featuredDish": "Nem chua nướng than hoa",
+    "address": "10 P. Ấu Triệu, Hoàn Kiếm, Hà Nội",
+    "zone": "Nhà Thờ",
+    "lat": 21.0291,
+    "lng": 105.8491,
+    "rating": 3,
+    "reviewCount": 518,
+    "googleReviewsText": "518 bài viết",
+    "googleCategory": "Quán ăn nhỏ",
+    "openHours": "13:30–23:30",
+    "phone": "0989 385 607",
+    "website": null,
+    "priceRange": "40.000 – 80.000 ₫",
+    "priceLevel": 2,
+    "cuisines": [
+      "Vietnamese",
+      "Street Food",
+      "Snacks"
+    ],
+    "mealTypes": [
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Nem nướng",
+      "Nem chua nướng"
+    ],
+    "badges": [
+      "Local Favorite"
+    ],
+    "description": "Iconic Cathedral-side alley serving charcoal-grilled sticky fermented pork skewers with tangy chili sauce, green mango, and fried potatoes.",
+    "descriptionVn": "Con ngõ nem chua nướng quen thuộc sát Nhà Thờ Lớn, phục vụ nem nướng than hoa dẻo thơm chấm tương ớt cay nồng ăn kèm xoài xanh và khoai chiên.",
+    "history": "One of Hanoi’s earliest charcoal-grilled nem chua alleys; pull up a low plastic stool facing the Cathedral wall for late-afternoon street snacks.",
+    "historyVn": "Một trong những ngõ bán nem chua nướng đầu tiên ở Hà Nội, là tụ điểm ăn vặt chiều tối quen thuộc của giới trẻ quanh Nhà Thờ Lớn.",
+    "simpleMacros": {
+      "dishName": "Mẹt nem chua nướng",
+      "calories": 420,
+      "protein": 22,
+      "carbs": 34,
+      "fat": 21
+    },
+    "googleMapsUrl": "https://www.google.com/maps?cid=17821926420354914074",
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8WikPNIhqN9v1r_LTVhKDtWuNI2d7L0J02Krygh_L17VS_VKBHD-me42rmnRDXfa-t0aBXk-PyFZbRLVhn4xyf9VwbBw6C6Ma5GeLuGa12jkV6P7jeeye13kKcCmwYztyTvPbIp9bRPRqd2Q=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WikPNIhqN9v1r_LTVhKDtWuNI2d7L0J02Krygh_L17VS_VKBHD-me42rmnRDXfa-t0aBXk-PyFZbRLVhn4xyf9VwbBw6C6Ma5GeLuGa12jkV6P7jeeye13kKcCmwYztyTvPbIp9bRPRqd2Q=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WjT8RxojcyMIq7TDq7FzotPNOHkSDIYB8zHLSLXIj2Z4abPpYaFmpmUtEhKUCWnDUkscScrfNqkUxxd7nGO3OhK40l4MU0NSgOAnYCEjVC2TyxKCjAshIEXy-F04G7zSh7KvXpJSQ=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgTK6DZexgsH3-eup0jSFZg-pBXe9zdZALtCoZXJxylbm0zpxMvT7ukyDwUI_J5mEdhDmV3x7zf2RpaUiOF6afzi1sXJooran3tXev6gWc_PC1HP2jRTsttQwPBY8cOa4GJArPMJ-KugIKL=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WhCYchzAblFAdLtEcPgN-uI8Bw9NzPUb0qWtU_0SaDdxSd0Og27wFracUsWzmzsxz0cvL6YUqLqDFr9jBM6ResgY-wmet3ALfMun7YAC31d1PSgcS6r_kgoAE9EasCWQj6PACU-IQn9AcHl=w800-h500-k-no"
+    ],
+    "recentReviews": [
+      {
+        "authorName": "Food Sai Gon",
+        "role": "Local resident",
+        "rating": 5,
+        "relativeTime": "3 tháng trước",
+        "comment": "Mỗi lần có dịp ra Hà Nội du lịch hay đi công tác, đây luôn là tọa độ lý tưởng để kéo tụi bạn ra ngồi nhâm nhi và hưởng chút không khí phố cổ.\n\n- Về không gian & View:\n\nĐiểm đắt giá nhất chắc chắn là vị trí nằm ngay khu vực Nhà Thờ Lớn Hà Nội. Vừa ăn vừa ngắm nét cổ kính của Nhà Thờ trong tiết trời Hà Nội thì siêu chill.\n\nVì nằm ở khu đất vàng đắt đỏ nên diện tích quán khá hạn chế, không có chỗ ngồi rộng rãi mà mọi người sẽ ngồi ghế nhựa sát sát \"khít nách\" nhau trên vỉa hè.\n\nLúc đầu mình cũng phân vân giữa 4 và 5 sao vì khoản chỗ ngồi hơi chật chội, nhưng ngẫm lại đặc trưng mặt bằng phố cổ khu này là vậy nên hoàn toàn có thể hoan hỷ chấp nhận được. Ngồi chật một chút nhưng lại đúng chất trải nghiệm ẩm thực vỉa hè Hà Nội!\n\nVà như mình có viết ở trên đây là quán vỉa hè nên tất nhiên vào những ngày thời tiết mát mẻ đi sẽ thoải mái hơn.\n\n- Về đồ ăn & Đồ uống:\n\nĐồ ăn: Chất lượng tương đối ổn định. Combo mẹt ăn vặt có đầy đủ nem rán giòn rụm, nem nướng thơm phức xém cạnh, khoai tây chiên vàng ươm cùng đĩa xoài xanh chấm muối ớt chua chua ngọt ngọt rất bắt miệng. Nem chấm cùng tương ớt đặc trưng ăn rất \"cuốn\".\n\nMình thấy rất nhiều bạn tranh cãi về mức giá. Tuy nhiên, với mình thì đi nhóm "
+      },
+      {
+        "authorName": "泛红幸",
+        "role": "Local resident",
+        "rating": 2,
+        "relativeTime": "2 tháng trước",
+        "comment": "Quả nem đi vào hẻm ngồi trong nhà hơi bí, nhưng bên trong hẻm nhỏ vậy lại rất nhiều hàng nem nướng. Mình chọn quán cô Phượng ngay đầu. Phần như trong video có mười xiên nem và đĩa nem rán nhỏ, 2 ly trà tắc 200k 😂 nem xiên nướng có vị chua, k biết phải chua như vậy hay bị lên men. Nem rán mềm k được ròn và xù như nem Hp. Nem chiên xù Hp đỉnh lắm lun. Ở đây hàng nào cũng bán cho có số lượng chạy dealine hay sao í, chất lượng quá tệ"
+      },
+      {
+        "authorName": "Hương Trần",
+        "role": "Local resident",
+        "rating": 1,
+        "relativeTime": "3 tháng trước",
+        "comment": "Nhân viên quán ra báo khách nhận món lúc nói xoài lúc nói đậu. Sao mình sai ko nói đi. Mà khách thấy 2 món đúng món khách gọi nên nhận thì bị nhân viên chửi. Trước đó đem món ra ko ai nhận nên c kế bên và mình nhận giùm vì nhân viên đứng ngơ ngác ra nói ord sao mà giờ ko ai nhận. Sau mình nói lúc nảy mình gọi 1 ly mà ra 2 ly dư mình nhận giúp người ko nhận, để ngta thông cảm h mình nhận nhầm khi thấy món giống món mình thôi cho qua. Thế mà bà nhân viên khác: ko ai nhờ chị nhận giúp. Mình đem món rán ra để ghế cho dễ dùng mà nhân viên: c đã bỏ trong khay thế sao e lại đem ra ngoài. Đúng kiểu dịch vụ tệ như ngta đánh giá, mình ghé ăn vì đi bộ nhà thờ thấy đông. Mà chắc đông vì gần nhà thờ và quán này mở từ lâu. Chứ thái độ thì gớm mà đồ ăn bình thường, xoài mềm, rán thì tuỳ khẩu vị mỗi ng nhưng mình ăn thấy bình thường, dầu chiên bao nhiêu phần 1 chảo. Nếu quán biết cách sắp xếp stt bàn đi thì chả có gì đứng nói khó chịu vs ng ăn. Thật sự món ăn có ngon cỡ nào mà thái độ kiểu đó trước khi ăn thì ai ăn ngon, bàn sát nhau ngồi trong nhà thì cg đc đi mà thái độ gớm thế ăn vào ngon mới lạ. Trải nghiệm quá tệ. Được diện tích ngay khu phố cổ, sát nhà thờ và quán mở trước giờ nên thế."
+      },
+      {
+        "authorName": "Quỳnh Anh Nguyễn",
+        "role": "Local resident",
+        "rating": 1,
+        "relativeTime": "2 tháng trước",
+        "comment": "2026 rồi ko hiểu sao vẫn tồn tại kiểu quán có thái độ phục vụ ntn? Kiếm được đồng tiền dễ dàng vậy sao? Đồng ý với việc quán nằm đối diện nhà thờ và món ăn được giới trẻ yêu thích nên viral và đông khách. Nhưng thái độ của quán cực kì tệ, 1 sao còn là quá nhân nhượng, làm ơn đừng ai tới đây ăn nữa, để xem ko đông khách và ế lòi ra thì có thay đổi cái thái độ trịnh thượng ấy đi ko?\n- Đi vào ăn, xếp chỗ ngồi xong mặt hằm hằm yêu cầu phải ngồi đúng ý “ngồi gọn vào e ơi, quay mặt vào nhau” quát um xùm, ko biết là chủ quán hay nhân viên nhưng mà như kiểu khách hàng đi xin vậy?? Kiếm tiền của khách mà coi khách như đi ăn xin đồ ăn vậy trời? Vô tổ chức vô cùng?\n- Đưa menu xong “gọi nhanh đi e?” Chưa xem xong “trả lại cho c c còn od cho bạn khác?”, “thế e chốt xong chưa”, thái độ tỏ vỏ khinh khỉnh kiểu ko cần khách. Ôi t tưởng t tới quán ăn xin đồ ăn luôn?\n- Phong cách phục vụ cực kì lộm nhộm, chợ búa, giá thì cũng ko phải rẻ, đồ ăn nguội. Rác để cùng chỗ khách ăn luôn? Bẩn thỉu 👎🏻\nHà Nội văn minh phát triển xem xét lại những quán xá như thế này đi ạ? Mất mĩ quan vô cùng và ko hợp VSATTP? Ko hiểu sao tồn tại được và đến chịu những bài viết, video pr cho quán này? Làm ơn cho tâm giùm 1 chút"
+      }
+    ],
+    "scrapedAt": "2026-12-29T11:42:52.914Z",
+    "scraperEngine": "Playwright/GoogleMapsLive"
+  },
+  {
+    "id": "place-71",
+    "pinNumber": 71,
+    "ownedName": "Cộng Cà Phê Nhà Thờ",
+    "scrapedName": "Cộng Cà Phê",
+    "featuredDish": "Cà phê cốt dừa (Coconut coffee)",
+    "address": "27 P. Nhà Thờ, Hoàn Kiếm, Hà Nội",
+    "zone": "Nhà Thờ",
+    "lat": 21.0288,
+    "lng": 105.8496,
+    "rating": 4.2,
+    "reviewCount": 1917,
+    "googleReviewsText": "1.917 bài viết",
+    "googleCategory": "Quán cà phê",
+    "openHours": "07:30–23:30",
+    "phone": "0869 353 605",
+    "website": "congcaphe.com",
+    "priceRange": "45.000 – 75.000 ₫",
+    "priceLevel": 2,
+    "cuisines": [
+      "Cafe",
+      "Heritage Beverage",
+      "Vietnamese"
+    ],
+    "mealTypes": [
+      "Breakfast",
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [
+      "Vegetarian Friendly"
+    ],
+    "dishes": [
+      "Cà phê cốt dừa",
+      "Cà phê sữa đá"
+    ],
+    "badges": [
+      "Travelers' Choice"
+    ],
+    "description": "Retro subsidized-era Hanoi coffeehouse directly facing St. Joseph’s Cathedral, famous for its frozen blended coconut coffee slushie.",
+    "descriptionVn": "Quán cà phê phong cách bao cấp nhìn thẳng ra quảng trường Nhà Thờ Lớn, nổi danh với món cà phê cốt dừa đá xay béo thơm.",
+    "history": "Founded in Hanoi in 2007, this Nhà Thờ branch features vintage wooden balconies with one of the best front-row views of the neo-Gothic Cathedral.",
+    "historyVn": "Ra đời tại Hà Nội từ năm 2007, chi nhánh 27 Nhà Thờ sở hữu ban công gỗ cổ điển nhìn trực diện mặt tiền Nhà Thờ Lớn.",
+    "simpleMacros": {
+      "dishName": "Cà phê cốt dừa",
+      "calories": 295,
+      "protein": 4,
+      "carbs": 38,
+      "fat": 14
+    },
+    "googleMapsUrl": "https://www.google.com/maps?cid=1751924949385798969",
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhxDWPQXayPbLBH2Qrttqdz_TzmNFgtqhtRaLWgfGn6E3HWDYIHQLy8mMTKb27nnu0PlSdUQhoRXY-CTOh0uAa_UGfeamL0b9mwr25iGQgbwqGEGLUWfEMj79GMTAwE9QEYEE1oXDuhHzBi=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WhxDWPQXayPbLBH2Qrttqdz_TzmNFgtqhtRaLWgfGn6E3HWDYIHQLy8mMTKb27nnu0PlSdUQhoRXY-CTOh0uAa_UGfeamL0b9mwr25iGQgbwqGEGLUWfEMj79GMTAwE9QEYEE1oXDuhHzBi=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WhFxU0ZizYhyLVQxK1UcBMVgT1-o0clXYDZR1Jm6J_oU2_107lcY2YMNDJuEe5cn_2zulh8Lkk6T58G7oXEdaI0folmuSere-yqUbvnMGYdGQ4h-KqwdonF7KZzUUdzJ3LI86M-3Q=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WjE1L-87Q8DDYchPbwE6MWFkn2ocU6S4KcKz-74bZRVSs-jyWAqbQi5LzU_nKl-0R91a-PjuH-bgYusxysvuL2ZASfVOESdioGLcf3pyrV3-yWDmOHyvYE7e7gaH6oHkVvgrHI-6hilJnU=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh5qfgo_Jim3aUVsgmdLEp_iDS17F_K69oNZ_-D6Qrw2pWz0x63H-bQVlCccGe4Wnq-YOMh9VE4hfF_YQHPTJnR1bhHukZUnyTFvFy1TcM-qy3KQ-U8kkFSIQxkkUv3QxKIRB8nt6VbjzQ=w800-h500-k-no"
+    ],
+    "recentReviews": [
+      {
+        "authorName": "Thu Van Tran",
+        "role": "Local resident",
+        "rating": 4,
+        "relativeTime": "một tháng trước",
+        "comment": "Cà phê Cộng thì trải khắp từ nam ra bắc rồi, nhưng chi nhánh này nằm đối diện Nhà thờ Lớn Hà Nội nên nó đông khỏi bàn luôn. Tốt nhất là bạn gọi món xong rồi quay ra nhà thờ tham quan chụp choẹt cho đã rồi lại đi lòng vòng phố cổ tham quan mua sắm xong rồi hãy quay lại, có khi món của bạn còn chưa ra đâu. Nhân viên phải nói là làm việc nhiệt tình không ngơi nghỉ luôn vẫn không kịp đơn, đúng kiểu Hà Nội không vội được đâu á.\nKhông gian nhỏ hẹp, ngồi tràn ra tận cửa, lề đường. Nói chung chỗ nào ngồi được thì ngồi. Lại thêm khách hút thuốc lá khắp nơi thì phải nói không khí cứ gọi là khó nói. Cà phê dành cho người rảnh rỗi, khách du lịch đồ, ngồi vừa ngắm nhà thờ, phố xá, vừa tám chuyện trong không khí đầu thu cũng tạm được."
+      },
+      {
+        "authorName": "Huy Le",
+        "role": "Local resident",
+        "rating": 4,
+        "relativeTime": "2 tuần trước",
+        "comment": "Đây là một trong những quán cafe mà tôi rất thích. Quán nào của cộng cafe cũng ở những vị trí đẹp, không gian và nội thất trong quán ấm áp, thân thiện và hợp với sở thích của tôi."
+      },
+      {
+        "authorName": "Trường Nguyễn",
+        "role": "Local resident",
+        "rating": 4,
+        "relativeTime": "một tuần trước",
+        "comment": "Đồ uống thì như bao Cộng khác\nKhông gian hơi chật, bù lại được view nhà thờ và không gian tấp nập nhộn nhịp của Hà Nội"
+      },
+      {
+        "authorName": "Hoang Ngan Ha",
+        "role": "Local resident",
+        "rating": 3,
+        "relativeTime": "2 tháng trước",
+        "comment": "Địa điểm và đồ uống thì quá oki rồi. Nhược điểm là không gian hơi bẩn, nvs thì phải nói là thôi rồi luôn, kh còn từ ngữ nào để miêu tả độ kinh khủng của nó. Nhân viên thì không được niềm nở cho lắm, phục vụ chưa tốt mấy. Mình gọi 1 Cốt dừa cà phê và 1 Cốt dừa cốm xanh. CDCF thì oke vừa miệng, CDCX với mình thì hơi béo và ngấy một chút. Nói chung cũng nhiều và xứng đáng giá tiền. Mình có mua đồ ăn thêm từ bên ngoài vào thì quán vẫn oke và kh bị cấm nha."
+      }
+    ],
+    "scrapedAt": "2026-12-29T11:42:52.914Z",
+    "scraperEngine": "Playwright/GoogleMapsLive"
+  },
+  {
+    "id": "place-72",
+    "pinNumber": 72,
+    "ownedName": "Bánh mì Mama",
+    "scrapedName": "Bánh mì Mama",
+    "featuredDish": "Bánh mì thập cẩm trứng pate",
+    "address": "54 P. Lý Quốc Sư, Hoàn Kiếm, Hà Nội",
+    "zone": "Nhà Thờ",
+    "lat": 21.0293,
+    "lng": 105.8493,
+    "rating": 4.5,
+    "reviewCount": 2943,
+    "googleReviewsText": "2.943 bài viết",
+    "googleCategory": "Cửa hàng sandwich",
+    "openHours": "08:00–19:00",
+    "phone": "0385 261 812",
+    "website": null,
+    "priceRange": "25.000 – 45.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Vietnamese",
+      "Street Food",
+      "Bakery"
+    ],
+    "mealTypes": [
+      "Breakfast",
+      "Lunch"
+    ],
+    "dietary": [
+      "Vegetarian Friendly"
+    ],
+    "dishes": [
+      "Bánh mì",
+      "Bánh mì pate trứng"
+    ],
+    "badges": [
+      "Local Favorite"
+    ],
+    "description": "Tiny sidewalk banh mi cart on Lý Quốc Sư turning out crisp toasted baguettes stuffed with house pate, fried egg, grilled pork, and pickled papaya.",
+    "descriptionVn": "Xe bánh mì vỉa hè nhỏ xinh trên phố Lý Quốc Sư nổi tiếng với vỏ bánh giòn rụm, nhân pate béo ngậy, trứng ốp la, thịt xá xíu và nộm đu đủ.",
+    "history": "A beloved Cathedral-quarter staple right next to Bánh Gối 52 Lý Quốc Sư, known for budget street prices and fast friendly service.",
+    "historyVn": "Gánh bánh mì quen thuộc ngay cạnh bánh gối 52 Lý Quốc Sư, được cả người đi làm phố cổ lẫn du khách yêu thích nhờ giá bình dân.",
+    "simpleMacros": {
+      "dishName": "Bánh mì thập cẩm",
+      "calories": 410,
+      "protein": 19,
+      "carbs": 49,
+      "fat": 15
+    },
+    "googleMapsUrl": "https://www.google.com/maps?cid=7972373333861783061",
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wj_fNC2a7zHwkPo6qhKzP0oJnWtwiGi04EgRDjRf3eya4IJidisiOHAkOMARSoeN_cz-sSPJaaBZQlSU8ml4PtXmGYT5yCk0q6WOExOIi9wHW5445sPsFoipnG34z1fABPXE8QubRHtcKCd=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wj_fNC2a7zHwkPo6qhKzP0oJnWtwiGi04EgRDjRf3eya4IJidisiOHAkOMARSoeN_cz-sSPJaaBZQlSU8ml4PtXmGYT5yCk0q6WOExOIi9wHW5445sPsFoipnG34z1fABPXE8QubRHtcKCd=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wg-Mgse8C5ZOVwWp2_vdp5upT0dyC72h9P-Z5FJUrYBEftRvs71FOApJQnt0Uc3_JzG_i3tPgXEZfVUbseb2r2iHN6_6bhf4dCM9ssBjv6J3AUUHpinu9zp-CSzSPS8CgnwcwRxzuL6t1k=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WiYVtecFLUnAfo5Ng958BCrj_PhE1rcWDgnpsIKZ7LCP9Krap3CkNj-nERzIawgUTWcV0f-CMo_8d3T2YRXRBuVw6LjeSFk0OhYSJnB82G2unf32mABeWS3AFK6ggrAc7Vpmk3MW8ZZ9MBh=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wj3HBRWZi-ICD1HGuoIyRqbf02Neufsis_YtbWCg8DFwigJH2-xZsZU0Tq2SAe_ZLbFH2xVh_IqaTLtjrV4C-vxpm4Ir9NBheiUkKF8JXMBZ8zuY-jw6M2td92ItvvPutX3MrJ-twSODebT=w800-h500-k-no"
+    ],
+    "recentReviews": [
+      {
+        "authorName": "Lâm Xuân Triệu (Millon)",
+        "role": "Local resident",
+        "rating": 5,
+        "relativeTime": "một tháng trước",
+        "comment": "Mình order một ổ bánh mì thập cẩm 40k. Bánh mì ở đây rất ngon, vỏ bên ngoài cực kỳ giòn. Nhân bên trong có trứng chiên, chả cá, thịt nguội và một ít rau.\n\nQuán này cực kỳ đông. Các bạn nếu không muốn chờ đợi quá lâu thì nên đến sớm. Trên Google Maps mặc dù để 8:00 mới mở cửa nhưng thực tế hơn 7:00 là quán đã bắt đầu bán rồi. Các bạn tới sớm để đỡ tốn thời gian chờ nhé."
+      },
+      {
+        "authorName": "Hà Ngô",
+        "role": "Local resident",
+        "rating": 1,
+        "relativeTime": "một tháng trước",
+        "comment": "As a Viet, a Hanoian - I don’t recommend this. Normal banh mi but mean people, bad service (Racist to the local)\n\nNgười Hà Nội trải nghiệm bánh mỳ cho người nước ngoài, 2 người làm nhưng mất thời gian mãi k xong order cho khách - vừa làm vừa trêu nhau vừa nói chuyện ngang như sinh viên mới đi làm.\n\nMình xếp ngay hàng đầu, nhưng bị đẩy order xuống dưới vì có vẻ mình tỏ biểu cảm không hài lòng khi:\n1. Cô áo đen làm còn cô áo hồng k tập trung làm đồ trong khi đó có 3 người đang đợi (trong đó có mình)\n2. 1 bạn nam order được làm cho và trả đơn luôn mặc dù order sau\n\nRacist: mình hỏi sao mình order trước nhưng k có bánh thì họ chì tờ giấy order ra bảo đây này và mình thấy tên mình ở gần như cuối cùng. Trong khi trước đó, cô áo hồng ghi đơn của mình sau bạn nữ áo đen vì mình với bạn đứng cạnh nhau. => Họ ghi tên mình bên dưới - chừa chỗ trống để ghi tên khách nước ngoài lên trước\n\nQuầy nhiều ong bay trong quầy, như hình mình chụp được rõ 1 con, phần vàng là bụng nó để bớt ai bảo ong ngoài quầy\n\nHà Nội có rất nhiều quán bánh mì truyền thống ngon hơn với giá địa phương. Không cần phải ăn ở đây"
+      },
+      {
+        "authorName": "Van Anh Vuong",
+        "role": "Local resident",
+        "rating": 4,
+        "relativeTime": "4 tháng trước",
+        "comment": "Tiệm vỉa hè đặc trưng Hà Nội, nằm trên con phố sầm uất gần Nhà Thờ Lớn. Lúc nào cũng có hàng dài khách nước ngoài chờ mua. Vị bánh không có gì đặc biệt với người bản địa, nhưng có thể là một trải nghiệm thuận tiện cho khách du lịch.  Thứ tôi thích nhất là nước xốt cay và bác bán hàng, ngoài 60 tuổi mà tiếng Anh khá tốt"
+      },
+      {
+        "authorName": "Hồng Minh Vũ",
+        "role": "Local resident",
+        "rating": 4,
+        "relativeTime": "4 tháng trước",
+        "comment": "(Local pov )\nCảm quan: gian bán hàng khá sạch sẽ, chỉnh chu\nService: nhanh, nhiệt tình\nKhẩu phần: khá nhiều so với người VN :) ăn no ná thở. Vị thì như các hàng bánh mỳ truyền thống khác chứ ko quá wow\nGiá: như bán cho dân VN chứ ko thấy bị chặt chém.\nNên gọi thập cẩm nhé !!!"
+      }
+    ],
+    "scrapedAt": "2026-12-29T11:42:52.914Z",
+    "scraperEngine": "Playwright/GoogleMapsLive"
+  },
+  {
+    "id": "place-73",
+    "pinNumber": 73,
+    "ownedName": "Cháo sườn Ngõ Huyện",
+    "scrapedName": "Cháo sườn ngõ Huyện",
+    "featuredDish": "Cháo sườn sụn quẩy ruốc",
+    "address": "3 Ng. Huyện, Hoàn Kiếm, Hà Nội",
+    "zone": "Nhà Thờ",
+    "lat": 21.0297,
+    "lng": 105.849,
+    "rating": 4.1,
+    "reviewCount": 310,
+    "googleReviewsText": "310 bài viết",
+    "googleCategory": "Quán ăn nhỏ",
+    "openHours": "13:30–23:00",
+    "phone": "0385 585 536",
+    "website": null,
+    "priceRange": "25.000 – 45.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Vietnamese",
+      "Street Food",
+      "Soups"
+    ],
+    "mealTypes": [
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Cháo sườn",
+      "Quẩy giòn"
+    ],
+    "badges": [
+      "Local Favorite"
+    ],
+    "description": "Silky ground-rice pork rib cartilage porridge tucked in Ngõ Huyện alley off Lý Quốc Sư, topped with fluffy pork floss and crisp crullers.",
+    "descriptionVn": "Bát cháo sườn sụn nấu bột gạo xay mịn sánh trong Ngõ Huyện gần Nhà Thờ Lớn, ăn nóng cùng ruốc bông, tiêu đen và quẩy giòn.",
+    "history": "A comforting afternoon and late-evening Hanoi ritual just 120 meters from St. Joseph’s Cathedral, especially crowded on cool autumn evenings.",
+    "historyVn": "Địa chỉ cháo sườn chiều tối lâu năm chỉ cách Nhà Thờ Lớn hơn 100m, đặc biệt đắt khách mỗi độ thu đông Hà Nội.",
+    "simpleMacros": {
+      "dishName": "Cháo sườn sụn quẩy",
+      "calories": 330,
+      "protein": 16,
+      "carbs": 46,
+      "fat": 9
+    },
+    "googleMapsUrl": "https://www.google.com/maps?cid=4543626026228601070",
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wg4c74SKSHpY4HblJWgB9PyXw11py8qRp6567MKhzuN40eq2HT969Po68hmweO7DaQl8VbGI36AXT7tQ8gpk0lTfsII2rWhcts7ymFdan1qs-2xgBF5nwmHlmp-u2OMjbZlLhcT8Q=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wg4c74SKSHpY4HblJWgB9PyXw11py8qRp6567MKhzuN40eq2HT969Po68hmweO7DaQl8VbGI36AXT7tQ8gpk0lTfsII2rWhcts7ymFdan1qs-2xgBF5nwmHlmp-u2OMjbZlLhcT8Q=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WjSokWnv-h2DcfDq1ofQU13CFB1Zi5XKnBLDmONvBpTHD_XGQ8MS1e6IRwZuIoNOZs9_kQl0e6mzs7RifjFWjpoiScsHuj7kIV4NDhUJGPSTi0KX1ELaHG3fjMT4ESf-NlZrkiUUl33zF-9=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh4PgmngNnmAyvUPwn3nFaKQqTgzynsU5eVmrgSCGCsAWUXwX2TxBBuqKqi9WhJP17_odONIbA6EvM0mbrM53DjdrxhgruQlG-wq5Vn8-VO5r5ff7XnOWeFJMB9VKshlGrzV_on-FrRQ1wF=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgyKw14TQX0j_GxYrZ3IAvHg4GtfjUffLSVwtTeF_B2gdMWCg6IEzUHWMOJAW7XlMYQlVqmHBWq-mBnKIMN6yPtgqsJMR0FEFs4lw9HJAo8ej_a3gg1yRW_c1kRaptKf1kBKmYBNRqZoNmP=w800-h500-k-no"
+    ],
+    "recentReviews": [
+      {
+        "authorName": "Minhh Minhh",
+        "role": "Local resident",
+        "rating": 1,
+        "relativeTime": "2 tuần trước",
+        "comment": "Khuyên thật mng ko nên ăn, k phải cháo ko ngon mà vì thái độ của mụ chủ quán cực kì tệ\nMình ăn cháo hỏi chỗ đỗ xe rất nhẹ nhàng thì cứ câng mặt lên rồi nói vứt xe đó trong khi \" đó \" đang giữa đường có người qua lại\nCháo mình ăn mỗi thì được có tí cháo và quẩy ( ko gọi thêm thịt hay ruốc nhé ) thì vẫn tính 30k\nLúc mình chuyển tiền thanh toán mình cũng hỏi giá tiền thì bị bà ý lườm thái độ và nói đúng 30k , không cảm ơn khi mình thanh toán mà cứ chỉ cắm đầu lướt điện thoại. Thái độ cực kì tệ khi làm quán ăn."
+      },
+      {
+        "authorName": "Ly Kiều",
+        "role": "Local resident",
+        "rating": 5,
+        "relativeTime": "một tháng trước",
+        "comment": "Cháo ngon, topping ú nu ❤️ Quán nì được ng cũ dẫn đi :))) kbiet phải randomly không 🙄 Nhưng cá nhân mình thấy ngon, ok trong tầm giá. Mn lên phố, lên nhà thờ chơi mà chưa biết ăn gì thì có thể tham khảo. Quán cũng ít chỗ ngồi thui, xếp ghế ra và măm vậy thui à"
+      },
+      {
+        "authorName": "Nhung Tracy",
+        "role": "Local resident",
+        "rating": 5,
+        "relativeTime": "3 tuần trước",
+        "comment": "Mình mò trên map ăn, cháo nhiều ăn ngon nha, giá cũng ok"
+      },
+      {
+        "authorName": "Vu gia hoang",
+        "role": "Local resident",
+        "rating": 3,
+        "relativeTime": "6 tháng trước",
+        "comment": "Bát cháo sườn bình thường như các bát cháo sường khác. Sườn sụn ko hợp với chào làm mất đi kết cấu mềm mướt của Cháo, quẩy ỉu, cháo ko đủ nóng"
+      }
+    ],
+    "scrapedAt": "2026-12-29T11:42:52.914Z",
+    "scraperEngine": "Playwright/GoogleMapsLive"
+  },
+  {
+    "id": "place-74",
+    "pinNumber": 74,
+    "ownedName": "Loading T café",
+    "scrapedName": "Loading T café",
+    "featuredDish": "Cà phê trứng quế (Cinnamon egg coffee)",
+    "address": "8 P. Chân Cầm, Hoàn Kiếm, Hà Nội 100000",
+    "zone": "Nhà Thờ",
+    "lat": 21.0305,
+    "lng": 105.8485,
+    "rating": 4.7,
+    "reviewCount": 1915,
+    "googleReviewsText": "1.915 bài viết",
+    "googleCategory": "Quán cà phê",
+    "openHours": "08:00–18:00",
+    "phone": "0903 342 000",
+    "website": "loadingtcafe.com",
+    "priceRange": "45.000 – 75.000 ₫",
+    "priceLevel": 2,
+    "cuisines": [
+      "Cafe",
+      "Heritage Beverage",
+      "Specialty"
+    ],
+    "mealTypes": [
+      "Breakfast",
+      "Lunch"
+    ],
+    "dietary": [
+      "Vegetarian Friendly"
+    ],
+    "dishes": [
+      "Cà phê trứng",
+      "Cà phê quế"
+    ],
+    "badges": [
+      "Travelers' Choice"
+    ],
+    "description": "Peaceful second-floor café inside a 1930s French colonial villa near Lý Quốc Sư, celebrated for its spiced cinnamon egg coffee and patterned cement tiles.",
+    "descriptionVn": "Quán cà phê yên tĩnh trên tầng 2 biệt thự Pháp cổ thập niên 1930 phố Chân Cầm, nổi tiếng với cà phê trứng thơm hương quế ấm nồng.",
+    "history": "Preserves original Indochine tiled floors and shuttered windows overlooking tree-lined Chân Cầm street, two minutes from St. Joseph’s Cathedral.",
+    "historyVn": "Giữ nguyên nền gạch bông cổ và khung cửa gỗ Đông Dương nhìn xuống phố Chân Cầm rợp bóng cây, cách Nhà Thờ Lớn 2 phút đi bộ.",
+    "simpleMacros": {
+      "dishName": "Cà phê trứng quế",
+      "calories": 235,
+      "protein": 8,
+      "carbs": 14,
+      "fat": 16
+    },
+    "googleMapsUrl": "https://www.google.com/maps?cid=10921402531793009654",
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjkoTaeeXVGr2P6h6_ESZzhOiMlbI5d1gHljad24F4kb5nM8WsJi3-tWmqHGg36oryyZg7IXSGwt9hwjelaMIHzAEJklMxP9Ha3G87EZe-VRd9MdV5hHa20gtTuFcOWMPmeCDLLaunaHfo=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WjkoTaeeXVGr2P6h6_ESZzhOiMlbI5d1gHljad24F4kb5nM8WsJi3-tWmqHGg36oryyZg7IXSGwt9hwjelaMIHzAEJklMxP9Ha3G87EZe-VRd9MdV5hHa20gtTuFcOWMPmeCDLLaunaHfo=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgYu7W9WNZqZD74Zx9fH7LYsaxo6AjmXLDdfXAip3OnfivGwn0KODBd7bGukaSyGgxCG6H5uvULA3KWf0Lrgw9KkWF1PuDpb90-wH0yfUC1EmrMLfK9WLgocl3sIdePz355fNOki67hRVun=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgTgNLzErexvTIed4_3jJv78YnX1gerXymA7cQsspk2616ICKyUi55Hojzw1R0AFyB0ydoCJ3ueFAlnblTo5WzVvDu9TrCuZDtoxoGdiA0HJAvQaYB9CdiZKquZhbikVQ5JFam64dmNnou5=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Whee5E9gOAWAcO3AX4bxZoMkjNErLfXPGRwE4cqqEBaYsTJlAu0iwkLyphR0ve0vV0H6pA12OV7z1bsEDkseAjBHYLhBrFOIBRe4IKLESgKWoOjBe7cvhLvYmeNnfNqbjm9o0OyinMMMz7m=w800-h500-k-no"
+    ],
+    "recentReviews": [
+      {
+        "authorName": "Zitt",
+        "role": "Local resident",
+        "rating": 5,
+        "relativeTime": "một tuần trước",
+        "comment": "Quán decor dễ thương, giá cũng không quá rẻ, nước cũng hong có nhiều, vị cf cũng bth à, nên chắc vô trải nghiệm thì okie á\n\n📅 CN, 06.12.2026"
+      },
+      {
+        "authorName": "Đỗ Thuỳ Dương",
+        "role": "Local resident",
+        "rating": 3,
+        "relativeTime": "một tuần trước",
+        "comment": "Ở đây cafe có vị quế, với mình đó là hương vị uống khá lạ và ngon, nhưng đây đã là câu chuyện của rất lâu rồi. Lần này quay trở lại, uống mà thất vọng vì ngọt quá, vị ngọt và vị quế cứ đang đốp chát nhau vậy. Cho đá vào vị vẫn không thể gây thương nhớ được như hồi trước. 50k/cốc nâu.\nKhông gian ấm cúng, bé. Các bạn nhân viên thân thiện."
+      },
+      {
+        "authorName": "Trương Mai",
+        "role": "Local resident",
+        "rating": 5,
+        "relativeTime": "2 tháng trước",
+        "comment": "Đối với mình thì không gian quán là nổi bật nhất. Trong phố cổ leo lên lầu nên có cảm giác hidden rất hay. Nội thất quán cũng cá tính và đầu tư.\nMà đồ uống thì theo quan điểm mình ko hợp khẩu vị, mình gọi cafe trứng va cafe chuối. Cafe ở quán rất nhẹ, giống coldbrew hơn nên ko nghe mùi cafe đậm đà. Cafe chuối thì quán xay chuối thật nhưng mùi chuối cũng át mùi cafe.\nTựu chung thì đồ uống và ko gian vị trí là 10/10 nếu là nơi tấp qua giải khát giữa phố. Còn về phần pha chế thì chưa ấn tượng với mình"
+      },
+      {
+        "authorName": "Thảo Vũ",
+        "role": "Local resident",
+        "rating": 5,
+        "relativeTime": "một tuần trước",
+        "comment": "ăn điểm nhất chắc là không gian với phục vụ còn nước giá hơi cao cũng k đặc sắc lắm"
+      }
+    ],
+    "scrapedAt": "2026-12-29T11:42:52.914Z",
+    "scraperEngine": "Playwright/GoogleMapsLive"
+  },
+  {
+    "id": "place-75",
+    "pinNumber": 75,
+    "ownedName": "Phở Gà Nguyệt",
+    "scrapedName": "Phở Gà Nguyệt",
+    "featuredDish": "Phở gà trộn & Phở đùi cánh",
+    "address": "5b P. Phủ Doãn, Hoàn Kiếm, Hà Nội 100000",
+    "zone": "Nhà Thờ",
+    "lat": 21.0301,
+    "lng": 105.8476,
+    "rating": 4.4,
+    "reviewCount": 3947,
+    "googleReviewsText": "3.947 bài viết",
+    "googleCategory": "Nhà hàng phở",
+    "openHours": "06:30–00:00",
+    "phone": "0777 579 966",
+    "website": "facebook.com/phoganguyet",
+    "priceRange": "45.000 – 80.000 ₫",
+    "priceLevel": 2,
+    "cuisines": [
+      "Vietnamese",
+      "Soups",
+      "Street Food"
+    ],
+    "mealTypes": [
+      "Breakfast",
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Phở",
+      "Phở gà trộn"
+    ],
+    "badges": [
+      "Local Favorite",
+      "Heritage Legend"
+    ],
+    "description": "Michelin Bib Gourmand chicken pho institution steps from the Cathedral quarter, famed for glossy free-range thigh cuts and sweet-savory dry mixed pho.",
+    "descriptionVn": "Quán phở gà đạt Michelin Bib Gourmand trên phố Phủ Doãn gần Nhà Thờ Lớn, nổi tiếng với thịt gà ta da giòn và phở gà trộn đậm đà.",
+    "history": "Open from early morning until midnight, Phở Gà Nguyệt lets diners pick exact cuts — thigh, wing, breast, or crisp skin — with fragrant lime leaves.",
+    "historyVn": "Mở cửa từ sáng sớm tới nửa đêm, thực khách có thể chọn đúng phần thịt đùi, cánh, lườn hay da giòn rắc lá chanh thái chỉ thơm lừng.",
+    "simpleMacros": {
+      "dishName": "Phở gà đùi",
+      "calories": 430,
+      "protein": 32,
+      "carbs": 56,
+      "fat": 8
+    },
+    "googleMapsUrl": "https://www.google.com/maps?cid=5936599318829522866",
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgWrYWTOdctFpij8rT2-OVEBhofT_OtT85yC1PYoAv3RDtWsvo-0KyUIT07aWD8ADTQFJunGfsO39Rh2L2ab_BYFF4u1yJHKRmVRDE3uRZs-og8dSTlo80l1YvlATXUSmhvJk4Yht09IEBE=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgWrYWTOdctFpij8rT2-OVEBhofT_OtT85yC1PYoAv3RDtWsvo-0KyUIT07aWD8ADTQFJunGfsO39Rh2L2ab_BYFF4u1yJHKRmVRDE3uRZs-og8dSTlo80l1YvlATXUSmhvJk4Yht09IEBE=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WhkVULgpXGtdL3d01QKAq3ElWpIv_L2GNOVvpcCAHdHinv4Kj-eAQ4dbrf1_0HGsCM3IWkTDRHc-vlElicLFwtHkXjl2yIbTHAM_crJehHq_3zYRHJ126Amjgp_LBcZGp0OOP_vkg=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgrvwI-ForXnmQJ_zWCurxsGqRWGIhu-q4K9-cxg545_EYOsi1ajd-dYFAWmPT17B4CuTPF38XxpIw43qKauDGZ_tsLdRM7kvxe4olRGv-HM2u9orWfTMh5prrWXfkgzCYhsePDDw73mJo=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WiIovNN_qDyJ8lkSbUr6LZ1dqkoKxs5PwlB7Nn-nKGINQmzCtN_pwylSYbIFuH9P7vqgjPsmpIIEdYyc3gWIhKUfCpYLUJCB3A8v9f44XjgwjbmA9BHZV0l_iW0LRHyhnQfmKDjJKw6V4yN=w800-h500-k-no"
+    ],
+    "recentReviews": [
+      {
+        "authorName": "Nguyen Nguyen",
+        "role": "Local resident",
+        "rating": 5,
+        "relativeTime": "một tháng trước",
+        "comment": "Bát phở gà lưng 60k thêm cốc trà đá 5k. Ngon nhưng không thấy ồ quao. Quán đông nhưng gọn gàng và trật tự, nhân viên sẽ hướng dẫn vào bàn, chờ xíu có người nhận đơn và phục vụ. Ăn xong thì cầm phiếu ra tính tiền phía trước.\n\nDù quán đông nhưng vấn đề vệ sinh được duy trì tốt. Quán có các bạn nói tiếng anh tốt và có menu song ngữ. Recommend cho các bạn nước ngoài."
+      },
+      {
+        "authorName": "PSHT",
+        "role": "Local resident",
+        "rating": 5,
+        "relativeTime": "4 tuần trước",
+        "comment": "Quán có menu rõ ràng, quá trình gọi món và lên món khá nhanh. Bát có định lượng khá lớn, nhiều thịt. Mình ăn thịt lườn thấy hơi khô bở, cảm giác như con gà bị nuôi công nghiệp. Nước dùng thanh, ngon đậm đà và có nhiều hành, lá chanh, rau mùi nên rất thơm.\n\nQuán còn dán giấy là ko có đồ ăn Halal, không dành cho người ăn chay, ăn phở không thịt :))"
+      },
+      {
+        "authorName": "Vũ Nguyễn",
+        "role": "Local resident",
+        "rating": 5,
+        "relativeTime": "một tuần trước",
+        "comment": "Quán này thì thôi!! Best chicken Pho in Town.\nĂn tô phở Cánh lóc mà mê luôn. Lóc  Không 1 xương vụn luôn hay thiệt"
+      },
+      {
+        "authorName": "luy nguyen",
+        "role": "Local resident",
+        "rating": 5,
+        "relativeTime": "3 tháng trước",
+        "comment": "Phở gà Nguyệt tại số 5 Phủ Doãn được coi là quán phở gà ngon nhất Hà Nội. Quán mở bán cả ngày, lúc nào cũng tấp nập khách và tự hào 4 lần được Michelin vinh danh. Nước dùng ở đây có vị đậm đà đặc trưng từ nước mắm, mang hương vị vô cùng lạ lẫm, khá giống với phở Dậu ở Sài Gòn. Tất nhiên, phở chuẩn Hà Nội tại quán vẫn giữ nét đặc trưng là không phục vụ cùng các loại rau ăn kèm.\nĐiểm sáng của quán nằm ở phần thịt gà dai ngon, da giòn sần sật và tỏa ra hương thơm tự nhiên. Khách đến ăn thường gọi thêm bánh quẩy giòn rụm để ăn cùng. Ngoài ra, quán còn phục vụ thêm món gà lòng nhưng chỉ bán vào ban đêm.\nVề cách thức thanh toán, quán không chấp nhận thẻ tín dụng mà chỉ nhận tiền mặt hoặc chuyển khoản. Quy trình gọi món khá tiện lợi: sau khi order, bạn sẽ nhận bát phở kèm một tờ giấy ghi sẵn số tiền phải trả. Khi thưởng thức xong xuôi, bạn chỉ cần cầm tờ giấy này ra khu vực tính tiền ở bên ngoài để hoàn tất thanh toán trước khi rời đi."
+      }
+    ],
+    "scrapedAt": "2026-12-29T11:42:52.914Z",
+    "scraperEngine": "Playwright/GoogleMapsLive"
+  },
+  {
+    "id": "place-76",
+    "pinNumber": 76,
+    "ownedName": "Cafe Đinh",
+    "scrapedName": "Cafe Đinh",
+    "featuredDish": "Cà phê trứng (Egg coffee)",
+    "address": "13 Đinh Tiên Hoàng, Hoàn Kiếm, Hà Nội 100000",
+    "zone": "Lake Area",
+    "lat": 21.032,
+    "lng": 105.8522,
+    "rating": 4.6,
+    "reviewCount": 5020,
+    "googleReviewsText": "5.020 bài viết",
+    "googleCategory": "Quán cà phê",
+    "openHours": "07:00–22:00",
+    "phone": "024 3824 2960",
+    "website": "facebook.com/DinhCafe13",
+    "priceRange": "30.000 – 50.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Cafe",
+      "Heritage Beverage",
+      "Vietnamese"
+    ],
+    "mealTypes": [
+      "Breakfast",
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [
+      "Vegetarian Friendly"
+    ],
+    "dishes": [
+      "Cà phê trứng",
+      "Cacao trứng"
+    ],
+    "badges": [
+      "Lake Legend",
+      "Heritage Legend"
+    ],
+    "description": "Hidden second-floor heritage coffeehouse perched directly above Hoàn Kiếm Lake, serving velvety whipped egg coffee and egg cacao at local prices.",
+    "descriptionVn": "Quán cà phê di sản ẩn mình trên tầng 2 nhà cổ nhìn thẳng ra Hồ Hoàn Kiếm, nổi tiếng với ly cà phê trứng và cacao trứng mịn mượt giá bình dân.",
+    "history": "Founded by Mrs. Bích — daughter of Café Giảng’s inventor — climb the narrow colonial staircase inside a bag shop to reach the iconic lakefront balcony.",
+    "historyVn": "Do cô Bích — con gái cụ Giảng — sáng lập; đi qua lối cầu thang cổ hẹp bên trong cửa hàng túi xách để lên ban công huyền thoại ngắm Bờ Hồ.",
+    "simpleMacros": {
+      "dishName": "Cà phê trứng",
+      "calories": 228,
+      "protein": 9,
+      "carbs": 10,
+      "fat": 17
+    },
+    "googleMapsUrl": "https://www.google.com/maps?cid=6370511525648623661",
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh8SvuaQUoKSCSb9yO_nELj8DVg8i-ZIAafeyWckuwKcz-ux48x-cSAu_t-7t5UDwuyQ5vINDq-EkIPAQ-OAE5j893ci-G6VQY_UtgeCXuF-AKb7slBkvV_birtPH5FAau8Gl1hww=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh8SvuaQUoKSCSb9yO_nELj8DVg8i-ZIAafeyWckuwKcz-ux48x-cSAu_t-7t5UDwuyQ5vINDq-EkIPAQ-OAE5j893ci-G6VQY_UtgeCXuF-AKb7slBkvV_birtPH5FAau8Gl1hww=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WjjGySrmfg9ZMQRX0Q4LcklSREt8KRXWEXIB_FhQ__qTP-2MMuXlgaX_bSg2PRKHCYeM3NJAudzki-8jm1CkxzYXkcQkvjXGta8Mr4s48fAePrC___5WZdWYxB3SQaK8pBbLlQ=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WhSsYCnoNaL7UFic8fW3o-RqJCr3LJqqOD90x-t-gntV-2iMubx2vde9oB7EuEbX1wzLAad2hCKUuvUjSmn5-ExmBK5CNlr2V9aWMESzJSngSydLJMtzULf1dzt-uR9domiYAjP93Zi9oA=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WhCOyUpgO81BcWDIks7xxI_Lu_c_kbXQzoXAvF1jcSxCB7w4erXnx_XEh0J1Tc_CV9djJq755WE6jFjZfR6TTSM4rsPY-RCKPTEkO2OIjVLoWSfhpF7H0rXCd858zg4FHro9re46yfqVlSq=w800-h500-k-no"
+    ],
+    "recentReviews": [
+      {
+        "authorName": "Thu Van Tran",
+        "role": "Local resident",
+        "rating": 4,
+        "relativeTime": "một tháng trước",
+        "comment": "Quán cà phê nằm ngay cạnh hồ Hoàn Kiếm. Đây là một trong những quán mang nét Hà Nội xưa, nổi tiếng với cà phê trứng.\nTụi mình ghé qua vào buổi tối sau khi đã no căng bụng với đủ thứ. Nhưng vì nghe nói quán khá nổi tiếng nên cũng vào mua 2 cốc cà phê trứng mang đi, 1 nóng 1 lạnh để thưởng thức cho biết. Cà phê thơm, trứng không tanh, và giá thành thì mềm hơn nhiều so với cà phê dọc Hồ Tây nha. Không gian quán nhỏ, có 1 quán ở trệt và 1 quán trên lầu. Quán trệt thì tầm 20h00 là nghỉ bán, quan trên lầu đóng cửa muộn hơn. Mình nghĩ ghé quán ban ngày và ngồi ban công ngắm phố xá chắc sẽ thích hơn. Còn hôm mình đi thì trời hơi nóng nên ngồi phía ngoài không thoải mái lắm. Bên trong quán thì có máy lạnh hen.\nĐiều mà mình để ý nhất ở các quán ngoài Hà Nội là chiếc rèm bằng nhựa trong khá nặng ở cửa nhằm giữ hơi lạnh, phải nói là vừa hơi thiếu thẩm mỹ vừa có cảm giác không sạch do vằn vện để lại trên từng tấm nhựa 😅😅😅. Đây là nét văn hoá trong thiết kế khác hẳn ở miền Nam. Bình thường trong Nam cũng có thể bắt gặp loại rèm này ở các khu vực kho lạnh, chứ quán xá hầu như không có luôn.\nQuay lại vơi quán Đinh, mình nghĩ bạn có thể ghé quán để thưởng thức món cà phê trứng trứ danh của Hà Nội ("
+      },
+      {
+        "authorName": "Rita Vo",
+        "role": "Local resident",
+        "rating": 5,
+        "relativeTime": "một tháng trước",
+        "comment": "Cà phê trứng ngon thật sự luôn ý ạ! Những món nước còn lại cũng rất vừa miệng, nhiều điểm cộng cho Cafe Đinh về view, giá lại qá hạt dẻ so với chất lượng, có dịp ra Hà Nội sẽ lại ghé Đinh tiếp ạ!"
+      },
+      {
+        "authorName": "Nguyen Quan (Hans)",
+        "role": "Local resident",
+        "rating": 4,
+        "relativeTime": "4 tháng trước",
+        "comment": "Quán có view bờ hồ rất đẹp, nhưng thường xuyên full chỗ, nên đi sớm để có chỗ ngồi.\n\nCafe trứng ở đây rất ngon, nên thử cả 2 phiên bản cafe trứng nóng và lạnh.\n\nQuán ở trên tầng, không có chỗ gửi xe riêng, nên đi bộ, đi xe dịch vụ hoặc gửi xe ở các bãi gửi xe ngoài rồi đi bộ vào quán"
+      },
+      {
+        "authorName": "Thanh Trúc",
+        "role": "Local resident",
+        "rating": 4,
+        "relativeTime": "một tháng trước",
+        "comment": "Mọi thứ ở quán đều ok, vừa vặn từ không gian đến cách phục vụ, mình đã uống 2 lần ở đây. Tuy nhiên thì dần dần vị cafe càng nhạt nhẽo, kiểu như bị loãng vậy, loãng lắm. Còn phần kem trứng thì cũng ngon, 35k là vui vẻ cho một trải nghiệm đối với người miền Nam như mình. Nếu có dịp chắc vẫn ghé lại nhưng hy vọng quán cải thiện phần cafe cho đậm đà hơn tí. Còn phục vụ và giá cả thì rất ok, các cô chú đều tươi vui, hong có cọc cằn và rất lịch sự nhé. Giá thì mềm quá mềm so với khu phố cổ này, menu ngoài cafe trứng còn có nhiều món khác cho khách chọn."
+      }
+    ],
+    "scrapedAt": "2026-12-29T11:42:52.914Z",
+    "scraperEngine": "Playwright/GoogleMapsLive"
+  },
+  {
+    "id": "place-77",
+    "pinNumber": 77,
+    "ownedName": "Bún chả 74 Hàng Quạt",
+    "scrapedName": "Bún chả 74 Hàng Quạt",
+    "featuredDish": "Bún chả nướng than hoa",
+    "address": "74 P. Hàng Quạt, Phố cổ Hà Nội, Hoàn Kiếm, Hà Nội",
+    "zone": "Old Quarter",
+    "lat": 21.0325,
+    "lng": 105.8488,
+    "rating": 4.2,
+    "reviewCount": 996,
+    "googleReviewsText": "996 bài viết",
+    "googleCategory": "Nhà hàng Việt Nam",
+    "openHours": "09:00–21:00",
+    "phone": "0974 519 846",
+    "website": null,
+    "priceRange": "45.000 – 65.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Vietnamese",
+      "Street Food"
+    ],
+    "mealTypes": [
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Bún chả",
+      "Nem rán"
+    ],
+    "badges": [
+      "Local Favorite",
+      "Heritage Legend"
+    ],
+    "description": "Smoky alley-tucked charcoal bun cha stall between Hoàn Kiếm Lake and St. Joseph’s Cathedral, grilling caramelized pork belly and patties over live coals.",
+    "descriptionVn": "Quán bún chả nằm sâu trong ngõ nhỏ phố Hàng Quạt giữa Hồ Gươm và Nhà Thờ Lớn, thịt ba chỉ và chả băm nướng than hoa cháy cạnh thơm lừng.",
+    "history": "Follow the trail of charcoal smoke down the narrow tubular courtyard at 74 Hàng Quạt — a longtime midday favorite of Old Quarter locals.",
+    "historyVn": "Lần theo mùi khói than hoa thơm phức vào khoảng sân nhỏ trong ngõ 74 Hàng Quạt — điểm ăn trưa ruột của dân phố cổ suốt nhiều thập kỷ.",
+    "simpleMacros": {
+      "dishName": "Bún chả nướng",
+      "calories": 560,
+      "protein": 31,
+      "carbs": 64,
+      "fat": 19
+    },
+    "googleMapsUrl": "https://www.google.com/maps?cid=4700130425588139083",
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh0mgMVaTswoNDtFL_ys5b-So6SZFi-dgICHSca9ZvirjwpM5nVqiuEO3Nh8b2dsbXsFKK_AuV_eQ5jMkiOUBUQfVpgAkebeV61BwbVb5CoUSKCtStieYz2pOMeNVZM5h_uBxaz8KzWW2m6=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh0mgMVaTswoNDtFL_ys5b-So6SZFi-dgICHSca9ZvirjwpM5nVqiuEO3Nh8b2dsbXsFKK_AuV_eQ5jMkiOUBUQfVpgAkebeV61BwbVb5CoUSKCtStieYz2pOMeNVZM5h_uBxaz8KzWW2m6=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WiISFUxgzdm5Tw6GVp1lx7jEh14AohDEaOQFIcVaNGhnyKrOgNuZqyx2RE3E_6txmQKopuZWN8ov-34B-G0RAxs0PEta_f51UyaBwzFWp-kUFVOdJ9Zromcp9-iRYXLEIDva_cMM154mH8=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wirw5YiwlztHQSZmKLsrySblOAzA8IAsMvnrs2oDV_V1ZhY4ZkISmOYAqyh78W5DLsnCgz12JSyj7_D3ATasm-d0kSYL56gEmo57g76CWgtLm9RemkWJiLCBeV_i3bvLcHzBgMDqoCQFfJs=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WizuzI0AKaw2n7jJE2SCgIAzEeDZHuK9-PisfzHSuJ8Z5Zl3iP-nWVB8HKD829_3dz32xBowXUzjXqZNS8IN9F9Brq1Yned-LZOzB23bDISwbXXOpP7lHDEJTcEjp_a9upSnA29EP9V5oHe=w800-h500-k-no"
+    ],
+    "recentReviews": [
+      {
+        "authorName": "asianswagstorm",
+        "role": "Local resident",
+        "rating": 5,
+        "relativeTime": "một tháng trước",
+        "comment": "Ăn một lần là nghiện!\n\nThật sự là bún chả ở đây ngon đến mức không muốn đứng dậy luôn!\n\nMột bát bún chả bưng ra là thấy thơm nức. Chả nướng trên than hoa xém cạnh, bên ngoài hơi giòn giòn, bên trong mềm, mọng, đậm đà. Chả viên, chả miếng ngập trong bát nước chấm chua ngọt thanh thanh, thêm tí ớt, tí tỏi, ăn cùng bún rối, rau sống tươi roi rói là chuẩn không cần chỉnh.\n\nNem rán thì giòn tan, nóng hổi, nhân đầy đặn. Ăn kèm cùng bát bún chả là hợp vị đến lạ, thiếu là không được.\n\nVà đây là lần đầu tiên thử nước sấu, phải nói là ngon ngoài mong đợi! Ngọt thanh, chua nhẹ, mát lịm, uống một ngụm là tỉnh cả người. Ăn bát bún chả hơi ngậy ngậy mà có cốc nước sấu cân lại là nhẹ cả bụng, dễ chịu vô cùng.\n\nKhông cầu kỳ, không màu mè, chỉ có ngon đúng chất Hà Nội, ăn một lần là nhớ mãi. Ai mê bún chả thì nhất định phải thử 74!\n\n10 điểm không có nhưng!"
+      },
+      {
+        "authorName": "Thư Anh",
+        "role": "Local resident",
+        "rating": 4,
+        "relativeTime": "3 tuần trước",
+        "comment": "các cô chú thân thiện và làm đồ nhanh ạ, không gian khá ổn, bàn có thấp nên ngồi ăn bị cúi quá, lúc lên đồ thì có ngay sợi tóc trong bát mắm ạ 🥲\n\nnước dùng, chả và thịt thực sự rất cuốn ấy ạ, đây là lần đầu tiên mình ăn mà xong rồi vẫn thấy thèm thèm, thêm bún không mất phí, 2 suất như ảnh là 100k ạ\n\ncó chỗ để xe ở gần đó"
+      },
+      {
+        "authorName": "Bạc sỉu ít cafe",
+        "role": "Local resident",
+        "rating": 4,
+        "relativeTime": "2 tuần trước",
+        "comment": "Bún chả ngon. Khi order cân nhắc gọi chả ram vì hơi nhiều.\nHai người đầy đủ thêm nước sâu 200k"
+      },
+      {
+        "authorName": "Thuy Nguyen",
+        "role": "Local resident",
+        "rating": 1,
+        "relativeTime": "một tháng trước",
+        "comment": "Không bao giờ quay lại, vì\n- Vị không còn ngon như xưa, nước mắn nguội lạnh, thịt thì dai và khô\n- Vệ sinh của người dọn dẹp quá đáng sợ 😱 tay vừa lau bàn xong rồi là cầm cái đống rác trong thùng moi ra dục đi chỗ khác xong cũng với bàn tay đó bưng đồ ăn ra cho m🤮\n- Cách phục vụ tùy tiện, mình đi 1 mình đang ngồi ăn chưa xong thì đã cho 2 người khác vào ngồi trước mặt mà không hề nói năng 1 câu nào với m, rồi 2 người kia cũng sượng luôn. Vấn đề là 1 mình mình ngồi ăn thôi là đã kín cái bàn rồi, còn nhét 2 người kia vô nữa, rồi ý shop là mình phải tự giác biết đường ăn nhanh lên và biến đi hả?!"
+      }
+    ],
+    "scrapedAt": "2026-12-29T11:42:52.914Z",
+    "scraperEngine": "Playwright/GoogleMapsLive"
   }
 ]

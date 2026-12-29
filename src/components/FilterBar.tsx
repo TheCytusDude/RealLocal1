@@ -1,12 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
-  ArrowRight,
   ArrowUpDown,
-  Check,
   ChevronDown,
   Flame,
   MapPin,
+  RefreshCw,
   RotateCcw,
   SlidersHorizontal,
   Sparkles,
@@ -16,6 +15,7 @@ import {
   X
 } from 'lucide-react';
 import {
+  DailySyncSnapshot,
   FilterState,
   Place,
   Zone,
@@ -29,13 +29,10 @@ import {
 import {
   ALL_ZONES,
   BASE_SIGNATURE_DISHES,
-  buildZoneStripSummaries,
-  countActiveFilters,
-  extractCleanFoodName,
-  formatRating,
-  getActiveZoneStripTargets
+  countActiveFilters
 } from '../utils/directory';
 import {
+  formatVndCompact,
   getTranslations,
   translateMealLabel,
   translateCuisineLabel,
@@ -53,6 +50,9 @@ interface FilterBarProps {
   filledCount: number;
   openSlotCount: number;
   matchingCount: number;
+  dailySync?: DailySyncSnapshot | null;
+  dailySyncLoading?: boolean;
+  onRefreshDailySync?: () => void;
   onFilterChange: (filters: FilterState) => void;
   onResetFilters: () => void;
 }
@@ -88,55 +88,45 @@ const BADGE_OPTIONS = [
   'Lake Legend'
 ];
 const PRICE_LEVELS: PriceLevel[] = [1, 2, 3];
-const MACRO_FOCUS_OPTIONS: MacroFocusFilter[] = ['light-kcal', 'high-protein', 'hearty-feast'];
+const QUICK_BUDGET_CAPS: number[] = [40000, 60000, 100000, 200000];
+const MACRO_FOCUS_OPTIONS: MacroFocusFilter[] = [
+  'light-kcal',
+  'high-protein',
+  'low-carb',
+  'balanced',
+  'hearty-feast'
+];
 
 export function FilterBar({
   lang,
   filters,
-  places = [],
   dishOptions = BASE_SIGNATURE_DISHES,
   totalCount,
   filledCount,
   openSlotCount,
   matchingCount,
+  dailySync,
+  dailySyncLoading = false,
+  onRefreshDailySync,
   onFilterChange,
   onResetFilters
 }: FilterBarProps) {
   const [drawerOpen, setDrawerOpen] = useState<boolean>(false);
-  const [activeStripZone, setActiveStripZone] = useState<Zone>('Old Quarter');
   const shouldReduceMotion = Boolean(useReducedMotion());
   const bundle = getTranslations(lang);
   const t = bundle.filters;
-  const tDir = bundle.directory;
   const activeCount = countActiveFilters(filters);
   const currentStatus: SlotStatusFilter = filters.status ?? 'all';
-
-  const zoneStripTargets = useMemo(
-    () => getActiveZoneStripTargets(filters.zone),
-    [filters.zone]
-  );
-
-  const zoneStripSummaries = useMemo(
-    () => buildZoneStripSummaries(places, zoneStripTargets),
-    [places, zoneStripTargets]
-  );
-
-  useEffect(() => {
-    if (filters.zone !== 'all') {
-      setActiveStripZone(filters.zone);
-    }
-  }, [filters.zone]);
-
-  const resolvedActiveStripZone = zoneStripSummaries.some((s) => s.zone === activeStripZone)
-    ? activeStripZone
-    : zoneStripSummaries[0]?.zone ?? 'Old Quarter';
 
   const advancedActiveCount =
     (filters.meal ? 1 : 0) +
     (filters.cuisine ? 1 : 0) +
     (filters.dietary ? 1 : 0) +
     (filters.priceLevel != null ? 1 : 0) +
+    (typeof filters.maxPriceVnd === 'number' && filters.maxPriceVnd > 0 ? 1 : 0) +
     (filters.macroFocus != null ? 1 : 0) +
+    (typeof filters.maxCalories === 'number' && filters.maxCalories > 0 ? 1 : 0) +
+    (typeof filters.minProtein === 'number' && filters.minProtein > 0 ? 1 : 0) +
     (filters.minRating > 0 ? 1 : 0) +
     (filters.dish ? 1 : 0) +
     (filters.badge ? 1 : 0);
@@ -152,6 +142,8 @@ export function FilterBar({
   const getMacroLabel = (focus: MacroFocusFilter): string => {
     if (focus === 'light-kcal') return t.macroLight;
     if (focus === 'high-protein') return t.macroHighProtein;
+    if (focus === 'low-carb') return t.macroLowCarb;
+    if (focus === 'balanced') return t.macroBalanced;
     return t.macroHearty;
   };
 
@@ -232,7 +224,10 @@ export function FilterBar({
       cuisine: null,
       dietary: null,
       priceLevel: null,
+      maxPriceVnd: null,
       macroFocus: null,
+      maxCalories: null,
+      minProtein: null,
       minRating: 0,
       dish: null,
       badge: null
@@ -291,11 +286,32 @@ export function FilterBar({
       onClear: () => onFilterChange({ ...filters, priceLevel: null })
     });
   }
+  if (typeof filters.maxPriceVnd === 'number' && filters.maxPriceVnd > 0) {
+    activePills.push({
+      key: 'maxPriceVnd',
+      label: `≤ ${formatVndCompact(filters.maxPriceVnd, lang)}`,
+      onClear: () => onFilterChange({ ...filters, maxPriceVnd: null })
+    });
+  }
   if (filters.macroFocus) {
     activePills.push({
       key: 'macroFocus',
       label: getMacroLabel(filters.macroFocus),
       onClear: () => onFilterChange({ ...filters, macroFocus: null })
+    });
+  }
+  if (typeof filters.maxCalories === 'number' && filters.maxCalories > 0) {
+    activePills.push({
+      key: 'maxCalories',
+      label: `≤ ${filters.maxCalories} kcal`,
+      onClear: () => onFilterChange({ ...filters, maxCalories: null })
+    });
+  }
+  if (typeof filters.minProtein === 'number' && filters.minProtein > 0) {
+    activePills.push({
+      key: 'minProtein',
+      label: `${lang === 'vn' ? 'Đạm' : 'Protein'} ≥ ${filters.minProtein}g`,
+      onClear: () => onFilterChange({ ...filters, minProtein: null })
     });
   }
   if (filters.minRating > 0) {
@@ -578,6 +594,20 @@ export function FilterBar({
             <span>{t.macroLight}</span>
           </button>
 
+          <button
+            type="button"
+            data-testid="quick-macro-low-carb"
+            aria-pressed={filters.macroFocus === 'low-carb'}
+            onClick={() => handleMacroToggle('low-carb')}
+            className={`btn-tactile shrink-0 min-h-[34px] px-2.5 py-1 rounded-lg border text-xs font-bold whitespace-nowrap cursor-pointer ${
+              filters.macroFocus === 'low-carb'
+                ? 'bg-[#006d43] border-[#006d43] text-white shadow-xs'
+                : 'bg-white border-[#dde5e0] text-[#3d4a41] hover:bg-[#f2f5f3]'
+            }`}
+          >
+            {t.macroLowCarb}
+          </button>
+
           <span aria-hidden="true" className="h-4 w-px bg-[#dde5e0] mx-0.5 shrink-0" />
 
           {/* Compact Zone Selector integrated into the slim strip */}
@@ -602,158 +632,6 @@ export function FilterBar({
               ))}
             </select>
           </div>
-        </div>
-
-        {/* Removed verbose visual zone card strip for a cleaner minimalist layout */}
-        <div
-          data-testid="zone-accordion-strips"
-          className="hidden"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#525e55]">
-              <MapPin aria-hidden="true" className="w-3.5 h-3.5 text-[#006d43]" />
-              <span>{t.zoneStripLabel}</span>
-            </span>
-
-            <div className="flex items-center gap-1.5 ml-auto">
-              {filters.zone !== 'all' && (
-                <button
-                  type="button"
-                  data-testid="zone-strip-clear-btn"
-                  aria-label={t.allZones}
-                  onClick={() => handleZoneChange('all')}
-                  className="min-h-[34px] px-2 rounded-lg bg-[#e8f6ef] text-[#006d43] hover:bg-[#d5efe2] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer shrink-0"
-                >
-                  <span>{t.clear}</span>
-                  <X aria-hidden="true" className="w-3 h-3" />
-                </button>
-              )}
-            </div>
-          </div>
-
-          {zoneStripSummaries.length > 0 && (
-            <div
-              role="group"
-              aria-label={t.zoneStripLabel}
-              className="flex flex-nowrap md:flex-row gap-2 overflow-x-auto md:overflow-visible no-scrollbar pb-0.5 md:pb-0 md:h-[108px]"
-            >
-              {zoneStripSummaries.map((strip) => {
-                const isExpanded = resolvedActiveStripZone === strip.zone;
-                const isFiltered = filters.zone === strip.zone;
-                const spotLabel =
-                  lang === 'en' && strip.spotCount === 1 ? 'spot' : tDir.spotsCountLabel;
-                return (
-                  <button
-                    key={strip.zone}
-                    type="button"
-                    aria-pressed={isFiltered}
-                    data-testid={`zone-strip-${strip.zone}`}
-                    onMouseEnter={() => setActiveStripZone(strip.zone)}
-                    onFocus={() => setActiveStripZone(strip.zone)}
-                    onClick={() => {
-                      setActiveStripZone(strip.zone);
-                      handleZoneChange(isFiltered ? 'all' : strip.zone);
-                    }}
-                    className={`relative bg-[#141110] w-[224px] shrink-0 md:w-auto min-h-[88px] md:min-h-0 rounded-xl overflow-hidden border text-left flex flex-col justify-end p-2.5 sm:p-3 cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007a4b] ${
-                      shouldReduceMotion
-                        ? ''
-                        : 'transition-[flex-grow,border-color,box-shadow] duration-300 ease-[var(--ease-out-expo)]'
-                    } ${
-                      isExpanded ? 'md:flex-[2.2]' : 'md:flex-[0.9]'
-                    } ${
-                      isFiltered
-                        ? 'border-[#007a4b] ring-2 ring-[#007a4b]/25 shadow-beautiful-md'
-                        : isExpanded
-                        ? 'border-[#24483a]/60 shadow-beautiful-sm'
-                        : 'border-[#e3d9d3] hover:border-[#24483a]/50'
-                    }`}
-                  >
-                    {strip.topPlace.imageUrl && (
-                      <img
-                        src={strip.topPlace.imageUrl}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        onError={(e) => {
-                          (e.currentTarget as HTMLImageElement).style.display = 'none';
-                        }}
-                        className="absolute inset-0 w-full h-full object-cover"
-                      />
-                    )}
-                    <div
-                      aria-hidden="true"
-                      className={`absolute inset-0 ${
-                        shouldReduceMotion ? '' : 'transition-opacity duration-300'
-                      } ${
-                        isExpanded || isFiltered
-                          ? 'bg-gradient-to-t from-[#141110]/95 via-[#141110]/65 to-[#141110]/30'
-                          : 'bg-gradient-to-t from-[#141110]/90 via-[#141110]/75 to-[#141110]/55'
-                      }`}
-                    />
-
-                    <div className="relative z-10 w-full flex items-end justify-between gap-2 text-white">
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#ffb257]">
-                          <span className="inline-flex items-center gap-1">
-                            <MapPin aria-hidden="true" className="w-3 h-3 shrink-0" />
-                            <span className="tabular-nums">
-                              {strip.spotCount} {spotLabel}
-                            </span>
-                          </span>
-                          {isFiltered && (
-                            <span className="sm:hidden inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-[#007a4b] text-white text-[11px] leading-none">
-                              <Check aria-hidden="true" className="w-2.5 h-2.5" />
-                              <span>{t.zoneFilterActive}</span>
-                            </span>
-                          )}
-                        </div>
-                        <div className="font-extrabold text-sm sm:text-base leading-tight truncate mt-0.5">
-                          {strip.zone}
-                        </div>
-
-                        {isExpanded && (
-                          <div className="mt-1 space-y-0.5">
-                            <div className="text-xs font-bold text-[#9bf0bc] truncate">
-                              ★ {formatRating(strip.topRating)} · {strip.topPlace.name}
-                            </div>
-                            <div className="hidden sm:block text-[11px] text-[#e1e7e3] truncate">
-                              {extractCleanFoodName(
-                                strip.topPlace.featuredDish || strip.topPlace.vietnameseDish
-                              )}
-                            </div>
-                          </div>
-                        )}
-                      </div>
-
-                      {(isExpanded || isFiltered) && (
-                        <span
-                          aria-hidden="true"
-                          className={`hidden sm:inline-flex shrink-0 px-2 py-1 rounded-md text-[11px] font-extrabold items-center gap-1 ${
-                            isFiltered
-                              ? 'bg-[#007a4b] text-white'
-                              : 'bg-[#ffb257] text-[#1b1816]'
-                          }`}
-                        >
-                          {isFiltered ? (
-                            <>
-                              <Check className="w-3 h-3" />
-                              <span>{t.zoneFilterActive}</span>
-                            </>
-                          ) : (
-                            <>
-                              <span>{tDir.zoneStripsExplore}</span>
-                              <ArrowRight className="w-3 h-3" />
-                            </>
-                          )}
-                        </span>
-                      )}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          )}
         </div>
 
         {/* Active Filter Summary Strip */}
@@ -896,10 +774,58 @@ export function FilterBar({
                 </div>
               </div>
 
-              {/* Column 3: Price Tier, Food Macros & Rating/Badges */}
+              {/* Column 3: Real-Time Price Budget, Food Macros (Daily Firecrawl Sync) & Rating/Badges */}
               <div className="flex flex-col gap-4">
+                {/* Daily Live Sync Status Header */}
+                <div
+                  data-testid="daily-sync-status-bar"
+                  className="p-2.5 rounded-xl bg-[#eef8f3] border border-[#cde7da] flex items-center justify-between gap-2 text-[11px]"
+                >
+                  <div className="min-w-0">
+                    <div className="font-extrabold text-[#006d43] truncate">
+                      {dailySync?.engine === 'firecrawl' ? t.dailySyncFirecrawl : t.dailySyncBadge}
+                    </div>
+                    <div className="text-[#45544c] tabular-nums truncate">
+                      {dailySync?.date
+                        ? `${dailySync.date}${
+                            dailySync.updatedCount > 0
+                              ? lang === 'vn'
+                                ? ` · ${dailySync.updatedCount} quán cập nhật`
+                                : ` · ${dailySync.updatedCount} live updates`
+                              : ''
+                          }`
+                        : lang === 'vn'
+                        ? 'Đồng bộ giá & macro hằng ngày'
+                        : 'Daily verified VND & macro data'}
+                    </div>
+                  </div>
+                  {onRefreshDailySync && (
+                    <button
+                      type="button"
+                      disabled={dailySyncLoading}
+                      onClick={onRefreshDailySync}
+                      data-testid="daily-sync-refresh-btn"
+                      className="btn-tactile shrink-0 min-h-[30px] px-2.5 py-1 rounded-lg bg-white hover:bg-[#e6f4ee] border border-[#cde7da] text-[#006d43] font-bold inline-flex items-center gap-1 cursor-pointer disabled:opacity-60"
+                    >
+                      <RefreshCw
+                        aria-hidden="true"
+                        className={`w-3 h-3 ${dailySyncLoading ? 'animate-spin' : ''}`}
+                      />
+                      <span>{dailySyncLoading ? t.dailySyncRefreshing : t.dailySyncRefreshBtn}</span>
+                    </button>
+                  )}
+                </div>
+
+                {/* Price Tier + Real-Time VND Budget Cap */}
                 <div className="flex flex-col gap-2">
-                  <span className="text-xs font-bold text-[#525e55]">{t.priceBudget}</span>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-[#525e55]">{t.priceBudget}</span>
+                    <span className="text-[11px] font-extrabold text-[#006d43] tabular-nums">
+                      {typeof filters.maxPriceVnd === 'number' && filters.maxPriceVnd > 0
+                        ? `≤ ${formatVndCompact(filters.maxPriceVnd, lang)}`
+                        : t.maxBudgetAny}
+                    </span>
+                  </div>
                   <div className="flex flex-wrap gap-1.5">
                     {PRICE_LEVELS.map((level) => (
                       <button
@@ -908,7 +834,7 @@ export function FilterBar({
                         data-testid={`price-filter-${level}`}
                         aria-pressed={filters.priceLevel === level}
                         onClick={() => handlePriceToggle(level)}
-                        className={`btn-tactile min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
+                        className={`btn-tactile min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
                           filters.priceLevel === level
                             ? 'bg-[#006d43] text-white shadow-xs'
                             : 'bg-[#f2f5f3] text-[#3d4a41] hover:bg-[#e5ece7]'
@@ -918,8 +844,59 @@ export function FilterBar({
                       </button>
                     ))}
                   </div>
+
+                  {/* Quick VND Caps + Precision Slider */}
+                  <div className="flex flex-wrap gap-1.5 pt-0.5">
+                    {QUICK_BUDGET_CAPS.map((cap) => {
+                      const active = filters.maxPriceVnd === cap;
+                      return (
+                        <button
+                          key={cap}
+                          type="button"
+                          data-testid={`budget-cap-${cap}`}
+                          aria-pressed={active}
+                          onClick={() =>
+                            onFilterChange({
+                              ...filters,
+                              maxPriceVnd: active ? null : cap
+                            })
+                          }
+                          className={`btn-tactile min-h-[30px] px-2 py-0.5 rounded-lg text-[11px] font-bold tabular-nums cursor-pointer ${
+                            active
+                              ? 'bg-[#141a17] text-white'
+                              : 'bg-white border border-[#dde5e0] text-[#3d4a41] hover:bg-[#f2f5f3]'
+                          }`}
+                        >
+                          ≤ {formatVndCompact(cap, lang)}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div className="flex items-center gap-2 pt-0.5">
+                    <label htmlFor="budget-cap-slider" className="sr-only">
+                      {t.maxBudgetLabel}
+                    </label>
+                    <input
+                      id="budget-cap-slider"
+                      data-testid="budget-cap-slider"
+                      type="range"
+                      min={20000}
+                      max={300000}
+                      step={10000}
+                      value={filters.maxPriceVnd ?? 300000}
+                      onChange={(e) => {
+                        const val = Number(e.target.value);
+                        onFilterChange({
+                          ...filters,
+                          maxPriceVnd: val >= 300000 ? null : val
+                        });
+                      }}
+                      className="flex-1 accent-[#006d43] cursor-pointer h-1.5"
+                    />
+                  </div>
                 </div>
 
+                {/* Expanded Food Macros + Precision Calorie / Protein Sliders */}
                 <div className="flex flex-col gap-2">
                   <span className="text-xs font-bold text-[#525e55]">{t.macroFocus}</span>
                   <div className="flex flex-wrap gap-1.5">
@@ -930,7 +907,7 @@ export function FilterBar({
                         data-testid={`macro-filter-${focus}`}
                         aria-pressed={filters.macroFocus === focus}
                         onClick={() => handleMacroToggle(focus)}
-                        className={`btn-tactile min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
+                        className={`btn-tactile min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
                           filters.macroFocus === focus
                             ? 'bg-[#006d43] text-white shadow-xs'
                             : 'bg-[#f2f5f3] text-[#3d4a41] hover:bg-[#e5ece7]'
@@ -939,6 +916,64 @@ export function FilterBar({
                         {getMacroLabel(focus)}
                       </button>
                     ))}
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2.5 pt-1">
+                    <div className="p-2 rounded-xl bg-[#f2f5f3] border border-[#dde5e0] flex flex-col gap-1">
+                      <div className="flex items-center justify-between text-[11px]">
+                        <label htmlFor="max-calories-slider" className="font-bold text-[#525e55]">
+                          {t.maxCaloriesLabel}
+                        </label>
+                        <span className="font-extrabold text-[#141a17] tabular-nums">
+                          {filters.maxCalories ? `≤ ${filters.maxCalories}` : '∞'}
+                        </span>
+                      </div>
+                      <input
+                        id="max-calories-slider"
+                        data-testid="max-calories-slider"
+                        type="range"
+                        min={200}
+                        max={800}
+                        step={50}
+                        value={filters.maxCalories ?? 800}
+                        onChange={(e) => {
+                          const val = Number(e.target.value);
+                          onFilterChange({
+                            ...filters,
+                            maxCalories: val >= 800 ? null : val
+                          });
+                        }}
+                        className="w-full accent-[#006d43] cursor-pointer h-1.5"
+                      />
+                    </div>
+
+                    <div className="p-2 rounded-xl bg-[#f2f5f3] border border-[#dde5e0] flex flex-col gap-1">
+                      <div className="flex items-center justify-between text-[11px]">
+                        <label htmlFor="min-protein-slider" className="font-bold text-[#525e55]">
+                          {t.minProteinLabel}
+                        </label>
+                        <span className="font-extrabold text-[#006d43] tabular-nums">
+                          {filters.minProtein ? `≥ ${filters.minProtein}g` : '0g+'}
+                        </span>
+                      </div>
+                      <input
+                        id="min-protein-slider"
+                        data-testid="min-protein-slider"
+                        type="range"
+                        min={0}
+                        max={40}
+                        step={5}
+                        value={filters.minProtein ?? 0}
+                        onChange={(e) => {
+                          const val = Number(e.target.value);
+                          onFilterChange({
+                            ...filters,
+                            minProtein: val <= 0 ? null : val
+                          });
+                        }}
+                        className="w-full accent-[#006d43] cursor-pointer h-1.5"
+                      />
+                    </div>
                   </div>
                 </div>
 

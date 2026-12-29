@@ -5,6 +5,7 @@ import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { fetchGmapsPhoto, scrapeGmapsInput } from './src/server/gmapsService.ts';
+import { runDailyFirecrawlSync } from './src/server/dailySyncService.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -171,6 +172,47 @@ async function startServer() {
       runPythonFallback: pythonAvailable ? runScraplingLookup : undefined
     });
     res.status(result.status).json(result.body);
+  });
+
+  app.get('/api/daily-sync', async (req, res) => {
+    try {
+      const isCron = req.query?.cron === '1';
+      const force = req.query?.refresh === '1' || isCron;
+      const cronSecret = (process.env.CRON_SECRET || '').trim();
+      if (isCron && cronSecret) {
+        const authHeader = String(req.headers.authorization || '');
+        if (authHeader !== `Bearer ${cronSecret}`) {
+          res.status(401).json({ ok: false, error: 'Unauthorized cron trigger.' });
+          return;
+        }
+      }
+      const snapshot = await runDailyFirecrawlSync({
+        force,
+        bypassCooldown: isCron,
+        maxSpots: isCron ? 12 : 6
+      });
+      res.setHeader('Cache-Control', force ? 'no-store' : 'public, max-age=300');
+      res.json({ ok: true, ...snapshot });
+    } catch (err) {
+      console.error('[server] /api/daily-sync error:', err);
+      res.status(500).json({ ok: false, error: 'Failed to load daily price & macro sync.' });
+    }
+  });
+
+  app.post('/api/daily-sync', async (req, res) => {
+    try {
+      const placeIds = Array.isArray(req.body?.placeIds)
+        ? req.body.placeIds.filter((x: unknown): x is string => typeof x === 'string').slice(0, 10)
+        : undefined;
+      const snapshot = await runDailyFirecrawlSync({
+        force: req.body?.force !== false,
+        placeIds
+      });
+      res.json({ ok: true, ...snapshot });
+    } catch (err) {
+      console.error('[server] POST /api/daily-sync error:', err);
+      res.status(500).json({ ok: false, error: 'Failed to refresh daily sync.' });
+    }
   });
 
   if (!isProduction) {

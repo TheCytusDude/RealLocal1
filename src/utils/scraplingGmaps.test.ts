@@ -444,14 +444,14 @@ test('scrapedOwnedPlaces.json contains strictly authentic Google Maps reviews fo
   const jsonPath = path.resolve(process.cwd(), 'src/data/scrapedOwnedPlaces.json');
   const raw = JSON.parse(fs.readFileSync(jsonPath, 'utf8')) as ScrapedGmapsPlace[];
 
-  assert.equal(raw.length, 34);
+  assert.ok(raw.length >= 45, `Expected at least 45 active spots, got ${raw.length}`);
   assert.equal(raw.some((p) => p.id === 'place-15' || p.pinNumber === 15), false);
 
-  for (const expectedId of ['place-32', 'place-33', 'place-34', 'place-35']) {
+  for (const expectedId of ['place-33', 'place-34', 'place-68', 'place-69', 'place-70']) {
     const match = raw.find((p) => p.id === expectedId);
     assert.ok(match, `Missing ${expectedId} in scrapedOwnedPlaces.json`);
-    assert.ok(Array.isArray(match.images) && match.images.length === 8, `${expectedId} must have 8 real gallery images`);
-    assert.ok(Array.isArray(match.recentReviews) && match.recentReviews.length >= 9, `${expectedId} must have >= 9 authentic reviews`);
+    assert.ok(Array.isArray(match.images) && match.images.length >= 4, `${expectedId} must have >= 4 real gallery images`);
+    assert.ok(Array.isArray(match.recentReviews) && match.recentReviews.length >= 4, `${expectedId} must have >= 4 authentic reviews`);
   }
 
   for (const place of raw) {

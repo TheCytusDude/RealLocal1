@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState, useMemo, useEffect } from 'react';
+import { lazy, Suspense, useState, useMemo, useEffect, useCallback } from 'react';
 import { MotionConfig } from 'motion/react';
 import {
   Place,
@@ -14,7 +14,8 @@ import {
   Zone,
   MealType,
   SimpleFoodMacros,
-  Language
+  Language,
+  DailySyncSnapshot
 } from './types';
 import {
   INITIAL_PLACES,
@@ -49,10 +50,13 @@ import scrapedOwnedPlacesJson from './data/scrapedOwnedPlaces.json';
 import {
   buildLiveScrapedReviews,
   findScrapedMatchForPlace,
+  isWebUserReview,
   mergeScrapedDataIntoPlace,
+  prioritizeWebUserReviews,
   sanitizeImageList,
   sanitizeRecentReviews,
   ReviewLanguageFilter,
+  ReviewSourceFilter,
   ScrapedGmapsPlace
 } from './utils/scraplingGmaps';
 import {
@@ -83,15 +87,33 @@ import { DirectoryGrid } from './components/DirectoryGrid';
 import { TasteLedger } from './components/TasteLedger';
 import { TasteNoteForm } from './components/TasteNoteForm';
 import { Footer } from './components/Footer';
-import { TrailsModal } from './components/TrailsModal';
-import { LegalModal, LegalTab } from './components/LegalModal';
-import { PlaceModal, PlaceFormPayload } from './components/PlaceModal';
-import { PlaceDetailModal } from './components/PlaceDetailModal';
-import { ReviewModal, ReviewFormPayload } from './components/ReviewModal';
-import { ReviewPopoutModal, ReviewPopoutTarget } from './components/ReviewPopoutModal';
-import { ReviewsTabView } from './components/ReviewsTabView';
+import type { LegalTab } from './components/LegalModal';
+import type { PlaceFormPayload } from './components/PlaceModal';
+import type { ReviewFormPayload } from './components/ReviewModal';
 import { ToastContainer, ToastMessage } from './components/Toast';
-import { CommandPaletteModal } from './components/CommandPaletteModal';
+
+// Lazy-load secondary modals & standalone views to keep initial PC/Tablet/Mobile JS fast
+const TrailsModal = lazy(() =>
+  import('./components/TrailsModal').then((m) => ({ default: m.TrailsModal }))
+);
+const LegalModal = lazy(() =>
+  import('./components/LegalModal').then((m) => ({ default: m.LegalModal }))
+);
+const PlaceModal = lazy(() =>
+  import('./components/PlaceModal').then((m) => ({ default: m.PlaceModal }))
+);
+const PlaceDetailModal = lazy(() =>
+  import('./components/PlaceDetailModal').then((m) => ({ default: m.PlaceDetailModal }))
+);
+const ReviewModal = lazy(() =>
+  import('./components/ReviewModal').then((m) => ({ default: m.ReviewModal }))
+);
+const ReviewsTabView = lazy(() =>
+  import('./components/ReviewsTabView').then((m) => ({ default: m.ReviewsTabView }))
+);
+const CommandPaletteModal = lazy(() =>
+  import('./components/CommandPaletteModal').then((m) => ({ default: m.CommandPaletteModal }))
+);
 import {
   applyViewHit,
   computeLiveSyncCounts,
@@ -194,13 +216,12 @@ export default function App() {
   const [reviewsTabState, setReviewsTabState] = useState<{
     active: boolean;
     reviewLang: ReviewLanguageFilter;
+    source: ReviewSourceFilter;
     placeId: string;
     reviewId: string;
-  }>({ active: false, reviewLang: 'all', placeId: '', reviewId: '' });
-  const [reviewPopoutTarget, setReviewPopoutTarget] = useState<ReviewPopoutTarget>({
-    open: false,
-    mode: 'all'
-  });
+  }>({ active: false, reviewLang: 'all', source: 'all', placeId: '', reviewId: '' });
+  const [dailySync, setDailySync] = useState<DailySyncSnapshot | null>(null);
+  const [dailySyncLoading, setDailySyncLoading] = useState<boolean>(false);
 
   const [lang, setLang] = useState<Language>(() => getInitialLanguage());
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
@@ -235,18 +256,52 @@ export default function App() {
       const langParam = params.get('reviewLang');
       const reviewLang: ReviewLanguageFilter =
         langParam === 'vn' || langParam === 'en' ? langParam : 'all';
-      if (reviewLang === 'vn' || reviewLang === 'en') {
-        setLang(reviewLang);
-        saveLanguagePreference(reviewLang);
+      const sourceParam = params.get('source');
+      const source: ReviewSourceFilter =
+        sourceParam === 'web-user' || sourceParam === 'google-maps' ? sourceParam : 'all';
+      const uiLangParam = params.get('uiLang');
+      if (uiLangParam === 'vn' || uiLangParam === 'en') {
+        setLang(uiLangParam);
+        saveLanguagePreference(uiLangParam);
       }
       setReviewsTabState({
         active: true,
         reviewLang,
+        source,
         placeId: params.get('placeId') || '',
         reviewId: params.get('reviewId') || ''
       });
     }
   }, []);
+
+  // Non-blocking Daily Real-Time Price & Macro sync (Firecrawl / Live verified)
+  const loadDailySync = useCallback(async (forceRefresh = false): Promise<DailySyncSnapshot | null> => {
+    setDailySyncLoading(true);
+    try {
+      const endpoint = forceRefresh ? '/api/daily-sync?refresh=1' : '/api/daily-sync';
+      const resp = await fetch(endpoint);
+      const contentType = resp.headers.get('content-type') || '';
+      if (!resp.ok || !contentType.includes('application/json')) return null;
+      const json = (await resp.json()) as DailySyncSnapshot & { ok?: boolean };
+      if (json && json.date && json.overrides) {
+        setDailySync(json);
+        return json;
+      }
+      return null;
+    } catch {
+      // Offline or static preview fallback; keep bundled verified data cleanly
+      return null;
+    } finally {
+      setDailySyncLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      void loadDailySync(false);
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, [loadDailySync]);
 
   useEffect(() => {
     document.documentElement.lang = lang === 'vn' ? 'vi' : 'en';
@@ -278,7 +333,10 @@ export default function App() {
     cuisine: null,
     dietary: null,
     priceLevel: null,
+    maxPriceVnd: null,
     macroFocus: null,
+    maxCalories: null,
+    minProtein: null,
     minRating: 0,
     dish: null,
     badge: null,
@@ -454,6 +512,7 @@ export default function App() {
             author: authorName,
             isAnonymous: false,
             role: data.role === 'Local resident' ? 'Local resident' : 'Visitor',
+            source: 'web-user',
             rating: Number(data.rating || 5),
             comment: String(data.comment || ''),
             time: formatRelativeTime(createdAtMs, 'Just now'),
@@ -645,14 +704,31 @@ export default function App() {
         ? autoCoordImages[coordKey] || fallbackSafeUrl || DEFAULT_GMAPS_SPOT_IMAGE
         : p.imageUrl;
 
-      const placeUserRevs = firestoreReviews.filter((r) => r.placeId === p.id);
+      const dailyOv = dailySync?.overrides?.[p.id];
+      const withDaily: Place = dailyOv
+        ? {
+            ...p,
+            ...(dailyOv.priceRange ? { priceRange: dailyOv.priceRange } : {}),
+            ...(dailyOv.priceLevel ? { priceLevel: dailyOv.priceLevel } : {}),
+            ...(dailyOv.simpleMacros ? { simpleMacros: dailyOv.simpleMacros } : {}),
+            ...(dailyOv.openHours ? { openHours: dailyOv.openHours } : {}),
+            ...(typeof dailyOv.rating === 'number' && dailyOv.rating > 0
+              ? { avgRating: dailyOv.rating, rating: dailyOv.rating }
+              : {}),
+            ...(typeof dailyOv.reviewCount === 'number' && dailyOv.reviewCount > 0
+              ? { reviewCount: dailyOv.reviewCount, reviewsCount: dailyOv.reviewCount }
+              : {})
+          }
+        : p;
+
+      const placeUserRevs = firestoreReviews.filter((r) => r.placeId === withDaily.id);
       if (placeUserRevs.length === 0) {
         return {
-          ...p,
-          description: p.description || scrapedMatch?.description || undefined,
-          descriptionVn: p.descriptionVn || scrapedMatch?.descriptionVn || undefined,
-          history: p.history || scrapedMatch?.history || undefined,
-          historyVn: p.historyVn || scrapedMatch?.historyVn || undefined,
+          ...withDaily,
+          description: withDaily.description || scrapedMatch?.description || undefined,
+          descriptionVn: withDaily.descriptionVn || scrapedMatch?.descriptionVn || undefined,
+          history: withDaily.history || scrapedMatch?.history || undefined,
+          historyVn: withDaily.historyVn || scrapedMatch?.historyVn || undefined,
           pinNumber: resolvedPinNumber,
           imageUrl: resolvedImage,
           embedMapUrl,
@@ -661,15 +737,15 @@ export default function App() {
       }
       const { rating, reviewsCount } = recalculatePlaceRating(
         placeUserRevs,
-        p.avgRating || p.rating,
-        p.reviewCount || p.reviewsCount
+        withDaily.avgRating || withDaily.rating,
+        withDaily.reviewCount || withDaily.reviewsCount
       );
       return {
-        ...p,
-        description: p.description || scrapedMatch?.description || undefined,
-        descriptionVn: p.descriptionVn || scrapedMatch?.descriptionVn || undefined,
-        history: p.history || scrapedMatch?.history || undefined,
-        historyVn: p.historyVn || scrapedMatch?.historyVn || undefined,
+        ...withDaily,
+        description: withDaily.description || scrapedMatch?.description || undefined,
+        descriptionVn: withDaily.descriptionVn || scrapedMatch?.descriptionVn || undefined,
+        history: withDaily.history || scrapedMatch?.history || undefined,
+        historyVn: withDaily.historyVn || scrapedMatch?.historyVn || undefined,
         pinNumber: resolvedPinNumber,
         imageUrl: resolvedImage,
         embedMapUrl,
@@ -680,7 +756,7 @@ export default function App() {
         reviewsCount
       };
     });
-  }, [firestorePlaces, firestoreUserEditedIds, localPlaces, firestoreReviews, autoCoordImages]);
+  }, [firestorePlaces, firestoreUserEditedIds, localPlaces, firestoreReviews, autoCoordImages, dailySync]);
 
   // Real-time combined review ledger: strictly authentic reviews tied to active Google Maps places on the site
   const reviews = useMemo(() => {
@@ -712,6 +788,7 @@ export default function App() {
         seenIds.add(r.id);
         combined.push({
           ...r,
+          source: r.source ?? (isWebUserReview(r) ? 'web-user' : 'google-maps'),
           placeName: activePlace.name,
           comment: cleanComment,
           time: r.createdAtMs ? formatRelativeTime(r.createdAtMs, r.time) : r.time,
@@ -719,8 +796,14 @@ export default function App() {
         });
       }
     }
-    return combined;
+    return prioritizeWebUserReviews(combined);
   }, [firestoreReviews, places, currentUser, relativeTimeTick]);
+
+  // Website-user community reviews (kept separate from individual shop/dish reviews in Details)
+  const webUserReviews = useMemo(
+    () => reviews.filter((r) => isWebUserReview(r)),
+    [reviews]
+  );
 
   // Automatically populate coordinate-based images in parallel for any filled places missing a custom photo
   useEffect(() => {
@@ -1158,7 +1241,10 @@ export default function App() {
       cuisine: null,
       dietary: null,
       priceLevel: null,
+      maxPriceVnd: null,
       macroFocus: null,
+      maxCalories: null,
+      minProtein: null,
       minRating: 0,
       dish: null,
       badge: null,
@@ -1202,7 +1288,7 @@ export default function App() {
 
   if (reviewsTabState.active) {
     return (
-      <>
+      <Suspense fallback={<div className="min-h-dvh bg-[#f8faf9]" />}>
         <ToastContainer toasts={toasts} onDismiss={handleDismissToast} />
         <ReviewsTabView
           lang={lang}
@@ -1210,26 +1296,29 @@ export default function App() {
           places={places}
           reviews={reviews}
           initialLanguageFilter={reviewsTabState.reviewLang}
+          initialSourceFilter={reviewsTabState.source}
           initialPlaceId={reviewsTabState.placeId}
           focusedReviewId={reviewsTabState.reviewId}
           onOpenWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
         />
-        <ReviewModal
-          lang={lang}
-          isOpen={reviewModalOpen}
-          places={places}
-          preselectedPlaceId={reviewModalPlaceId}
-          editingReview={editingReview}
-          defaultAuthorName={defaultAuthorName}
-          isAuthenticated={isAuthenticated}
-          onGoogleSignIn={handleGoogleSignIn}
-          onClose={() => {
-            setReviewModalOpen(false);
-            setEditingReview(null);
-          }}
-          onSave={handleSaveReview}
-        />
-      </>
+        {reviewModalOpen && (
+          <ReviewModal
+            lang={lang}
+            isOpen={reviewModalOpen}
+            places={places}
+            preselectedPlaceId={reviewModalPlaceId}
+            editingReview={editingReview}
+            defaultAuthorName={defaultAuthorName}
+            isAuthenticated={isAuthenticated}
+            onGoogleSignIn={handleGoogleSignIn}
+            onClose={() => {
+              setReviewModalOpen(false);
+              setEditingReview(null);
+            }}
+            onSave={handleSaveReview}
+          />
+        )}
+      </Suspense>
     );
   }
 
@@ -1294,6 +1383,26 @@ export default function App() {
             filledCount={filledStallCount}
             openSlotCount={places.length - filledStallCount}
             matchingCount={filteredPlaces.length}
+            dailySync={dailySync}
+            dailySyncLoading={dailySyncLoading}
+            onRefreshDailySync={() => {
+              void loadDailySync(true).then((snapshot) => {
+                if (snapshot) {
+                  showToast(
+                    lang === 'vn'
+                      ? `Đã cập nhật dữ liệu giá & macro (${snapshot.date})!`
+                      : `Synced daily prices & macros (${snapshot.date})!`
+                  );
+                } else {
+                  showToast(
+                    lang === 'vn'
+                      ? 'API đồng bộ hằng ngày chưa sẵn sàng — đang dùng dữ liệu đã kiểm chứng.'
+                      : 'Daily sync endpoint unavailable — using verified baseline data.',
+                    'info'
+                  );
+                }
+              });
+            }}
             onFilterChange={handleFilterChange}
             onResetFilters={handleResetFilters}
           />
@@ -1330,17 +1439,17 @@ export default function App() {
             <span aria-hidden="true" className="section-corner-mark tr" />
             <div className="max-w-7xl mx-auto px-4 md:px-6">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              {/* Ledger Feed (7 cols) */}
+              {/* Ledger Feed (7 cols) — Strictly prioritizes Web-User Community Reviews */}
               <div className="lg:col-span-7">
                 <TasteLedger
                   lang={lang}
-                  reviews={reviews}
-                  isLoading={reviewsLoading && reviews.length === 0}
+                  reviews={webUserReviews}
+                  totalAllReviewsCount={reviews.length}
+                  isLoading={reviewsLoading && webUserReviews.length === 0}
                   currentUserUid={isAuthenticated ? currentUser?.uid : null}
                   activeFilter={reviewFilter}
                   onChangeFilter={(filter) => setReviewFilter(filter)}
                   onOpenWriteReview={() => handleOpenWriteReviewModal()}
-                  onOpenPopout={(opts) => setReviewPopoutTarget({ open: true, ...opts })}
                   onEditReview={(rev) => {
                     setEditingReview(rev);
                     setReviewModalPlaceId(rev.placeId);
@@ -1390,115 +1499,105 @@ export default function App() {
         }
       />
 
-      {/* Interactive Exploration Modals */}
-      <TrailsModal
-        lang={lang}
-        modal={activeModal}
-        onClose={() => setActiveModal(null)}
-        onSelectSpot={(spotId) => {
-          handleSelectPlace(spotId);
-          setDetailModalPlaceId(spotId);
-          const found = places.find((p) => p.id === spotId);
-          if (found) recordPlaceView(found);
-        }}
-      />
+      {/* Lazy-Loaded Modals (mounted only when open to keep initial JS lightweight on mobile/desktop) */}
+      <Suspense fallback={null}>
+        {activeModal && (
+          <TrailsModal
+            lang={lang}
+            modal={activeModal}
+            onClose={() => setActiveModal(null)}
+            onSelectSpot={(spotId) => {
+              handleSelectPlace(spotId);
+              setDetailModalPlaceId(spotId);
+              const found = places.find((p) => p.id === spotId);
+              if (found) recordPlaceView(found);
+            }}
+          />
+        )}
 
-      {/* Bilingual Privacy Policy & Terms of Service Modal */}
-      <LegalModal
-        lang={lang}
-        activeTab={legalModal}
-        onChangeTab={(tab) => setLegalModal(tab)}
-        onClose={() => setLegalModal(null)}
-      />
+        {legalModal && (
+          <LegalModal
+            lang={lang}
+            activeTab={legalModal}
+            onChangeTab={(tab) => setLegalModal(tab)}
+            onClose={() => setLegalModal(null)}
+          />
+        )}
 
-      {/* Pop-Out Place Specific Information, Food Macros & Map Modal */}
-      <PlaceDetailModal
-        lang={lang}
-        place={places.find((p) => p.id === detailModalPlaceId) || null}
-        reviews={reviews}
-        viewsCount={
-          (() => {
-            const target = places.find((p) => p.id === detailModalPlaceId);
-            return target ? resolvePlaceViews(target, liveViews.placeViews) : undefined;
-          })()
-        }
-        onClose={() => setDetailModalPlaceId(null)}
-        onWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
-        onOpenReviewPopout={(opts) => setReviewPopoutTarget({ open: true, ...opts })}
-        onFillSlot={(place) => {
-          setEditingPlace(place);
-          setPlaceModalOpen(true);
-        }}
-      />
+        {detailModalPlaceId && (
+          <PlaceDetailModal
+            lang={lang}
+            place={places.find((p) => p.id === detailModalPlaceId) || null}
+            reviews={reviews}
+            viewsCount={
+              (() => {
+                const target = places.find((p) => p.id === detailModalPlaceId);
+                return target ? resolvePlaceViews(target, liveViews.placeViews) : undefined;
+              })()
+            }
+            onClose={() => setDetailModalPlaceId(null)}
+            onWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
+            onFillSlot={(place) => {
+              setEditingPlace(place);
+              setPlaceModalOpen(true);
+            }}
+          />
+        )}
 
-      {/* In-App Pop-out Review Modal */}
-      <ReviewPopoutModal
-        lang={lang}
-        onChangeLang={handleChangeLang}
-        target={reviewPopoutTarget}
-        places={places}
-        reviews={reviews}
-        currentUserUid={isAuthenticated ? currentUser?.uid : null}
-        onClose={() => setReviewPopoutTarget((prev) => ({ ...prev, open: false }))}
-        onOpenWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
-        onEditReview={(rev) => {
-          setEditingReview(rev);
-          setReviewModalPlaceId(rev.placeId);
-          setReviewModalOpen(true);
-        }}
-        onDeleteReview={handleDeleteReview}
-      />
+        {placeModalOpen && (
+          <PlaceModal
+            lang={lang}
+            isOpen={placeModalOpen}
+            editingPlace={editingPlace}
+            isAuthenticated={isAuthenticated}
+            onGoogleSignIn={handleGoogleSignIn}
+            onClose={() => {
+              setPlaceModalOpen(false);
+              setEditingPlace(null);
+            }}
+            onSave={handleSavePlace}
+          />
+        )}
 
-      {/* Add / Fill New Spot Modal */}
-      <PlaceModal
-        lang={lang}
-        isOpen={placeModalOpen}
-        editingPlace={editingPlace}
-        isAuthenticated={isAuthenticated}
-        onGoogleSignIn={handleGoogleSignIn}
-        onClose={() => {
-          setPlaceModalOpen(false);
-          setEditingPlace(null);
-        }}
-        onSave={handleSavePlace}
-      />
+        {reviewModalOpen && (
+          <ReviewModal
+            lang={lang}
+            isOpen={reviewModalOpen}
+            places={places}
+            preselectedPlaceId={reviewModalPlaceId}
+            editingReview={editingReview}
+            defaultAuthorName={defaultAuthorName}
+            isAuthenticated={isAuthenticated}
+            onGoogleSignIn={handleGoogleSignIn}
+            onClose={() => {
+              setReviewModalOpen(false);
+              setEditingReview(null);
+            }}
+            onSave={handleSaveReview}
+          />
+        )}
 
-      {/* Write / Edit Review Modal */}
-      <ReviewModal
-        lang={lang}
-        isOpen={reviewModalOpen}
-        places={places}
-        preselectedPlaceId={reviewModalPlaceId}
-        editingReview={editingReview}
-        defaultAuthorName={defaultAuthorName}
-        isAuthenticated={isAuthenticated}
-        onGoogleSignIn={handleGoogleSignIn}
-        onClose={() => {
-          setReviewModalOpen(false);
-          setEditingReview(null);
-        }}
-        onSave={handleSaveReview}
-      />
-
-      {/* Quick Jump Command Palette (Cmd/Ctrl + K) */}
-      <CommandPaletteModal
-        isOpen={commandPaletteOpen}
-        lang={lang}
-        places={places}
-        selectedPlaceId={selectedPlaceId}
-        onClose={() => setCommandPaletteOpen(false)}
-        onSelectPlace={(place) => {
-          handleSelectPlace(place.id);
-          setDetailModalPlaceId(place.id);
-          recordPlaceView(place);
-        }}
-        onWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
-        onOpenAddPlace={() => {
-          setEditingPlace(null);
-          setPlaceModalOpen(true);
-        }}
-        onToggleLang={() => handleChangeLang(lang === 'en' ? 'vn' : 'en')}
-      />
+        {commandPaletteOpen && (
+          <CommandPaletteModal
+            isOpen={commandPaletteOpen}
+            lang={lang}
+            places={places}
+            selectedPlaceId={selectedPlaceId}
+            onClose={() => setCommandPaletteOpen(false)}
+            onSelectPlace={(place) => {
+              handleSelectPlace(place.id);
+              setDetailModalPlaceId(place.id);
+              recordPlaceView(place);
+            }}
+            onWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
+            onOpenAddPlace={() => {
+              setEditingPlace(null);
+              setPlaceModalOpen(true);
+            }}
+            onToggleLang={() => handleChangeLang(lang === 'en' ? 'vn' : 'en')}
+          />
+        )}
+      </Suspense>
     </div>
     </MotionConfig>
   );

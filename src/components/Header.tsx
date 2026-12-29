@@ -76,7 +76,7 @@ export function Header({
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 px-2.5 sm:px-5 pt-2 sm:pt-3 pointer-events-none">
+    <header className="fixed top-0 left-0 right-0 z-40 px-2.5 sm:px-5 pt-[max(0.5rem,env(safe-area-inset-top))] sm:pt-[max(0.75rem,env(safe-area-inset-top))] pointer-events-none">
       <div
         className={`max-w-6xl mx-auto rounded-full px-3 sm:px-5 h-12 sm:h-14 flex items-center justify-between gap-2 pointer-events-auto relative overflow-hidden bg-white/90 backdrop-blur-md border border-[#141a17]/10 transition-shadow duration-200 ${
           isScrolled ? 'shadow-md' : 'shadow-xs'

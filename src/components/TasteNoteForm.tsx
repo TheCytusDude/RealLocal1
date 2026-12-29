@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { MapPinPlus } from 'lucide-react';
-import ctaEveningBg from '../assets/images/cta_hanoi_evening_1796900376582.jpg';
+import ctaEveningBg from '../assets/images/cta_hanoi_evening.webp';
 import { Language, Place, ReviewerRole, Review } from '../types';
 import { REVIEW_CONSTRAINTS, formatFirestoreUserError } from '../firebase';
 import { clampRating, extractCleanFoodName, formatRating } from '../utils/directory';

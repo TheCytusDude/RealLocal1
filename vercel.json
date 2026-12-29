@@ -5,8 +5,17 @@
   "functions": {
     "api/scrape-gmaps.ts": {
       "includeFiles": "src/data/scrapedOwnedPlaces.json"
+    },
+    "api/daily-sync.ts": {
+      "includeFiles": "src/data/scrapedOwnedPlaces.json"
     }
   },
+  "crons": [
+    {
+      "path": "/api/daily-sync?cron=1",
+      "schedule": "0 0 * * *"
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/).*)",

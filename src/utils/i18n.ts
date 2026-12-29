@@ -1,4 +1,4 @@
-import { Language, MealType, ReviewerRole, Zone } from '../types';
+import { Language, MealType, PriceLevel, ReviewerRole, Zone } from '../types';
 
 export type { Language };
 
@@ -100,7 +100,17 @@ export interface TranslationBundle {
     macroFocus: string;
     macroLight: string;
     macroHighProtein: string;
+    macroLowCarb: string;
+    macroBalanced: string;
     macroHearty: string;
+    maxBudgetLabel: string;
+    maxBudgetAny: string;
+    maxCaloriesLabel: string;
+    minProteinLabel: string;
+    dailySyncBadge: string;
+    dailySyncFirecrawl: string;
+    dailySyncRefreshing: string;
+    dailySyncRefreshBtn: string;
     cuisineGroup: string;
     mealPeriodsGroup: string;
     badgesGroup: string;
@@ -198,6 +208,18 @@ export interface TranslationBundle {
     backToDirectory: string;
     closePopout: string;
     allPlacesLabel: string;
+    webUserBadge: string;
+    webUsersPriorityNote: string;
+    placeDishReviewsTitle: string;
+    webUserReviewsTab: string;
+    sourceAllTab: string;
+    sourceWebUsersTab: string;
+    sourcePlaceDishTab: string;
+    openMoreInNewTab: string;
+    openGoogleMapsReviews: string;
+    webUserEmptyTitle: string;
+    webUserEmptyBody: string;
+    browsePlaceReviewsNewTab: string;
   };
   starRating: {
     tier0: string;
@@ -556,7 +578,17 @@ const EN_BUNDLE: TranslationBundle = {
     macroFocus: 'Food Macros',
     macroLight: 'Light ≤ 350 kcal',
     macroHighProtein: 'High Protein 25g+',
+    macroLowCarb: 'Low Carb ≤ 35g',
+    macroBalanced: 'Balanced 350–550',
     macroHearty: 'Hearty 600+ kcal',
+    maxBudgetLabel: 'Max Budget (VND)',
+    maxBudgetAny: 'Any budget',
+    maxCaloriesLabel: 'Max Calories',
+    minProteinLabel: 'Min Protein',
+    dailySyncBadge: 'Daily Live Sync',
+    dailySyncFirecrawl: 'Firecrawl Daily Sync',
+    dailySyncRefreshing: 'Syncing today…',
+    dailySyncRefreshBtn: 'Refresh today',
     cuisineGroup: 'Cuisines & Styles',
     mealPeriodsGroup: 'Meal Times',
     badgesGroup: 'Community Badges',
@@ -653,7 +685,19 @@ const EN_BUNDLE: TranslationBundle = {
     popoutAllReviews: 'Pop-out Reviews',
     backToDirectory: 'Back to Food Guide',
     closePopout: 'Close pop-out',
-    allPlacesLabel: 'All Hoàn Kiếm Spots'
+    allPlacesLabel: 'All Hoàn Kiếm Spots',
+    webUserBadge: 'Web User',
+    webUsersPriorityNote: 'Reviews from users of this website (locals & visitors) — spot & dish reviews live inside each place’s Details.',
+    placeDishReviewsTitle: 'Spot & Dish Reviews',
+    webUserReviewsTab: 'Web Users',
+    sourceAllTab: 'All (Web Users First)',
+    sourceWebUsersTab: 'Web Users',
+    sourcePlaceDishTab: 'Spot & Dish Reviews',
+    openMoreInNewTab: 'See more reviews (new tab)',
+    openGoogleMapsReviews: 'More on Google Maps',
+    webUserEmptyTitle: 'Be the first web user to review a Hoàn Kiếm spot',
+    webUserEmptyBody: 'Anyone visiting this site — Hanoi locals and travelers alike — can share honest notes here. Individual shop & dish reviews are shown inside each spot’s Details.',
+    browsePlaceReviewsNewTab: 'Browse all spot reviews in new tab'
   },
   starRating: {
     tier0: 'Tap a star to rate',
@@ -899,7 +943,7 @@ const EN_BUNDLE: TranslationBundle = {
   cta: {
     badge: 'Unsponsored Local Ledger',
     heading: 'Pull up a low stool and leave an honest note.',
-    lead: 'Every bowl rated here comes straight from Google Maps diners and neighborhood residents across Hoàn Kiếm.',
+    lead: 'Share your real meal experience as a Hanoi local or visitor — your review goes straight to Community Reviews.',
     primaryBtn: 'Write a Review',
     secondaryBtn: 'Or add a missing spot'
   },
@@ -1012,7 +1056,17 @@ const VN_BUNDLE: TranslationBundle = {
     macroFocus: 'Dinh dưỡng (Macro)',
     macroLight: 'Nhẹ bụng ≤ 350 kcal',
     macroHighProtein: 'Giàu đạm 25g+',
+    macroLowCarb: 'Ít tinh bột ≤ 35g',
+    macroBalanced: 'Cân bằng 350–550',
     macroHearty: 'No lâu 600+ kcal',
+    maxBudgetLabel: 'Ngân sách tối đa (VNĐ)',
+    maxBudgetAny: 'Mọi mức giá',
+    maxCaloriesLabel: 'Calories tối đa',
+    minProteinLabel: 'Đạm tối thiểu',
+    dailySyncBadge: 'Đồng bộ hằng ngày',
+    dailySyncFirecrawl: 'Firecrawl hằng ngày',
+    dailySyncRefreshing: 'Đang cập nhật…',
+    dailySyncRefreshBtn: 'Cập nhật hôm nay',
     cuisineGroup: 'Ẩm thực & Loại hình',
     mealPeriodsGroup: 'Khung giờ ăn',
     badgesGroup: 'Danh hiệu cộng đồng',
@@ -1109,7 +1163,19 @@ const VN_BUNDLE: TranslationBundle = {
     popoutAllReviews: 'Mở cửa sổ đánh giá',
     backToDirectory: 'Quay lại Danh bạ',
     closePopout: 'Đóng cửa sổ',
-    allPlacesLabel: 'Tất cả quán tại Hoàn Kiếm'
+    allPlacesLabel: 'Tất cả quán tại Hoàn Kiếm',
+    webUserBadge: 'Người dùng web',
+    webUsersPriorityNote: 'Ưu tiên đánh giá từ mọi người dùng trên web này (cả người dân & du khách) — đánh giá riêng của quán & món ăn nằm trong mục Chi tiết.',
+    placeDishReviewsTitle: 'Đánh giá quán & món ăn',
+    webUserReviewsTab: 'Người dùng web',
+    sourceAllTab: 'Tất cả (Ưu tiên người dùng web)',
+    sourceWebUsersTab: 'Người dùng web',
+    sourcePlaceDishTab: 'Đánh giá quán & món',
+    openMoreInNewTab: 'Xem thêm đánh giá (tab mới)',
+    openGoogleMapsReviews: 'Xem thêm trên Google Maps',
+    webUserEmptyTitle: 'Hãy là người dùng web đầu tiên chia sẻ đánh giá',
+    webUserEmptyBody: 'Bất kỳ ai ghé trang web này — người Hà Nội hay du khách — đều có thể chia sẻ trải nghiệm thực tế tại đây. Đánh giá riêng của từng quán & món ăn nằm trong ô Chi tiết.',
+    browsePlaceReviewsNewTab: 'Xem toàn bộ đánh giá quán ở tab mới'
   },
   starRating: {
     tier0: 'Chạm vào sao để chấm điểm',
@@ -1188,7 +1254,7 @@ const VN_BUNDLE: TranslationBundle = {
     staticMapTab: 'Bản đồ tĩnh',
     liveEmbedTab: 'Google Maps trực tiếp',
     staticMapBadge: 'Bản đồ tĩnh từ link quán',
-    openGoogleMaps: 'Open in Google Maps',
+    openGoogleMaps: 'Mở trên Google Maps',
     popoutGoogleMaps: 'Mở trên Google Maps',
     directions: 'Chỉ đường chi tiết',
     writeReview: 'Viết đánh giá'
@@ -1355,7 +1421,7 @@ const VN_BUNDLE: TranslationBundle = {
   cta: {
     badge: 'Sổ Tay Độc Lập Hoàn Kiếm',
     heading: 'Chia sẻ cảm nhận thật từ góc phố quen của bạn.',
-    lead: 'Mọi nhận xét đều được đối chiếu trực tiếp từ đánh giá Google Maps và cư dân Hoàn Kiếm.',
+    lead: 'Mọi người dùng trên trang web này — người Hà Nội hay du khách — đều có thể đăng đánh giá trực tiếp lên Đánh Giá Cộng Đồng.',
     primaryBtn: 'Viết Đánh Giá',
     secondaryBtn: 'Hoặc thêm quán mới'
   },
@@ -1477,4 +1543,155 @@ export function formatZoneOptionLabel(zone: { value: Zone; label: string }, lang
   if (zone.value === 'Lake Area') return 'Khu vực Bờ Hồ (Lake Area)';
   if (zone.value === 'French Quarter') return 'Khu Phố Pháp (French Quarter)';
   return zone.label;
+}
+
+export function formatReviewCountLabel(count: number, lang: Language): string {
+  const safe = Math.max(0, Math.round(Number.isFinite(count) ? count : 0));
+  if (lang === 'vn') {
+    return `${safe.toLocaleString('vi-VN')} đánh giá`;
+  }
+  return `${safe.toLocaleString('en-US')} ${safe === 1 ? 'review' : 'reviews'}`;
+}
+
+const GOOGLE_CATEGORY_EN_MAP: Record<string, string> = {
+  'quán cà phê': 'Coffee Shop',
+  'nhà hàng phở': 'Pho Restaurant',
+  'nhà hàng việt nam': 'Vietnamese Restaurant',
+  'nhà hàng': 'Restaurant',
+  'quán mì': 'Noodle Shop',
+  'nhà hàng tráng miệng': 'Dessert Shop',
+  'cửa hàng bán đồ tráng miệng': 'Dessert Shop',
+  'quán ăn nhỏ': 'Local Eatery',
+  'quán ăn': 'Local Eatery',
+  'tiệm bánh': 'Bakery',
+  'cửa hàng bánh mì': 'Banh Mi Shop',
+  'cửa hàng sandwich': 'Banh Mi & Sandwich Shop',
+  'nhà hàng cao cấp': 'Fine Dining',
+  'gian hàng rong': 'Street Food Stall',
+  'nhà hàng món chay': 'Vegetarian Restaurant',
+  'nhà hàng chay': 'Vegetarian Restaurant',
+  'nhà hàng ấn độ': 'Indian Restaurant',
+  'cửa hàng kem': 'Ice Cream Shop',
+  'quán trà': 'Tea House',
+  'quán bún': 'Noodle Stall',
+  'quán cháo': 'Porridge Stall',
+  'quán ốc': 'Snail & Seafood Stall'
+};
+
+export function translateGoogleCategory(
+  category: string | undefined | null,
+  lang: Language
+): string {
+  const raw = (category || '').trim();
+  if (!raw) return '';
+  if (lang === 'vn') return raw;
+  const mapped = GOOGLE_CATEGORY_EN_MAP[raw.toLowerCase()];
+  if (mapped) return mapped;
+  return raw;
+}
+
+export function formatOpenHours(hours: string | undefined | null, lang: Language): string {
+  const raw = (hours || '').trim();
+  if (!raw) return '';
+  if (lang === 'vn') return raw;
+  return raw
+    .replace(/\bThứ Hai\b/gi, 'Mon')
+    .replace(/\bThứ Ba\b/gi, 'Tue')
+    .replace(/\bThứ Tư\b/gi, 'Wed')
+    .replace(/\bThứ Năm\b/gi, 'Thu')
+    .replace(/\bThứ Sáu\b/gi, 'Fri')
+    .replace(/\bThứ Bảy\b/gi, 'Sat')
+    .replace(/\bChủ Nhật\b/gi, 'Sun')
+    .replace(/\bT2\b/g, 'Mon')
+    .replace(/\bT3\b/g, 'Tue')
+    .replace(/\bT4\b/g, 'Wed')
+    .replace(/\bT5\b/g, 'Thu')
+    .replace(/\bT6\b/g, 'Fri')
+    .replace(/\bT7\b/g, 'Sat')
+    .replace(/\bCN\b/g, 'Sun')
+    .replace(/\bHằng ngày\b/gi, 'Daily')
+    .replace(/\bMở cửa cả ngày\b/gi, 'Open 24h')
+    .replace(/\bĐang mở cửa\b/gi, 'Open now')
+    .replace(/\bĐóng cửa\b/gi, 'Closed');
+}
+
+export function formatRelativeTimeLabel(
+  rawTime: string | undefined | null,
+  lang: Language
+): string {
+  const raw = (rawTime || '').trim();
+  if (!raw) return lang === 'vn' ? 'Vừa xong' : 'Just now';
+
+  const prefixMatch = raw.match(/^(Google Maps\s*[•·-]\s*)(.+)$/i);
+  const prefix = prefixMatch ? 'Google Maps · ' : '';
+  let core = (prefixMatch ? prefixMatch[2] : raw)
+    .replace(/^Thời gian chỉnh sửa:\s*/i, '')
+    .replace(/^Edited\s+/i, '')
+    .trim();
+
+  if (lang === 'en') {
+    if (/^vừa xong$/i.test(core)) return `${prefix}Just now`;
+    core = core
+      .replace(/^một\s+phút\s+trước$/i, '1 minute ago')
+      .replace(/^(\d+)\s+phút\s+trước$/i, '$1 minutes ago')
+      .replace(/^một\s+giờ\s+trước$/i, '1 hour ago')
+      .replace(/^(\d+)\s+giờ\s+trước$/i, '$1 hours ago')
+      .replace(/^một\s+ngày\s+trước$/i, '1 day ago')
+      .replace(/^(\d+)\s+ngày\s+trước$/i, '$1 days ago')
+      .replace(/^một\s+tuần\s+trước$/i, '1 week ago')
+      .replace(/^(\d+)\s+tuần\s+trước$/i, '$1 weeks ago')
+      .replace(/^một\s+tháng\s+trước$/i, '1 month ago')
+      .replace(/^(\d+)\s+tháng\s+trước$/i, '$1 months ago')
+      .replace(/^một\s+năm\s+trước$/i, '1 year ago')
+      .replace(/^(\d+)\s+năm\s+trước$/i, '$1 years ago')
+      .replace(/^cập\s+nhật\s+(.+)$/i, 'Updated $1')
+      .replace(/^a\s+(week|month|year|day|hour|minute)\s+ago$/i, '1 $1 ago');
+    return `${prefix}${core}`;
+  }
+
+  // VN mode
+  if (/^just now$/i.test(core)) return `${prefix}Vừa xong`;
+  if (/^(\d+)m ago$/i.test(core)) return `${prefix}${core.replace(/^(\d+)m ago$/i, '$1 phút trước')}`;
+  if (/^(\d+)h ago$/i.test(core)) return `${prefix}${core.replace(/^(\d+)h ago$/i, '$1 giờ trước')}`;
+  if (/^(\d+)d ago$/i.test(core)) return `${prefix}${core.replace(/^(\d+)d ago$/i, '$1 ngày trước')}`;
+  core = core
+    .replace(/^(?:a|1)\s+minute\s+ago$/i, '1 phút trước')
+    .replace(/^(\d+)\s+minutes?\s+ago$/i, '$1 phút trước')
+    .replace(/^(?:a|1)\s+hour\s+ago$/i, '1 giờ trước')
+    .replace(/^(\d+)\s+hours?\s+ago$/i, '$1 giờ trước')
+    .replace(/^(?:a|1)\s+day\s+ago$/i, '1 ngày trước')
+    .replace(/^(\d+)\s+days?\s+ago$/i, '$1 ngày trước')
+    .replace(/^(?:a|1)\s+week\s+ago$/i, '1 tuần trước')
+    .replace(/^(\d+)\s+weeks?\s+ago$/i, '$1 tuần trước')
+    .replace(/^(?:a|1)\s+month\s+ago$/i, '1 tháng trước')
+    .replace(/^(\d+)\s+months?\s+ago$/i, '$1 tháng trước')
+    .replace(/^(?:a|1)\s+year\s+ago$/i, '1 năm trước')
+    .replace(/^(\d+)\s+years?\s+ago$/i, '$1 năm trước')
+    .replace(/^updated\s+(.+)$/i, 'Cập nhật $1')
+    .replace(/^Verified$/i, 'Đã xác thực');
+  return `${prefix}${core}`;
+}
+
+export function formatPriceLevelLabel(priceLevel: PriceLevel, lang: Language): string {
+  const level = Math.min(3, Math.max(1, priceLevel)) as PriceLevel;
+  if (lang === 'vn') {
+    if (level === 1) return 'Bình dân vỉa hè';
+    if (level === 2) return 'Tầm trung phố cổ';
+    return 'Đặc sản / Nhà hàng';
+  }
+  if (level === 1) return 'Street-Level Value';
+  if (level === 2) return 'Mid-Range Heritage';
+  return 'Specialty Dining';
+}
+
+export function formatVndCompact(vnd: number, lang: Language): string {
+  const safe = Math.max(0, Math.round(vnd));
+  if (safe >= 1000000) {
+    const m = (safe / 1000000).toFixed(1).replace(/\.0$/, '');
+    return lang === 'vn' ? `${m}tr ₫` : `${m}M ₫`;
+  }
+  if (safe >= 1000) {
+    return `${Math.round(safe / 1000)}k ₫`;
+  }
+  return `${safe} ₫`;
 }

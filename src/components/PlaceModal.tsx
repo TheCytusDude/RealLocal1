@@ -34,7 +34,7 @@ import {
   clampRating,
   clampToHoanKiemBounds
 } from '../utils/directory';
-import { formatZoneOptionLabel, getTranslations } from '../utils/i18n';
+import { formatReviewCountLabel, formatZoneOptionLabel, getTranslations } from '../utils/i18n';
 import {
   getCachedCoordinateImage,
   resolveCoordinateImage
@@ -659,7 +659,7 @@ export function PlaceModal({
       data-testid="place-modal"
     >
       <div
-        className="modal-panel-enter relative overflow-hidden bg-white rounded-t-3xl sm:rounded-2xl max-w-2xl w-full p-5 sm:p-7 shadow-beautiful-lg border border-[#dde5e0] my-0 sm:my-8 max-h-[92dvh] overflow-y-auto"
+        className="modal-panel-enter relative overflow-hidden bg-white rounded-t-3xl sm:rounded-2xl max-w-2xl w-full p-5 sm:p-7 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-beautiful-lg border border-[#dde5e0] my-0 sm:my-8 max-h-[92dvh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Mobile grab handle */}
@@ -791,7 +791,7 @@ export function PlaceModal({
                     <Star className="w-3.5 h-3.5 text-[#e08e00] fill-[#f59e0b]" aria-hidden="true" />
                     <span>
                       {rating.toFixed(1)}
-                      {googleReviewsText ? ` (${googleReviewsText})` : ''}
+                      {reviewCount > 0 ? ` (${formatReviewCountLabel(reviewCount, lang)})` : ''}
                     </span>
                   </span>
                 </div>

@@ -17,6 +17,8 @@ export type MealType = 'Breakfast' | 'Lunch' | 'Dinner';
 
 export type ReviewerRole = 'Local resident' | 'Visitor';
 
+export type ReviewSource = 'web-user' | 'google-maps';
+
 export type ContributorRole = 'Local Guide' | 'Food Reviewer' | 'Community Admin';
 
 export type Language = 'en' | 'vn';
@@ -113,6 +115,7 @@ export interface Review {
   author: string;
   isAnonymous?: boolean;
   role: ReviewerRole;
+  source?: ReviewSource;
   rating: number;
   comment: string;
   time: string;
@@ -135,7 +138,34 @@ export type SortOption = 'default' | 'rating-desc' | 'reviews-desc' | 'price-asc
 
 export type SlotStatusFilter = 'all' | 'filled' | 'open';
 
-export type MacroFocusFilter = 'light-kcal' | 'high-protein' | 'hearty-feast';
+export type MacroFocusFilter =
+  | 'light-kcal'
+  | 'high-protein'
+  | 'low-carb'
+  | 'balanced'
+  | 'hearty-feast';
+
+export interface DailySyncPlaceOverride {
+  placeId: string;
+  priceRange?: string;
+  priceLevel?: PriceLevel;
+  simpleMacros?: SimpleFoodMacros;
+  rating?: number;
+  reviewCount?: number;
+  openHours?: string;
+  sourceUrl?: string;
+  updatedAt: string;
+}
+
+export interface DailySyncSnapshot {
+  date: string;
+  syncedAt: string;
+  engine: 'firecrawl' | 'gmaps-embed-live' | 'verified-baseline';
+  firecrawlConfigured: boolean;
+  updatedCount: number;
+  totalPlaces: number;
+  overrides: Record<string, DailySyncPlaceOverride>;
+}
 
 export interface FilterState {
   zone: 'all' | Zone;
@@ -144,7 +174,10 @@ export interface FilterState {
   cuisine?: string | null;
   dietary?: string | null;
   priceLevel?: PriceLevel | null;
+  maxPriceVnd?: number | null;
   macroFocus?: MacroFocusFilter | null;
+  maxCalories?: number | null;
+  minProtein?: number | null;
   minRating: number;
   dish: string | null;
   badge: string | null;

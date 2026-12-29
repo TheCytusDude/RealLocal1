@@ -34,7 +34,7 @@ export interface ZoneConfig {
 }
 
 export const ALL_ZONES: ZoneConfig[] = [
-  { value: 'Old Quarter', label: 'Phố Cổ (Old Quarter)', shortLabel: 'Old Quarter', defaultCoords: { lat: 21.0342, lng: 105.8505 } },
+  { value: 'Old Quarter', label: 'Old Quarter (Phố Cổ)', shortLabel: 'Old Quarter', defaultCoords: { lat: 21.0342, lng: 105.8505 } },
   { value: 'Lake Area', label: 'Lake Area (Bờ Hồ)', shortLabel: 'Lake Area', defaultCoords: { lat: 21.0288, lng: 105.8525 } },
   { value: 'French Quarter', label: 'French Quarter', shortLabel: 'French Quarter', defaultCoords: { lat: 21.0235, lng: 105.8555 } },
   { value: 'Đồng Xuân', label: 'Đồng Xuân & Hàng Khoai', shortLabel: 'Đồng Xuân', defaultCoords: { lat: 21.0382, lng: 105.8495 } },
@@ -526,6 +526,56 @@ export function svgCoordsToLatLng(x: number, y: number): GeoCoordinates {
   return { lat, lng };
 }
 
+export interface ParsedVndPriceRange {
+  minVnd: number;
+  maxVnd: number;
+  avgVnd: number;
+  hasExplicitRange: boolean;
+}
+
+export function parsePriceRangeVnd(
+  place: Pick<Place, 'priceRange' | 'priceLevel'>
+): ParsedVndPriceRange {
+  const raw = (place.priceRange || '').trim();
+  if (raw) {
+    const matches: number[] = [];
+    // Match VND numbers such as "35.000", "1.500.000", "35,5k", "50k", "50K", "150,000"
+    const tokenRegex = /(\d{1,3}(?:[.,]\d{3})+|\d+(?:[.,]\d+)?\s*[kK]|\b\d{4,7}\b)/g;
+    let m: RegExpExecArray | null;
+    while ((m = tokenRegex.exec(raw)) !== null) {
+      const token = m[1].trim().toLowerCase();
+      let val = 0;
+      if (token.endsWith('k')) {
+        val = Math.round(parseFloat(token.slice(0, -1).replace(',', '.')) * 1000);
+      } else {
+        val = parseInt(token.replace(/[.,]/g, ''), 10);
+      }
+      if (Number.isFinite(val) && val >= 5000 && val <= 10_000_000) {
+        matches.push(val);
+      }
+    }
+    if (matches.length > 0) {
+      const minVnd = Math.min(...matches);
+      const maxVnd = Math.max(...matches);
+      return {
+        minVnd,
+        maxVnd,
+        avgVnd: Math.round((minVnd + maxVnd) / 2),
+        hasExplicitRange: true
+      };
+    }
+  }
+
+  const level = place.priceLevel ?? 1;
+  if (level === 1) {
+    return { minVnd: 20000, maxVnd: 50000, avgVnd: 35000, hasExplicitRange: false };
+  }
+  if (level === 2) {
+    return { minVnd: 50000, maxVnd: 110000, avgVnd: 75000, hasExplicitRange: false };
+  }
+  return { minVnd: 120000, maxVnd: 300000, avgVnd: 180000, hasExplicitRange: false };
+}
+
 export function sortPlaces(places: Place[], sortBy: SortOption = 'default'): Place[] {
   const copy = [...places];
   switch (sortBy) {
@@ -534,7 +584,11 @@ export function sortPlaces(places: Place[], sortBy: SortOption = 'default'): Pla
     case 'reviews-desc':
       return copy.sort((a, b) => b.reviewsCount - a.reviewsCount || b.rating - a.rating);
     case 'price-asc':
-      return copy.sort((a, b) => a.priceLevel - b.priceLevel || b.rating - a.rating);
+      return copy.sort((a, b) => {
+        const pa = parsePriceRangeVnd(a);
+        const pb = parsePriceRangeVnd(b);
+        return pa.avgVnd - pb.avgVnd || a.priceLevel - b.priceLevel || b.rating - a.rating;
+      });
     case 'default':
     default:
       return copy;
@@ -599,8 +653,24 @@ export function filterPlaces(places: Place[], filters: FilterState): Place[] {
       }
     }
 
-    // Food macro focus filter
-    if (filters.macroFocus) {
+    // Precision Max Price (VND) filter
+    if (typeof filters.maxPriceVnd === 'number' && filters.maxPriceVnd > 0) {
+      if (place.isPlaceholder) {
+        return false;
+      }
+      const parsedPrice = parsePriceRangeVnd(place);
+      if (parsedPrice.minVnd > filters.maxPriceVnd) {
+        return false;
+      }
+    }
+
+    // Food macro focus & precision macro range filters (evaluated jointly per dish)
+    const needsMacroCheck =
+      Boolean(filters.macroFocus) ||
+      (typeof filters.maxCalories === 'number' && filters.maxCalories > 0) ||
+      (typeof filters.minProtein === 'number' && filters.minProtein > 0);
+
+    if (needsMacroCheck) {
       if (place.isPlaceholder) {
         return false;
       }
@@ -608,18 +678,43 @@ export function filterPlaces(places: Place[], filters: FilterState): Place[] {
       if (macrosList.length === 0) {
         return false;
       }
-      if (filters.macroFocus === 'light-kcal') {
-        if (!macrosList.some((m) => m.calories > 0 && m.calories <= 350)) {
+      const matchesAllMacroConstraints = macrosList.some((m) => {
+        if (filters.macroFocus === 'light-kcal' && !(m.calories > 0 && m.calories <= 350)) {
           return false;
         }
-      } else if (filters.macroFocus === 'high-protein') {
-        if (!macrosList.some((m) => m.protein >= 25)) {
+        if (filters.macroFocus === 'high-protein' && !(m.protein >= 25)) {
           return false;
         }
-      } else if (filters.macroFocus === 'hearty-feast') {
-        if (!macrosList.some((m) => m.calories >= 600)) {
+        if (filters.macroFocus === 'low-carb' && !(m.carbs >= 0 && m.carbs <= 35)) {
           return false;
         }
+        if (
+          filters.macroFocus === 'balanced' &&
+          !(m.calories >= 350 && m.calories <= 550 && m.protein >= 18)
+        ) {
+          return false;
+        }
+        if (filters.macroFocus === 'hearty-feast' && !(m.calories >= 600)) {
+          return false;
+        }
+        if (
+          typeof filters.maxCalories === 'number' &&
+          filters.maxCalories > 0 &&
+          !(m.calories > 0 && m.calories <= filters.maxCalories)
+        ) {
+          return false;
+        }
+        if (
+          typeof filters.minProtein === 'number' &&
+          filters.minProtein > 0 &&
+          !(m.protein >= filters.minProtein)
+        ) {
+          return false;
+        }
+        return true;
+      });
+      if (!matchesAllMacroConstraints) {
+        return false;
       }
     }
 
@@ -686,7 +781,10 @@ export function countActiveFilters(filters: FilterState): number {
   if (filters.cuisine) count++;
   if (filters.dietary) count++;
   if (filters.priceLevel != null) count++;
+  if (typeof filters.maxPriceVnd === 'number' && filters.maxPriceVnd > 0) count++;
   if (filters.macroFocus != null) count++;
+  if (typeof filters.maxCalories === 'number' && filters.maxCalories > 0) count++;
+  if (typeof filters.minProtein === 'number' && filters.minProtein > 0) count++;
   if (filters.minRating > 0) count++;
   if (filters.dish !== null) count++;
   if (filters.badge !== null) count++;
