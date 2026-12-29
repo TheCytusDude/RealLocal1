@@ -105,6 +105,166 @@ export function TripadvisorOsmMap({
   const [mapError, setMapError] = useState<string | null>(null);
   const [previewOpen, setPreviewOpen] = useState<boolean>(true);
   const [styleMenuOpen, setStyleMenuOpen] = useState<boolean>(false);
+  const [routeLoading, setRouteLoading] = useState<boolean>(false);
+  const [routeInfo, setRouteInfo] = useState<{
+    placeId: string;
+    distanceM: number;
+    durationMin: number;
+    usedFallbackOrigin: boolean;
+    provider: 'Mapbox' | 'OSRM';
+  } | null>(null);
+  const originMarkerRef = useRef<maplibregl.Marker | null>(null);
+
+  const clearRouteOverlay = () => {
+    const map = mapRef.current;
+    if (originMarkerRef.current) {
+      originMarkerRef.current.remove();
+      originMarkerRef.current = null;
+    }
+    if (map) {
+      if (map.getLayer('reallocal-route-line')) map.removeLayer('reallocal-route-line');
+      if (map.getLayer('reallocal-route-casing')) map.removeLayer('reallocal-route-casing');
+      if (map.getSource('reallocal-route-source')) map.removeSource('reallocal-route-source');
+    }
+    setRouteInfo(null);
+  };
+
+  useEffect(() => {
+    if (routeInfo && routeInfo.placeId !== selectedPlaceId) {
+      clearRouteOverlay();
+    }
+  }, [selectedPlaceId]);
+
+  const handleDrawWalkingRoute = async (target: Place) => {
+    const dest = getValidCoords(target);
+    const map = mapRef.current;
+    if (!dest || !map) return;
+
+    setRouteLoading(true);
+    let origin: [number, number] = [105.8506, 21.0286]; // Hồ Hoàn Kiếm / Nhà Thờ Lớn center fallback
+    let usedFallbackOrigin = true;
+
+    if (typeof navigator !== 'undefined' && navigator.geolocation) {
+      try {
+        const pos = await new Promise<GeolocationPosition>((resolve, reject) => {
+          navigator.geolocation.getCurrentPosition(resolve, reject, {
+            enableHighAccuracy: true,
+            timeout: 4500,
+            maximumAge: 60000
+          });
+        });
+        const distDeg = Math.hypot(
+          pos.coords.longitude - dest[0],
+          pos.coords.latitude - dest[1]
+        );
+        // Only use GPS when user is reasonably near Hanoi (< ~0.15 deg ~ 16km)
+        if (distDeg < 0.15) {
+          origin = [pos.coords.longitude, pos.coords.latitude];
+          usedFallbackOrigin = false;
+        }
+      } catch {
+        // Silently fall back to Hoàn Kiếm center
+      }
+    }
+
+    try {
+      let geometry: { type: 'LineString'; coordinates: [number, number][] } | null = null;
+      let distanceM = 0;
+      let durationS = 0;
+      let provider: 'Mapbox' | 'OSRM' = 'OSRM';
+
+      if (MAPBOX_TOKEN) {
+        const mbUrl = `https://api.mapbox.com/directions/v5/mapbox/walking/${origin[0]},${origin[1]};${dest[0]},${dest[1]}?geometries=geojson&overview=full&access_token=${encodeURIComponent(
+          MAPBOX_TOKEN
+        )}`;
+        const mbRes = await fetch(mbUrl);
+        if (mbRes.ok) {
+          const mbData = await mbRes.json();
+          const first = mbData?.routes?.[0];
+          if (first?.geometry?.coordinates?.length) {
+            geometry = first.geometry;
+            distanceM = Number(first.distance || 0);
+            durationS = Number(first.duration || 0);
+            provider = 'Mapbox';
+          }
+        }
+      }
+
+      if (!geometry) {
+        const osrmUrl = `https://router.project-osrm.org/route/v1/foot/${origin[0]},${origin[1]};${dest[0]},${dest[1]}?overview=full&geometries=geojson`;
+        const osrmRes = await fetch(osrmUrl);
+        if (osrmRes.ok) {
+          const osrmData = await osrmRes.json();
+          const first = osrmData?.routes?.[0];
+          if (first?.geometry?.coordinates?.length) {
+            geometry = first.geometry;
+            distanceM = Number(first.distance || 0);
+            durationS = Number(first.duration || 0);
+            provider = 'OSRM';
+          }
+        }
+      }
+
+      if (!geometry) {
+        // Straight-line fallback so button always gives immediate feedback
+        geometry = { type: 'LineString', coordinates: [origin, dest] };
+        const dx = (dest[0] - origin[0]) * 103000;
+        const dy = (dest[1] - origin[1]) * 111000;
+        distanceM = Math.round(Math.hypot(dx, dy));
+        durationS = distanceM / 1.3;
+      }
+
+      clearRouteOverlay();
+      map.addSource('reallocal-route-source', {
+        type: 'geojson',
+        data: {
+          type: 'Feature',
+          properties: {},
+          geometry
+        }
+      });
+      map.addLayer({
+        id: 'reallocal-route-casing',
+        type: 'line',
+        source: 'reallocal-route-source',
+        layout: { 'line-join': 'round', 'line-cap': 'round' },
+        paint: { 'line-color': '#ffffff', 'line-width': 7, 'line-opacity': 0.92 }
+      });
+      map.addLayer({
+        id: 'reallocal-route-line',
+        type: 'line',
+        source: 'reallocal-route-source',
+        layout: { 'line-join': 'round', 'line-cap': 'round' },
+        paint: {
+          'line-color': '#007a4b',
+          'line-width': 4,
+          'line-dasharray': [1.2, 1.2]
+        }
+      });
+
+      const dotEl = document.createElement('div');
+      dotEl.className = 'w-3.5 h-3.5 rounded-full bg-[#2563eb] border-2 border-white shadow-md';
+      originMarkerRef.current = new maplibregl.Marker({ element: dotEl })
+        .setLngLat(origin)
+        .addTo(map);
+
+      const bounds = new maplibregl.LngLatBounds(origin, origin);
+      geometry.coordinates.forEach((pt) => bounds.extend(pt));
+      map.fitBounds(bounds, { padding: { top: 64, bottom: 190, left: 48, right: 48 }, maxZoom: 16.5, duration: 600 });
+
+      setRouteInfo({
+        placeId: target.id,
+        distanceM: Math.round(distanceM),
+        durationMin: Math.max(1, Math.round(durationS / 60)),
+        usedFallbackOrigin,
+        provider
+      });
+    } catch {
+      // ignore network errors silently
+    } finally {
+      setRouteLoading(false);
+    }
+  };
 
   const mappablePlaces = useMemo(
     () =>
@@ -651,15 +811,16 @@ export function TripadvisorOsmMap({
             >
               {copy.details}
             </button>
-            <a
-              href={buildGoogleMapsDirectionsUrl(activePlace)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="h-8 px-2.5 rounded-lg bg-[#f2f5f3] hover:bg-[#e4ebe6] text-[#141a17] text-[11px] font-bold inline-flex items-center gap-1 transition-colors"
+            <button
+              type="button"
+              disabled={routeLoading}
+              onClick={() => void handleDrawWalkingRoute(activePlace)}
+              data-testid="osm-preview-route-btn"
+              className="h-8 px-2.5 rounded-lg bg-[#f2f5f3] hover:bg-[#e4ebe6] disabled:opacity-60 text-[#141a17] text-[11px] font-bold inline-flex items-center gap-1 transition-colors cursor-pointer"
             >
               <Navigation className="w-3 h-3 text-[#007a4b]" />
-              <span>{copy.directions}</span>
-            </a>
+              <span>{routeLoading ? (lang === 'vn' ? 'Đang tìm...' : 'Routing...') : copy.directions}</span>
+            </button>
             <button
               type="button"
               onClick={() => onWriteReview(activePlace.id)}
@@ -670,6 +831,47 @@ export function TripadvisorOsmMap({
               <MessageSquarePlus className="w-3.5 h-3.5 text-[#007a4b]" />
             </button>
           </div>
+          {routeInfo && routeInfo.placeId === activePlace.id && (
+            <div className="mx-3 mb-3 px-2.5 py-2 rounded-lg bg-[#eef7f2] border border-[#b9dfc9] flex items-center justify-between gap-2 text-[11px]">
+              <div className="min-w-0 text-[#141a17] font-semibold truncate">
+                <span className="font-extrabold text-[#006d43]">
+                  {routeInfo.distanceM >= 1000
+                    ? `${(routeInfo.distanceM / 1000).toFixed(1)} km`
+                    : `${routeInfo.distanceM} m`}
+                  {' · ~'}
+                  {routeInfo.durationMin} {lang === 'vn' ? 'phút đi bộ' : 'min walk'}
+                </span>
+                <span className="text-[#45544c] ml-1.5">
+                  ({routeInfo.provider}
+                  {routeInfo.usedFallbackOrigin
+                    ? lang === 'vn'
+                      ? ' · từ Hồ Hoàn Kiếm'
+                      : ' · from Lake Center'
+                    : ''}
+                  )
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <a
+                  href={buildGoogleMapsDirectionsUrl(activePlace)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#006d43] hover:underline font-bold whitespace-nowrap inline-flex items-center gap-0.5"
+                >
+                  <ExternalLink className="w-3 h-3" />
+                  <span>Maps</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={clearRouteOverlay}
+                  aria-label="Clear route"
+                  className="p-0.5 rounded text-[#525e55] hover:bg-white cursor-pointer"
+                >
+                  <X className="w-3 h-3" />
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>
