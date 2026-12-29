@@ -4,12 +4,14 @@ import {
   ChevronLeft,
   ChevronRight,
   Eye,
+  Map as MapIcon,
   MapPin,
   ExternalLink,
   MessageSquarePlus,
   PlusCircle,
   Star
 } from 'lucide-react';
+import { TripadvisorOsmMap } from './TripadvisorOsmMap';
 import { Language, Place } from '../types';
 import {
   formatRating,
@@ -112,7 +114,9 @@ export function DirectoryGrid({
 }: DirectoryGridProps) {
   const t = getTranslations(lang).directory;
   const shouldReduceMotion = Boolean(useReducedMotion());
-  const [viewMode, setViewMode] = useState<'swipe' | 'grid' | 'az'>('swipe');
+  const [viewMode, setViewMode] = useState<'map' | 'az'>('map');
+  const [hoveredMapPlaceId, setHoveredMapPlaceId] = useState<string | null>(null);
+  const [mobileMapPane, setMobileMapPane] = useState<'map' | 'list'>('map');
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const [activeAzLetter, setActiveAzLetter] = useState<string>('');
@@ -185,7 +189,7 @@ export function DirectoryGrid({
       }
     }
 
-    if (viewMode !== 'swipe' || total === 0) return;
+    if (total === 0 || !trackRef.current) return;
     const ringCfg = getRingViewportConfig();
 
     for (let i = 0; i < total; i += 1) {
@@ -278,7 +282,7 @@ export function DirectoryGrid({
 
   useEffect(() => {
     const track = trackRef.current;
-    if (!track || viewMode !== 'swipe' || places.length <= 1) return;
+    if (!track || places.length <= 1) return;
 
     const handleWheel = (e: WheelEvent) => {
       if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 3) return;
@@ -303,7 +307,7 @@ export function DirectoryGrid({
   useEffect(() => {
     const handlePointerMove = (e: PointerEvent) => {
       const state = dragStateRef.current;
-      if (!state.pointerDown || viewMode !== 'swipe') return;
+      if (!state.pointerDown || true) return;
 
       const dx = e.clientX - state.startX;
       const dy = e.clientY - state.startY;
@@ -373,7 +377,7 @@ export function DirectoryGrid({
   }, [places.length, viewMode, shouldReduceMotion]);
 
   const handleTrackPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0 || viewMode !== 'swipe' || places.length <= 1) return;
+    if (e.button !== 0 || true || places.length <= 1) return;
     const targetEl = e.target as HTMLElement | null;
     if (targetEl?.closest('a, button[data-testid^="popout-info-btn"], button[data-testid^="fill-placeholder-btn"]')) {
       return;
@@ -673,37 +677,6 @@ export function DirectoryGrid({
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
-            {viewMode === 'swipe' && places.length > 1 && (
-              <div className="flex items-center gap-1.5 mr-1">
-                <span
-                  data-testid="swipe-counter"
-                  className="text-xs font-bold text-[#525e55] tabular-nums px-1"
-                >
-                  {activeIndex + 1} / {places.length}
-                </span>
-                <button
-                  type="button"
-                  data-testid="swipe-prev-btn"
-                  aria-label={t.prevAria}
-                  disabled={places.length <= 4 && activeIndex <= 0}
-                  onClick={() => stepRingBy(-1)}
-                  className="w-8 h-8 rounded-full bg-white border border-[#dde5e0] hover:border-[#007a4b] disabled:opacity-35 text-[#141a17] flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
-                >
-                  <ChevronLeft aria-hidden="true" className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  data-testid="swipe-next-btn"
-                  aria-label={t.nextAria}
-                  disabled={places.length <= 4 && activeIndex >= places.length - 1}
-                  onClick={() => stepRingBy(1)}
-                  className="w-8 h-8 rounded-full bg-white border border-[#dde5e0] hover:border-[#007a4b] disabled:opacity-35 text-[#141a17] flex items-center justify-center cursor-pointer disabled:cursor-not-allowed"
-                >
-                  <ChevronRight aria-hidden="true" className="w-4 h-4" />
-                </button>
-              </div>
-            )}
-
             <div
               role="group"
               aria-label="Browse layout mode"
@@ -711,16 +684,16 @@ export function DirectoryGrid({
             >
               <button
                 type="button"
-                data-testid="view-mode-swipe"
-                aria-pressed={viewMode === 'swipe'}
-                onClick={() => setViewMode('swipe')}
-                className={`relative min-h-[32px] px-2.5 py-1 rounded-md text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
-                  viewMode === 'swipe'
+                data-testid="view-mode-map"
+                aria-pressed={viewMode === 'map'}
+                onClick={() => setViewMode('map')}
+                className={`relative min-h-[32px] px-2.5 py-1 rounded-md text-xs font-bold transition-colors cursor-pointer whitespace-nowrap inline-flex items-center gap-1 ${
+                  viewMode === 'map'
                     ? 'text-[#141a17]'
                     : 'text-[#525e55] hover:text-[#141a17]'
                 }`}
               >
-                {viewMode === 'swipe' && (
+                {viewMode === 'map' && (
                   <motion.span
                     layoutId="directory-view-pill"
                     transition={shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY}
@@ -728,28 +701,8 @@ export function DirectoryGrid({
                     className="absolute inset-0 rounded-md bg-white shadow-xs"
                   />
                 )}
-                <span className="relative z-10">{t.swipeMode}</span>
-              </button>
-              <button
-                type="button"
-                data-testid="view-mode-grid"
-                aria-pressed={viewMode === 'grid'}
-                onClick={() => setViewMode('grid')}
-                className={`relative min-h-[32px] px-2.5 py-1 rounded-md text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
-                  viewMode === 'grid'
-                    ? 'text-[#141a17]'
-                    : 'text-[#525e55] hover:text-[#141a17]'
-                }`}
-              >
-                {viewMode === 'grid' && (
-                  <motion.span
-                    layoutId="directory-view-pill"
-                    transition={shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY}
-                    aria-hidden="true"
-                    className="absolute inset-0 rounded-md bg-white shadow-xs"
-                  />
-                )}
-                <span className="relative z-10">{t.gridMode}</span>
+                <MapIcon className="relative z-10 w-3.5 h-3.5 text-[#007a4b]" aria-hidden="true" />
+                <span className="relative z-10">{t.mapMode}</span>
               </button>
               <button
                 type="button"
@@ -807,104 +760,181 @@ export function DirectoryGrid({
           </div>
         ) : (
           <div ref={cardsContainerRef}>
-            {viewMode === 'swipe' ? (
+            {viewMode === 'map' ? (
               <motion.div
-                key="directory-swipe-view"
+                key="directory-map-view"
+                data-testid="directory-map-view"
                 initial={shouldReduceMotion ? false : { y: 4 }}
                 animate={{ y: 0 }}
                 transition={{ duration: shouldReduceMotion ? 0 : 0.16, ease: MOTION_CURVE_OUT_EXPO }}
                 className="flex flex-col gap-3"
               >
-                {/* Tactile Recessed Capsule Progress Rail */}
-                <div className="cc-rail-track w-full" aria-hidden="true">
-                  <div
-                    ref={carouselProgressRef}
-                    data-testid="carousel-progress-bar"
-                    className="cc-rail-fill origin-left will-change-transform"
-                    style={{ transform: 'scaleX(0.04)' }}
-                  />
+                {/* Mobile List / Map Switcher */}
+                <div className="flex lg:hidden items-center justify-between gap-2 bg-white border border-[#dde5e0] rounded-xl p-1">
+                  <button
+                    type="button"
+                    onClick={() => setMobileMapPane('map')}
+                    className={`flex-1 h-9 rounded-lg text-xs font-bold transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 ${
+                      mobileMapPane === 'map'
+                        ? 'bg-[#006d43] text-white'
+                        : 'text-[#45544c] hover:bg-[#f2f5f3]'
+                    }`}
+                  >
+                    <MapIcon className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{t.mapShowToggle} ({places.filter((p) => !p.isPlaceholder).length})</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMobileMapPane('list')}
+                    className={`flex-1 h-9 rounded-lg text-xs font-bold transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 ${
+                      mobileMapPane === 'list'
+                        ? 'bg-[#006d43] text-white'
+                        : 'text-[#45544c] hover:bg-[#f2f5f3]'
+                    }`}
+                  >
+                    <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{t.mapListToggle} ({places.length})</span>
+                  </button>
                 </div>
 
-                {/* 3D Curved Carousel Ring Stage */}
-                <div className="relative">
-                  {/* Subtle curved floor ring arc grounding the 3D stage */}
+                {/* Tripadvisor-style Split View: Scrollable List (Left) + Sticky Vector Map (Right) */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+                  {/* Left: Compact Place List */}
                   <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-4 sm:inset-x-10 bottom-1 h-16 rounded-[100%] border-t border-[#007a4b]/20 bg-gradient-to-b from-[#007a4b]/[0.05] to-transparent"
-                  />
+                    className={`${
+                      mobileMapPane === 'list' ? 'flex' : 'hidden lg:flex'
+                    } lg:col-span-5 flex-col gap-2.5 lg:max-h-[calc(100vh-148px)] lg:min-h-[560px] lg:overflow-y-auto lg:pr-1`}
+                    data-testid="map-split-list"
+                  >
+                    {places.map((place) => {
+                      const isSelected = place.id === selectedPlaceId;
+                      const isHovered = place.id === hoveredMapPlaceId;
+                      const ratingVal =
+                        typeof place.rating === 'number' && place.rating > 0
+                          ? place.rating
+                          : place.avgRating || 0;
+                      const reviewTotal = place.reviewCount || place.reviewsCount || 0;
+                      const priceInfo = formatPriceLevel(place.priceLevel);
 
-                  {places.length > 1 && (
-                    <>
-                      <button
-                        type="button"
-                        aria-label={t.prevAria}
-                        disabled={places.length <= 4 && activeIndex <= 0}
-                        onClick={() => stepRingBy(-1)}
-                        className="hidden md:flex items-center justify-center w-10 h-10 rounded-full bg-white/95 hover:bg-white border border-[#dde5e0] hover:border-[#007a4b] shadow-beautiful-md text-[#141a17] disabled:opacity-35 absolute left-2 top-1/2 -translate-y-1/2 z-30 cursor-pointer disabled:cursor-not-allowed transition-colors"
-                      >
-                        <ChevronLeft aria-hidden="true" className="w-5 h-5" />
-                      </button>
-                      <button
-                        type="button"
-                        aria-label={t.nextAria}
-                        disabled={places.length <= 4 && activeIndex >= places.length - 1}
-                        onClick={() => stepRingBy(1)}
-                        className="hidden md:flex items-center justify-center w-10 h-10 rounded-full bg-white/95 hover:bg-white border border-[#dde5e0] hover:border-[#007a4b] shadow-beautiful-md text-[#141a17] disabled:opacity-35 absolute right-2 top-1/2 -translate-y-1/2 z-30 cursor-pointer disabled:cursor-not-allowed transition-colors"
-                      >
-                        <ChevronRight aria-hidden="true" className="w-5 h-5" />
-                      </button>
-                    </>
-                  )}
+                      if (place.isPlaceholder) {
+                        return (
+                          <button
+                            key={place.id}
+                            type="button"
+                            onClick={() => onFillSlot(place)}
+                            className="w-full text-left p-3 rounded-xl border border-dashed border-[#b6c8bc] bg-[#f4f8f5] hover:border-[#007a4b] transition-colors cursor-pointer flex items-center gap-3"
+                          >
+                            <PlusCircle className="w-5 h-5 text-[#007a4b] shrink-0" />
+                            <div className="min-w-0">
+                              <div className="font-bold text-xs text-[#141a17]">
+                                {t.openSlotTitle} · {place.zone}
+                              </div>
+                              <div className="text-[11px] text-[#525e55] truncate">
+                                {t.addPlaceAndFood}
+                              </div>
+                            </div>
+                          </button>
+                        );
+                      }
 
-                  <div className="scroll-edge-fade-x-both">
-                    <div
-                      ref={trackRef}
-                      data-testid="swipe-carousel-track"
-                      tabIndex={0}
-                      role="region"
-                      aria-roledescription="carousel"
-                      aria-label={t.heading}
-                      onPointerDown={handleTrackPointerDown}
-                      onKeyDown={(e) => {
-                        if (e.target !== e.currentTarget) return;
-                        if (e.key === 'ArrowRight') {
-                          e.preventDefault();
-                          stepRingBy(1);
-                        } else if (e.key === 'ArrowLeft') {
-                          e.preventDefault();
-                          stepRingBy(-1);
-                        }
-                      }}
-                      className={`relative w-full h-[430px] sm:h-[452px] overflow-hidden select-none touch-pan-y [perspective:1450px] [transform-style:preserve-3d] ${
-                        isDragging ? 'cursor-grabbing' : 'cursor-grab'
-                      }`}
-                    >
-                      {places.map((place, idx) => (
+                      return (
                         <div
                           key={place.id}
-                          ref={(el) => {
-                            ringSlotRefs.current[idx] = el;
-                          }}
-                          data-testid={`ring-slot-${place.id}`}
-                          className="absolute left-1/2 top-1/2 [transform-style:preserve-3d] will-change-[transform,opacity]"
+                          onMouseEnter={() => setHoveredMapPlaceId(place.id)}
+                          onMouseLeave={() => setHoveredMapPlaceId(null)}
+                          onClick={() => onSelectPlace(place.id)}
+                          className={`w-full rounded-xl p-2.5 border transition-all cursor-pointer flex gap-3 ${
+                            isSelected
+                              ? 'bg-[#eef8f3] border-[#00aa6c] shadow-[0_4px_14px_rgba(0,109,67,0.12)]'
+                              : isHovered
+                              ? 'bg-white border-[#007a4b] shadow-sm'
+                              : 'bg-white border-[#dde5e0] hover:border-[#9eb5a6]'
+                          }`}
+                          data-testid={`map-list-item-${place.id}`}
                         >
-                          {renderPlaceCard(place, idx, true)}
+                          <div className="relative w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-[#eef3f0]">
+                            <img
+                              src={place.imageUrl}
+                              alt={place.name}
+                              loading="lazy"
+                              referrerPolicy="no-referrer"
+                              className="w-full h-full object-cover"
+                            />
+                            {isMustTryPlace(ratingVal) && (
+                              <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-[#00aa6c] text-white text-[9px] font-extrabold uppercase">
+                                {t.mustTry}
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="min-w-0 flex-1 flex flex-col justify-between">
+                            <div>
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#007a4b] truncate">
+                                  {place.zone}
+                                </span>
+                                <span className="inline-flex items-center gap-0.5 text-[11px] font-extrabold text-[#141a17] tabular-nums shrink-0">
+                                  <Star className="w-3 h-3 fill-[#00aa6c] text-[#00aa6c]" />
+                                  {formatRating(ratingVal)}
+                                  <span className="font-normal text-[#525e55]">
+                                    ({reviewTotal.toLocaleString()})
+                                  </span>
+                                </span>
+                              </div>
+                              <h3 className="font-extrabold text-sm text-[#141a17] truncate mt-0.5">
+                                {place.name}
+                              </h3>
+                              <p className="text-[11px] font-semibold text-[#141a17] truncate">
+                                {extractCleanFoodName(place.featuredDish || place.vietnameseDish || place.address)}
+                              </p>
+                              {(place.descriptionVn || place.description) && (
+                                <p className="text-[10.5px] leading-snug text-[#525e55] line-clamp-1 mt-0.5">
+                                  {lang === 'vn'
+                                    ? place.descriptionVn || place.description
+                                    : place.description || place.descriptionVn}
+                                </p>
+                              )}
+                            </div>
+
+                            <div className="flex items-center justify-between gap-2 mt-1.5">
+                              <span className="text-[11px] font-semibold text-[#525e55] truncate">
+                                {priceInfo ? priceInfo.symbols : ''} · {place.address.split(',')[0]}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  onOpenPlaceDetail(place);
+                                }}
+                                className="text-[11px] font-bold text-[#006d43] hover:underline shrink-0 cursor-pointer"
+                              >
+                                {t.detailsAndMacros} →
+                              </button>
+                            </div>
+                          </div>
                         </div>
-                      ))}
-                    </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Right: Sticky OpenStreetMap / Mapbox Vector Map */}
+                  <div
+                    className={`${
+                      mobileMapPane === 'map' ? 'block' : 'hidden lg:block'
+                    } lg:col-span-7 lg:sticky lg:top-[82px]`}
+                  >
+                    <TripadvisorOsmMap
+                      lang={lang}
+                      places={places}
+                      selectedPlaceId={selectedPlaceId}
+                      hoveredPlaceId={hoveredMapPlaceId}
+                      onSelectPlace={(id) => onSelectPlace(id)}
+                      onHoverPlace={(id) => setHoveredMapPlaceId(id)}
+                      onOpenPlaceDetail={onOpenPlaceDetail}
+                      onWriteReview={onWriteReview}
+                    />
                   </div>
                 </div>
-              </motion.div>
-            ) : viewMode === 'grid' ? (
-              <motion.div
-                key="directory-grid-view"
-                data-testid="directory-grid-view"
-                initial={shouldReduceMotion ? false : { y: 4 }}
-                animate={{ y: 0 }}
-                transition={{ duration: shouldReduceMotion ? 0 : 0.16, ease: MOTION_CURVE_OUT_EXPO }}
-                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
-              >
-                {places.map((place, idx) => renderPlaceCard(place, idx, false))}
               </motion.div>
             ) : (
               <motion.div

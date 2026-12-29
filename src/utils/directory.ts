@@ -2559,7 +2559,7 @@ export function groupPlacesAlphabetically(places: Place[]): AlphabeticalPlaceGro
 
   return letters.map((letter) => ({
     letter,
-    places: [...(buckets.get(letter) || [])].sort((a, b) =>
+    places: (buckets.get(letter) || []).toSorted((a, b) =>
       (a.name || '').localeCompare(b.name || '', 'vi', { sensitivity: 'base' })
     )
   }));
@@ -2576,8 +2576,8 @@ export function searchCommandPaletteSpots(
   const active = places.filter((p) => !p.isPlaceholder && p.name.trim().length > 0);
   const q = query.trim().toLowerCase();
   if (!q) {
-    return [...active]
-      .sort((a, b) => b.rating - a.rating || b.reviewsCount - a.reviewsCount)
+    return active
+      .toSorted((a, b) => b.rating - a.rating || b.reviewsCount - a.reviewsCount)
       .slice(0, maxResults);
   }
 
@@ -2654,7 +2654,7 @@ export function buildZoneStripSummaries(
     );
     if (zonePlaces.length === 0) continue;
 
-    const sorted = [...zonePlaces].sort(
+    const sorted = zonePlaces.toSorted(
       (a, b) => b.rating - a.rating || b.reviewsCount - a.reviewsCount
     );
     const topPlace = sorted[0];

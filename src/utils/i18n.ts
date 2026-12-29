@@ -118,7 +118,11 @@ export interface TranslationBundle {
     swipeHint: string;
     swipeMode: string;
     gridMode: string;
+    mapMode: string;
     azMode: string;
+    mapListToggle: string;
+    mapShowToggle: string;
+    mapAttributionLabel: string;
     quickJump: string;
     openSlotsBucket: string;
     commandPaletteBtn: string;
@@ -565,12 +569,16 @@ const EN_BUNDLE: TranslationBundle = {
     zoneFilterActive: 'Filtering'
   },
   directory: {
-    heading: 'Swipe & Pick a Spot',
-    subtitleSuffix: 'places & open slots. Scroll with mouse, swipe cards, or tap any spot for details & macros.',
-    swipeHint: 'Scroll wheel, drag, or swipe',
+    heading: 'Explore & Pick a Spot',
+    subtitleSuffix: 'places & open slots. Browse the interactive map & list together, or click any spot for details & macros.',
+    swipeHint: 'Click a pin or row to sync',
     swipeMode: 'Swipe',
     gridMode: 'Grid',
+    mapMode: 'Map & List',
     azMode: 'A–Z',
+    mapListToggle: 'List',
+    mapShowToggle: 'Map',
+    mapAttributionLabel: 'OpenStreetMap · OpenFreeMap',
     quickJump: 'Quick Jump',
     openSlotsBucket: 'Open Slots',
     commandPaletteBtn: 'Jump',
@@ -1017,12 +1025,16 @@ const VN_BUNDLE: TranslationBundle = {
     zoneFilterActive: 'Đang lọc'
   },
   directory: {
-    heading: 'Vuốt & Chọn Địa Điểm',
-    subtitleSuffix: 'địa điểm & ô trống. Cuộn chuột, kéo hoặc vuốt thẻ, bấm vào quán để xem chi tiết & macro.',
-    swipeHint: 'Cuộn chuột, kéo hoặc vuốt',
+    heading: 'Khám Phá & Chọn Quán',
+    subtitleSuffix: 'địa điểm & ô trống. Xem bản đồ và danh sách song song, bấm vào quán để xem chi tiết & macro.',
+    swipeHint: 'Bấm pin hoặc dòng để đồng bộ',
     swipeMode: 'Vuốt thẻ',
     gridMode: 'Lưới',
+    mapMode: 'Bản đồ & Danh sách',
     azMode: 'A–Z',
+    mapListToggle: 'Danh sách',
+    mapShowToggle: 'Bản đồ',
+    mapAttributionLabel: 'OpenStreetMap · OpenFreeMap',
     quickJump: 'Nhảy nhanh',
     openSlotsBucket: 'Ô trống',
     commandPaletteBtn: 'Tìm nhanh',

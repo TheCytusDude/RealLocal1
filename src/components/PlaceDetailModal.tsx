@@ -381,6 +381,42 @@ export function PlaceDetailModal({
               </div>
             </div>
 
+            {/* Bilingual Dish Description & History / Fun Facts */}
+            {(place.descriptionVn || place.description || place.historyVn || place.history) && (
+              <div className="flex flex-col gap-2">
+                {(place.descriptionVn || place.description) && (
+                  <div
+                    data-testid="modal-dish-description"
+                    className="p-3.5 rounded-xl bg-[#eef8f3] border border-[#cde7da] text-[13px] leading-relaxed text-[#14261e]"
+                  >
+                    <span className="font-extrabold text-[#006d43] mr-1.5">
+                      {lang === 'vn' ? 'Về món ăn:' : 'About the dish:'}
+                    </span>
+                    {lang === 'vn'
+                      ? place.descriptionVn || place.description
+                      : place.description || place.descriptionVn}
+                  </div>
+                )}
+
+                {(place.historyVn || place.history) && (
+                  <div
+                    data-testid="modal-dish-history"
+                    className="p-3.5 rounded-xl bg-[#fbf8f1] border border-[#e8dec5] text-[12.5px] leading-relaxed text-[#2f2818]"
+                  >
+                    <span className="font-extrabold text-[#7d5a10] mr-1.5 inline-flex items-center gap-1">
+                      <span aria-hidden="true" className="material-symbols-outlined text-[15px]">
+                        history_edu
+                      </span>
+                      {lang === 'vn' ? 'Lịch sử & Fun fact:' : 'Origin & Fun fact:'}
+                    </span>
+                    {lang === 'vn'
+                      ? place.historyVn || place.history
+                      : place.history || place.historyVn}
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* Simple Food Macros Section */}
             {activeDish && (
               <div

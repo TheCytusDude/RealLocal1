@@ -1502,3 +1502,125 @@ p, blockquote {
   }
 }
 
+/* Tripadvisor-inspired MapLibre GL Rating Pill Pins */
+.reallocal-map-pin {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  transform-origin: bottom center;
+  transition: transform 160ms var(--ease-out-expo), filter 160ms var(--ease-out-expo);
+  will-change: transform;
+}
+
+.reallocal-map-pin__inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  background: #ffffff;
+  color: #141a17;
+  border: 1.5px solid #cbd7cf;
+  box-shadow: 0 3px 10px rgba(20, 26, 23, 0.18);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.reallocal-map-pin__star {
+  color: #00aa6c;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.reallocal-map-pin__badge {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: #00aa6c;
+  margin-left: 1px;
+  flex-shrink: 0;
+}
+
+.reallocal-map-pin__tip {
+  width: 0;
+  height: 0;
+  margin-top: -1px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid #cbd7cf;
+  transition: border-top-color 140ms ease;
+}
+
+.reallocal-map-pin[data-must-try="true"] .reallocal-map-pin__inner {
+  border-color: #00aa6c;
+}
+
+.reallocal-map-pin[data-must-try="true"] .reallocal-map-pin__tip {
+  border-top-color: #00aa6c;
+}
+
+.reallocal-map-pin[data-hovered="true"],
+.reallocal-map-pin:hover {
+  transform: scale(1.12) translateY(-2px);
+}
+
+.reallocal-map-pin[data-hovered="true"] .reallocal-map-pin__inner,
+.reallocal-map-pin:hover .reallocal-map-pin__inner {
+  background: #141a17;
+  color: #ffffff;
+  border-color: #141a17;
+  box-shadow: 0 8px 20px rgba(20, 26, 23, 0.28);
+}
+
+.reallocal-map-pin[data-hovered="true"] .reallocal-map-pin__tip,
+.reallocal-map-pin:hover .reallocal-map-pin__tip {
+  border-top-color: #141a17;
+}
+
+.reallocal-map-pin[data-active="true"] {
+  transform: scale(1.18) translateY(-3px);
+}
+
+.reallocal-map-pin[data-active="true"] .reallocal-map-pin__inner {
+  background: #006d43;
+  color: #ffffff;
+  border-color: #006d43;
+  box-shadow: 0 10px 24px rgba(0, 109, 67, 0.36);
+}
+
+.reallocal-map-pin[data-active="true"] .reallocal-map-pin__star {
+  color: #ffd166;
+}
+
+.reallocal-map-pin[data-active="true"] .reallocal-map-pin__badge {
+  background: #ffd166;
+}
+
+.reallocal-map-pin[data-active="true"] .reallocal-map-pin__tip {
+  border-top-color: #006d43;
+}
+
+/* Keep MapLibre attribution sleek & unobtrusive */
+.maplibregl-ctrl-attrib {
+  font-size: 10px !important;
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(4px);
+}
+
+.maplibregl-ctrl-group {
+  border-radius: 10px !important;
+  overflow: hidden;
+  border: 1px solid #d6e0d9 !important;
+  box-shadow: 0 2px 8px rgba(20, 26, 23, 0.1) !important;
+}
+

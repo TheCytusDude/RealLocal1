@@ -65,6 +65,10 @@ export interface Place {
   name: string;
   featuredDish: string;
   vietnameseDish: string;
+  description?: string;
+  descriptionVn?: string;
+  history?: string;
+  historyVn?: string;
   address: string;
   zone: Zone;
   avgRating: number;

@@ -116,7 +116,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/Caf%C3%A9+Gi%E1%BA%A3ng/@21.0334664,105.854518,17z/data=!3m1!4b1!4m6!3m5!1s0x3135abc0ee85335d:0xfca3408ac50e7363!8m2!3d21.0334664!4d105.854518!16s%2Fg%2F11bxg4n3g3?hl=vi&entry=ttu",
     "scrapedAt": "2026-12-10T03:04:34.901Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Hanoi’s original 1946 egg coffee: velvety whipped egg yolk cream layered over bold Vietnamese robusta.",
+    "descriptionVn": "Cà phê trứng huyền thoại ra đời từ năm 1946: lớp kem trứng đánh bông béo ngậy, thơm mịn phủ lên cà phê robusta đậm vị.",
+    "history": "Invented in 1946 at Hanoi’s Metropole Hotel when Nguyen Van Giang whipped egg yolks as a creamy substitute during a fresh-milk shortage. Cafe Giang is counted among Hanoi’s historic “Four Pillars” of coffee.",
+    "historyVn": "Ra đời năm 1946 tại khách sạn Sofitel Legend Metropole Hà Nội khi cụ Nguyễn Văn Giảng sáng tạo dùng lòng đỏ trứng đánh bông thay sữa tươi thời khan hiếm. Quán Giảng nằm trong “tứ trụ” cà phê Hà Nội (Nhân – Nhĩ – Dĩ – Giảng)."
   },
   {
     "id": "place-2",
@@ -234,7 +238,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/Ph%E1%BB%9F+Gia+Truy%E1%BB%81n+B%C3%A1t+%C4%90%C3%A0n/@21.0336237,105.8465147,17z/data=!3m1!4b1!4m6!3m5!1s0x3135abbdd58dba3b:0x5e1e2c89bfc598b!8m2!3d21.0336237!4d105.8465147!16s%2Fg%2F11cnw9zr32?hl=vi&entry=ttu",
     "scrapedAt": "2026-12-10T03:04:34.903Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Classic Hanoi beef pho with clear slow-simmered bone broth, fragrant ginger and star anise, and hand-sliced rare beef.",
+    "descriptionVn": "Phở bò tái gia truyền với nước dùng trong ngọt xương, thơm mùi gừng quế hồi, sợi phở mềm mượt cùng thịt bò thái tay.",
+    "history": "Emerging in northern Vietnam in the early 20th century, Hanoi pho is prized for its crystal-clear bone broth perfumed with charred ginger, cinnamon, and star anise—served simpler and lighter than southern styles.",
+    "historyVn": "Hình thành ở Bắc Bộ đầu thế kỷ XX từ giao thoa ẩm thực Việt – Pháp (“pot-au-feu” và món xáo trâu/bò), phở Hà Nội nổi tiếng nước dùng trong ngọt xương, thơm gừng nướng, quế, hồi và ít dùng tương đen hơn miền Nam."
   },
   {
     "id": "place-3",
@@ -352,7 +360,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/Vua+Ch%E1%BA%A3+C%C3%A1/@21.0211502,105.8569722,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab59c1a0c6c5:0xdfacac4d3c20b9fb!8m2!3d21.0211502!4d105.8569722!16s%2Fg%2F11h1qy9403?hl=vi&entry=ttu",
     "scrapedAt": "2026-12-10T03:04:34.905Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Turmeric-marinated hemibagrus fish sizzled tableside with dill and scallions, served with vermicelli, peanuts, and shrimp paste.",
+    "descriptionVn": "Chả cá lăng nướng vàng ươm trên chảo gang cùng thì là, hành hoa, ăn kèm bún rối, lạc rang giòn và mắm tôm đánh sủi.",
+    "history": "Created in the late 19th century by the Doan family on Hang Son Street; it became so iconic that the entire street was officially renamed Cha Ca Street after the dish.",
+    "historyVn": "Xuất hiện từ cuối thế kỷ XIX do dòng họ Đoàn ở phố Hàng Sơn (nay là phố Chả Cá) sáng tạo để đãi khách quý. Món ăn nổi tiếng đến mức cả con phố được đổi tên theo món ăn — điều hiếm có trong ẩm thực thế giới."
   },
   {
     "id": "place-4",
@@ -470,7 +482,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/B%C3%BAn+Ch%E1%BA%A3+%C4%90%E1%BA%AFc+Kim/@21.0322493,105.8482095,17z/data=!3m1!4b1!4m6!3m5!1s0x3135abbe40899a17:0x9aa20a2ad5a0f0e4!8m2!3d21.0322493!4d105.8482095!16s%2Fg%2F1thpz5ms?hl=vi&entry=ttu",
     "scrapedAt": "2026-12-10T03:04:34.906Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Charcoal-grilled pork belly and patties in sweet-savory dipping broth, paired with crispy crab spring rolls and fresh herbs.",
+    "descriptionVn": "Bún chả nướng than hoa đậm đà, thịt ba chỉ và chả viên cháy cạnh thơm lừng, ăn kèm nem cua bể giòn rụm và nước mắm chua ngọt.",
+    "history": "A century-old Hanoi lunchtime staple traditionally grilled over live charcoal on bamboo skewers so the smoky aroma drifts down the narrow guild streets.",
+    "historyVn": "Bún chả là di sản street food đặc trưng của Hà Nội hơn một thế kỷ nay. Tên gọi từng gắn liền với hình ảnh gánh hàng kẹp vỉ tre nướng than hoa bốc khói dọc các con phố nhỏ mỗi buổi trưa."
   },
   {
     "id": "place-5",
@@ -587,7 +603,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/Banh+Mi+25/@21.036113,105.848577,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab74bb3716b5:0xebfbc0d84354deb3!8m2!3d21.036113!4d105.848577!16s%2Fg%2F11tw_4rt41?hl=vi&entry=ttu",
     "scrapedAt": "2026-12-10T03:04:34.906Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Crusty toasted baguette stuffed with savory pate, grilled meats, tangy pickled carrots, and fresh cilantro.",
+    "descriptionVn": "Ổ bánh mì vỏ giòn rụm kẹp pate béo thơm, thịt xá xíu/gà nướng, đồ chua giòn và rau mùi tươi giữa lòng phố cổ.",
+    "history": "Adapted from the French baguette in the late 19th century, Vietnamese bakers lightened the crumb with rice flour for an airy crunch filled with savory pate, herbs, and tangy pickles.",
+    "historyVn": "Từ ổ baguette du nhập theo người Pháp cuối thế kỷ XIX, người Việt đã sáng tạo vỏ bánh mỏng giòn ruột xốp nhẹ hơn và kết hợp pate, thịt nướng, rau thơm, đồ chua để tạo nên biểu tượng ẩm thực đường phố toàn cầu."
   },
   {
     "id": "place-6",
@@ -703,7 +723,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/Long+Vi+Dung+N%E1%BB%99m+Th%E1%BB%8Bt+B%C3%B2+Kh%C3%B4/@21.032042,105.8530204,17z/data=!3m1!4b1!4m6!3m5!1s0x3135abc0728e68db:0x8243816075c118ac!8m2!3d21.032042!4d105.8530204!16s%2Fg%2F11bz__dqxv?hl=vi&entry=ttu",
     "scrapedAt": "2026-12-10T03:04:34.906Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Tangy green papaya salad tossed with spiced dried beef, crunchy peanuts, fresh herbs, and sweet-sour dressing.",
+    "descriptionVn": "Nộm bò khô đu đủ xanh bào sợi giòn sần sật, trộn bò khô xé cay ngọt, gân bò, lạc rang và nước trộn chua ngọt thanh mát.",
+    "history": "A nostalgic Old Quarter snack since the 1980s, pairing crisp shredded green papaya with five-spice dried beef and a bright sweet-sour dressing.",
+    "historyVn": "Nộm bò khô từng là món ăn vặt gắn với tuổi học trò Hà Nội quanh khu Hoàn Kiếm – Hàng Giấy từ thập niên 1980. Đu đủ xanh bào sợi giòn kết hợp bò khô tẩm ngũ vị và nước trộn chua ngọt tạo nên vị cân bằng khó quên."
   },
   {
     "id": "place-7",
@@ -819,7 +843,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/H%C3%B9ng+L%E1%BA%A9u+-+B%C3%BAn+Ch%E1%BA%A3/@21.0308364,105.8457744,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab961ccb975f:0x324cc00a9918999d!8m2!3d21.0308364!4d105.8457744!16s%2Fg%2F11btrr89p5?hl=vi&entry=ttu",
     "scrapedAt": "2026-12-10T03:04:34.907Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Smoky Hanoi grilled pork bun cha with tender marinated patties, warm fish-sauce broth, and crisp leafy greens.",
+    "descriptionVn": "Bún chả nướng thơm lừng kiểu Hà Nội, miếng chả mềm mọng vị mắm tỏi, ăn cùng rau sống sạch và bát nước chấm nóng hổi.",
+    "history": "A century-old Hanoi lunchtime staple traditionally grilled over live charcoal on bamboo skewers so the smoky aroma drifts down the narrow guild streets.",
+    "historyVn": "Bún chả là di sản street food đặc trưng của Hà Nội hơn một thế kỷ nay. Tên gọi từng gắn liền với hình ảnh gánh hàng kẹp vỉ tre nướng than hoa bốc khói dọc các con phố nhỏ mỗi buổi trưa."
   },
   {
     "id": "place-8",
@@ -937,7 +965,11 @@
     ],
     "googleMapsUrl": "https://maps.google.com/?cid=17100548158659841945",
     "scrapedAt": "2026-12-10T03:04:34.907Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Crispy or tender fried eel over silky glass noodles in a light savory eel-bone broth topped with crispy shallots and laksa leaf.",
+    "descriptionVn": "Miến lươn giòn rụm hoặc lươn mềm đặc trưng phố Chân Cầm, nước dùng ngọt thanh xương lươn, điểm thêm rau răm và hành phi.",
+    "history": "Rooted in northern river plains and refined in Hanoi’s Old Quarter, mien luon comes in two beloved styles: ultra-crispy fried eel or tender simmered eel over glass noodles.",
+    "historyVn": "Miến lươn có nguồn gốc từ đồng bằng Bắc Bộ và Nghệ An, nhưng khi lên phố cổ Hà Nội (như phố Chân Cầm) lại được nâng tầm với hai phiên bản: lươn xào giòn rụm và lươn mềm ngọt nước dùng xương thanh."
   },
   {
     "id": "place-9",
@@ -1053,7 +1085,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/Sinh+t%E1%BB%91+Hoa+B%C3%A9o/@21.032448,105.8503378,17z/data=!3m1!4b1!4m6!3m5!1s0x3135abbfcaa725c7:0xe4ccf3b9881f25bc!8m2!3d21.032448!4d105.8503378!16s%2Fg%2F113gzv_r9?hl=vi&entry=ttu",
     "scrapedAt": "2026-12-10T03:04:34.907Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "A beloved Old Quarter fruit smoothie and shaved-ice stall serving fresh seasonal fruit bowls with creamy yogurt.",
+    "descriptionVn": "Quán sinh tố và hoa quả dầm lâu năm trên phố cổ, trái cây tươi cắt miếng đầy đặn hòa cùng sữa chua và sữa đặc mát lạnh.",
+    "history": "Modern Old Quarter snacks blend bright tropical fruit and coffee-butter pastry influences into effortless between-meal treats.",
+    "historyVn": "Các món bánh nướng bơ cà phê và hoa quả dầm là dấu ấn giao thoa ẩm thực hiện đại của phố cổ Hà Nội, kết hợp nguyên liệu nhiệt đới tươi ngon với phong cách ăn vặt trẻ trung."
   },
   {
     "id": "place-10",
@@ -1171,7 +1207,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/B%C3%A1nh+M%E1%BB%B3+C%C3%B4+Nga/@21.035463,105.8519588,17z/data=!3m1!4b1!4m6!3m5!1s0x3135abbf5ae66af5:0x170fe8e49fd01d1c!8m2!3d21.035463!4d105.8519588!16s%2Fg%2F11fy4r9mx0?hl=vi&entry=ttu",
     "scrapedAt": "2026-12-10T03:04:34.908Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Crisp street-side Vietnamese baguette near Ta Hien with generous savory fillings and bright house pickles.",
+    "descriptionVn": "Bánh mì nóng giòn vỉa hè khu Tạ Hiện với nhân đầy đặn, sốt đậm đà và rau dưa giòn – lựa chọn nạp năng lượng nhanh, rẻ.",
+    "history": "Adapted from the French baguette in the late 19th century, Vietnamese bakers lightened the crumb with rice flour for an airy crunch filled with savory pate, herbs, and tangy pickles.",
+    "historyVn": "Từ ổ baguette du nhập theo người Pháp cuối thế kỷ XIX, người Việt đã sáng tạo vỏ bánh mỏng giòn ruột xốp nhẹ hơn và kết hợp pate, thịt nướng, rau thơm, đồ chua để tạo nên biểu tượng ẩm thực đường phố toàn cầu."
   },
   {
     "id": "place-11",
@@ -1286,7 +1326,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/Ch%C3%A1o+L%C3%B2ng+Thu%E1%BB%91c+B%E1%BA%AFc/@21.0341577,105.8479613,17z/data=!3m1!4b1!4m6!3m5!1s0x3135abbe8d15f591:0x4d4ab1b6c274ea3e!8m2!3d21.0341577!4d105.8479613!16s%2Fg%2F12mj_ldsx?hl=vi&entry=ttu",
     "scrapedAt": "2026-12-10T03:04:34.908Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Silky rice porridge simmered in pork broth, served piping hot with tender pork offal, blood sausage, herbs, and crispy dough sticks.",
+    "descriptionVn": "Cháo lòng nóng hổi sánh mịn ninh từ nước luộc xương, ăn kèm dồi rán, lòng non giòn ngọt, tiêu xay và quẩy nóng.",
+    "history": "A hearty dawn-hour Old Quarter tradition simmering rice in rich pork-bone broth alongside tender offal, herbs, and black pepper.",
+    "historyVn": "Cháo lòng phố cổ là món sáng dân dã lâu đời của người lao động Hà Nội xưa, tận dụng nước luộc lòng xương đậm ngọt nấu cùng gạo rang thơm và hạt tiêu xay ấm bụng."
   },
   {
     "id": "place-12",
@@ -1405,7 +1449,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/King+Roti+H%C3%A0ng+Gai/@21.0324234,105.8505641,17z/data=!3m1!4b1!4m6!3m5!1s0x3135abbfbeaddc01:0xf7a228330bc9032!8m2!3d21.0324234!4d105.8505641!16s%2Fg%2F11bwhz7k8s?hl=vi&entry=ttu",
     "scrapedAt": "2026-12-10T03:04:34.908Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Warm coffee-butter buns with a fragrant crisp espresso crust and a soft, lightly sweet buttered center.",
+    "descriptionVn": "Bánh mì nướng bơ cà phê lớp vỏ giòn thơm mùi espresso, ruột bánh mềm xốp béo nhẹ – món ăn vặt cực cuốn khi dạo phố.",
+    "history": "Modern Old Quarter snacks blend bright tropical fruit and coffee-butter pastry influences into effortless between-meal treats.",
+    "historyVn": "Các món bánh nướng bơ cà phê và hoa quả dầm là dấu ấn giao thoa ẩm thực hiện đại của phố cổ Hà Nội, kết hợp nguyên liệu nhiệt đới tươi ngon với phong cách ăn vặt trẻ trung."
   },
   {
     "id": "place-13",
@@ -1523,7 +1571,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/N%E1%BB%99m+nem+tai+Th%E1%BA%AFng+B%C3%A9o/@21.0313442,105.8428618,17z/data=!3m1!4b1!4m6!3m5!1s0x3135abc75bd9942b:0xb6a1f22fc1bd983f!8m2!3d21.0313442!4d105.8428618!16s%2Fg%2F11qb4qcwyx?hl=vi&entry=ttu",
     "scrapedAt": "2026-12-10T03:04:34.908Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Crunchy thin-sliced pig ear mixed with toasted rice powder, green papaya, fig leaves, and zesty chili-lime dipping sauce.",
+    "descriptionVn": "Nộm nem tai trộn thính thơm bùi, tai lợn thái mỏng giòn sần sật kèm lá sung, đu đủ xanh và nước mắm tỏi ớt chua cay.",
+    "history": "A nostalgic Old Quarter snack since the 1980s, pairing crisp shredded green papaya with five-spice dried beef and a bright sweet-sour dressing.",
+    "historyVn": "Nộm bò khô từng là món ăn vặt gắn với tuổi học trò Hà Nội quanh khu Hoàn Kiếm – Hàng Giấy từ thập niên 1980. Đu đủ xanh bào sợi giòn kết hợp bò khô tẩm ngũ vị và nước trộn chua ngọt tạo nên vị cân bằng khó quên."
   },
   {
     "id": "place-14",
@@ -1641,7 +1693,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/Qu%C3%A1n+Ngan+Tr%C4%83m+M%C3%B3n+Y%E1%BA%BFn+Ph%C6%B0%C6%A1ng/@21.033404,105.8470404,17z/data=!4m6!3m5!1s0x3135ab4c15569817:0x82ffac026c2e248a!8m2!3d21.0343153!4d105.8449268!16s%2Fg%2F11g0mhh7sg?entry=ttu",
     "scrapedAt": "2026-12-10T03:04:34.908Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Sizzling garlic-fried Muscovy duck with crispy skin and juicy meat, best paired with bamboo-shoot duck noodle soup.",
+    "descriptionVn": "Ngan cháy tỏi thơm nức, thịt ngan dày ngọt chắc da giòn nhẹ kèm tỏi chiên vàng, ăn rất hợp với bún hoặc miến măng tiết.",
+    "history": "Since the 1990s, Old Quarter alleys have grown famous for Muscovy duck noodle soups and sizzling garlic-fried duck—a quintessential Hanoi dinner habit.",
+    "historyVn": "Từ thập niên 1990, các ngõ nhỏ phố cổ (đặc biệt quanh Hàng Thiếc, Trung Yên, Hàng Nón) trở thành “thủ phủ” bún miến ngan và ngan cháy tỏi – món tối quen thuộc của người Hà Nội."
   },
   {
     "id": "place-16",
@@ -1759,7 +1815,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/B%C3%9AN+%C4%90%E1%BA%ACU+AN+AN+(AN+AN%E2%80%99s+Noodle+%26+Tofu+With+Shrimp+Sauce)/@21.0363502,105.8504922,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab000367ff95:0xb993c24366e73ae6!8m2!3d21.0363502!4d105.8504922!16s%2Fg%2F11vm49wlc3?hl=vi&entry=ttu",
     "scrapedAt": "2026-12-10T03:04:34.908Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Crispy golden tofu, boiled pork leg, and chewy green-rice pork patties served with vermicelli and whipped shrimp paste.",
+    "descriptionVn": "Bún đậu mắm tôm đầy đặn với đậu rán giòn vỏ mềm ruột, thịt chân giò luộc, chả cốm thơm dẻo và mắm tôm đánh chanh ớt.",
+    "history": "Originally a humble street-side dish of pressed rice noodles, golden fried Mo tofu, and whipped shrimp paste, it later evolved into today’s abundant communal bamboo platter.",
+    "historyVn": "Bún đậu mắm tôm từng chỉ là gánh hàng rong rất giản dị gồm bún lá, đậu phụ Mơ rán vàng và mắm tôm đánh chanh ớt. Sau này mới phong phú thêm chả cốm, thịt chân giò luộc, nem rán và trở thành “mẹt” trưa quốc dân."
   },
   {
     "id": "place-17",
@@ -1877,7 +1937,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/B%C3%BAn+Ri%C3%AAu+C%C3%B4+Ho%C3%A0n+47+H%C3%A0ng+L%C6%B0%E1%BB%A3c/@21.0376396,105.8481317,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab007d8bceaf:0xe16d58cc120b808b!8m2!3d21.0376396!4d105.8481317!16s%2Fg%2F11z2vnjckb?hl=vi&entry=ttu",
     "scrapedAt": "2026-12-10T03:04:34.909Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Tangy paddy-crab noodle soup soured with fermented rice vinegar and tomatoes, topped with crab roe, fried tofu, and herbs.",
+    "descriptionVn": "Bún riêu cua đồng nước dùng chua thanh từ giấm bỗng và cà chua, gạch cua béo thơm, ăn kèm đậu phụ, giò tai và rau sống.",
+    "history": "Born in northern Vietnam’s rural rice paddies, bun rieu achieves its signature bright acidity from fermented sticky-rice vinegar (giam bong) and ripe tomatoes.",
+    "historyVn": "Bún riêu cua đồng có gốc từ ẩm thực đồng quê Bắc Bộ mùa gặt, sử dụng cua đồng giã lọc nấu chua dịu bằng giấm bỗng (lên men từ cơm nếp) và cà chua chín tạo sắc đỏ tự nhiên."
   },
   {
     "id": "place-18",
@@ -1995,7 +2059,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/X%C3%B4i+ch%C3%A8+b%C3%A0+Th%C3%ACn/@21.0337238,105.8478252,17z/data=!3m1!4b1!4m6!3m5!1s0x3135abbe8a75ed17:0x32c6c7278d8d8739!8m2!3d21.0337238!4d105.8478252!16s%2Fg%2F11gdvykmq1?hl=vi&entry=ttu",
     "scrapedAt": "2026-12-10T03:04:34.909Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Traditional 90-year-old sticky rice and mung-bean sweet soup desserts gently scented with ginger and jasmine.",
+    "descriptionVn": "Xôi vò chè hoa cau và chè bà cốt truyền thống hơn 90 năm tuổi, vị ngọt thanh mùi gừng, dẻo thơm hương gạo nếp.",
+    "history": "Classic Thang Long sweet treats pairing fluffy mung-bean sticky rice with gently scented sweet soups, traditionally tied to autumn green-rice harvests and crisp winter evenings.",
+    "historyVn": "Xôi vò chè hoa cau và bánh trôi tàu là những món quà ngọt thanh lịch đất Thăng Long, thường gắn với các dịp lễ tiết, mùa cốm thu và những buổi chiều đông rét ngọt bên phố cổ."
   },
   {
     "id": "place-19",
@@ -2113,7 +2181,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/Ch%C3%A1o+S%C6%B0%E1%BB%9Dn+B%C3%A0+L%E1%BB%A3i+C%C3%B2ng/@21.0328258,105.846997,17z/data=!3m1!4b1!4m6!3m5!1s0x3135abbd51309c43:0x53cd9e1d24bdc283!8m2!3d21.0328258!4d105.846997!16s%2Fg%2F11fq8slq90?hl=vi&entry=ttu",
     "scrapedAt": "2026-12-10T03:04:34.909Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Velvety ground-rice pork rib porridge topped with savory pork floss and crisp fried dough sticks.",
+    "descriptionVn": "Cháo sườn sánh mịn nấu từ bột gạo xay, thịt sườn xé mềm ngọt, rắc thêm ruốc bông và quẩy giòn nóng hổi cho bữa xế chiều.",
+    "history": "Unlike whole-grain southern congee, classic Hanoi rib porridge is made from finely milled rice flour cooked velvety smooth and topped with pork floss and crisp fried dough.",
+    "historyVn": "Khác với cháo hạt nguyên ở miền Nam, cháo sườn Hà Nội truyền thống nấu từ bột gạo tẻ xay nhuyễn sánh mịn như kem, ăn nóng cùng sườn ninh mềm, ruốc bông, tiêu đen và quẩy giòn."
   },
   {
     "id": "place-20",
@@ -2228,7 +2300,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/B%C3%BAn+Ch%E1%BA%A3+Que+Tre+Huy%E1%BB%81n+Anh/@21.0349596,105.8512923,17z/data=!4m6!3m5!1s0x3135ab4331cc7253:0x7363a213d37bbd68!8m2!3d21.0349596!4d105.8512923!16s%2Fg%2F11sys24t8q?entry=tts",
     "scrapedAt": "2026-12-10T03:04:34.909Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Bamboo-skewered pork grilled over live charcoal for an extra smoky char, served with cold rice noodles and herbs.",
+    "descriptionVn": "Bún chả kẹp que tre nướng than hoa giữ trọn mùi khói thơm đặc trưng, thịt cháy cạnh béo ngậy, nước chấm vừa miệng.",
+    "history": "A century-old Hanoi lunchtime staple traditionally grilled over live charcoal on bamboo skewers so the smoky aroma drifts down the narrow guild streets.",
+    "historyVn": "Bún chả là di sản street food đặc trưng của Hà Nội hơn một thế kỷ nay. Tên gọi từng gắn liền với hình ảnh gánh hàng kẹp vỉ tre nướng than hoa bốc khói dọc các con phố nhỏ mỗi buổi trưa."
   },
   {
     "id": "place-21",
@@ -2347,7 +2423,11 @@
     ],
     "googleMapsUrl": "https://maps.google.com/?cid=13853795887538095489",
     "scrapedAt": "2026-12-10T03:04:34.909Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Rich spiced Indian butter chicken in creamy tomato gravy paired with warm, blistered garlic naan.",
+    "descriptionVn": "Món Ấn Độ đậm đà gia vị với Butter Chicken béo ngậy sốt cà chua bơ và bánh Garlic Naan nướng lò tandoor mềm thơm.",
+    "history": "Anchored by Hanoi’s 19th-century Al Noor Mosque on Hang Luoc Street, this pocket of the Old Quarter developed into Hoan Kiem’s richest hub for Halal and Indian cuisine.",
+    "historyVn": "Cộng đồng Hồi giáo tại khu phố cổ Hà Nội tập trung quanh Thánh đường Al Noor (phố Hàng Lược, xây cuối thế kỷ XIX), khiến nơi đây trở thành trung tâm ẩm thực Halal và Ấn Độ phong phú nhất quận Hoàn Kiếm."
   },
   {
     "id": "place-22",
@@ -2464,7 +2544,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/C%E1%BB%ADa+h%C3%A0ng+b%C3%A1nh+g%E1%BB%91i+L%C3%BD+Qu%E1%BB%91c+S%C6%B0/@21.0293406,105.8492227,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab959f39165f:0xf23b896a3af9a538!8m2!3d21.0293406!4d105.8492227!16s%2Fg%2F11gdkkb29w?entry=tts",
     "scrapedAt": "2026-12-10T03:04:34.910Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Golden crispy pillow dumplings packed with minced pork, wood-ear mushrooms, glass noodles, and quail egg.",
+    "descriptionVn": "Bánh gối vỏ vàng giòn nhân thịt băm, mộc nhĩ, miến và trứng cút đầy ắp, chấm nước mắm đu đủ xanh chua ngọt.",
+    "history": "Named “pillow cake” for its plump folded shape, this golden pastry packed with pork, mushrooms, glass noodles, and quail egg is a quintessential cool-afternoon Hanoi snack.",
+    "historyVn": "Tên “bánh gối” xuất phát từ hình dáng phồng cong giống chiếc gối nhỏ thời xưa. Món bánh rán nhân thịt – miến – mộc nhĩ – trứng cút này đặc biệt được yêu thích quanh khu Nhà Thờ Lớn vào buổi chiều se lạnh."
   },
   {
     "id": "place-23",
@@ -2581,7 +2665,11 @@
     ],
     "googleMapsUrl": "https://maps.google.com/?cid=897184542349121574",
     "scrapedAt": "2026-12-10T03:04:34.910Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Bright specialty pour-overs and balanced iced Vietnamese milk coffee in a serene spot near Hanoi Post Office.",
+    "descriptionVn": "Cà phê specialty rang mộc pha pour-over thanh thoát hoặc cà phê sữa đá đậm đà giữa không gian cổ điển gần Bưu điện Hà Nội.",
+    "history": "As one of the world’s top coffee producers, Vietnam’s modern specialty scene in Hanoi spotlights single-origin Dalat and Son La beans brewed with precision pour-over methods.",
+    "historyVn": "Việt Nam là quốc gia xuất khẩu robusta lớn hàng đầu thế giới, và làn sóng cà phê specialty tại Hà Nội những năm gần đây đang tái khám phá cả hạt robusta lẫn arabica Đà Lạt – Sơn La qua kỹ thuật pour-over tinh tế."
   },
   {
     "id": "place-24",
@@ -2697,7 +2785,11 @@
     ],
     "googleMapsUrl": "https://maps.google.com/?cid=1919731521166216142",
     "scrapedAt": "2026-12-10T03:04:34.910Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Rich whipped egg coffee and egg cocoa enjoyed from a tucked-away colonial balcony overlooking Hoan Kiem Lake.",
+    "descriptionVn": "Cà phê trứng và cacao trứng béo mịn đậm hương, thưởng thức trên ban công cổ nhìn thẳng ra hồ Hoàn Kiếm lộng gió.",
+    "history": "Invented in 1946 at Hanoi’s Metropole Hotel when Nguyen Van Giang whipped egg yolks as a creamy substitute during a fresh-milk shortage. Cafe Giang is counted among Hanoi’s historic “Four Pillars” of coffee.",
+    "historyVn": "Ra đời năm 1946 tại khách sạn Sofitel Legend Metropole Hà Nội khi cụ Nguyễn Văn Giảng sáng tạo dùng lòng đỏ trứng đánh bông thay sữa tươi thời khan hiếm. Quán Giảng nằm trong “tứ trụ” cà phê Hà Nội (Nhân – Nhĩ – Dĩ – Giảng)."
   },
   {
     "id": "place-25",
@@ -2816,7 +2908,11 @@
     ],
     "googleMapsUrl": "https://maps.google.com/?cid=4486075000637690334",
     "scrapedAt": "2026-12-10T03:04:34.910Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Elevated dining featuring tender Wagyu steak and pan-seared black cod with panoramic views of the lake.",
+    "descriptionVn": "Thực đơn ẩm thực cao cấp với bò Wagyu áp chảo mềm tan và cá tuyết đen sốt thanh nhẹ, view tầng cao nhìn toàn cảnh hồ Gươm.",
+    "history": "Contemporary lakeside dining in Hoan Kiem pairs Vietnamese heritage ingredients with international techniques overlooking historic Old Quarter rooftops.",
+    "historyVn": "Khu vực quanh hồ Hoàn Kiếm và phố cổ ngày nay quy tụ nhiều nhà hàng kết hợp tinh hoa nguyên liệu Việt với kỹ thuật ẩm thực quốc tế, giữ tầm nhìn ra di sản kiến trúc hơn nghìn năm."
   },
   {
     "id": "place-26",
@@ -2934,7 +3030,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/%E1%BB%90c+N%C3%B3ng+H%C3%A0+Trang/@21.033749,105.8494711,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab2fa2f1b031:0x5c2412a6316d8cee!8m2!3d21.033749!4d105.8520514!16s%2Fg%2F11j8_jy0m6?entry=tts",
     "scrapedAt": "2026-12-10T03:04:34.910Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Steamed river snails with kaffir lime leaf and pineapple-lemongrass clams dipped in fiery ginger-chili fish sauce.",
+    "descriptionVn": "Ốc mít luộc lá chanh giòn ngọt và ngao hấp sả dứa nóng hổi, chấm nước mắm gừng ớt sả cay thơm chuẩn vị vỉa hè Hà Nội.",
+    "history": "Sidewalk steamed snails act as Hanoi’s open-air living room at dusk, where each stall guards its own secret dipping sauce of ginger, lemongrass, chili, and kaffir lime.",
+    "historyVn": "Quán ốc luộc vỉa hè là “phòng khách ngoài trời” của người Hà Nội mỗi buổi chiều tối mát trời – món ăn giản dị nhưng nổi tiếng nhờ công thức nước chấm gừng sả ớt lá chanh bí truyền từng quán."
   },
   {
     "id": "place-27",
@@ -3048,7 +3148,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/B%C3%A1nh+tr%C3%B4i+t%C3%A0u+Ph%E1%BA%A1m+B%E1%BA%B1ng/@21.0350958,105.8485572,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab003daf3ebb:0x80e112099872cc67!8m2!3d21.0350958!4d105.8511375!16s%2Fg%2F11y8n6ps0f?entry=tts",
     "scrapedAt": "2026-12-10T03:04:34.911Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Chewy glutinous rice dumplings filled with sesame or mung bean in warming ginger syrup, plus silky black sesame soup.",
+    "descriptionVn": "Bánh trôi tàu nóng dẻo nhân đỗ xanh, vừng đen chan nước đường gừng ấm nồng cùng chè chí mà phù mè đen sánh mịn.",
+    "history": "Classic Thang Long sweet treats pairing fluffy mung-bean sticky rice with gently scented sweet soups, traditionally tied to autumn green-rice harvests and crisp winter evenings.",
+    "historyVn": "Xôi vò chè hoa cau và bánh trôi tàu là những món quà ngọt thanh lịch đất Thăng Long, thường gắn với các dịp lễ tiết, mùa cốm thu và những buổi chiều đông rét ngọt bên phố cổ."
   },
   {
     "id": "place-28",
@@ -3166,7 +3270,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/C%E1%BB%ADa+H%C3%A0ng+X%C3%B4i+-+Ch%C3%A8+L%C3%AA+Th%E1%BB%8Bnh/@21.0331559,105.8500262,17z/data=!3m1!4b1!4m6!3m5!1s0x3135abc07f464ac5:0xaa495f68912f7338!8m2!3d21.0331559!4d105.8526065!16s%2Fg%2F12vtlcv4n?entry=tts",
     "scrapedAt": "2026-12-10T03:04:34.911Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Fragrant mung-bean sticky rice served with warm flower-bud sweet soup and delicate young green-rice sticky rice.",
+    "descriptionVn": "Xôi vò tơi mềm thơm béo hòa cùng chè hoa cau ngọt dịu và xôi cốm làng Vòng dẻo bùi hương sen.",
+    "history": "Classic Thang Long sweet treats pairing fluffy mung-bean sticky rice with gently scented sweet soups, traditionally tied to autumn green-rice harvests and crisp winter evenings.",
+    "historyVn": "Xôi vò chè hoa cau và bánh trôi tàu là những món quà ngọt thanh lịch đất Thăng Long, thường gắn với các dịp lễ tiết, mùa cốm thu và những buổi chiều đông rét ngọt bên phố cổ."
   },
   {
     "id": "place-29",
@@ -3315,7 +3423,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/Ti%E1%BB%87m+Chay+L%C3%A1+-+Vegetarian+Cuisine/@21.029859,105.839587,15z/data=!4m7!3m6!1s0x3135ab8330cdd39b:0x798a2cf9418ff742!8m2!3d21.029998!4d105.8566584!15sChxjaGF5IHJlc3RhdXJhbnQgaG_DoG4ga2nhur9tWh4iHGNoYXkgcmVzdGF1cmFudCBob8OgbiBraeG6v22SAQZiaXN0cm-aASNDaFpEU1VoTk1HOW5TMFZKUTBGblNVTmZjMko1VjBSbkVBReABAPoBBAgAEEg!16s%2Fg%2F11x1fh1xzf?entry=tts&g_ep=EgoyMDI2MTIwNy4wIOC7DCoASAFQAw%3D%3D&skid=5389685b-d1cd-4a49-84d3-6ebc64999b4d",
     "scrapedAt": "2026-12-10T03:04:34.911Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Wholesome plant-based Vietnamese rice sets and comforting vegan classics crafted from fresh mushrooms and seasonal greens.",
+    "descriptionVn": "Cơm chay và các món Việt thuần chay thanh đạm, nêm nếm tinh tế từ rau củ nấm tươi trong không gian yên tĩnh giữa phố cổ.",
+    "history": "Hanoi’s vegetarian tradition draws from centuries-old Red River Delta Buddhist cooking, favoring natural sweetness from mushrooms, tofu, lotus seeds, and seasonal greens.",
+    "historyVn": "Ẩm thực chay Hà Nội bắt nguồn từ truyền thống Phật giáo lâu đời vùng đồng bằng sông Hồng, đề cao vị ngọt thanh tự nhiên từ nấm, đậu phụ, hạt sen và rau củ theo mùa thay vì lạm dụng gia vị."
   },
   {
     "id": "place-30",
@@ -3463,7 +3575,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/Halal+Food+Station/@21.0382138,105.8472076,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab5ff8add371:0xa8b323877b68078b!8m2!3d21.0382138!4d105.8472076!16s%2Fg%2F11wj6xdmzm?entry=tts&g_ep=EgoyMDI2MTIwNy4wIOC7DCoASAFQAw%3D%3D&skid=f6c92caf-5064-42a5-91a1-ccf367518739",
     "scrapedAt": "2026-12-10T03:04:34.911Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Certified Halal beef pho and savory chicken rice prepared with aromatic spices and rich clear broth.",
+    "descriptionVn": "Phở bò và cơm gà chuẩn Halal thơm nồng gia vị quế hồi, nước dùng thanh ngọt đậm đà phục vụ cộng đồng du khách Hồi giáo.",
+    "history": "A century-old Hanoi lunchtime staple traditionally grilled over live charcoal on bamboo skewers so the smoky aroma drifts down the narrow guild streets.",
+    "historyVn": "Bún chả là di sản street food đặc trưng của Hà Nội hơn một thế kỷ nay. Tên gọi từng gắn liền với hình ảnh gánh hàng kẹp vỉ tre nướng than hoa bốc khói dọc các con phố nhỏ mỗi buổi trưa."
   },
   {
     "id": "place-31",
@@ -3611,7 +3727,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/The+Multi-Cuisnes+Halal+Restaurant/@21.0404578,105.8480552,17z/data=!3m1!4b1!4m6!3m5!1s0x3135abfac8b8486d:0x3a8e32202d481fe6!8m2!3d21.0404578!4d105.8480552!16s%2Fg%2F11v6jtpl15?entry=tts&g_ep=EgoyMDI2MTIwNy4wIOC7DCoASAFQAw%3D%3D&skid=d59b7f6f-a7fd-4e63-adbe-5288d77522c7",
     "scrapedAt": "2026-12-10T03:04:34.912Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Fragrant spiced chicken biryani and warming masala curries served strictly Halal near Dong Xuan Market.",
+    "descriptionVn": "Cơm Biryani hạt tơi thơm nghệ tây cùng các món cà ri Masala cay ấm chuẩn vị Halal ngay khu vực chợ Đồng Xuân.",
+    "history": "Anchored by Hanoi’s 19th-century Al Noor Mosque on Hang Luoc Street, this pocket of the Old Quarter developed into Hoan Kiem’s richest hub for Halal and Indian cuisine.",
+    "historyVn": "Cộng đồng Hồi giáo tại khu phố cổ Hà Nội tập trung quanh Thánh đường Al Noor (phố Hàng Lược, xây cuối thế kỷ XIX), khiến nơi đây trở thành trung tâm ẩm thực Halal và Ấn Độ phong phú nhất quận Hoàn Kiếm."
   },
   {
     "id": "place-32",
@@ -3750,7 +3870,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/B%C3%92+N%E1%BA%A6M+N%C6%AF%E1%BB%9ANG+T%C3%99NG+QU%E1%BA%A8Y/@21.0346626,105.8468644,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab003abcb22b:0xf029781442b833e8!8m2!3d21.0346626!4d105.8468644!16s%2Fg%2F11z3zwsls8?entry=tts&hl=vi",
     "scrapedAt": "2026-12-13T10:02:50.748Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Foil-sizzled marinated beef and udder cooked in bubbling butter with okra and sweet onions—a classic late-night street feast.",
+    "descriptionVn": "Bò nầm nướng giấy bạc xèo xèo cùng bơ thơm ngậy, đậu bắp và hành tây ngọt mềm – món nhậu tối vỉa hè cực kỳ hấp dẫn.",
+    "history": "Butter-and-foil grilled beef boomed across the Old Quarter in the early 2000s, turning narrow sidewalks into lively late-night gathering spots.",
+    "historyVn": "Bò nầm nướng giấy bạc và bơ bùng nổ ở phố cổ Hà Nội từ đầu thập niên 2000, biến những vỉa hè hẹp phố Hàng Buồm – Gầm Cầu – Cửa Đông thành tụ điểm ăn đêm náo nhiệt của giới trẻ."
   },
   {
     "id": "place-33",
@@ -3893,7 +4017,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/RuNam+Ph%E1%BB%91+Nh%C3%A0+Th%E1%BB%9D/@21.0289113,105.8499351,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab2c733cb593:0x3b367dc6211e9ef3!8m2!3d21.0289113!4d105.8499351!16s%2Fg%2F11t29n2hwz?entry=tts&hl=vi",
     "scrapedAt": "2026-12-13T10:02:50.748Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Silky pandan-coconut egg coffee alongside refined Vietnamese classics steps from St. Joseph’s Cathedral.",
+    "descriptionVn": "Cà phê trứng lá dừa thơm béo kết hợp ẩm thực Việt tinh tế trong không gian sang trọng sát Nhà thờ Lớn Hà Nội.",
+    "history": "Invented in 1946 at Hanoi’s Metropole Hotel when Nguyen Van Giang whipped egg yolks as a creamy substitute during a fresh-milk shortage. Cafe Giang is counted among Hanoi’s historic “Four Pillars” of coffee.",
+    "historyVn": "Ra đời năm 1946 tại khách sạn Sofitel Legend Metropole Hà Nội khi cụ Nguyễn Văn Giảng sáng tạo dùng lòng đỏ trứng đánh bông thay sữa tươi thời khan hiếm. Quán Giảng nằm trong “tứ trụ” cà phê Hà Nội (Nhân – Nhĩ – Dĩ – Giảng)."
   },
   {
     "id": "place-34",
@@ -4032,7 +4160,11 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/Ngan+ngon+Tr%C3%A2m/@21.0325512,105.8476174,17z/data=!3m1!4b1!4m6!3m5!1s0x3135abff1e226ac9:0xc09a35f169d29fec!8m2!3d21.0325512!4d105.8476174!16s%2Fg%2F11j1zpbhc_?entry=tts&hl=vi",
     "scrapedAt": "2026-12-13T10:02:50.748Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Crispy garlic-tossed duck loaded with golden fried garlic, plus comforting bamboo-shoot duck vermicelli soup.",
+    "descriptionVn": "Ngan cháy tỏi giòn thơm phủ đầy tỏi phi vàng ruộm và bún măng ngan nước dùng ngọt tự nhiên đậm đà vị xương.",
+    "history": "Since the 1990s, Old Quarter alleys have grown famous for Muscovy duck noodle soups and sizzling garlic-fried duck—a quintessential Hanoi dinner habit.",
+    "historyVn": "Từ thập niên 1990, các ngõ nhỏ phố cổ (đặc biệt quanh Hàng Thiếc, Trung Yên, Hàng Nón) trở thành “thủ phủ” bún miến ngan và ngan cháy tỏi – món tối quen thuộc của người Hà Nội."
   },
   {
     "id": "place-35",
@@ -4164,6 +4296,1862 @@
     ],
     "googleMapsUrl": "https://www.google.com/maps/place/B%C3%BAn+ri%C3%AAu+t%C3%B4m+C%C3%B4+H%C6%B0%C6%A1ng+B%C3%A9o/@21.0384363,105.8472061,17z/data=!3m1!4b1!4m6!3m5!1s0x3135ab0003e46697:0x65341783d6e383f!8m2!3d21.0384363!4d105.8472061!16s%2Fg%2F11yltrjv4h?entry=tts&hl=vi",
     "scrapedAt": "2026-12-13T10:02:50.748Z",
-    "scraperEngine": "Playwright/GoogleMapsLive"
+    "scraperEngine": "Playwright/GoogleMapsLive",
+    "description": "Rich tangy tomato-crab noodle soup topped generously with sweet shrimp patties and crispy fried spring rolls.",
+    "descriptionVn": "Bún riêu tôm đậm vị nước dùng chua thanh, nổi bật với riêu cua béo, chả tôm ngọt thịt và nem rán giòn rụm.",
+    "history": "Born in northern Vietnam’s rural rice paddies, bun rieu achieves its signature bright acidity from fermented sticky-rice vinegar (giam bong) and ripe tomatoes.",
+    "historyVn": "Bún riêu cua đồng có gốc từ ẩm thực đồng quê Bắc Bộ mùa gặt, sử dụng cua đồng giã lọc nấu chua dịu bằng giấm bỗng (lên men từ cơm nếp) và cà chua chín tạo sắc đỏ tự nhiên."
+  },
+  {
+    "id": "place-36",
+    "pinNumber": 36,
+    "ownedName": "Bún Thang Thanh Thanh gia truyền",
+    "featuredDish": "Bún thang gia truyền",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Bún Thang Thanh Thanh gia truyền",
+    "address": "ngõ 23/2 P. Tôn Thất Thiệp, Hoàn Kiếm, Hà Nội",
+    "zone": "Cửa Đông",
+    "lat": 21.03363,
+    "lng": 105.8438,
+    "rawLat": 21.033633,
+    "rawLng": 105.8437992,
+    "wasClamped": false,
+    "rating": 4.9,
+    "reviewCount": 809,
+    "googleReviewsText": "809 bài viết",
+    "googleCategory": "Nhà hàng phở",
+    "openHours": "07:00–14:00",
+    "phone": "+84 978 466 869",
+    "website": "http://facebook.com/thanh.bunthang.71/",
+    "priceRange": "40.000 – 65.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Vietnamese",
+      "Street Food",
+      "Soups"
+    ],
+    "mealTypes": [
+      "Breakfast",
+      "Lunch"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Bún thang",
+      "Bún gà"
+    ],
+    "badges": [
+      "Hidden Gem",
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wi7-p5Rn0G_cpywYjGa7m5iudibD9kfK-gOfSEEwImIABaLi46_BTetObuDyfLCJ5bA9xYHWGQZQ7prpQtT0Z9YTCtMmbCix2VIbdpgaPON-tQYgCay30G3QkDq36mbGtWjIzxogwb_0AU=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wi7-p5Rn0G_cpywYjGa7m5iudibD9kfK-gOfSEEwImIABaLi46_BTetObuDyfLCJ5bA9xYHWGQZQ7prpQtT0Z9YTCtMmbCix2VIbdpgaPON-tQYgCay30G3QkDq36mbGtWjIzxogwb_0AU=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wg6XzAkziRYWwId5di_CBza9L_YDB2tNdaPV4cK0ICKDkDsswrX1dvrLqpJZVTRcgUVV1LWhI37KEk9jU2G_G_MEYHqEJma9tGxIe9ViosJMEj5aUr44NASNzoLGcajIEsWTuUstXeHWv7H=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WistzGVwrZ0UWOW5QlNzayum6WaIJP4K3pk1szcnx-lESKSwgxuG-5Hb_lzOdpjGwhVdvoBrEs3u0w2brVsFJ_5D8Bl4-5baPB_rBjUJtySXg2LlxEU2XRBmA9eRgBb6P4zH8pKDWRJIJj2=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wg6manrG8d4q8h8PM5RHop0Qz-nl4VTxurMZa3iBIVtdrva6lCpIPlqQ4uuJioHeWaDi-gVlg98ejAul_97nXMGDs1jnwVQAA7PmDe9x7716mSEWGfUtW5bNk8GKox_mBQ_KZKWvWEpjN-4=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=B%C3%BAn%20Thang%20Thanh%20Thanh%20gia%20truy%E1%BB%81n%20ng%C3%B5%2023%2F2%20P.%20T%C3%B4n%20Th%E1%BA%A5t%20Thi%E1%BB%87p%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm%2C%20H%C3%A0%20N%E1%BB%99i%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.042Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Hidden-alley Hanoi bun thang with crystal-clear chicken and dried-shrimp broth, shredded omelette, ham, chicken, and herbs.",
+    "descriptionVn": "Bún thang gia truyền trong ngõ nhỏ: nước dùng trong vắt ngọt thanh từ xương gà và tôm khô, bày trí đẹp mắt với trứng thái chỉ, giò lụa, thịt gà.",
+    "history": "Often called Hanoi’s most intricate noodle soup, bun thang originated as a post-Tet feast dish and can combine up to 20 delicately shredded garnishes over clear chicken-and-shrimp broth.",
+    "historyVn": "Là một trong những món bún cầu kỳ nhất Hà thành, tương truyền ra đời để tận dụng thức ăn ngon sau Tết Nguyên Đán. Một bát chuẩn vị có thể quy tụ tới gần 20 nguyên liệu thái chỉ mỏng đều như sợi lụa."
+  },
+  {
+    "id": "place-37",
+    "pinNumber": 37,
+    "ownedName": "Bún Thang Bình Tây",
+    "featuredDish": "Bún thang truyền thống",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Bún Thang Bình Tây",
+    "address": "54 P. Hàng Chiếu, Phố cổ Hà Nội, Hoàn Kiếm, Hà Nội",
+    "zone": "Đồng Xuân",
+    "lat": 21.03724,
+    "lng": 105.85086,
+    "rawLat": 21.037245,
+    "rawLng": 105.8508649,
+    "wasClamped": false,
+    "rating": 4.8,
+    "reviewCount": 29,
+    "googleReviewsText": "29 bài viết",
+    "googleCategory": "Nhà hàng chuyên phục vụ bữa sáng",
+    "openHours": "06:30–13:30",
+    "phone": "+84 982 226 657",
+    "website": null,
+    "priceRange": "35.000 – 55.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Vietnamese",
+      "Street Food",
+      "Soups"
+    ],
+    "mealTypes": [
+      "Breakfast",
+      "Lunch"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Bún thang"
+    ],
+    "badges": [
+      "Hidden Gem"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wir-riYcD-cTVHnuVEX4y0ydJYk21JlINDKitTL9rUKspXezSSBNGud2tl7MhvVYPYA8APc0MadQsc2PuxLWCRQL0VW0giSasWFTRWoiaMXyUJoRY-7CMxWB2hE7cEMFctobM_gbh9ib-Qg=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wir-riYcD-cTVHnuVEX4y0ydJYk21JlINDKitTL9rUKspXezSSBNGud2tl7MhvVYPYA8APc0MadQsc2PuxLWCRQL0VW0giSasWFTRWoiaMXyUJoRY-7CMxWB2hE7cEMFctobM_gbh9ib-Qg=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgHTZdqLclUWGW2WCs3Cs_jgPuAATJsDyfARNQ9m3I2pU1dBxS2STGx4LFntqQ80-3uUhQGEO2hoGn2As_CoRVJAqilpmGs6d71ORw8p-Ymc0SZ9BmgHU4TzRs8rcdq4-3Ay31XUkpF1mM=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WhMZEf3irspGZwdSfP5i6fzsjcU-JUFVar2MUMlSG_brAuhKTLmXkidncj-a01cDjG9ef1S0lYyxzRz7ye1H8NDSfICSPNO3sNYMGY5SQhSCiFO8B_ok4RdIDPQ4JYnT2LhYzBmHNy_LaU=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WjsImxHE2lMCvu8GsjBWzSuNxQiLM7fD_RH3_Duh66hK04Bf_BL1-SgzMYdYgqhIakqMxemm3t9XoPM4lgOdUW9pSuN9traySjJr994Ndy4QtGN5dGcxhcqHfTwbflzKr-CTm1WPTvreFmk=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=B%C3%BAn%20Thang%20B%C3%ACnh%20T%C3%A2y%2054%20P.%20H%C3%A0ng%20Chi%E1%BA%BFu%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm%2C%20H%C3%A0%20N%E1%BB%99i%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.044Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Authentic morning bun thang balanced with delicate shrimp-paste aroma over silky rice vermicelli.",
+    "descriptionVn": "Bún thang phố cổ đậm vị mắm tôm điểm nhẹ và tinh dầu cà cuống truyền thống, nước dùng nóng hổi rất hợp ăn sáng.",
+    "history": "Often called Hanoi’s most intricate noodle soup, bun thang originated as a post-Tet feast dish and can combine up to 20 delicately shredded garnishes over clear chicken-and-shrimp broth.",
+    "historyVn": "Là một trong những món bún cầu kỳ nhất Hà thành, tương truyền ra đời để tận dụng thức ăn ngon sau Tết Nguyên Đán. Một bát chuẩn vị có thể quy tụ tới gần 20 nguyên liệu thái chỉ mỏng đều như sợi lụa."
+  },
+  {
+    "id": "place-38",
+    "pinNumber": 38,
+    "ownedName": "Bún Thang Lan Lùn",
+    "featuredDish": "Bún thang & Bún gà",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Bún Thang Lan Lùn",
+    "address": "5 P. Hàng Thiếc, Phố cổ Hà Nội, Hoàn Kiếm, Hà Nội",
+    "zone": "Old Quarter",
+    "lat": 21.03371,
+    "lng": 105.84797,
+    "rawLat": 21.0337051,
+    "rawLng": 105.8479686,
+    "wasClamped": false,
+    "rating": 4.7,
+    "reviewCount": 163,
+    "googleReviewsText": "163 bài viết",
+    "googleCategory": "Nhà hàng",
+    "openHours": "18:00–22:30",
+    "phone": "+84 934 437 557",
+    "website": null,
+    "priceRange": "45.000 – 70.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Vietnamese",
+      "Street Food",
+      "Soups"
+    ],
+    "mealTypes": [
+      "Breakfast",
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Bún thang"
+    ],
+    "badges": [
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wi5bNfCGgQWW1aP_iKVsUBG-MD0ZeU7LHXnvnsYsWSlkziCYVqAxquAurDZ9Ru27vAh9Pcc_Wz67DNE4f_atHyp46Hm_poGZl5D0uErti7VyfHg-_lbYLJL1z_6CHHB85wypuoB0QT08mIb=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wi5bNfCGgQWW1aP_iKVsUBG-MD0ZeU7LHXnvnsYsWSlkziCYVqAxquAurDZ9Ru27vAh9Pcc_Wz67DNE4f_atHyp46Hm_poGZl5D0uErti7VyfHg-_lbYLJL1z_6CHHB85wypuoB0QT08mIb=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WinHawjVDnp4tJSpFezlPIsAXI00eDfGJb5toGT9DSAXpSe-bx6Xq_vtoEToRhBld3wtHq3cQPSsLDy7HmCNzHcwp-3Q_nHh6OGRXbNZRWzEIsOdiBTM2MDVWUCNYTgYSVrmv7dJd3U-ZI=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WhMCcUHSAG_00qpUy0ki6xmAWcUQFuxScHbg7cG74DUAzf28qCuluLhz9-6Aay2yAByObylmPjCiehl4XpMA_GHsPAoQGYmJlH4JdgcarpdckdCHmspwjMeHbl07N94vSdCp6ceCGtdlWy3=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgJosVfYs6w_649kqCyXcNOJKaoV2j0CiG8t4I9o1kOG2swQC8eB72bVJC6DbELpikYC9EntFd73w2OQmntWV-R_N6HcuDgeWFVSK1XarWJskLcMaHrK4m6s3J_Cb2D8WQoaHJ3ALu05pyf=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=B%C3%BAn%20Thang%20Lan%20L%C3%B9n%205%20P.%20H%C3%A0ng%20Thi%E1%BA%BFc%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm%2C%20H%C3%A0%20N%E1%BB%99i%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.044Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Generous bowls of bun thang and chicken vermicelli layered with shiitake mushrooms, crisp pickled radish, and light broth.",
+    "descriptionVn": "Bát bún thang và bún gà đầy đặn với thịt gà xé mềm, nấm hương thơm, củ cải dầm giòn sần sật và nước dùng ngọt dịu.",
+    "history": "Often called Hanoi’s most intricate noodle soup, bun thang originated as a post-Tet feast dish and can combine up to 20 delicately shredded garnishes over clear chicken-and-shrimp broth.",
+    "historyVn": "Là một trong những món bún cầu kỳ nhất Hà thành, tương truyền ra đời để tận dụng thức ăn ngon sau Tết Nguyên Đán. Một bát chuẩn vị có thể quy tụ tới gần 20 nguyên liệu thái chỉ mỏng đều như sợi lụa."
+  },
+  {
+    "id": "place-39",
+    "pinNumber": 39,
+    "ownedName": "Bún thang bà Nhung 11 Hạ Hồi",
+    "featuredDish": "Bún thang Hà Nội",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Bún thang bà Nhung 11 Hạ Hồi",
+    "address": "11 Xóm Hà Hồi, Cửa Nam, Hà Nội 100000",
+    "zone": "Cửa Nam",
+    "lat": 21.02201,
+    "lng": 105.84713,
+    "rawLat": 21.0220064,
+    "rawLng": 105.8471268,
+    "wasClamped": false,
+    "rating": 4.5,
+    "reviewCount": 329,
+    "googleReviewsText": "329 bài viết",
+    "googleCategory": "Quán mì",
+    "openHours": "06:30–14:00",
+    "phone": "+84 984 999 759",
+    "website": null,
+    "priceRange": "40.000 – 60.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Vietnamese",
+      "Street Food",
+      "Soups"
+    ],
+    "mealTypes": [
+      "Breakfast",
+      "Lunch"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Bún thang"
+    ],
+    "badges": [
+      "Hidden Gem",
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjxJFdsnKzI5YDMhADbuPcz7ntNqPej_4vtIdLLW2qR5HKIGOxUwtSrPxkc_0l3pDUTQcXVK451s_ve9YyXHZxZv1N0jcjedOthXt9KKCb3pZF4a32RIwCcCE7FAFqs5C8CQ-dbhLUtdxoi=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WjxJFdsnKzI5YDMhADbuPcz7ntNqPej_4vtIdLLW2qR5HKIGOxUwtSrPxkc_0l3pDUTQcXVK451s_ve9YyXHZxZv1N0jcjedOthXt9KKCb3pZF4a32RIwCcCE7FAFqs5C8CQ-dbhLUtdxoi=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WjAsewNTi0pjsc2HXoaaD0adTxFAvHtQ4mtwXuHI3dQgUqFykjCxCV0aesAj_wQFMYg4HqQlqCTFECHyXNje8XA2qkHEdg42KtIGtXl0PDZo4FTN__twPcQV0hsV2gyRj8vl38IyWTNxaUD=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh2yppvUfX2hHy4nGBjxtuTYKsy_whJZ4Fv4YtXAS9Lec9Nj_lYcsOZyJy2e4OE4WC1Mxk9vOnibic1IstU3J7bEvXGig4dv_aRU-7lPshD-I_Yqpyx1fHbrPqUiuqQpQFo0eflvFn_I2pP=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WiWJ1VS65iRnAb3oUIm8IibRESlc7ak_H0EAjZB332WOWVprL91hJxm2c9oN_P7dPj-WERaidKmQWlgaOgyBt8cCQMvdD3U7kIe2JpnbD5FxwzqKRmvBEvRYVwtc7ALvXu51YBm8-9IzEyY=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=B%C3%BAn%20thang%20b%C3%A0%20Nhung%2011%20H%E1%BA%A1%20H%E1%BB%93i%2011%20X%C3%B3m%20H%C3%A0%20H%E1%BB%93i%2C%20C%E1%BB%ADa%20Nam%2C%20H%C3%A0%20N%E1%BB%99i%20100000%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.044Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "A beloved Cua Nam neighborhood bun thang spot known for its fragrant clear broth and tender free-range chicken.",
+    "descriptionVn": "Quán bún thang quen mặt của người dân khu Cửa Nam: nước dùng thanh tao, thịt gà ta ngọt chắc, trứng tráng mỏng tơi mịn.",
+    "history": "Often called Hanoi’s most intricate noodle soup, bun thang originated as a post-Tet feast dish and can combine up to 20 delicately shredded garnishes over clear chicken-and-shrimp broth.",
+    "historyVn": "Là một trong những món bún cầu kỳ nhất Hà thành, tương truyền ra đời để tận dụng thức ăn ngon sau Tết Nguyên Đán. Một bát chuẩn vị có thể quy tụ tới gần 20 nguyên liệu thái chỉ mỏng đều như sợi lụa."
+  },
+  {
+    "id": "place-40",
+    "pinNumber": 40,
+    "ownedName": "Bún Dọc Mùng Bát Đàn",
+    "featuredDish": "Bún dọc mùng chân giò",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Bún Dọc Mùng Bát Đàn",
+    "address": "18 P. Bát Đàn, Phố cổ Hà Nội, Hoàn Kiếm, Hà Nội",
+    "zone": "Old Quarter",
+    "lat": 21.03384,
+    "lng": 105.84751,
+    "rawLat": 21.0338352,
+    "rawLng": 105.8475111,
+    "wasClamped": false,
+    "rating": 4.3,
+    "reviewCount": 473,
+    "googleReviewsText": "473 bài viết",
+    "googleCategory": "Nhà hàng Việt Nam",
+    "openHours": "06:00–23:30",
+    "phone": "+84 986 965 849",
+    "website": null,
+    "priceRange": "40.000 – 55.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Vietnamese",
+      "Street Food",
+      "Soups"
+    ],
+    "mealTypes": [
+      "Breakfast",
+      "Lunch"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Bún dọc mùng",
+      "Bún sườn"
+    ],
+    "badges": [
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wje3Dg-rGNk099ZRBvv_K7jA0lNtZsnx-q6cBryI0JuQnMVrV4O1a49IboMVF80vGWp6yGJtMMOZF-EOx2Ggh1HaLko8ZdQZ1uYlfF0P4jd8KUGl45xpbO84IuWRfMR7I2gh3gZx7ZEx039=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wje3Dg-rGNk099ZRBvv_K7jA0lNtZsnx-q6cBryI0JuQnMVrV4O1a49IboMVF80vGWp6yGJtMMOZF-EOx2Ggh1HaLko8ZdQZ1uYlfF0P4jd8KUGl45xpbO84IuWRfMR7I2gh3gZx7ZEx039=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WiG13glR9DIqq9IPThVDbXQiDntyZwjGIZWnlXs4cCgfkQzZ5pSVzgIH-lQWK_hJc-eWKPNCMq-bsvnnGK9lmSFsN4ANZEMSAGt7Iwgr4XIOsvItJN9-cIIAQgp6OCG8ltRuAhTg0DHZWGo=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Whhd4_GEXhSodDnHHw6oDhZsiHtGuaUeD4KFmR2Zty0L6nPZThbIWD36s09fyOL_vPfAfQSeNfhqQ2wxkotLmKheYXBG95VsDFPg6sWG4440yadjB87IB8miGYUHS9bKGskqVbUr6T2IfVO=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WjbJ8iPrXbgj2lxcpchgQurXx9MzW8oA6AN70kp76t6vIyCN7tjGVdRP20hrrkV19e0YHyYOOthR_V-XHzG4MvPCvNJDhBAZ2XqEyuqxXo_T5uw_sfSZCUBRqF1XjMNwiNfrHqh2s2D6kc=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=B%C3%BAn%20D%E1%BB%8Dc%20M%C3%B9ng%20B%C3%A1t%20%C4%90%C3%A0n%2018%20P.%20B%C3%A1t%20%C4%90%C3%A0n%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm%2C%20H%C3%A0%20N%E1%BB%99i%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.044Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Savory pork-knuckle noodle soup with crunchy elephant-ear stems in a lightly tangy tomato broth.",
+    "descriptionVn": "Bún dọc mùng chân giò nổi tiếng Bát Đàn: dọc mùng giòn sần sật, móng giò mềm ngậy, nước dùng chua nhẹ dịu vị sấu/cà chua.",
+    "history": "A comforting northern home-style soup prized for crunchy elephant-ear stems carefully prepped and briefly simmered alongside tender pork knuckle.",
+    "historyVn": "Bún dọc mùng (bún bung) gắn liền với gian bếp gia đình miền Bắc mỗi độ sang hè: dọc mùng tước vỏ bóp muối cho hết ngứa rồi nấu nhanh để giữ độ giòn sần sật bên chân giò mềm."
+  },
+  {
+    "id": "place-41",
+    "pinNumber": 41,
+    "ownedName": "Bún Ngan Nhàn",
+    "featuredDish": "Bún ngan & Miến ngan",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Bún Ngan Nhàn",
+    "address": "số nhà, 11 Ng. Trung Yên, Phố cổ Hà Nội, Hoàn Kiếm, Hà Nội",
+    "zone": "Old Quarter",
+    "lat": 21.03341,
+    "lng": 105.85255,
+    "rawLat": 21.0334143,
+    "rawLng": 105.8525511,
+    "wasClamped": false,
+    "rating": 3.9,
+    "reviewCount": 2450,
+    "googleReviewsText": "2.450 bài viết",
+    "googleCategory": "Gian hàng rong",
+    "openHours": "10:00–15:00",
+    "phone": "+84 373 373 088",
+    "website": null,
+    "priceRange": "45.000 – 70.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Vietnamese",
+      "Street Food",
+      "Soups"
+    ],
+    "mealTypes": [
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Bún ngan",
+      "Ngan luộc"
+    ],
+    "badges": [
+      "Hidden Gem",
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wj_hFQ4EOwk-pLHa9eziRnimGQXYksU-8r7w10S4IVFfl21U6t7ZBwP9JQDSs-oPfOVrLWTNWn-_PpothUOM6el78gCmw1X09AVY6CkpABZ0fioD130FwpqWgbSm3tnp7SvFFGs=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wj_hFQ4EOwk-pLHa9eziRnimGQXYksU-8r7w10S4IVFfl21U6t7ZBwP9JQDSs-oPfOVrLWTNWn-_PpothUOM6el78gCmw1X09AVY6CkpABZ0fioD130FwpqWgbSm3tnp7SvFFGs=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgSqVOK0mQWpmAcAeJ8DODaj3ZjepACoMizbagWxhQB8Yvbglc4XFO7U05Xmd8og7Gh2DW2I0jBbmDVMYvMGqtVodAMDfh23BvXz57WCLYZ4w2iE69GpB47xy00icpt9oE-__egzg=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wgm7nr_Pp35kBGN1mFaOPNbU-qTtGhibz1L3tGLdQlcxVutvgUoxAOTvmkyW-9BFIjR1RSPJXGaVnsz0owFNXApkQ7zEiSOJGvrvYNG7n53NbzFSLCDpxDfogbsCKXUbWd0sEY1S88ali9d=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WhK-uAY7eKx-sJhsyp5Fsl40AEcy1wLvLT4Z3tLu173ZkRpioxwJkeaPCUHV9lrlRj02mcWTgyQhruFxW4miQh23cTj4rn05RKtjoaCTa30_kkp7u5dS1DdGH7TVBmULw33pP-GRwYLCb8b=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=B%C3%BAn%20Ngan%20Nh%C3%A0n%20s%E1%BB%91%20nh%C3%A0%2C%2011%20Ng.%20Trung%20Y%C3%AAn%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm%2C%20H%C3%A0%20N%E1%BB%99i%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.044Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Legendary Trung Yen alley stall serving tender small-breed Muscovy duck (ngan dé), rich dried bamboo shoots, and savory ginger dip (heads-up: famously brisk service).",
+    "descriptionVn": "Quán bún ngan huyền thoại ngõ Trung Yên: thịt ngan dé cắt dày mềm ngọt, măng khô nấu đậm đà, tiết căng mọng và mắm gừng thơm (lưu ý: phục vụ khá cá tính).",
+    "history": "Since the 1990s, Old Quarter alleys have grown famous for Muscovy duck noodle soups and sizzling garlic-fried duck—a quintessential Hanoi dinner habit.",
+    "historyVn": "Từ thập niên 1990, các ngõ nhỏ phố cổ (đặc biệt quanh Hàng Thiếc, Trung Yên, Hàng Nón) trở thành “thủ phủ” bún miến ngan và ngan cháy tỏi – món tối quen thuộc của người Hà Nội."
+  },
+  {
+    "id": "place-42",
+    "pinNumber": 42,
+    "ownedName": "Bún ốc cô Huệ",
+    "featuredDish": "Bún ốc nguội & Bún ốc nóng",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Bún ốc cô Huệ",
+    "address": "43 P. Nguyễn Siêu, Phố cổ Hà Nội, Hoàn Kiếm, Hà Nội",
+    "zone": "Hàng Buồm",
+    "lat": 21.03644,
+    "lng": 105.8511,
+    "rawLat": 21.0364382,
+    "rawLng": 105.8511049,
+    "wasClamped": false,
+    "rating": 4.5,
+    "reviewCount": 299,
+    "googleReviewsText": "299 bài viết",
+    "googleCategory": "Quán ăn nhỏ",
+    "openHours": "06:00–15:00",
+    "phone": "+84 332 562 416",
+    "website": null,
+    "priceRange": "40.000 – 60.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Vietnamese",
+      "Street Food",
+      "Soups"
+    ],
+    "mealTypes": [
+      "Breakfast",
+      "Lunch"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Bún ốc",
+      "Ốc"
+    ],
+    "badges": [
+      "Hidden Gem",
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjdJoKBRpQVz5N3mLwnFw7punoUlX_V1WEOyi-LUhrKKT29yQLU2BeN-GPjbdPGGGTlgmLsuquRrOp20v-ImsG92Wyi8BF88DT3jihZbaLcQtRlfnxvkBq9HhQStDrY1fG3Zy8R7jdcmA8G=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WjdJoKBRpQVz5N3mLwnFw7punoUlX_V1WEOyi-LUhrKKT29yQLU2BeN-GPjbdPGGGTlgmLsuquRrOp20v-ImsG92Wyi8BF88DT3jihZbaLcQtRlfnxvkBq9HhQStDrY1fG3Zy8R7jdcmA8G=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WjZJ1MlUGzCXrHIaNKIWtTCKRZQsDYrZuTRGmcWqoHmWbrARXDiJFuh4mbMPoT3lhzNxTd6izivNO-HS0ujkqLGHwXLUfJY5NdIAjm7V-03SNhYThQUUo0kOGgBE_vomOhzMxFQ7O-_5ZFD=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgAnJOkK1QE_veoJpaVewQ6OVUJQ3xO0W87KjDYdY0w7N_OBhlZmBvQ6j71k7cFg_Ib1o5zbFcumbKdkqvT7DvSkmDObQt-FG7e7lShKsqCoOO8nKkb3fBGsaqMnOAh3eHHRiX7nqB4IPrK=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgUBtfCizG-KVFsIjVNcZYG3xeuo6J2h2mk1yxPPK3IkA88z1oWd2clqwGkVs-Beicbdh35DDQkB8xXNBLU3FbgJMnnNYZXglKURTqN4qj7I8WVc-iNi7e41XY7qLqIyMa8ANvqyjcMFA4=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=B%C3%BAn%20%E1%BB%91c%20c%C3%B4%20Hu%E1%BB%87%2043%20P.%20Nguy%E1%BB%85n%20Si%C3%AAu%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm%2C%20H%C3%A0%20N%E1%BB%99i%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.044Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Traditional hot and cold snail vermicelli soups with plump snails in a bright, tart fermented-rice-vinegar broth.",
+    "descriptionVn": "Bún ốc nguội và bún ốc nóng chuẩn vị Hà Nội xưa: ốc mít béo giòn, nước dùng giấm bỗng chua thanh thơm nức mùi cà chua.",
+    "history": "One of Hanoi’s most refined street soups, balancing crisp freshwater snails with tangy fermented rice vinegar; the rare chilled version has been praised by Hanoi food writers for generations.",
+    "historyVn": "Bún ốc là nét thanh tao rất riêng của Hà Nội: vị chua dịu từ giấm bỗng, béo giòn của ốc mít/ốc nhồi, chút ớt chưng cay nồng. Riêng bún ốc nguội ăn chấm bát nước dùng mát lành từng được nhà văn Vũ Bằng ca ngợi hết lời."
+  },
+  {
+    "id": "place-43",
+    "pinNumber": 43,
+    "ownedName": "Bún Ốc Thúy",
+    "featuredDish": "Bún ốc truyền thống",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Bún Ốc Thúy",
+    "address": "11 Ng. Đồng Xuân, Phố cổ Hà Nội, Hoàn Kiếm, Hà Nội",
+    "zone": "Đồng Xuân",
+    "lat": 21.03739,
+    "lng": 105.84985,
+    "rawLat": 21.0373908,
+    "rawLng": 105.8498466,
+    "wasClamped": false,
+    "rating": 4.3,
+    "reviewCount": 309,
+    "googleReviewsText": "309 bài viết",
+    "googleCategory": "Quán ăn nhỏ",
+    "openHours": "07:30–17:30",
+    "phone": "+84 948 390 007",
+    "website": null,
+    "priceRange": "35.000 – 55.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Vietnamese",
+      "Street Food",
+      "Soups"
+    ],
+    "mealTypes": [
+      "Breakfast",
+      "Lunch"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Bún ốc",
+      "Ốc"
+    ],
+    "badges": [
+      "Hidden Gem"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh6DwqOAcJ6rb0vl9vz1nEkgn4hZM1BmHsB2onpIMvzhW2M-gQlMNBqPns9W2OFepAvIHVJikS6VU8iGJvZVSLvyTUPPrKXhCgF9KnUo7S2fM7I2ntUkDgfJM8Gf9VEixC1u1K--3uuohaL=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh6DwqOAcJ6rb0vl9vz1nEkgn4hZM1BmHsB2onpIMvzhW2M-gQlMNBqPns9W2OFepAvIHVJikS6VU8iGJvZVSLvyTUPPrKXhCgF9KnUo7S2fM7I2ntUkDgfJM8Gf9VEixC1u1K--3uuohaL=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WjfYAWeDkjvkfDEeGBz5ChpCDNx1XT1GDc3oHmhO45yJ4CGZa9dsvbOrYIc1KoQcHwOoEouP1xpnOrSsfmAD_IYZx7uGuk0T4W5Y9RYRJH5C5IBUPOBg8yByw3S_6e5-2HM33jjCpj-5HQH=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wi7fVJPopnqvCd5lVsNsP2CkyhtS57CydBN77B5uDhbTC7xE4PFKdM9xXwRQUBupKtLT4d_Gddi8pFe971JXi9GbwaXzFulsDiEIMrGFnmcIC-dxnoLWX28X1BYoFN1zns0gzGOqq0R4sY=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wj2L0b-rZTMEOdU7DVma2LQk8Vt5vhNz7icz9xs8zD-CQB6ofEmLmsW2-7MfU-H-kurdfzAR14kdkMwvJWkMj34HAJwOBrH6ugLuOsT0s58ijnaerZAJD1oXwS_2eLtNm6N4av7Ty5Rfwpx=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=B%C3%BAn%20%E1%BB%90c%20Th%C3%BAy%2011%20Ng.%20%C4%90%E1%BB%93ng%20Xu%C3%A2n%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm%2C%20H%C3%A0%20N%E1%BB%99i%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.044Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Low-key Dong Xuan alley stall serving tangy, peppery snail noodle soup with fried tofu and crispy pork cracklings.",
+    "descriptionVn": "Quán bún ốc bình dân nằm sâu trong ngõ Đồng Xuân, nước dùng chua cay vừa miệng, ăn kèm đậu rán và tóp mỡ béo giòn.",
+    "history": "One of Hanoi’s most refined street soups, balancing crisp freshwater snails with tangy fermented rice vinegar; the rare chilled version has been praised by Hanoi food writers for generations.",
+    "historyVn": "Bún ốc là nét thanh tao rất riêng của Hà Nội: vị chua dịu từ giấm bỗng, béo giòn của ốc mít/ốc nhồi, chút ớt chưng cay nồng. Riêng bún ốc nguội ăn chấm bát nước dùng mát lành từng được nhà văn Vũ Bằng ca ngợi hết lời."
+  },
+  {
+    "id": "place-44",
+    "pinNumber": 44,
+    "ownedName": "Bỗng - Ốc Ngon Hà Nội",
+    "featuredDish": "Ốc luộc lá chanh & Ngao hấp",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Bỗng - Ốc Ngon Hà Nội",
+    "address": "6 Ngô Thì Nhậm, Cửa Nam, Hà Nội 11018",
+    "zone": "Cửa Nam",
+    "lat": 21.01856,
+    "lng": 105.85293,
+    "rawLat": 21.0185601,
+    "rawLng": 105.8529345,
+    "wasClamped": false,
+    "rating": 4.6,
+    "reviewCount": 1722,
+    "googleReviewsText": "1.722 bài viết",
+    "googleCategory": "Nhà hàng Việt Nam",
+    "openHours": "08:00–22:00",
+    "phone": "+84 921 553 868",
+    "website": "https://bongngon.com/dat-ban/",
+    "priceRange": "70.000 – 150.000 ₫",
+    "priceLevel": 2,
+    "cuisines": [
+      "Vietnamese",
+      "Street Food"
+    ],
+    "mealTypes": [
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Ốc",
+      "Ngao hấp"
+    ],
+    "badges": [
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjFAQvjoBVp5Fx6b2vJ1EmW3y5fvt8NNRaoUC7vnWLFvK_JtziyZYrDVkNFtz-OFAu_NH61W9GYtBJjFL7ax8yP7hspv4PeqwaYV-e0r5oYP0JQKQmqUS7LGSdcys8cL46ZBLX8NC_-qcFM=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WjFAQvjoBVp5Fx6b2vJ1EmW3y5fvt8NNRaoUC7vnWLFvK_JtziyZYrDVkNFtz-OFAu_NH61W9GYtBJjFL7ax8yP7hspv4PeqwaYV-e0r5oYP0JQKQmqUS7LGSdcys8cL46ZBLX8NC_-qcFM=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wj-BKAb3PgfgpFP3ULK7ltDFD1SKqcWwCv3owFf8KFXH34gsLlzKVPu5e_chzbZuGP5Q2q6mc-XPe8B9192Aajs3CrHQZHifE6JzRYdoJNK6EjA_S7vHZW6fJF6A96v0Frol11TuPGHzNg=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgT5rKp0vUUsISyCnEXwA-WeZlYh4Puz-2ENL9A6VFkUOVvcK8k-VlqdXXvQk1eRZaiJsa5pkNzQH5HXAUIdIepYcOsh-7D5nSqCCCPMhiFm7Mrff8O5s4RjVIzJbq_pB1HbQ1-JAEV3lM=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wiywc3wAaBg5Sascd0FkcZ3-ylZg9Pt4D76nZNfDOriit_3UaW0giEuCQ9rzyFGDCwoIDMh_dP8qiuFe3lxNSmqVZkkU_4JJjrLfK8Wil24C7e8aY1dBP3AXjbPTFX5JP181vQQRYvu-zdU=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=B%E1%BB%97ng%20-%20%E1%BB%90c%20Ngon%20H%C3%A0%20N%E1%BB%99i%206%20Ng%C3%B4%20Th%C3%AC%20Nh%E1%BA%ADm%2C%20C%E1%BB%ADa%20Nam%2C%20H%C3%A0%20N%E1%BB%99i%2011018%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.044Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Steamed snails with fragrant lime leaf and sweet pineapple-lemongrass clams ideal for lively evening sharing.",
+    "descriptionVn": "Ốc luộc lá chanh giòn ngọt và ngao hấp sả dứa thanh mát, phù hợp tụ tập bạn bè buổi tối quanh khu Cửa Nam.",
+    "history": "Sidewalk steamed snails act as Hanoi’s open-air living room at dusk, where each stall guards its own secret dipping sauce of ginger, lemongrass, chili, and kaffir lime.",
+    "historyVn": "Quán ốc luộc vỉa hè là “phòng khách ngoài trời” của người Hà Nội mỗi buổi chiều tối mát trời – món ăn giản dị nhưng nổi tiếng nhờ công thức nước chấm gừng sả ớt lá chanh bí truyền từng quán."
+  },
+  {
+    "id": "place-45",
+    "pinNumber": 45,
+    "ownedName": "Bánh cuốn nóng 40 hàng tre",
+    "featuredDish": "Bánh cuốn nóng chả quế",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Bánh cuốn nóng 40 hàng tre",
+    "address": "40 P. Hàng Tre, Hoàn Kiếm, Hà Nội",
+    "zone": "Tràng Tiền",
+    "lat": 21.03202,
+    "lng": 105.85557,
+    "rawLat": 21.0320153,
+    "rawLng": 105.8555654,
+    "wasClamped": false,
+    "rating": 4.6,
+    "reviewCount": 213,
+    "googleReviewsText": "213 bài viết",
+    "googleCategory": "Nhà hàng",
+    "openHours": "06:00–14:00",
+    "phone": "+84 24 3934 3056",
+    "website": null,
+    "priceRange": "35.000 – 55.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Vietnamese",
+      "Street Food"
+    ],
+    "mealTypes": [
+      "Breakfast",
+      "Dinner"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Bánh cuốn"
+    ],
+    "badges": [
+      "Hidden Gem",
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wgs9uUyF8j8ngBHkNWEwCF4_3XOi0M4g_Nf0esOfmrsli7kVb_lhzQDjtai4OCmBH9ZqZGoCZcy1qt8bsoGCzuosc_caRTTqQfN9UpGfpDct32-WPoNQwKggu9s4TaU0JtPAj7yrsOE_jE=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wgs9uUyF8j8ngBHkNWEwCF4_3XOi0M4g_Nf0esOfmrsli7kVb_lhzQDjtai4OCmBH9ZqZGoCZcy1qt8bsoGCzuosc_caRTTqQfN9UpGfpDct32-WPoNQwKggu9s4TaU0JtPAj7yrsOE_jE=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WigdVATeVVOeJ9f52piSd9mSBtgQdamx48NgXpvtb0azyByXa523Sb0sApuAOWgSboghP1V15P4clCpmHL-FDXH7gqU_JE6JtWbRNr3RAjDCCeXEdxmt_6hhc2-jI69Buu-V8hvKOGQ2Xg=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WidbYaTdchFQO2Fe6sTLxM4m2Q83CoDbAxIGJu9b8YOGaxFBqJv077Kp7TBzHH6ztY-xbUJOLBT4keB5G7S2sKybF0X06G_u8NOqqSbN4AnKXrwAGupbC2RQg83N_OD46Q54fl0k7KnaMC0=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgrH9B1hKiBzoGqeimVx2PfGyny_h7-q13A77-lCbD1-u5ReglVZ5CYvNFPBdzXOJPtSaJMTEORtK7xyyQls0LkE7lOqDLzjlKthgGKPS_m3fdF21hkvS-xgCkNG7EaQHPHx-gJfLfTSM15=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=B%C3%A1nh%20cu%E1%BB%91n%20n%C3%B3ng%2040%20h%C3%A0ng%20tre%2040%20P.%20H%C3%A0ng%20Tre%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm%2C%20H%C3%A0%20N%E1%BB%99i%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.044Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Freshly steamed silky rice rolls filled with seasoned pork and wood-ear mushrooms, topped with crispy shallots and cinnamon pork.",
+    "descriptionVn": "Bánh cuốn tráng nóng tại chỗ mỏng mượt, nhân thịt băm mộc nhĩ thơm, rắc hành phi giòn vàng và ăn kèm chả quế nóng hổi.",
+    "history": "Tracing its lineage to ancient Thanh Tri village along the Red River, Hanoi banh cuon is steamed paper-thin from soaked rice batter and served with crispy shallots and cinnamon pork.",
+    "historyVn": "Gắn với làng nghề Thanh Trì cổ bên sông Hồng, bánh cuốn Hà Nội truyền thống tráng mỏng như tờ giấy lụa từ bột gạo tẻ ngâm kỹ, rắc hành phi vàng thơm và ăn cùng chả quế Ước Lễ."
+  },
+  {
+    "id": "place-46",
+    "pinNumber": 46,
+    "ownedName": "Bánh Cuốn Phượng",
+    "featuredDish": "Bánh cuốn nhân thịt mộc nhĩ",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Bánh Cuốn Phượng",
+    "address": "68 Hàng Cót, Phố cổ Hà Nội, Hoàn Kiếm, Hà Nội",
+    "zone": "Phùng Hưng",
+    "lat": 21.03675,
+    "lng": 105.847,
+    "rawLat": 21.0367521,
+    "rawLng": 105.8470043,
+    "wasClamped": false,
+    "rating": 4.3,
+    "reviewCount": 223,
+    "googleReviewsText": "223 bài viết",
+    "googleCategory": "Nhà hàng",
+    "openHours": "06:30–12:00",
+    "phone": "+84 978 065 555",
+    "website": null,
+    "priceRange": "35.000 – 50.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Vietnamese",
+      "Street Food"
+    ],
+    "mealTypes": [
+      "Breakfast",
+      "Lunch"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Bánh cuốn"
+    ],
+    "badges": [
+      "Hidden Gem"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wg29uSHJuF4Urh5yZORV5XGcbOvuo2nO2c0aVTlN2aNQwoIoGpbgjs51vhDC_Nq5YaGGbvPKjRmLq8uL0jQIjIAS_2vlzoEVkbdKwBLmwfzyh6ynwYN_MN9QKU45EAHKrYKoJFja2lIu4UZ=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wg29uSHJuF4Urh5yZORV5XGcbOvuo2nO2c0aVTlN2aNQwoIoGpbgjs51vhDC_Nq5YaGGbvPKjRmLq8uL0jQIjIAS_2vlzoEVkbdKwBLmwfzyh6ynwYN_MN9QKU45EAHKrYKoJFja2lIu4UZ=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Whrj5-WpIWkSxWm819ypPBlu7tIjkz2qMUYcfeUn9Wk6Rna2lp1Am5W4Xw7k1Y4twM4N3Vib7J7Iy3727pB5jZnTsLY6Vffihj_FZFgnczLo15z65en49LgCe-gGbaIWPg39MYR0fZdAQ=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WiGwjFvScCMihtgEgp6qlnZD4LjQqcenttPHKXiBlyXTy1gRen5NqQp7rtTQiDHBX0FA0cSbTsRagnTPshILx89UZCADsWEKTAKgxof2kd7XyF2pEgxaw8EJwDqnByVZWoJpOSIprxd0rIc=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wjtr4OUhzkuxhqFN7A-NQ2H3LQ9C1Gl4LVEmnu_wvCLiViGESkkqoaz3t3r0ex8Q13QlluMaGrZZlsJ_Vjb2RxgMuICBBAWZgQyuOhg8EaSHBqqQW95bLcgaRDuFNtZziCBRSwulEClORBi=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=B%C3%A1nh%20Cu%E1%BB%91n%20Ph%C6%B0%E1%BB%A3ng%2068%20H%C3%A0ng%20C%C3%B3t%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm%2C%20H%C3%A0%20N%E1%BB%99i%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.044Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Delicate hand-rolled steamed rice crepes on Hang Cot served with warm balanced fish-sauce dip for a classic morning bite.",
+    "descriptionVn": "Bánh cuốn nóng mềm mướt khu Hàng Cót, nước chấm pha thanh nhẹ ấm nóng, rất hợp cho bữa sáng nhanh chuẩn vị người Hà Nội.",
+    "history": "Tracing its lineage to ancient Thanh Tri village along the Red River, Hanoi banh cuon is steamed paper-thin from soaked rice batter and served with crispy shallots and cinnamon pork.",
+    "historyVn": "Gắn với làng nghề Thanh Trì cổ bên sông Hồng, bánh cuốn Hà Nội truyền thống tráng mỏng như tờ giấy lụa từ bột gạo tẻ ngâm kỹ, rắc hành phi vàng thơm và ăn cùng chả quế Ước Lễ."
+  },
+  {
+    "id": "place-47",
+    "pinNumber": 47,
+    "ownedName": "Cháo sườn cô Là",
+    "featuredDish": "Cháo sườn quẩy giòn",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Cháo sườn cô Là",
+    "address": "2A P. Lý Quốc Sư, Hoàn Kiếm, Hà Nội 100000",
+    "zone": "Nhà Thờ",
+    "lat": 21.03084,
+    "lng": 105.84847,
+    "rawLat": 21.030839,
+    "rawLng": 105.8484694,
+    "wasClamped": false,
+    "rating": 4.3,
+    "reviewCount": 198,
+    "googleReviewsText": "198 bài viết",
+    "googleCategory": "Nhà hàng",
+    "openHours": "06:45–18:15",
+    "phone": "+84 347 305 241",
+    "website": null,
+    "priceRange": "25.000 – 45.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Vietnamese",
+      "Street Food",
+      "Soups"
+    ],
+    "mealTypes": [
+      "Breakfast",
+      "Dinner"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Cháo",
+      "Cháo sườn"
+    ],
+    "badges": [
+      "Hidden Gem",
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8WiGe01QFpM6mMDXPUvCwn40c3cHNHjbDJi8rBy9L_yN2Q0rtFMkyemFXksTmCn_8f2L0-YJZuWQcK4oHpx-_Omp-iUPyZC9CBPJ0-vCJ06aIMFDZerE095LRQQGfiMdHxdLBKG__J_y0d3l=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WiGe01QFpM6mMDXPUvCwn40c3cHNHjbDJi8rBy9L_yN2Q0rtFMkyemFXksTmCn_8f2L0-YJZuWQcK4oHpx-_Omp-iUPyZC9CBPJ0-vCJ06aIMFDZerE095LRQQGfiMdHxdLBKG__J_y0d3l=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh_pXTpWJIQ1YFcbQNELQ9mWFBTGr0iwkAEYiXRzlVABstcjum1_RJrBlL4amcMuZ4lpAZL7QwAnnCwlXwQGG2j6H185ni1vh1-PssFlVjUJpd3SJ6iv1tyoQez07XZfqGH8Wg2DttwLjBZ=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WjsCoMNeASwL_GfIJDUyHl9IlEgazD9Ih1q1KZNPtTm-3pEOF1N3-c-8ZmRjp4P_FgtISoPAGUdRHKdTCVs43Yqbh2iVzeLfRbYR1Oguz6IfCpOXRbL7zPWRVvvYI-UVVnhNk6gIV40Pt8E=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wgc35cdPMal6ezbdnIdMae5bWrQNZuLxYzXNx1Ufzx1PijoOkhVBThHH1mfkoX9kaXoWYg6QsGfTIIOMDW9Ht1jxVRB9ZT4iMUncme1W3O1X2Z4qq-dmDgKx-kc51JbO_-BTqreU1kXI7P2=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Ch%C3%A1o%20s%C6%B0%E1%BB%9Dn%20c%C3%B4%20L%C3%A0%202A%20P.%20L%C3%BD%20Qu%E1%BB%91c%20S%C6%B0%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm%2C%20H%C3%A0%20N%E1%BB%99i%20100000%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.044Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Iconic cathedral-area pork rib porridge with silky rice texture, fluffy pork floss, and crisp chopped dough sticks.",
+    "descriptionVn": "Cháo sườn cô Là nổi tiếng sát Nhà Thờ Lớn: bát cháo mịn dẻo, sườn ninh mềm, ruốc mặn ngọt và quẩy giòn cắt nhỏ.",
+    "history": "Unlike whole-grain southern congee, classic Hanoi rib porridge is made from finely milled rice flour cooked velvety smooth and topped with pork floss and crisp fried dough.",
+    "historyVn": "Khác với cháo hạt nguyên ở miền Nam, cháo sườn Hà Nội truyền thống nấu từ bột gạo tẻ xay nhuyễn sánh mịn như kem, ăn nóng cùng sườn ninh mềm, ruốc bông, tiêu đen và quẩy giòn."
+  },
+  {
+    "id": "place-48",
+    "pinNumber": 48,
+    "ownedName": "Cháo Sườn Sụn Huyền Anh Đồng Xuân",
+    "featuredDish": "Cháo sườn sụn chợ Đồng Xuân",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Cháo Sườn Sụn Huyền Anh Đồng Xuân",
+    "address": "14 P. Đồng Xuân, Phố cổ Hà Nội, Hoàn Kiếm, Hà Nội",
+    "zone": "Đồng Xuân",
+    "lat": 21.03801,
+    "lng": 105.84866,
+    "rawLat": 21.0380139,
+    "rawLng": 105.8486564,
+    "wasClamped": false,
+    "rating": 4.2,
+    "reviewCount": 1983,
+    "googleReviewsText": "1.983 bài viết",
+    "googleCategory": "Quán ăn nhỏ",
+    "openHours": "12:00–03:00",
+    "phone": "+84 981 568 168",
+    "website": "http://www.facebook.com/chaosuonhuyenanh",
+    "priceRange": "35.000 – 55.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Vietnamese",
+      "Street Food",
+      "Soups"
+    ],
+    "mealTypes": [
+      "Dinner"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Cháo",
+      "Cháo sườn"
+    ],
+    "badges": [
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhAFtXyD9TlBDzrgm_OCu8uALS5NAdnmnPfTbo6E_CE0wnNGOAFB72UKEG7LVs_i88XvLUex0VFQezKPVJjhIaTTcITE0aWqbQ5SAquh64ceEO7PPSfN2m50t35WAe2TdAR5x_IP600jTQ=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WhAFtXyD9TlBDzrgm_OCu8uALS5NAdnmnPfTbo6E_CE0wnNGOAFB72UKEG7LVs_i88XvLUex0VFQezKPVJjhIaTTcITE0aWqbQ5SAquh64ceEO7PPSfN2m50t35WAe2TdAR5x_IP600jTQ=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wi0w8ViA0vM8TYZgLCS4JIxFhqAUSxn2unkLfyVYwWh2G-uDdsnSc461UBpHTbGRj9Vnftn5T7iTOT6sdhwXzaKNnPNXzwzSOSM3cmYsPYkYrOvUFiRiz2TMTuaZDq__nyMc7PuDg=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgzwX7fh3UufUFHa6SYqPbqAHEROYrOseHIqdx60goI1zi-xwlNjN3pWcZwJW1B6f2Mf8LNWLghnuDkqVX8auK-penRUVe1azRyZ4Q25RPytMeV1yMmkC10udXTJLQ4kW7icyQOPHhv5P4v=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgObmzpePwiRevixsN_s3UNaTVBaySz9zkPXBBLvu_IwiaI7ZbXz_ziE0OxykmvsRtVdyy35GVzDMOApoYVgLrDycD44C5ZDKnKSGg5A1VcirE4VCT8xR-461g78fWsBFGx8w7s7AN4fhE=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Ch%C3%A1o%20S%C6%B0%E1%BB%9Dn%20S%E1%BB%A5n%20Huy%E1%BB%81n%20Anh%20%C4%90%E1%BB%93ng%20Xu%C3%A2n%2014%20P.%20%C4%90%E1%BB%93ng%20Xu%C3%A2n%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm%2C%20H%C3%A0%20N%E1%BB%99i%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.044Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Well-known late-night stop right across from Dong Xuan Market gate: thick, silky rice porridge loaded with crunchy pork rib cartilage.",
+    "descriptionVn": "Tọa độ ăn đêm ngay đối diện cổng chợ Đồng Xuân: bát cháo đặc sệt sánh mịn, đầy đặn sườn sụn giòn sần sật, tiêu đen cay ấm và quẩy giòn.",
+    "history": "Unlike whole-grain southern congee, classic Hanoi rib porridge is made from finely milled rice flour cooked velvety smooth and topped with pork floss and crisp fried dough.",
+    "historyVn": "Khác với cháo hạt nguyên ở miền Nam, cháo sườn Hà Nội truyền thống nấu từ bột gạo tẻ xay nhuyễn sánh mịn như kem, ăn nóng cùng sườn ninh mềm, ruốc bông, tiêu đen và quẩy giòn."
+  },
+  {
+    "id": "place-49",
+    "pinNumber": 49,
+    "ownedName": "Phở Hiệu",
+    "featuredDish": "Phở bò tái chín",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Phở Hiệu",
+    "address": "44 Tràng Tiền, French Quarter, Hoàn Kiếm, Hà Nội 100000",
+    "zone": "French Quarter",
+    "lat": 21.02549,
+    "lng": 105.85441,
+    "rawLat": 21.0254937,
+    "rawLng": 105.8544097,
+    "wasClamped": false,
+    "rating": 4.8,
+    "reviewCount": 71,
+    "googleReviewsText": "71 bài viết",
+    "googleCategory": "Nhà hàng phở",
+    "openHours": null,
+    "phone": null,
+    "website": null,
+    "priceRange": "55.000 – 85.000 ₫",
+    "priceLevel": 2,
+    "cuisines": [
+      "Vietnamese",
+      "Soups"
+    ],
+    "mealTypes": [
+      "Breakfast",
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Phở"
+    ],
+    "badges": [
+      "Hidden Gem",
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wjw1IT_6YgWsX1qzUV68oQ8KaQPQXYrUZy9QfAHCxMzM_z7i8t3fajRrCnWL2t2gQb89EEAwno1moaGe63B_nwivQODHOcdhwrqE_p_qicFO0M3Eh499lpoGrYJi8SYTOmcED2LeOJv5CQe=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wjw1IT_6YgWsX1qzUV68oQ8KaQPQXYrUZy9QfAHCxMzM_z7i8t3fajRrCnWL2t2gQb89EEAwno1moaGe63B_nwivQODHOcdhwrqE_p_qicFO0M3Eh499lpoGrYJi8SYTOmcED2LeOJv5CQe=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgvcnnQF7mXxiRGoTHEqR4CdLjjqyf55kcoIVjoXhhTJ7xnyHPqMtIg-xrzf8_KKrSF-5xGLtanWqOQCd8UQ3chogAeTcM7otDRcA0hKoGjm-LudLIerWUIp0KOgscX855ocD8PRfXu5Ik=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WinjcOX5nYze93rT-BGvbH6utLAnx0wdhDRXIQmSMGEFP445TXjuVIGDHbK1VKj4Dik0FNg_11BRldVKBwdv05a0NiXtwoG7JODhazK0fsJqUUlT65r7myL2_foL0jZACiC4-fC73dgNmY=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wg89Aa2AJ44_7VjtwGl4IU2mANwXqXv99-lzxaWXQNUXQaH70PvSFuYGgi01lQ9ZpjdramTGZ0sR8p947lhAf_VmXo31P9qj8-JhQfT2uOK_bFP_scoOUjvoYBsDs63cshgO2olDdxhAeBH=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Ph%E1%BB%9F%20Hi%E1%BB%87u%2044%20Tr%C3%A0ng%20Ti%E1%BB%81n%2C%20French%20Quarter%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm%2C%20H%C3%A0%20N%E1%BB%99i%20100000%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.044Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Low-key French Quarter beef pho offering a clean, deeply flavorful broth with tender rare and well-done brisket.",
+    "descriptionVn": "Phở bò tái chín khu Tràng Tiền: nước dùng thanh ngọt đậm đà ít váng mỡ, thịt bò tươi mềm, sợi phở dẻo mượt.",
+    "history": "Emerging in northern Vietnam in the early 20th century, Hanoi pho is prized for its crystal-clear bone broth perfumed with charred ginger, cinnamon, and star anise—served simpler and lighter than southern styles.",
+    "historyVn": "Hình thành ở Bắc Bộ đầu thế kỷ XX từ giao thoa ẩm thực Việt – Pháp (“pot-au-feu” và món xáo trâu/bò), phở Hà Nội nổi tiếng nước dùng trong ngọt xương, thơm gừng nướng, quế, hồi và ít dùng tương đen hơn miền Nam."
+  },
+  {
+    "id": "place-50",
+    "pinNumber": 50,
+    "ownedName": "Phở Thìn Bờ Hồ",
+    "featuredDish": "Phở bò tái lăn Bờ Hồ",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Phở Thìn Bờ Hồ",
+    "address": "1 P. Hàng Tre, Phố cổ Hà Nội, Hoàn Kiếm, Hà Nội",
+    "zone": "Lake Area",
+    "lat": 21.03365,
+    "lng": 105.85496,
+    "rawLat": 21.0336507,
+    "rawLng": 105.854964,
+    "wasClamped": false,
+    "rating": 4.7,
+    "reviewCount": 769,
+    "googleReviewsText": "769 bài viết",
+    "googleCategory": "Nhà hàng phở",
+    "openHours": "06:00–14:00,17:00–22:00",
+    "phone": "+84 981 205 122",
+    "website": "http://www.phothin1955.vn/",
+    "priceRange": "60.000 – 85.000 ₫",
+    "priceLevel": 2,
+    "cuisines": [
+      "Vietnamese",
+      "Street Food",
+      "Soups"
+    ],
+    "mealTypes": [
+      "Breakfast",
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Phở"
+    ],
+    "badges": [
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgUhz3NzoyW85dZTk86Z_4TsPgYkqh7beTe185D4VYDPq0dxIAj1n7G2tNtmy1aM7ilECPS5P78ljScACd2ORrSH-7VeQAgGh4C-a5hPxPBj2rYFKc-l35P7nOTF41RqvnLyoIk8cIRy2Gy=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgUhz3NzoyW85dZTk86Z_4TsPgYkqh7beTe185D4VYDPq0dxIAj1n7G2tNtmy1aM7ilECPS5P78ljScACd2ORrSH-7VeQAgGh4C-a5hPxPBj2rYFKc-l35P7nOTF41RqvnLyoIk8cIRy2Gy=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wha8w6nUDSJhL_LdzuYLs8cr52KlqxbDHtErYs2Gp5ppz-ucw1tjNktezD_5ms4Q1NjUydEYyhcPrUp0jgWqO3hZ8z4wR8Bf8IoH8ykcuBijZVxpkz5IlGrVgEQoWV9Kk_NS9lg6F0F-VNZ=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgDlhpQ_1m52orlgAFH6WvufMjGBSQUhsFhgtNUNsVOsLKyb4U5-o97h0EeQtFovu4DLYVHsnUtPWWOouBtDuzEmaD6ZN4kGp9W6OIW5xq4z7Y88hOAx5VlRLb8hY7gL0NPFj5nmE2mlImc=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WiqUJA6jR8r7V_2UjOI9VK4yspCi9OAw8SGY3Pfijocb1X-V8MpD2wVMYRuXPGMUhiO2grfh9fhva2eiD8-d3wDPEGakO6ufFh1AERV7ArHAKDJ_I2TnJPW5O1Mz69CIJ7SatSsN-LpoUQ=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Ph%E1%BB%9F%20Th%C3%ACn%20B%E1%BB%9D%20H%E1%BB%93%201%20P.%20H%C3%A0ng%20Tre%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm%2C%20H%C3%A0%20N%E1%BB%99i%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.045Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Storied lakeside pho featuring tender flash-sizzled beef, fragrant ginger-garlic notes, and rich bone broth.",
+    "descriptionVn": "Phở bò tái lăn Bờ Hồ trứ danh hơn 60 năm: thịt bò đập dập xào lửa lớn thơm lừng gừng tỏi chan nước dùng ngọt sâu.",
+    "history": "Emerging in northern Vietnam in the early 20th century, Hanoi pho is prized for its crystal-clear bone broth perfumed with charred ginger, cinnamon, and star anise—served simpler and lighter than southern styles.",
+    "historyVn": "Hình thành ở Bắc Bộ đầu thế kỷ XX từ giao thoa ẩm thực Việt – Pháp (“pot-au-feu” và món xáo trâu/bò), phở Hà Nội nổi tiếng nước dùng trong ngọt xương, thơm gừng nướng, quế, hồi và ít dùng tương đen hơn miền Nam."
+  },
+  {
+    "id": "place-51",
+    "pinNumber": 51,
+    "ownedName": "Phở bưng Hàng Trống",
+    "featuredDish": "Phở bưng vỉa hè Hàng Trống",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Phở bưng Hàng Trống",
+    "address": "8 P. Hàng Trống, Hoàn Kiếm, Hà Nội",
+    "zone": "Lake Area",
+    "lat": 21.03107,
+    "lng": 105.84917,
+    "rawLat": 21.031069499999997,
+    "rawLng": 105.8491695,
+    "wasClamped": false,
+    "rating": 4.7,
+    "reviewCount": 396,
+    "googleReviewsText": "396 bài viết",
+    "googleCategory": "Nhà hàng phở",
+    "openHours": "15:00–20:00",
+    "phone": "+84 906 086 384",
+    "website": null,
+    "priceRange": "45.000 – 65.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Vietnamese",
+      "Street Food",
+      "Soups"
+    ],
+    "mealTypes": [
+      "Dinner"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Phở"
+    ],
+    "badges": [
+      "Hidden Gem",
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh8geL2dqyt_C2768g4YFyzBPA6fVAbxXovS2wZLpEnaNTPAcP1yY0u3nDJKvlCGtpbepAFF8pGZYghD8k7XX3iScBGrz-lsHEfWDgHIj23PNMEd-49HxWOb2VA3OOIvslyjGk=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh8geL2dqyt_C2768g4YFyzBPA6fVAbxXovS2wZLpEnaNTPAcP1yY0u3nDJKvlCGtpbepAFF8pGZYghD8k7XX3iScBGrz-lsHEfWDgHIj23PNMEd-49HxWOb2VA3OOIvslyjGk=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wi0z5l_9sBPVgSHltdpVZbModz5LrSr07YkCJG-7YtNJUU0xCBG4mHsYsEZeiUYmth_Xp5Je_bcN56QS5lXDL9WhbVo1OcK41-F5lce6ceAQR0esVbC_sG-r2I4PDhsYGe2sN4=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WiYroHMcUgO9fMdjKHE_g-MQ3G4e7JEy0ofl2TxhGWZyY8h78PXrkDzoEWAcZuUe76jDA41EpgcBk-P3RYco-RgDITLHzl37OW8IaqaqGZbGSoilmOoEx5TtV6iIIjTv7nZsjiyqnKGlCfI=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wj03DT3j4z2YP-EvFP0OyeGROl2hhJmYGjFhgOCq01hg2lfWxQpzSSqEsw-WDkKKB0UqmrCqOt6q4ZmGpyb9XKB0INvPxrI37_Q5srzL2Cd30SJF3KwjHjZNd0DASodH7HoE1hO9FXZEgOz=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Ph%E1%BB%9F%20b%C6%B0ng%20H%C3%A0ng%20Tr%E1%BB%91ng%208%20P.%20H%C3%A0ng%20Tr%E1%BB%91ng%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm%2C%20H%C3%A0%20N%E1%BB%99i%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.045Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Classic sidewalk “hand-held” pho experience on Hang Trong with steaming clear broth and tender beef slices.",
+    "descriptionVn": "Trải nghiệm phở bưng vỉa hè đặc trưng Hàng Trống: bát phở tái chín nóng hổi, nước dùng trong ngọt, đậm chất Hà Nội xưa.",
+    "history": "Emerging in northern Vietnam in the early 20th century, Hanoi pho is prized for its crystal-clear bone broth perfumed with charred ginger, cinnamon, and star anise—served simpler and lighter than southern styles.",
+    "historyVn": "Hình thành ở Bắc Bộ đầu thế kỷ XX từ giao thoa ẩm thực Việt – Pháp (“pot-au-feu” và món xáo trâu/bò), phở Hà Nội nổi tiếng nước dùng trong ngọt xương, thơm gừng nướng, quế, hồi và ít dùng tương đen hơn miền Nam."
+  },
+  {
+    "id": "place-52",
+    "pinNumber": 52,
+    "ownedName": "Chả Cá Lăng Ngon 3B cơ sở 1",
+    "featuredDish": "Chả cá lăng thì là mắm tôm",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Chả Cá Lăng Ngon 3B cơ sở 1",
+    "address": "115B P. Phùng Hưng, Phố cổ Hà Nội, Hoàn Kiếm, Hà Nội 00084",
+    "zone": "Phùng Hưng",
+    "lat": 21.03512,
+    "lng": 105.84595,
+    "rawLat": 21.0351175,
+    "rawLng": 105.8459455,
+    "wasClamped": false,
+    "rating": 4.7,
+    "reviewCount": 238,
+    "googleReviewsText": "238 bài viết",
+    "googleCategory": "Nhà hàng",
+    "openHours": "09:30–14:00,17:00–22:30",
+    "phone": "+84 888 820 990",
+    "website": "https://chacalangngon3b.com/",
+    "priceRange": "130.000 – 220.000 ₫",
+    "priceLevel": 2,
+    "cuisines": [
+      "Vietnamese",
+      "Specialty"
+    ],
+    "mealTypes": [
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Chả cá"
+    ],
+    "badges": [
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8WjvY4WjKHgLgZIXuByUldV0zIFD1Jz_xHMiAUh8o_ju7jT2iPkhIqPt3H1-prG-ZT5mZPyLnJ-hgIBuclPqVggf-IQZv5nQ-69iuot7cxOTW1BYStsZl0Rex-xz2RFIk3Tawv_hjl1Xi9mr=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WjvY4WjKHgLgZIXuByUldV0zIFD1Jz_xHMiAUh8o_ju7jT2iPkhIqPt3H1-prG-ZT5mZPyLnJ-hgIBuclPqVggf-IQZv5nQ-69iuot7cxOTW1BYStsZl0Rex-xz2RFIk3Tawv_hjl1Xi9mr=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WhHQwPxcFR8d7O7SyCUqAd802X58aqzJre3HCw3Xjz1NfE0GF4HdeTKDW8YseZlDRvp1A7kZx45LHfHYpu7bUPLut4Fq--hRG5JHVCD9MLdWHhhR4jTBmdCfqHk6fYZoANMJkbr1724JtY=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WiOsSsqFuEqPigJDKt4nTRYp7uC_OfTQCsQOhlojsCNvR3l6Wq1rSYebhf2ZN1zfbpWFAS-rUVHfB3lDHa_6KTEb5Jr7i6_370wa28UldLrES5eaGd0UPLZSIiJrdYRiQiaxdqqMbxW4wRb=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wgsr71ls8q479-JGBVoAHue-RWzPWtiJGM3C8DV9Le3LHKOeKjVSuMYGBQY_3AptTLFHmaUscsQEOG-NDoeDX41FPg9smZROTOAar3HzeywrV7Rq7FEhs-PuIaGQBhmrCnw--soTZqhi02s=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Ch%E1%BA%A3%20C%C3%A1%20L%C4%83ng%20Ngon%203B%20c%C6%A1%20s%E1%BB%9F%201%20115B%20P.%20Ph%C3%B9ng%20H%C6%B0ng%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm%2C%20H%C3%A0%20N%E1%BB%99i%2000084%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.045Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Fresh grilled hemibagrus fish sizzled with generous dill and scallions, paired with vermicelli, roasted peanuts, and shrimp paste.",
+    "descriptionVn": "Chả cá lăng tươi chắc thịt nướng than rồi xào cùng thì là hành lá, ăn nóng với bún rối, lạc rang và mắm tôm đánh bông.",
+    "history": "Created in the late 19th century by the Doan family on Hang Son Street; it became so iconic that the entire street was officially renamed Cha Ca Street after the dish.",
+    "historyVn": "Xuất hiện từ cuối thế kỷ XIX do dòng họ Đoàn ở phố Hàng Sơn (nay là phố Chả Cá) sáng tạo để đãi khách quý. Món ăn nổi tiếng đến mức cả con phố được đổi tên theo món ăn — điều hiếm có trong ẩm thực thế giới."
+  },
+  {
+    "id": "place-53",
+    "pinNumber": 53,
+    "ownedName": "Chả Cá Hà Nội 1871",
+    "featuredDish": "Chả cá Hà Nội truyền thống",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Chả Cá Hà Nội 1871",
+    "address": "165b P. Phùng Hưng, Phố cổ Hà Nội, Hoàn Kiếm, Hà Nội 000084",
+    "zone": "Phùng Hưng",
+    "lat": 21.03101,
+    "lng": 105.84508,
+    "rawLat": 21.0310107,
+    "rawLng": 105.8450818,
+    "wasClamped": false,
+    "rating": 4.6,
+    "reviewCount": 205,
+    "googleReviewsText": "205 bài viết",
+    "googleCategory": "Nhà hàng Việt Nam",
+    "openHours": "17:00–22:30",
+    "phone": "+84 933 331 871",
+    "website": null,
+    "priceRange": "140.000 – 240.000 ₫",
+    "priceLevel": 2,
+    "cuisines": [
+      "Vietnamese",
+      "Specialty"
+    ],
+    "mealTypes": [
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Chả cá"
+    ],
+    "badges": [
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wg2BUntAYp3MOQu7bevcEdHIKKrcm2Ux6FfD2nCyJwMjJizScazufj7qN8NujkULa4yAk7WXOOzIJLSIQlspXusydqI1PPATJ62QeifAVFFbJkMgHQsYmyoNgujOyFrHULRJNSX8EHReMw=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wg2BUntAYp3MOQu7bevcEdHIKKrcm2Ux6FfD2nCyJwMjJizScazufj7qN8NujkULa4yAk7WXOOzIJLSIQlspXusydqI1PPATJ62QeifAVFFbJkMgHQsYmyoNgujOyFrHULRJNSX8EHReMw=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Whb8e8Sn9JCjm4Q3ZuSIRQi3Ar_Nn_bc46WlFPPhefZxMylsLD0rYw5s0te1CD8iZosrD0pWySQh2irJsL_t0nqFapi8JT3k2eiKipmQTA5v-fKnnlRT5vDqePQevxYLtqcpg-sBQ=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WjV2-O9ZQhnRpwkpUqjD4cQTJYbFlOQggkGNmIDab1eAYS42TlwwucSgaapS_D4BRIeq1wDaA7mgQyc8H-j6ALo97DuXvnQxhdt2SNvaACrBQugKXoeHdc17rfcHOXNwWOe3oy2JSJLq2bU=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WiJvGYNWnFI57hDclytJin1CQ8d_KHoMQufhdI7p5va1idhKvDIXF_yITiQaQt3d8qNudz82hZCM9wEhwqvLLishUtzWPmUizjpphPgDUkz9hPmmIR4WyiC9oIIsg1Bu5eBEAMGiNj74nW9=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Ch%E1%BA%A3%20C%C3%A1%20H%C3%A0%20N%E1%BB%99i%201871%20165b%20P.%20Ph%C3%B9ng%20H%C6%B0ng%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm%2C%20H%C3%A0%20N%E1%BB%99i%20000084%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.045Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Heritage Hanoi-style turmeric fish fillets golden outside and flaky inside, served sizzling with herbs and rice noodles.",
+    "descriptionVn": "Chả cá Hà Nội truyền thống trên phố Phùng Hưng, miếng cá vàng ruộm bên ngoài mềm ngọt bên trong, không gian ấm cúng.",
+    "history": "Created in the late 19th century by the Doan family on Hang Son Street; it became so iconic that the entire street was officially renamed Cha Ca Street after the dish.",
+    "historyVn": "Xuất hiện từ cuối thế kỷ XIX do dòng họ Đoàn ở phố Hàng Sơn (nay là phố Chả Cá) sáng tạo để đãi khách quý. Món ăn nổi tiếng đến mức cả con phố được đổi tên theo món ăn — điều hiếm có trong ẩm thực thế giới."
+  },
+  {
+    "id": "place-54",
+    "pinNumber": 54,
+    "ownedName": "Quán bún chả, nem cua bể",
+    "featuredDish": "Bún chả & Nem cua bể",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Quán bún chả, nem cua bể",
+    "address": "59 P. Hàng Mã, Phố cổ Hà Nội, Hoàn Kiếm, Hà Nội",
+    "zone": "Cửa Đông",
+    "lat": 21.03659,
+    "lng": 105.84797,
+    "rawLat": 21.036591,
+    "rawLng": 105.8479711,
+    "wasClamped": false,
+    "rating": 4.5,
+    "reviewCount": 57,
+    "googleReviewsText": "57 bài viết",
+    "googleCategory": "Nhà hàng",
+    "openHours": "10:00–15:00",
+    "phone": "+84 942 892 895",
+    "website": null,
+    "priceRange": "45.000 – 70.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Vietnamese",
+      "Street Food"
+    ],
+    "mealTypes": [
+      "Lunch"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Bún chả",
+      "Nem"
+    ],
+    "badges": [
+      "Hidden Gem"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhvcosbC5eD607plRnDeTcrAqJWNS_Ldbba_s62v_H9tyQhabLyZt50rUKTB_tPxQY_EB1XAwONpI1izGXhJ_72XL611bRiKCH1gUk9tX3J-4iOu4tDS0d-fB1r-DpXzW6skYn9=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WhvcosbC5eD607plRnDeTcrAqJWNS_Ldbba_s62v_H9tyQhabLyZt50rUKTB_tPxQY_EB1XAwONpI1izGXhJ_72XL611bRiKCH1gUk9tX3J-4iOu4tDS0d-fB1r-DpXzW6skYn9=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgZBxjjM3CgcLnLJ9ngLLlkaQJXAR82oIgJvqYJOKVx9Lm5rgXvVGQ7WOA08T71Ql-76zkpSuhtfButgintoEFqyTuEcSmcNA-m-eWG4H4TAYMaWPu0jqHxaQsTUwVI5tRVVP_SWYd_QSCq=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgJ5CQLMiUS00ung6Q2cL7E2YBrGT2_m60o2MFaEEDSKVLmbRQhxigzGVsjEMPePJkudjCtiKdAh4OxxbDuGEhapia1s-72LSCyPuYYZxOtOWj7MWQlOo6GSKJLLtnHtsM1DV9E-odZQpg=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WiAVSADR7oKJoGdkXbjI90zLaqzRDVFGXJRz6TWJC6PU2OfA_mKHeeUcDVVWyB_GAUd1tznLKxwvdUC5L2W-ukB8EVg7HSBg-RFulEl9a8LEvPEe4mFJhuJjmDwaRH12dO0bGPHFPS0PGUH=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Qu%C3%A1n%20b%C3%BAn%20ch%E1%BA%A3%2C%20nem%20cua%20b%E1%BB%83%2059%20P.%20H%C3%A0ng%20M%C3%A3%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm%2C%20H%C3%A0%20N%E1%BB%99i%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.045Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Tucked-away Hang Ma gem offering smoky grilled pork bun cha alongside crisp, savory crab-and-pork spring rolls.",
+    "descriptionVn": "Quán bún chả và nem cua bể bình dân trên phố Hàng Mã: chả nướng thơm lừng, nem giòn tan nhân cua thịt đậm đà.",
+    "history": "A century-old Hanoi lunchtime staple traditionally grilled over live charcoal on bamboo skewers so the smoky aroma drifts down the narrow guild streets.",
+    "historyVn": "Bún chả là di sản street food đặc trưng của Hà Nội hơn một thế kỷ nay. Tên gọi từng gắn liền với hình ảnh gánh hàng kẹp vỉ tre nướng than hoa bốc khói dọc các con phố nhỏ mỗi buổi trưa."
+  },
+  {
+    "id": "place-55",
+    "pinNumber": 55,
+    "ownedName": "Tiệm Chay Nhà Mình",
+    "featuredDish": "Cơm chay & Lẩu nấm chay",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Tiệm Chay Nhà Mình",
+    "address": "56b Ng. Yết Kiêu, Cửa Nam, Hà Nội 100000",
+    "zone": "Cửa Nam",
+    "lat": 21.02286,
+    "lng": 105.84316,
+    "rawLat": 21.022855399999997,
+    "rawLng": 105.8431581,
+    "wasClamped": false,
+    "rating": 4.9,
+    "reviewCount": 194,
+    "googleReviewsText": "194 bài viết",
+    "googleCategory": "Nhà hàng cho người ăn chay",
+    "openHours": "08:00–17:00",
+    "phone": "+84 398 774 159",
+    "website": "https://www.facebook.com/moibantoinhaminhanchay",
+    "priceRange": "60.000 – 130.000 ₫",
+    "priceLevel": 2,
+    "cuisines": [
+      "Vietnamese",
+      "Healthy",
+      "Asian"
+    ],
+    "mealTypes": [
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [
+      "Vegetarian Friendly",
+      "Vegan Options"
+    ],
+    "dishes": [
+      "Cơm chay",
+      "Món chay"
+    ],
+    "badges": [
+      "Hidden Gem",
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8Whp9xeivmg44VZUM6ha3ZQB0t3qHZGoDxrt76dZkQtTy-ouoKglamn-YTGERm3UyEa3JCNG1posrdRVTWKZm_59BM5wchVi1B2AzFTZxWxXvJe0abx2jR7lH2wYWgim12N1Jyo-GgCoPp_u=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Whp9xeivmg44VZUM6ha3ZQB0t3qHZGoDxrt76dZkQtTy-ouoKglamn-YTGERm3UyEa3JCNG1posrdRVTWKZm_59BM5wchVi1B2AzFTZxWxXvJe0abx2jR7lH2wYWgim12N1Jyo-GgCoPp_u=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wjdad0DUumBXNLr7w7SThG_YqVUlFG7UAMWY2tCtn5WCc1EnnTZQFvpTmoEmlQWB5LTARSMxH_75wptXf18flUGVWA2fxepuIvH_2i2Pl5BHXd_WhA4l61twe3LZFKQMJfhRYurSww_lQk=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WilrBxs-fZs3TcAvccXDdZoWOrgDZulkD7SBnoFCLcqGeV4R_t0f-UAdfdq4DnPJnnq-HM5K23qRsKrpeKMryeS0-P6MBkMDzeT8OolvKrXRUiPv3b3KeMnKyUgs97wuKnMEV_7TvJQIxGL=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Widsf-BS5tMeeV-G3_SIAWNBVsxl3eV8zwLUJyMUBnaDTPDvXowb1GV9TetawfdqN5glvpux7WF1uuufYJEaEX5Gdosdq4u_GzyiWIK_d-1dRkjE1-YaKGR3NzBFzLGKVyZRxa2IiCS7grF=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Ti%E1%BB%87m%20Chay%20Nh%C3%A0%20M%C3%ACnh%2056b%20Ng.%20Y%E1%BA%BFt%20Ki%C3%AAu%2C%20C%E1%BB%ADa%20Nam%2C%20H%C3%A0%20N%E1%BB%99i%20100000%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.045Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Tranquil alley vegan kitchen serving comforting mushroom hotpot and homestyle plant-based rice dishes.",
+    "descriptionVn": "Cơm chay và lẩu nấm chay thanh ngọt nêm nếm tự nhiên trong con ngõ yên tĩnh Yết Kiêu, không gian mộc mạc thư thái.",
+    "history": "Hanoi’s vegetarian tradition draws from centuries-old Red River Delta Buddhist cooking, favoring natural sweetness from mushrooms, tofu, lotus seeds, and seasonal greens.",
+    "historyVn": "Ẩm thực chay Hà Nội bắt nguồn từ truyền thống Phật giáo lâu đời vùng đồng bằng sông Hồng, đề cao vị ngọt thanh tự nhiên từ nấm, đậu phụ, hạt sen và rau củ theo mùa thay vì lạm dụng gia vị."
+  },
+  {
+    "id": "place-56",
+    "pinNumber": 56,
+    "ownedName": "Thiện Duyên Chay",
+    "featuredDish": "Bún riêu chay & Cơm chay",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Thiện Duyên Chay",
+    "address": "81 Lý Thường Kiệt, Cửa Nam, Hà Nội",
+    "zone": "Lý Thường Kiệt",
+    "lat": 21.02476,
+    "lng": 105.84431,
+    "rawLat": 21.0247614,
+    "rawLng": 105.8443149,
+    "wasClamped": false,
+    "rating": 4.9,
+    "reviewCount": 17,
+    "googleReviewsText": "17 bài viết",
+    "googleCategory": "Nhà hàng ăn chay",
+    "openHours": "07:00–18:00",
+    "phone": "+84 982 395 909",
+    "website": null,
+    "priceRange": "50.000 – 110.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Vietnamese",
+      "Healthy"
+    ],
+    "mealTypes": [
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [
+      "Vegetarian Friendly",
+      "Vegan Options"
+    ],
+    "dishes": [
+      "Cơm chay",
+      "Bún chay",
+      "Món chay"
+    ],
+    "badges": [
+      "Hidden Gem"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgbHxbsmp_UzBXAOfQT0KgMP_5-93eDjUL5adEjr9m23V8Lk-DKiPTV6tBLhMwlQVy0C_dHZijgWblJA9k81qmk6PGSskbdMllF2fjVd0ymxOD9SDkmzc1J9Beh_qPy4GOCxquQyhFfBiDw=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgbHxbsmp_UzBXAOfQT0KgMP_5-93eDjUL5adEjr9m23V8Lk-DKiPTV6tBLhMwlQVy0C_dHZijgWblJA9k81qmk6PGSskbdMllF2fjVd0ymxOD9SDkmzc1J9Beh_qPy4GOCxquQyhFfBiDw=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgOKQe-_NudSkxhA7My9Ozm-TBjZ_tq71ZbyCmSyZ_4jl4d9uoXhxHnVanbhwlxXZg74Igs7DXecqbVoaYow2UG130Dtr2rxWjnrGk2hzhO3XUQO6xpY_HoxBdTCUpwhGOFGnd_D7OuxVE=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgNlJqWLHovAvbvQ1IYIapRK3Lqlq-Cr4XSkiAvfK-FVy4WDZ7-lay4SOJSyTF_2btm-PMf8hcalxHWc9OemDpFY5V7OSEU25S4Yeq6ZhCiFV6u9sQiWy9qUPLpAB6bY3WhQjdviJftuFh2=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WibA7nUSN_RdcH2i3ZKvcVIjWXn2K5vRxdAJq8VxZUpFAGzuhqjCeTyqBGteb5Qv_10ht3XVw0UB1GAak4lKRmwytu69LvUu0w9FUneOSBqxX4tu14Ndhj-_jshNUQNmDSQiEuGH4gVzk0B=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Thi%E1%BB%87n%20Duy%C3%AAn%20Chay%2081%20L%C3%BD%20Th%C6%B0%E1%BB%9Dng%20Ki%E1%BB%87t%2C%20C%E1%BB%ADa%20Nam%2C%20H%C3%A0%20N%E1%BB%99i%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.045Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Light, vibrant vegetarian crab-style noodle soup and wholesome vegan rice platters on Ly Thuong Kiet.",
+    "descriptionVn": "Bún riêu chay chua thanh và mẹt cơm chay đa dạng món tại khu Lý Thường Kiệt, vị nhẹ nhàng, thanh mát dễ ăn.",
+    "history": "Born in northern Vietnam’s rural rice paddies, bun rieu achieves its signature bright acidity from fermented sticky-rice vinegar (giam bong) and ripe tomatoes.",
+    "historyVn": "Bún riêu cua đồng có gốc từ ẩm thực đồng quê Bắc Bộ mùa gặt, sử dụng cua đồng giã lọc nấu chua dịu bằng giấm bỗng (lên men từ cơm nếp) và cà chua chín tạo sắc đỏ tự nhiên."
+  },
+  {
+    "id": "place-57",
+    "pinNumber": 57,
+    "ownedName": "Bao An Vegan street food",
+    "featuredDish": "Phở chay & Bánh mì chay",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Bao An Vegan street food",
+    "address": "66B Trần Hưng Đạo, Cửa Nam, Hà Nội",
+    "zone": "Lý Thường Kiệt",
+    "lat": 21.02253,
+    "lng": 105.84819,
+    "rawLat": 21.0225272,
+    "rawLng": 105.8481897,
+    "wasClamped": false,
+    "rating": 4.8,
+    "reviewCount": 1466,
+    "googleReviewsText": "1.466 bài viết",
+    "googleCategory": "Nhà hàng món chay",
+    "openHours": "08:00–19:00",
+    "phone": "+84 914 945 610",
+    "website": "https://www.facebook.com/veganbanhmi",
+    "priceRange": "45.000 – 95.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Vietnamese",
+      "Street Food",
+      "Healthy"
+    ],
+    "mealTypes": [
+      "Breakfast",
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [
+      "Vegetarian Friendly",
+      "Vegan Options"
+    ],
+    "dishes": [
+      "Phở chay",
+      "Bánh mì",
+      "Món chay"
+    ],
+    "badges": [
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wg4PYgwpQfRdIvZ-Ox8defPdVzYzKQM30l0R-3NDNNFHj2U3efr1VQLiKeKHMBFFmDc5aI2Y77wD3n4b8FtS77YCSSBcKe-Q7OQ_jG5xctlgAQ9WXmoxkcMT75YExyWmb4YdwQSDkNi-E8=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wg4PYgwpQfRdIvZ-Ox8defPdVzYzKQM30l0R-3NDNNFHj2U3efr1VQLiKeKHMBFFmDc5aI2Y77wD3n4b8FtS77YCSSBcKe-Q7OQ_jG5xctlgAQ9WXmoxkcMT75YExyWmb4YdwQSDkNi-E8=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WiKEmIoVXPoHzn4qNAUNHeOFGl6Q_uK4ObFaCBNj9C3KcKBkk4hfZ27-tsvu8-29_APVSGEpbmNj1lhz-VnZOjVK5eCHnXWq-Lld-PtlrQaZuheKJeJII6HLf9-nfLbDKCXJlySIzOzzgrF=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wi4VRhsxFJ5mEDpdA4MsSq2yxtj2S4noFEq7wdCeVzno_WbgviRF1iP6WcYRHTW171V9CtrgQO5Z3ZeIkIAE0IQxjxqN5egh8ZKDUAQcKqsIJqheBB_iSFs1XSoGPDirg9eMT99Go47Ngbr=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wi46wJYG0998Cm0kBRLB8WtVPYkkQX7DPkd-xO1dvZzEJeDDpkny13VwRpfmFTaKdexpKVdv7ZP6j_xHszTdMfNPlObl0jL3Hd6i2DSzXp0UbBdNhATTpfdDRdejk3AkaA2GMMmHeExycw6=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Bao%20An%20Vegan%20street%20food%2066B%20Tr%E1%BA%A7n%20H%C6%B0ng%20%C4%90%E1%BA%A1o%2C%20C%E1%BB%ADa%20Nam%2C%20H%C3%A0%20N%E1%BB%99i%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.045Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Modern vegan street food specializing in aromatic vegetable-broth pho and crisp, flavorful plant-based baguettes.",
+    "descriptionVn": "Phở chay nước dùng rau củ ngọt thanh và bánh mì chay giòn thơm mang phong cách street food hiện đại cho cả người ăn mặn.",
+    "history": "Hanoi’s vegetarian tradition draws from centuries-old Red River Delta Buddhist cooking, favoring natural sweetness from mushrooms, tofu, lotus seeds, and seasonal greens.",
+    "historyVn": "Ẩm thực chay Hà Nội bắt nguồn từ truyền thống Phật giáo lâu đời vùng đồng bằng sông Hồng, đề cao vị ngọt thanh tự nhiên từ nấm, đậu phụ, hạt sen và rau củ theo mùa thay vì lạm dụng gia vị."
+  },
+  {
+    "id": "place-58",
+    "pinNumber": 58,
+    "ownedName": "Chayfood - healthy vegan nutrition",
+    "featuredDish": "Bát cơm thực dưỡng chay",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Chayfood - healthy vegan nutrition",
+    "address": "66 P. Nguyễn Hữu Huân, Phố cổ Hà Nội, Hoàn Kiếm, Hà Nội",
+    "zone": "Tràng Tiền",
+    "lat": 21.03306,
+    "lng": 105.85431,
+    "rawLat": 21.033058,
+    "rawLng": 105.8543082,
+    "wasClamped": false,
+    "rating": 4.7,
+    "reviewCount": 1213,
+    "googleReviewsText": "1.213 bài viết",
+    "googleCategory": "Nhà hàng món chay",
+    "openHours": "10:00–21:00",
+    "phone": "+84 856 997 788",
+    "website": "https://order.ipos.vn/menu?pos_parent=BRAND-7DQV&pos_id=35576",
+    "priceRange": "65.000 – 120.000 ₫",
+    "priceLevel": 2,
+    "cuisines": [
+      "Healthy",
+      "Vietnamese",
+      "Asian"
+    ],
+    "mealTypes": [
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [
+      "Vegetarian Friendly",
+      "Vegan Options"
+    ],
+    "dishes": [
+      "Cơm chay",
+      "Món chay"
+    ],
+    "badges": [
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhFsoVVwGfDM_b3lXeQRqCMDtMARAEGFgPciw8qbaB6onUC8aKuh75t3nkyRXhcHUWOrwWg605MMQsEjQQOmVOsnp7tmmRLzCOp48D6e8FSlYI7zCuexpwZswjGqY8SSS3IVXgiCkGkvklH=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WhFsoVVwGfDM_b3lXeQRqCMDtMARAEGFgPciw8qbaB6onUC8aKuh75t3nkyRXhcHUWOrwWg605MMQsEjQQOmVOsnp7tmmRLzCOp48D6e8FSlYI7zCuexpwZswjGqY8SSS3IVXgiCkGkvklH=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WjjuTUqI_EMjBfLGtXL8wQ2OEVN1_wpEcatZvn2tU68FWvLV6t9TmxQmokt63fQyNKkbOSISARt2AMUaj3obmP1RofkYXj8iSg0jACNl18RVdQnoNBwWwNlQ_cvqeOf1hs5FMk1vOyqSf16=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WjIBLru41djixFqoPR6jP24GRe1-8ZfcZ_iLVm9f8r2br7yZSjdR-0kfw-65vXIVZqyIdPLaDkLTFs4LlO0q2px5F8Upb-5LbnakEdeWVfXoq0k3kBSbE0bOpeBznO29NOJSyiG_xfucwQT=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WhuRC8-55i5nqEp7B_rzkbz69yUPp3cNutDv1En-jvjdNPcP1GZB66QdrmtkmtbmP_pfZ7vnkA9MtP_TDi1yc04S28Dv-FcNsXBtyvfPaDlxgWuGJSnp8h4-qzvRgfqvYUDj8JxUlLB8iv6=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Chayfood%20-%20healthy%20vegan%20nutrition%2066%20P.%20Nguy%E1%BB%85n%20H%E1%BB%AFu%20Hu%C3%A2n%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm%2C%20H%C3%A0%20N%E1%BB%99i%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.045Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Nourishing balanced vegan bowls built with brown rice, roasted seasonal vegetables, and nutty sesame dressings.",
+    "descriptionVn": "Bát cơm thực dưỡng chay cân bằng dinh dưỡng với gạo lứt, rau củ nướng và sốt mè thơm bùi ngay khu phố cổ.",
+    "history": "Hanoi’s vegetarian tradition draws from centuries-old Red River Delta Buddhist cooking, favoring natural sweetness from mushrooms, tofu, lotus seeds, and seasonal greens.",
+    "historyVn": "Ẩm thực chay Hà Nội bắt nguồn từ truyền thống Phật giáo lâu đời vùng đồng bằng sông Hồng, đề cao vị ngọt thanh tự nhiên từ nấm, đậu phụ, hạt sen và rau củ theo mùa thay vì lạm dụng gia vị."
+  },
+  {
+    "id": "place-59",
+    "pinNumber": 59,
+    "ownedName": "Cồ Đàm Chay",
+    "featuredDish": "Ẩm thực chay tinh tế",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Cồ Đàm Chay",
+    "address": "68a Trần Hưng Đạo, Cửa Nam, Hà Nội",
+    "zone": "French Quarter",
+    "lat": 21.02254,
+    "lng": 105.84765,
+    "rawLat": 21.0225387,
+    "rawLng": 105.8476494,
+    "wasClamped": false,
+    "rating": 4.6,
+    "reviewCount": 346,
+    "googleReviewsText": "346 bài viết",
+    "googleCategory": "Nhà hàng cho người ăn chay",
+    "openHours": "11:00–13:30,18:00–20:30",
+    "phone": "+84 908 333 696",
+    "website": null,
+    "priceRange": "120.000 – 250.000 ₫",
+    "priceLevel": 3,
+    "cuisines": [
+      "Vietnamese",
+      "Healthy",
+      "Specialty"
+    ],
+    "mealTypes": [
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [
+      "Vegetarian Friendly",
+      "Vegan Options"
+    ],
+    "dishes": [
+      "Món chay",
+      "Cơm chay"
+    ],
+    "badges": [
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhWQIUGISAG5-j0baVD6yjrtuOQTaOjejn246s22pR57CRf6jwBtu9xJdHmYDQN2soajiY4SdKs4tb0kQ3-9pZ91td_kWjphPbGhhLQ5UHLrx9MbP8mkuMIuzg6CReRExKNihGSeg=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WhWQIUGISAG5-j0baVD6yjrtuOQTaOjejn246s22pR57CRf6jwBtu9xJdHmYDQN2soajiY4SdKs4tb0kQ3-9pZ91td_kWjphPbGhhLQ5UHLrx9MbP8mkuMIuzg6CReRExKNihGSeg=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh6u_Qii0Rf4Dc-d3Ne9DsgJxEXCqfL3d4HPSfBii3Ub-2_DgygSFr5zI0Ww4EZS8hRobREi4Bhp8f8pWXOV1Hc2KshowAxATRItYxTEPusN2QLucYRt182BI8eRJ1RX4o7I6aE=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wjho197Sl7dzgu93SmaS5P07CThGQAwfuHJxZkeigYyyi2KICMN3tH_DablGmROOpf9yNiFUlN9_O-5zJkjF3GAvWyeKhL8pi6AvSAABs9_H3vwyLvDs_ZIuKhfvwJZIYogBSDZ29ZQmb6q=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgL_vThe8mnnnN2vv36i1nSpnkEopaL0kqFJBMhGgihWasnLyrTaAR87qG2w-OR0Bb8kBjMn_m1O9p8BEQaqryVWO68mpLh6UABpQYMAdilCyhv_HQzLFlp1UqYHVVlsn2hayE5xhqzXXAF=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=C%E1%BB%93%20%C4%90%C3%A0m%20Chay%2068a%20Tr%E1%BA%A7n%20H%C6%B0ng%20%C4%90%E1%BA%A1o%2C%20C%E1%BB%ADa%20Nam%2C%20H%C3%A0%20N%E1%BB%99i%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.045Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Refined plant-based fine dining blending traditional Vietnamese flavors with calm, contemporary presentation.",
+    "descriptionVn": "Ẩm thực chay tinh tế kết hợp kỹ thuật chế biến hiện đại và nguyên liệu Việt truyền thống trong không gian đậm chất thiền.",
+    "history": "Hanoi’s vegetarian tradition draws from centuries-old Red River Delta Buddhist cooking, favoring natural sweetness from mushrooms, tofu, lotus seeds, and seasonal greens.",
+    "historyVn": "Ẩm thực chay Hà Nội bắt nguồn từ truyền thống Phật giáo lâu đời vùng đồng bằng sông Hồng, đề cao vị ngọt thanh tự nhiên từ nấm, đậu phụ, hạt sen và rau củ theo mùa thay vì lạm dụng gia vị."
+  },
+  {
+    "id": "place-60",
+    "pinNumber": 60,
+    "ownedName": "Raza's Indian restaurant",
+    "featuredDish": "Biryani & Curry Halal",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Raza's Indian restaurant",
+    "address": "23 P. Hàng Phèn, Phố cổ Hà Nội, Hoàn Kiếm, Hà Nội 11000",
+    "zone": "Cửa Đông",
+    "lat": 21.0343,
+    "lng": 105.84751,
+    "rawLat": 21.0342954,
+    "rawLng": 105.8475061,
+    "wasClamped": false,
+    "rating": 4.8,
+    "reviewCount": 1142,
+    "googleReviewsText": "1.142 bài viết",
+    "googleCategory": "Nhà hàng Ấn Độ",
+    "openHours": "11:30–23:30",
+    "phone": "+84 585 765 924",
+    "website": null,
+    "priceRange": "120.000 – 240.000 ₫",
+    "priceLevel": 2,
+    "cuisines": [
+      "Indian",
+      "Asian"
+    ],
+    "mealTypes": [
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [
+      "Halal",
+      "Vegetarian Friendly"
+    ],
+    "dishes": [
+      "Biryani",
+      "Butter Chicken",
+      "Garlic Naan"
+    ],
+    "badges": [
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgVJ-xukA4RnxKsYsdYXMKT9fKmBKPagcvV20lhzPWPymSrE0ebBqyZqZptfsbW05cGsl0rbGTGYqLxY3gBgEGP_Mwq87Rr09Z7p9-_EsA1q1YzsDE_zkr_6hH40pSeFVaHEDggz0mFqPx_=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgVJ-xukA4RnxKsYsdYXMKT9fKmBKPagcvV20lhzPWPymSrE0ebBqyZqZptfsbW05cGsl0rbGTGYqLxY3gBgEGP_Mwq87Rr09Z7p9-_EsA1q1YzsDE_zkr_6hH40pSeFVaHEDggz0mFqPx_=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WjN9eLGLtOiM8HYNHR3uw2zd7zNyRWTnGfFuiTe4OpkBulAKJqr6fgpJ9Jwcg1D0zTlVHMmT_f5L-6f-bJ73-0hif_ikFleJHVySAzc7quwBAvhLN2ECZPNqypq5u0ZOUkvUf9w7uYWgJiz=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WiVD0OQMkqpo2mxDIQeoP-mO9g2gl5WCGzM6Km6ncTeW6t1DZOrSCj8uyjSRtKVS0qeldY7C0DOZ_ZZKN3NCCYOGEWiIp__T5Zv_JX4KNQ2IU6oWnVgJ1T31yNHuSpxVPOCeoa2R7WkSXM=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Whux5-OB8qe1RWcnzBcthHzS80A-YSR9vlk-krIkuFZqPE0U0-oe8v8CgVSFEbVioduggK_GvfmsJkYunR83jOT0efrpEAVHchY29IRfalyWmVeQFn-H99J7_MQ6yjZ5JOd6YMtTXiOWs4w=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Raza's%20Indian%20restaurant%2023%20P.%20H%C3%A0ng%20Ph%C3%A8n%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm%2C%20H%C3%A0%20N%E1%BB%99i%2011000%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.045Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Aromatic Halal Indian biryani and slow-simmered spiced curries served with freshly baked naan bread.",
+    "descriptionVn": "Cơm Biryani hạt dẻo thơm gia vị Ấn và các món cà ri Halal nấu chậm béo ngậy, phục vụ kèm bánh naan nướng nóng.",
+    "history": "Anchored by Hanoi’s 19th-century Al Noor Mosque on Hang Luoc Street, this pocket of the Old Quarter developed into Hoan Kiem’s richest hub for Halal and Indian cuisine.",
+    "historyVn": "Cộng đồng Hồi giáo tại khu phố cổ Hà Nội tập trung quanh Thánh đường Al Noor (phố Hàng Lược, xây cuối thế kỷ XIX), khiến nơi đây trở thành trung tâm ẩm thực Halal và Ấn Độ phong phú nhất quận Hoàn Kiếm."
+  },
+  {
+    "id": "place-61",
+    "pinNumber": 61,
+    "ownedName": "Halal Banh Mi Raja Express",
+    "featuredDish": "Bánh mì Halal & Kebab",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Halal Banh Mi Raja Express",
+    "address": "Opposit Al Noor Mosque, 29 P. Hàng Lược, Hoàn Kiếm, Hà Nội 10000",
+    "zone": "Hàng Buồm",
+    "lat": 21.03814,
+    "lng": 105.84773,
+    "rawLat": 21.0381389,
+    "rawLng": 105.847727,
+    "wasClamped": false,
+    "rating": 4.7,
+    "reviewCount": 458,
+    "googleReviewsText": "458 bài viết",
+    "googleCategory": "Nhà hàng cho người theo đạo Hồi",
+    "openHours": "09:00–22:30",
+    "phone": "+84 862 014 588",
+    "website": null,
+    "priceRange": "45.000 – 85.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Vietnamese",
+      "Street Food",
+      "Indian"
+    ],
+    "mealTypes": [
+      "Breakfast",
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [
+      "Halal"
+    ],
+    "dishes": [
+      "Bánh mì",
+      "Bánh mì Halal"
+    ],
+    "badges": [
+      "Hidden Gem",
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgUFM3JFpOANnLzqrqU239Z_M32TrI1vwpGD4Uj0difMDFRiyOGkJfmFQ4VaLnKpLCzkL3npU5CGePC_IqaT_KQvs-DBGP67mmua4LgcK5ZJ_6N3lyZxS4X2__OtkQjUG4X_PfqhH8uFO2r=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgUFM3JFpOANnLzqrqU239Z_M32TrI1vwpGD4Uj0difMDFRiyOGkJfmFQ4VaLnKpLCzkL3npU5CGePC_IqaT_KQvs-DBGP67mmua4LgcK5ZJ_6N3lyZxS4X2__OtkQjUG4X_PfqhH8uFO2r=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WiffXbchHHzUK5YcZj_hUQgV_anQwX8uhKvnEf3s4sWYIBU4wH4P_ossOlRUS0g8if9o3mAlQ8rfqqqSgqNzk-v_JHm1q8m4MaEtrRbr3QyZ0oaTr_L3n534qQhjX8DmkkwNKxQjSZHPtAY=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Halal%20Banh%20Mi%20Raja%20Express%20Opposit%20Al%20Noor%20Mosque%2C%2029%20P.%20H%C3%A0ng%20L%C6%B0%E1%BB%A3c%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm%2C%20H%C3%A0%20N%E1%BB%99i%2010000%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.045Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Crisp Halal baguettes and spiced charcoal kebabs directly across from Al Noor Mosque.",
+    "descriptionVn": "Bánh mì Halal và kebab nướng than nóng giòn ngay đối diện Thánh đường Hồi giáo Al Noor, nhân đầy đặn đậm gia vị.",
+    "history": "Anchored by Hanoi’s 19th-century Al Noor Mosque on Hang Luoc Street, this pocket of the Old Quarter developed into Hoan Kiem’s richest hub for Halal and Indian cuisine.",
+    "historyVn": "Cộng đồng Hồi giáo tại khu phố cổ Hà Nội tập trung quanh Thánh đường Al Noor (phố Hàng Lược, xây cuối thế kỷ XIX), khiến nơi đây trở thành trung tâm ẩm thực Halal và Ấn Độ phong phú nhất quận Hoàn Kiếm."
+  },
+  {
+    "id": "place-62",
+    "pinNumber": 62,
+    "ownedName": "Mehfil Indian Restaurant",
+    "featuredDish": "Butter Chicken & Chicken Biryani",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Mehfil Indian Restaurant",
+    "address": "33 P. Hàng Nón, Phố cổ Hà Nội, Hoàn Kiếm, Hà Nội 00120",
+    "zone": "Tạ Hiện",
+    "lat": 21.03243,
+    "lng": 105.84767,
+    "rawLat": 21.0324293,
+    "rawLng": 105.8476725,
+    "wasClamped": false,
+    "rating": 4.8,
+    "reviewCount": 689,
+    "googleReviewsText": "689 bài viết",
+    "googleCategory": "Nhà hàng Ấn Độ",
+    "openHours": "11:00–02:00",
+    "phone": "+84 396 504 014",
+    "website": "https://mehfilin.com/restaurants/mehfil-second-branch/",
+    "priceRange": "130.000 – 250.000 ₫",
+    "priceLevel": 2,
+    "cuisines": [
+      "Indian",
+      "Asian"
+    ],
+    "mealTypes": [
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [
+      "Halal",
+      "Vegetarian Friendly"
+    ],
+    "dishes": [
+      "Biryani",
+      "Butter Chicken",
+      "Garlic Naan"
+    ],
+    "badges": [
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wg1AKRZL1v5fduiwGAjpId7wQ9DHxb6524WJXAIPw2Y4BQY2ucQiOpxOFGXpnDS5ejvRs2BnULTplfzIEVFGVhDT3afPDhg-AJ5A_NKzHf1fY_HGWgZIjcXIqwmmkRFzusC_wHDgJLizMIl=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wg1AKRZL1v5fduiwGAjpId7wQ9DHxb6524WJXAIPw2Y4BQY2ucQiOpxOFGXpnDS5ejvRs2BnULTplfzIEVFGVhDT3afPDhg-AJ5A_NKzHf1fY_HGWgZIjcXIqwmmkRFzusC_wHDgJLizMIl=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WinE49CQhiuUdNjpJ44TXjsGw5NQh5YSJcS0Wx9qj8nhfb51wYgXIk4gJwmKzGVfJ_xQ-l2HFWt_p1TAjFDu327IdsyTcBb9DycGgt_hsEg0uEZ5FwUl5NcQJlJrfj3E1oyukJm4HzRLsM=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WiLgmEsupoUo3Z8flJD3srBqxWjGMKZiXo5S0sf59RHaBpcX35wheA_AYLclUAfdopjIOwymQ7kzHcm5_bw82f9NV2CzGzw-zmNVads3xge1jkprQ5bbYO6JZFqilt4rx71myHCH9YT4O5P=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WihBI6g3pZ6_tqsI17bs5N6rif-TUYG4Y_c5qdrWO_DIMdZUvTvVy4KPACYDktfvuWv9zXeP552vv1BPKCVCq1FFDROCgupS-gKL8LwO8EQ97-3WBn27ycPvof-61iBFXaFKW9si3uo57M=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Mehfil%20Indian%20Restaurant%2033%20P.%20H%C3%A0ng%20N%C3%B3n%2C%20Ph%E1%BB%91%20c%E1%BB%95%20H%C3%A0%20N%E1%BB%99i%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm%2C%20H%C3%A0%20N%E1%BB%99i%2000120%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.045Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Creamy Indian butter chicken and fragrant chicken biryani served strictly Halal right by Ta Hien.",
+    "descriptionVn": "Butter Chicken béo mịn và Chicken Biryani thơm nồng thảo mộc Ấn Độ chuẩn Halal ngay khu trung tâm Tạ Hiện.",
+    "history": "Anchored by Hanoi’s 19th-century Al Noor Mosque on Hang Luoc Street, this pocket of the Old Quarter developed into Hoan Kiem’s richest hub for Halal and Indian cuisine.",
+    "historyVn": "Cộng đồng Hồi giáo tại khu phố cổ Hà Nội tập trung quanh Thánh đường Al Noor (phố Hàng Lược, xây cuối thế kỷ XIX), khiến nơi đây trở thành trung tâm ẩm thực Halal và Ấn Độ phong phú nhất quận Hoàn Kiếm."
+  },
+  {
+    "id": "place-63",
+    "pinNumber": 63,
+    "ownedName": "Kem Tràng Tiền",
+    "featuredDish": "Kem cốm & Kem ốc quế Tràng Tiền",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Kem Tràng Tiền",
+    "address": "44 Tràng Tiền, Hoàn Kiếm, Hà Nội 100000",
+    "zone": "Tràng Tiền",
+    "lat": 21.02494,
+    "lng": 105.85466,
+    "rawLat": 21.0249439,
+    "rawLng": 105.8546642,
+    "wasClamped": false,
+    "rating": 4.4,
+    "reviewCount": 12710,
+    "googleReviewsText": "12.710 bài viết",
+    "googleCategory": "Cửa hàng kem",
+    "openHours": "08:00–23:00",
+    "phone": null,
+    "website": "http://kemtrangtien.vn/",
+    "priceRange": "15.000 – 35.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Tráng miệng",
+      "Cafe",
+      "Specialty"
+    ],
+    "mealTypes": [
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [
+      "Vegetarian Friendly"
+    ],
+    "dishes": [
+      "Tráng miệng",
+      "Kem"
+    ],
+    "badges": [
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8Wg1TrX25M5iZfw6aWcaQy_Ijhim8HGnf8i1vgkCUudPy-D48Bas9bvUMQAdg1mKxW_lxh-c326XkSJrs_wNzowVJWIRdq6ejyTezHtU7H5cCDDZyXpa2x2gDKTMljwc7N04BPnYhqFEROcJ=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wg1TrX25M5iZfw6aWcaQy_Ijhim8HGnf8i1vgkCUudPy-D48Bas9bvUMQAdg1mKxW_lxh-c326XkSJrs_wNzowVJWIRdq6ejyTezHtU7H5cCDDZyXpa2x2gDKTMljwc7N04BPnYhqFEROcJ=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WjP7n5p8C8FnTJdj67Qlw1Uf5Qd2f97xNMFUtM0e-_ZsriT-bklR4gnmcvcwKssh5vbebmvVz5FDIam5d3Au8GunkPjCoz6H6t06lky5hNrydgL6u05VAs6JSC8FtmfMgOh9zx4TA=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WhhzIFQLJFp_zuo3Hvzhk1_1kz7F79xtXkIzOZn-0-ay9fDJXQu3jdCUkNM4ykIVs2y9N0PA4gAKLuvxRnrofoAfmhEzsuK-HtFzJG7dRgI-MwA3RwxrxTIls6lW2E8rJR2AAn0Zqa1oyI2=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wh6TqIRH7EGkHCti1a2WXDewX4rO8laaJrmZckNrKxibwnZL3EKs-AcXY-SjcvDhQ84zWsSrG3HNcCeh6DeNi8Y0MxebVDfG7fjbpb_EQjNsUJ1kq3Nc87Dme9uvsAl2E7ebAa2=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Kem%20Tr%C3%A0ng%20Ti%E1%BB%81n%2044%20Tr%C3%A0ng%20Ti%E1%BB%81n%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm%2C%20H%C3%A0%20N%E1%BB%99i%20100000%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.045Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Hanoi’s iconic 1958 ice cream parlor beloved for green-rice popsicles, mung-bean cones, and crisp wafer treats.",
+    "descriptionVn": "Biểu tượng kem Hà Nội từ năm 1958 với kem cốm dẻo thơm, kem đậu xanh và ốc quế giòn rụm mát lạnh quanh khu Tràng Tiền.",
+    "history": "Sidewalk steamed snails act as Hanoi’s open-air living room at dusk, where each stall guards its own secret dipping sauce of ginger, lemongrass, chili, and kaffir lime.",
+    "historyVn": "Quán ốc luộc vỉa hè là “phòng khách ngoài trời” của người Hà Nội mỗi buổi chiều tối mát trời – món ăn giản dị nhưng nổi tiếng nhờ công thức nước chấm gừng sả ớt lá chanh bí truyền từng quán."
+  },
+  {
+    "id": "place-64",
+    "pinNumber": 64,
+    "ownedName": "Kem Xôi Quang Bích - 9 Phan Chu Trinh",
+    "featuredDish": "Kem xôi cốm lá dứa",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Kem Xôi Quang Bích - 9 Phan Chu Trinh",
+    "address": "9 P. Phan Chu Trinh, Cửa Nam, Hà Nội 100000",
+    "zone": "French Quarter",
+    "lat": 21.02259,
+    "lng": 105.85663,
+    "rawLat": 21.0225927,
+    "rawLng": 105.8566326,
+    "wasClamped": false,
+    "rating": 4.1,
+    "reviewCount": 82,
+    "googleReviewsText": "82 bài viết",
+    "googleCategory": "Cửa hàng kem",
+    "openHours": null,
+    "phone": null,
+    "website": null,
+    "priceRange": "30.000 – 50.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Tráng miệng",
+      "Street Food"
+    ],
+    "mealTypes": [
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [
+      "Vegetarian Friendly"
+    ],
+    "dishes": [
+      "Tráng miệng",
+      "Kem xôi"
+    ],
+    "badges": [
+      "Hidden Gem"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8WiRIN-_uLL6t5alKNiABkSeRIQcH-qxgBoXFiux7THMXb-33HfOOjdIOP8iXztflmgixCjwWpLoez4PkQI-OYFMVNr-8ygZOerutZF5ENCUo2GhW67crRrB4vUqtmrnE_xPcJ1p2hR2XAs=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WiRIN-_uLL6t5alKNiABkSeRIQcH-qxgBoXFiux7THMXb-33HfOOjdIOP8iXztflmgixCjwWpLoez4PkQI-OYFMVNr-8ygZOerutZF5ENCUo2GhW67crRrB4vUqtmrnE_xPcJ1p2hR2XAs=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WjwDXrPrYxrYUXtuwjDS2dNde2H6xIMKJiyYWvOeOhAjpY8WLRHAH51goYm_sPYli2nMLiEK5Di5sFo5YNXsGskmKetFtIV-03IkeCLS2-HZ5_L3kb6cItTIOkkVM_mjk6mTZcQTh7uQyX1=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wit_z0pd9cmr8SES6vpbyJvIHqvlWit61Dok2WYsE99m-ZGEiBBsl7FYxrQGJI1i2zoSF0NkufBz7N4Iw_xV8sbNgFel9j23I4LmZakdUO5akLyeFIDgJqFPSjGAmuCzs70yamPlb2P01g=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WhzzBjMIMVBr37G31vQBwr6r63xCb-M8Rqeg0dvewS6ElKeSrqbDIFump3ZG4mqzcwaXmj2NH3n18N6rDxs72AuRdplFQRRa7wWxqEn7Y_nzkdDglGoYTPZ-rugziYjdYEB9K-J6Z8PbUE=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Kem%20X%C3%B4i%20Quang%20B%C3%ADch%20-%209%20Phan%20Chu%20Trinh%209%20P.%20Phan%20Chu%20Trinh%2C%20C%E1%BB%ADa%20Nam%2C%20H%C3%A0%20N%E1%BB%99i%20100000%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.045Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Chilled pandan green-rice sticky rice topped with creamy coconut ice cream and crunchy toasted coconut flakes.",
+    "descriptionVn": "Kem xôi cốm lá dứa mềm dẻo mát lạnh, kết hợp vị béo bùi của xôi nếp cốm và dừa tươi nạo giòn trên phố Phan Chu Trinh.",
+    "history": "Founded in 1958 on Trang Tien Street, this iconic ice cream parlor holds decades of shared Hanoi nostalgia with unchanged mung-bean, green-rice, and coconut flavors.",
+    "historyVn": "Mở cửa từ năm 1958 ngay số 35 Tràng Tiền, Kem Tràng Tiền là một phần ký ức tập thể của nhiều thế hệ người Hà Nội với hương vị cốm, đậu xanh, dừa và sữa đặc giản dị mà không đổi suốt hơn 6 thập kỷ."
+  },
+  {
+    "id": "place-65",
+    "pinNumber": 65,
+    "ownedName": "Quán Kem Xôi Thu Nga",
+    "featuredDish": "Kem xôi & Chè thập cẩm",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Quán Kem Xôi Thu Nga",
+    "address": "8 P. Hai Bà Trưng, Cửa Nam, Hà Nội",
+    "zone": "Lý Thường Kiệt",
+    "lat": 21.02334,
+    "lng": 105.85653,
+    "rawLat": 21.023340299999997,
+    "rawLng": 105.8565347,
+    "wasClamped": false,
+    "rating": 4,
+    "reviewCount": 639,
+    "googleReviewsText": "639 bài viết",
+    "googleCategory": "Cửa hàng kem",
+    "openHours": "09:00–23:00",
+    "phone": "+84 24 3936 6164",
+    "website": null,
+    "priceRange": "25.000 – 45.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Tráng miệng",
+      "Street Food"
+    ],
+    "mealTypes": [
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [
+      "Vegetarian Friendly"
+    ],
+    "dishes": [
+      "Tráng miệng",
+      "Kem xôi",
+      "Chè"
+    ],
+    "badges": [
+      "Hidden Gem",
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgCSnwE2V01NSFAcj7sYHSk0Fq8o6EmSTSumFS4Ad9ZRFIt-qHNA0oHccR9VLQ4yrk03QrI_JsScPu2pbXNIiJkw1xNLX8j7AJd4IY5eLo526J5Te8eeejwClnTLJoH3kwUV9mD=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgCSnwE2V01NSFAcj7sYHSk0Fq8o6EmSTSumFS4Ad9ZRFIt-qHNA0oHccR9VLQ4yrk03QrI_JsScPu2pbXNIiJkw1xNLX8j7AJd4IY5eLo526J5Te8eeejwClnTLJoH3kwUV9mD=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wizi8z_FNu6f4rbW60mYjBSf2LdXu5sF6874-XKxMI4mWdDpOixDJtEJOn9pqGlMvOi0rWUskPVWy6JoeVQggjsmmuudKuBiy1pbZDiTc6a_Pz_xDIBhFTSvBcOR4K2COuk-YcsLgitkX8=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgzyTD01vCpSCAJjPuE7ui09Ov3eN7bHWefy-lHTgp6760SeoA1ga6mbOo177Rpt1pGazUT4z4qkpOCCZU9NiXxwxgr-o-Wbw1tWRUjyokbwiYf4uSwf7FHOHCZv270_Xho2RTkifCCTTQ=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WhncbHBEAj0yKX3zupi5Fm-qxMyA01f3MdG8jnUqRY6a5IJJJRsJ0-RHrTbQsKcBerXrIl-QoXbPLxoUWi5PPv6nyEqXnq1KepIXKQ52gUi9WnqE9-9-f0zBJzYo0LEEJgYrxhD40WUj8NP=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Qu%C3%A1n%20Kem%20X%C3%B4i%20Thu%20Nga%208%20P.%20Hai%20B%C3%A0%20Tr%C6%B0ng%2C%20C%E1%BB%ADa%20Nam%2C%20H%C3%A0%20N%E1%BB%99i%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.045Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "A classic neighborhood dessert spot dishing up chewy sticky-rice ice cream and refreshing mixed sweet soups.",
+    "descriptionVn": "Quán kem xôi và chè thập cẩm lâu năm giá bình dân, vị mát ngọt vừa phải – điểm hẹn giải nhiệt quen thuộc chiều hè.",
+    "history": "Founded in 1958 on Trang Tien Street, this iconic ice cream parlor holds decades of shared Hanoi nostalgia with unchanged mung-bean, green-rice, and coconut flavors.",
+    "historyVn": "Mở cửa từ năm 1958 ngay số 35 Tràng Tiền, Kem Tràng Tiền là một phần ký ức tập thể của nhiều thế hệ người Hà Nội với hương vị cốm, đậu xanh, dừa và sữa đặc giản dị mà không đổi suốt hơn 6 thập kỷ."
+  },
+  {
+    "id": "place-66",
+    "pinNumber": 66,
+    "ownedName": "Kem Trứng Bà Khanh",
+    "featuredDish": "Cà phê trứng & Kem trứng béo ngậy",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Kem Trứng Bà Khanh",
+    "address": "55B P. Hai Bà Trưng, Cửa Nam, Hà Nội",
+    "zone": "Lý Thường Kiệt",
+    "lat": 21.02669,
+    "lng": 105.84428,
+    "rawLat": 21.0266889,
+    "rawLng": 105.8442797,
+    "wasClamped": false,
+    "rating": 3.8,
+    "reviewCount": 1071,
+    "googleReviewsText": "1.071 bài viết",
+    "googleCategory": "Quán cà phê",
+    "openHours": "09:00–22:00",
+    "phone": "+84 989 836 336",
+    "website": null,
+    "priceRange": "35.000 – 65.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Cafe",
+      "Tráng miệng",
+      "Specialty"
+    ],
+    "mealTypes": [
+      "Breakfast",
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [
+      "Vegetarian Friendly"
+    ],
+    "dishes": [
+      "Cà phê trứng",
+      "Tráng miệng"
+    ],
+    "badges": [
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhNnIjuBbwLxzVfo5CZaIPbUYAjZKt3bOngL2S7uXS5svSSCbPEWO440gaDzUHl3O-fCm3nu6gZwpSEHi8RlEgbh7IGPCdKVgvTzRSZdrvsOLGHQzTJfijG42rdEajTiB02FbTmwbIOU-Cj=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WhNnIjuBbwLxzVfo5CZaIPbUYAjZKt3bOngL2S7uXS5svSSCbPEWO440gaDzUHl3O-fCm3nu6gZwpSEHi8RlEgbh7IGPCdKVgvTzRSZdrvsOLGHQzTJfijG42rdEajTiB02FbTmwbIOU-Cj=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WhB_nkF2ga248mB5BzqsiltWrB0bwpLwq__ELILurl3AKz_jwATp0WV-AXWq5IleinIq15wOAed1tVGtZADm4FbWffT140_s7xHcz9zOoKAmqWVuO8fwc0M-f-4fZT5KTKV7Yqq=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgsJyuUdlpLkcqjVE1vf0_oNhhWsRQRTVgTdR3yGn1jdNyKuah-vIH0_hhb8QMYr4Mu5-e4l32GBwrzv0f-eQstIpYlwPZ_fNb13CL4E8VtUE9D7lcemHdWjtYPMq7ad9YW2PyR-_snEPLT=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wi70QZ463n91mIxD7i2c-UCo-TqQLNtFIMNyPDBGdqxki-t0L0ppJjTw8STsay5Jr7z30KIwzZ4NEbDGBMqwCNVlSImHq_ew6m8VUoCWFPF5AvYVlz5oSlNQjxRuvlhk8LwbqsAJoAnz-x9=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Kem%20Tr%E1%BB%A9ng%20B%C3%A0%20Khanh%2055B%20P.%20Hai%20B%C3%A0%20Tr%C6%B0ng%2C%20C%E1%BB%ADa%20Nam%2C%20H%C3%A0%20N%E1%BB%99i%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.045Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "Luscious whipped egg cream desserts and rich egg coffee beloved by locals on Hai Ba Trung.",
+    "descriptionVn": "Cà phê trứng và kem trứng đánh bông mịn béo ngậy, ngọt thơm dịu dàng – món tráng miệng “gây nghiện” trên phố Hai Bà Trưng.",
+    "history": "Invented in 1946 at Hanoi’s Metropole Hotel when Nguyen Van Giang whipped egg yolks as a creamy substitute during a fresh-milk shortage. Cafe Giang is counted among Hanoi’s historic “Four Pillars” of coffee.",
+    "historyVn": "Ra đời năm 1946 tại khách sạn Sofitel Legend Metropole Hà Nội khi cụ Nguyễn Văn Giảng sáng tạo dùng lòng đỏ trứng đánh bông thay sữa tươi thời khan hiếm. Quán Giảng nằm trong “tứ trụ” cà phê Hà Nội (Nhân – Nhĩ – Dĩ – Giảng)."
+  },
+  {
+    "id": "place-67",
+    "pinNumber": 67,
+    "ownedName": "Trà chanh nhà thờ",
+    "featuredDish": "Trà chanh hướng dương Nhà Thờ",
+    "forceReplaceFromLink": true,
+    "preferLocalImage": false,
+    "scrapedName": "Trà chanh nhà thờ",
+    "address": "26 P. Nhà Thờ, Hoàn Kiếm, Hà Nội",
+    "zone": "Nhà Thờ",
+    "lat": 21.02906,
+    "lng": 105.84962,
+    "rawLat": 21.0290595,
+    "rawLng": 105.8496213,
+    "wasClamped": false,
+    "rating": 3.6,
+    "reviewCount": 267,
+    "googleReviewsText": "267 bài viết",
+    "googleCategory": "Quán cà phê",
+    "openHours": "07:00–22:00",
+    "phone": "+84 904 585 226",
+    "website": null,
+    "priceRange": "20.000 – 40.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Cafe",
+      "Street Food"
+    ],
+    "mealTypes": [
+      "Lunch",
+      "Dinner"
+    ],
+    "dietary": [
+      "Vegan Options",
+      "Vegetarian Friendly"
+    ],
+    "dishes": [
+      "Trà chanh",
+      "Đồ uống"
+    ],
+    "badges": [
+      "Local Favorite"
+    ],
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8WirbYqMUUOwjobS5iRYf5B7S-ZK_G4ebwGKyn3Jv0CsiYGD4IDa-URNCaawH7ien117fQsFfTOxzAPH-SNKKwmq8dyntS0Uhrk-PlPwJrf2gWV5YvB6pijb0aPQYauil1wyzATg=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WirbYqMUUOwjobS5iRYf5B7S-ZK_G4ebwGKyn3Jv0CsiYGD4IDa-URNCaawH7ien117fQsFfTOxzAPH-SNKKwmq8dyntS0Uhrk-PlPwJrf2gWV5YvB6pijb0aPQYauil1wyzATg=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8Wj7TMQZNRQWUNyAdryTAKrpd8om8A3cR8M1hAHW8xnYNK1YQxEuIsKGQ7dQWIXmRhrwBJdXYYJoBrOmbDMWNrDwmrkAjHrdtGA_JBMH6u7fIDNQORN64g5CpIXi8TTKDSsfZM0eHabTEyY=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WgLPoaCwvgU49xVugR2T7195frP1m-5RKcCkXed5YUArZdmTll8Jr-uUkL3EHvFez37BMRNjUA7-HdbtK7a1j6c4jjduNGOXvI_IyRbGyT3x5b_T8KY6tAJoXg3DaCpeYQPVd4aWz6sBT3_=w800-h500-k-no",
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WiHKGMuQEYwx44Ru6cRW6_ff4oxXCmMTnbAwjmpQW-sOwxTMiefNGkYgJ8hV6RYo3CdUUfhCMnrgRhF81OW-9rVlGsVpfsELWtstNYf90ojtn-OqKkxAFO2x9GGBDoTbTOwn31pHKJuogNd=w800-h500-k-no"
+    ],
+    "recentReviews": [],
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Tr%C3%A0%20chanh%20nh%C3%A0%20th%E1%BB%9D%2026%20P.%20Nh%C3%A0%20Th%E1%BB%9D%2C%20Ho%C3%A0n%20Ki%E1%BA%BFm%2C%20H%C3%A0%20N%E1%BB%99i%2C%20Vi%E1%BB%87t%20Nam",
+    "scrapedAt": "2026-12-25T03:21:04.045Z",
+    "scraperEngine": "firecrawl-maps",
+    "description": "The quintessential Hanoi sidewalk hangout: bright iced lemon tea and roasted sunflower seeds in front of St. Joseph’s Cathedral.",
+    "descriptionVn": "Trà chanh vỉa hè chua ngọt mát lạnh kèm đĩa hướng dương rang thơm, nét văn hóa tụ tập buổi tối đặc trưng trước Nhà Thờ Lớn.",
+    "history": "Gathering on tiny plastic stools for iced lemon tea in front of 1886-built St. Joseph’s Cathedral became an iconic Hanoi youth ritual in the late 2000s.",
+    "historyVn": "Văn hóa “trà chanh chém gió” trước mặt tiền Nhà Thờ Lớn (xây năm 1886) bùng lên mạnh mẽ từ cuối thập niên 2000, trở thành nét sinh hoạt cộng đồng đặc trưng của giới trẻ Hà Nội."
   }
 ]

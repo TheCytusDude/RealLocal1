@@ -61,8 +61,8 @@ export function selectStickyStackPlaces(
   limit = STICKY_STACK_MAX_CARDS
 ): Place[] {
   const active = places.filter((p) => !p.isPlaceholder && Boolean(p.name.trim()));
-  return [...active]
-    .sort((a, b) => {
+  return active
+    .toSorted((a, b) => {
       if (b.rating !== a.rating) return b.rating - a.rating;
       return b.reviewsCount - a.reviewsCount;
     })

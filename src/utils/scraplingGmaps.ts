@@ -39,6 +39,10 @@ export interface ScrapedGmapsPlace {
   dietary?: string[];
   dishes?: string[];
   badges?: string[];
+  description?: string;
+  descriptionVn?: string;
+  history?: string;
+  historyVn?: string;
   simpleMacros?: SimpleFoodMacros;
   imageUrl?: string | null;
   images?: string[];

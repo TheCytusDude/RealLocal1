@@ -453,6 +453,77 @@ export default function App() {
       });
     }
 
+    // Also seed any additional verified places from SCRAPED_OWNED_PLACES beyond INITIAL_PLACES
+    for (const sp of SCRAPED_OWNED_PLACES) {
+      if (!sp.id || baseMap.has(sp.id) || RETIRED_PLACE_IDS.has(sp.id) || sp.pinNumber === 15) {
+        continue;
+      }
+      const lat = typeof sp.lat === 'number' && Number.isFinite(sp.lat) ? sp.lat : 21.0285;
+      const lng = typeof sp.lng === 'number' && Number.isFinite(sp.lng) ? sp.lng : 105.8525;
+      const ratingVal = typeof sp.rating === 'number' && sp.rating > 0 ? sp.rating : 4.3;
+      const reviewVal = typeof sp.reviewCount === 'number' ? sp.reviewCount : 0;
+      const placeName = sp.ownedName || sp.scrapedName || sp.id;
+      const featuredDish = sp.featuredDish || placeName;
+      const priceLv = (
+        sp.priceLevel === 1 || sp.priceLevel === 2 || sp.priceLevel === 3 ? sp.priceLevel : 2
+      ) as Place['priceLevel'];
+      const zoneVal = (sp.zone || 'Old Quarter') as Place['zone'];
+      const mealsVal = (
+        Array.isArray(sp.mealTypes) && sp.mealTypes.length > 0 ? sp.mealTypes : ['Lunch', 'Dinner']
+      ) as Place['meals'];
+      const cuisinesVal =
+        Array.isArray(sp.cuisines) && sp.cuisines.length > 0
+          ? sp.cuisines
+          : ['Vietnamese', 'Street Food'];
+      const dietaryVal = Array.isArray(sp.dietary) ? sp.dietary : [];
+      const badgesVal = Array.isArray(sp.badges) ? sp.badges : [];
+      const dishesVal = Array.isArray(sp.dishes) ? sp.dishes : undefined;
+
+      const seeded: Place = {
+        id: sp.id,
+        name: placeName,
+        featuredDish,
+        vietnameseDish: featuredDish,
+        description: sp.description || undefined,
+        descriptionVn: sp.descriptionVn || undefined,
+        history: sp.history || undefined,
+        historyVn: sp.historyVn || undefined,
+        address: sp.address || 'Hoàn Kiếm, Hà Nội',
+        zone: zoneVal,
+        avgRating: ratingVal,
+        rating: ratingVal,
+        reviewCount: reviewVal,
+        reviewsCount: reviewVal,
+        meals: mealsVal,
+        cuisines: cuisinesVal,
+        dietary: dietaryVal,
+        dishes: dishesVal,
+        badges: badgesVal,
+        coordinates: { x: 50, y: 50 },
+        geoCoordinates: { lat, lng },
+        topQuote: '',
+        imageUrl: sp.imageUrl || DEFAULT_GMAPS_SPOT_IMAGE,
+        images: Array.isArray(sp.images) ? sp.images : [],
+        imagePrompt: `${placeName} ${featuredDish} Hanoi`,
+        pinNumber: typeof sp.pinNumber === 'number' ? sp.pinNumber : baseMap.size + 1,
+        priceLevel: priceLv,
+        openHours: sp.openHours || undefined,
+        priceRange: sp.priceRange || undefined,
+        phone: sp.phone || undefined,
+        website: sp.website || undefined,
+        googleCategory: sp.googleCategory || undefined,
+        googleReviewsText: sp.googleReviewsText || undefined,
+        googleMapsUrl: sp.googleMapsUrl || undefined,
+        isPlaceholder: false
+      };
+
+      baseMap.set(sp.id, {
+        ...seeded,
+        embedMapUrl: getPlaceEmbedMapUrl(seeded),
+        googleMapsUrl: seeded.googleMapsUrl || buildGoogleMapsPlaceUrl(seeded)
+      });
+    }
+
     for (const p of firestorePlaces) {
       if (RETIRED_PLACE_IDS.has(p.id) || p.pinNumber === 15) continue;
       const existingCanonical = baseMap.get(p.id);
@@ -536,6 +607,10 @@ export default function App() {
       if (placeUserRevs.length === 0) {
         return {
           ...p,
+          description: p.description || scrapedMatch?.description || undefined,
+          descriptionVn: p.descriptionVn || scrapedMatch?.descriptionVn || undefined,
+          history: p.history || scrapedMatch?.history || undefined,
+          historyVn: p.historyVn || scrapedMatch?.historyVn || undefined,
           pinNumber: resolvedPinNumber,
           imageUrl: resolvedImage,
           embedMapUrl,
@@ -549,6 +624,10 @@ export default function App() {
       );
       return {
         ...p,
+        description: p.description || scrapedMatch?.description || undefined,
+        descriptionVn: p.descriptionVn || scrapedMatch?.descriptionVn || undefined,
+        history: p.history || scrapedMatch?.history || undefined,
+        historyVn: p.historyVn || scrapedMatch?.historyVn || undefined,
         pinNumber: resolvedPinNumber,
         imageUrl: resolvedImage,
         embedMapUrl,
@@ -576,7 +655,7 @@ export default function App() {
       }
     }
 
-    const sortedFirestore = [...firestoreReviews].sort(
+    const sortedFirestore = firestoreReviews.toSorted(
       (a, b) => (b.createdAtMs ?? 0) - (a.createdAtMs ?? 0)
     );
     const liveScraped = buildLiveScrapedReviews(places);
