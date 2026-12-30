@@ -31,7 +31,8 @@ import {
   translateMealLabel,
   translateCuisineLabel,
   translateDietaryLabel,
-  formatZoneOptionLabel
+  formatZoneOptionLabel,
+  toSentenceCaseLabel
 } from '../utils/i18n';
 import { MOTION_CURVE_OUT_EXPO, SPRING_SNAPPY } from '../utils/motion';
 
@@ -250,14 +251,14 @@ export function FilterBar({
   if (filters.meal) {
     activePills.push({
       key: 'meal',
-      label: translateMealLabel(filters.meal, lang),
+      label: toSentenceCaseLabel(translateMealLabel(filters.meal, lang), lang),
       onClear: () => onFilterChange({ ...filters, meal: null })
     });
   }
   if (filters.cuisine) {
     activePills.push({
       key: 'cuisine',
-      label: translateCuisineLabel(filters.cuisine, lang),
+      label: toSentenceCaseLabel(translateCuisineLabel(filters.cuisine, lang), lang),
       onClear: () => onFilterChange({ ...filters, cuisine: null })
     });
   }
@@ -313,7 +314,7 @@ export function FilterBar({
   if (filters.dietary) {
     activePills.push({
       key: 'dietary',
-      label: translateDietaryLabel(filters.dietary, lang),
+      label: toSentenceCaseLabel(translateDietaryLabel(filters.dietary, lang), lang),
       onClear: () => onFilterChange({ ...filters, dietary: null })
     });
   }
@@ -335,15 +336,15 @@ export function FilterBar({
   return (
     <section
       id="filter-section"
-      className="w-full bg-white border-b border-[#dde5e0]"
+      className="w-full bg-[var(--bg-surface)] border-b border-[var(--border-subtle)]"
     >
-      <div className="max-w-7xl mx-auto px-4 md:px-6 py-2.5 flex flex-col gap-2">
+      <div className="max-w-7xl mx-auto px-4 md:px-6 py-3 flex flex-col gap-2.5">
         {/* Status segmented control shown ONLY when blank/open slots exist */}
         {openSlotCount > 0 && (
           <div
             role="group"
             aria-label="Filter by spot status"
-            className="cc-capsule-track grid grid-cols-3 sm:inline-flex w-fit p-1 rounded-xl bg-[#f3eae5] border border-[#e3d9d3] gap-1 shrink-0"
+            className="cc-capsule-track grid grid-cols-3 sm:inline-flex w-fit p-1 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] gap-1 shrink-0"
           >
             {(
               [
@@ -360,10 +361,10 @@ export function FilterBar({
                   data-testid={`status-filter-${opt.value}`}
                   aria-pressed={isActive}
                   onClick={() => handleStatusChange(opt.value)}
-                  className={`relative btn-tactile min-h-[36px] px-3 py-1 rounded-lg text-xs font-bold whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer tabular-nums ${
+                  className={`relative btn-tactile rl-btn-sm rounded-lg whitespace-nowrap flex items-baseline justify-center gap-1.5 cursor-pointer tabular-nums ${
                     isActive
-                      ? 'text-white'
-                      : 'text-[#3d4a41] hover:text-[#141a17] hover:bg-white/70'
+                      ? 'text-[var(--brand-on-primary)] font-semibold'
+                      : 'text-[var(--ink-body)] font-normal hover:text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]'
                   }`}
                 >
                   {isActive && (
@@ -371,13 +372,13 @@ export function FilterBar({
                       layoutId="status-filter-pill"
                       transition={shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY}
                       aria-hidden="true"
-                      className="absolute inset-0 rounded-lg bg-[#006d43] shadow-xs"
+                      className="absolute inset-0 rounded-lg bg-[var(--brand-primary)] shadow-layered-sm"
                     />
                   )}
                   <span className="relative z-10">{opt.label}</span>
                   <span
-                    className={`relative z-10 text-[11px] font-semibold ${
-                      isActive ? 'text-white/90' : 'text-[#525e55]'
+                    className={`relative z-10 text-xs font-normal ${
+                      isActive ? 'text-[var(--brand-on-primary)]/90' : 'text-[var(--ink-muted)]'
                     }`}
                   >
                     {opt.count}
@@ -388,24 +389,24 @@ export function FilterBar({
           </div>
         )}
 
-        {/* Single Unified Toolbar: Segmented Toggle Group + Sort + Filters */}
-        <div className="flex items-center justify-between gap-2">
+        {/* Single Unified Toolbar: Segmented Toggle Group + Sort (labeled) + Filters */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div
             data-testid="quick-food-strip"
             role="group"
             aria-label={t.signatureDish}
-            className="relative scroll-edge-fade-x flex-1 min-w-0 overflow-x-auto no-scrollbar pr-4"
+            className="relative scroll-edge-fade-x w-full md:flex-1 md:min-w-0 overflow-x-auto no-scrollbar pr-4 pb-0.5"
           >
-            <div className="inline-flex items-center p-1 rounded-full bg-[#f2f5f3] border border-[#e3eae5] gap-0.5">
+            <div className="inline-flex items-center p-1 rounded-full bg-[var(--bg-subtle)] border border-[var(--border-subtle)] gap-0.5">
               <button
                 type="button"
                 data-testid="quick-food-all"
                 aria-pressed={!hasFoodFilter}
                 onClick={handleClearFoodFilters}
-                className={`btn-tactile shrink-0 min-h-[30px] px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${
+                className={`btn-tactile rl-btn-sm shrink-0 rounded-full whitespace-nowrap cursor-pointer transition-colors ${
                   !hasFoodFilter
-                    ? 'bg-[#006d43] text-white shadow-xs'
-                    : 'text-[#3d4a41] hover:text-[#141a17]'
+                    ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)] font-semibold shadow-layered-sm'
+                    : 'text-[var(--ink-body)] font-normal hover:text-[var(--ink-primary)]'
                 }`}
               >
                 {lang === 'vn' ? 'Tất cả' : 'All'}
@@ -420,10 +421,10 @@ export function FilterBar({
                     data-testid={`quick-dish-${dish}`}
                     aria-pressed={isActive}
                     onClick={() => handleDishToggle(dish)}
-                    className={`btn-tactile shrink-0 min-h-[30px] px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${
+                    className={`btn-tactile rl-btn-sm shrink-0 rounded-full whitespace-nowrap cursor-pointer transition-colors ${
                       isActive
-                        ? 'bg-[#006d43] text-white shadow-xs'
-                        : 'text-[#3d4a41] hover:text-[#141a17]'
+                        ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)] font-semibold shadow-layered-sm'
+                        : 'text-[var(--ink-body)] font-normal hover:text-[var(--ink-primary)]'
                     }`}
                   >
                     {dish}
@@ -436,10 +437,10 @@ export function FilterBar({
                 data-testid="quick-dietary-Vegetarian Friendly"
                 aria-pressed={filters.dietary === 'Vegetarian Friendly'}
                 onClick={() => handleDietaryToggle('Vegetarian Friendly')}
-                className={`btn-tactile shrink-0 min-h-[30px] px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer transition-colors ${
+                className={`btn-tactile rl-btn-sm shrink-0 rounded-full whitespace-nowrap cursor-pointer transition-colors ${
                   filters.dietary === 'Vegetarian Friendly'
-                    ? 'bg-[#006d43] text-white shadow-xs'
-                    : 'text-[#3d4a41] hover:text-[#141a17]'
+                    ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)] font-semibold shadow-layered-sm'
+                    : 'text-[var(--ink-body)] font-normal hover:text-[var(--ink-primary)]'
                 }`}
               >
                 {lang === 'vn' ? 'Chay' : 'Vegetarian'}
@@ -447,26 +448,30 @@ export function FilterBar({
             </div>
           </div>
 
-          {/* Right: Compact Sort + Filters + Clear */}
-          <div className="flex items-center gap-1.5 shrink-0">
-            <div className="relative flex items-center gap-1 bg-[#f2f5f3] border border-[#e3eae5] rounded-full px-2.5 min-h-[36px] focus-within:border-[#007a4b]">
-              <ArrowUpDown aria-hidden="true" className="w-3.5 h-3.5 text-[#006d43] shrink-0" />
-              <label htmlFor="directory-sort-select" className="sr-only">
-                {t.sortFeatured}
-              </label>
-              <select
-                id="directory-sort-select"
-                aria-label={t.sortFeatured}
-                data-testid="sort-select"
-                value={filters.sortBy ?? 'default'}
-                onChange={(e) => handleSortChange(e.target.value as SortOption)}
-                className="max-w-[96px] sm:max-w-none bg-transparent text-xs font-bold text-[#141a17] focus:outline-none cursor-pointer py-1 truncate"
+          {/* Right: Labeled Sort + Filters + Reset */}
+          <div className="flex items-end justify-between md:justify-end gap-2 w-full md:w-auto shrink-0">
+            <div className="flex flex-col gap-1 flex-1 md:flex-none min-w-0">
+              <label
+                htmlFor="directory-sort-select"
+                className="text-xs font-medium text-[var(--ink-muted)] leading-none pl-1"
               >
-                <option value="default">{lang === 'vn' ? 'Nổi bật' : 'Featured'}</option>
-                <option value="rating-desc">{t.sortRating}</option>
-                <option value="reviews-desc">{t.sortReviews}</option>
-                <option value="price-asc">{t.sortPrice}</option>
-              </select>
+                {lang === 'vn' ? 'Sắp xếp' : 'Sort by'}
+              </label>
+              <div className="relative flex items-center gap-1.5 bg-[var(--bg-subtle)] border border-[var(--border-subtle)] rounded-full px-3 min-h-[36px] focus-within:border-[var(--brand-primary)]">
+                <ArrowUpDown aria-hidden="true" className="w-3.5 h-3.5 text-[var(--brand-primary)] shrink-0" />
+                <select
+                  id="directory-sort-select"
+                  data-testid="sort-select"
+                  value={filters.sortBy ?? 'default'}
+                  onChange={(e) => handleSortChange(e.target.value as SortOption)}
+                  className="w-full md:w-auto bg-transparent text-xs font-normal text-[var(--ink-primary)] focus:outline-none cursor-pointer py-1 truncate"
+                >
+                  <option value="default">{lang === 'vn' ? 'Nổi bật' : 'Featured'}</option>
+                  <option value="rating-desc">{t.sortRating}</option>
+                  <option value="reviews-desc">{t.sortReviews}</option>
+                  <option value="price-asc">{t.sortPrice}</option>
+                </select>
+              </div>
             </div>
 
             <button
@@ -474,10 +479,10 @@ export function FilterBar({
               data-testid="more-filters-btn"
               aria-expanded={drawerOpen}
               onClick={() => setDrawerOpen((prev) => !prev)}
-              className={`btn-tactile min-h-[36px] px-3 py-1 rounded-full border text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer shrink-0 transition-colors ${
+              className={`btn-tactile rl-btn-md rounded-full border flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer shrink-0 transition-colors ${
                 drawerOpen || drawerActiveCount > 0
-                  ? 'bg-[#e8f6ef] border-[#007a4b] text-[#006d43]'
-                  : 'bg-[#f2f5f3] border-[#e3eae5] text-[#141a17] hover:bg-[#e7ede9]'
+                  ? 'bg-[var(--brand-soft-bg)] border-[var(--brand-soft-border)] text-[var(--brand-soft-ink)] font-semibold'
+                  : 'bg-[var(--bg-subtle)] border-[var(--border-subtle)] text-[var(--ink-primary)] font-normal hover:bg-[var(--border-subtle)]'
               }`}
             >
               <SlidersHorizontal aria-hidden="true" className="w-3.5 h-3.5" />
@@ -485,7 +490,7 @@ export function FilterBar({
               {drawerActiveCount > 0 && (
                 <span
                   data-testid="filters-count-badge"
-                  className="px-1.5 py-0.5 rounded-full bg-[#006d43] text-white text-[10px] font-extrabold tabular-nums leading-none"
+                  className="px-1.5 py-0.5 rounded-full bg-[var(--brand-primary)] text-[var(--brand-on-primary)] text-[11px] font-semibold tabular-nums leading-none"
                 >
                   {drawerActiveCount}
                 </span>
@@ -504,7 +509,7 @@ export function FilterBar({
                 data-testid="clear-filters-btn"
                 aria-label={t.clear}
                 onClick={onResetFilters}
-                className="btn-tactile min-h-[36px] px-2.5 py-1 rounded-full text-xs font-bold text-[#006d43] hover:bg-[#f2f5f3] flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer shrink-0"
+                className="btn-tactile rl-btn-md rounded-full text-[var(--brand-accent)] hover:bg-[var(--brand-soft-bg)] font-medium flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer shrink-0"
               >
                 <RotateCcw aria-hidden="true" className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">{t.clear}</span>
@@ -524,9 +529,9 @@ export function FilterBar({
               transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: MOTION_CURVE_OUT_EXPO }}
               className="overflow-hidden"
             >
-              <div className="flex items-center justify-between gap-3 flex-wrap pt-1.5 border-t border-[#eaf0ec]">
+              <div className="flex items-center justify-between gap-3 flex-wrap pt-2 border-t border-[var(--border-subtle)]">
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-xs font-bold text-[#525e55] mr-1 tabular-nums">
+                  <span className="text-xs font-normal text-[var(--ink-muted)] mr-1 tabular-nums">
                     {matchingCount} {matchingCount === 1 ? t.resultSingular : t.resultPlural}:
                   </span>
                   {activePills.map((pill) => (
@@ -535,7 +540,7 @@ export function FilterBar({
                       type="button"
                       aria-label={`${lang === 'vn' ? 'Bỏ lọc' : 'Remove filter'}: ${pill.label}`}
                       onClick={pill.onClear}
-                      className="btn-tactile inline-flex items-center gap-1 min-h-[30px] px-2.5 py-1 rounded-full bg-[#e8f6ef] text-[#006d43] hover:bg-[#d5efe2] text-xs font-bold whitespace-nowrap cursor-pointer"
+                      className="btn-tactile rl-btn-sm inline-flex items-center gap-1 rounded-full bg-[var(--brand-soft-bg)] text-[var(--brand-soft-ink)] border border-[var(--brand-soft-border)] hover:bg-[var(--brand-soft-bg-hover)] font-medium whitespace-nowrap cursor-pointer"
                     >
                       <span>{pill.label}</span>
                       <X aria-hidden="true" className="w-3.5 h-3.5" />
@@ -559,23 +564,21 @@ export function FilterBar({
               transition={{ duration: shouldReduceMotion ? 0 : 0.24, ease: MOTION_CURVE_OUT_EXPO }}
               className="overflow-hidden"
             >
-              <div className="pt-3 pb-1 border-t border-[#e5ece7] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div className="pt-4 pb-2 border-t border-[var(--border-subtle)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {/* Column 1: Zone, Signature Dishes & Meal Periods */}
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-6">
                 <div className="flex flex-col gap-2">
-                  <span className="text-xs font-bold text-[#525e55]">{t.zoneChipPrefix}</span>
-                  <div className="relative flex items-center gap-2 bg-[#f2f5f3] border border-[#e3eae5] rounded-full px-3 min-h-[38px] focus-within:border-[#007a4b]">
-                    <MapPin aria-hidden="true" className="w-3.5 h-3.5 text-[#006d43] shrink-0" />
-                    <label htmlFor="zone-filter-select" className="sr-only">
-                      {t.allZones}
-                    </label>
+                  <label htmlFor="zone-filter-select" className="text-xs font-semibold text-[var(--ink-primary)]">
+                    {t.zoneChipPrefix}
+                  </label>
+                  <div className="relative flex items-center gap-2 bg-[var(--bg-subtle)] border border-[var(--border-subtle)] rounded-full px-3.5 min-h-[38px] focus-within:border-[var(--brand-primary)]">
+                    <MapPin aria-hidden="true" className="w-3.5 h-3.5 text-[var(--brand-primary)] shrink-0" />
                     <select
                       id="zone-filter-select"
                       data-testid="zone-filter-select"
-                      aria-label={t.allZones}
                       value={filters.zone}
                       onChange={(e) => handleZoneChange(e.target.value as 'all' | Zone)}
-                      className="w-full bg-transparent text-xs font-bold text-[#141a17] focus:outline-none cursor-pointer py-1"
+                      className="w-full bg-transparent text-xs font-normal text-[var(--ink-primary)] focus:outline-none cursor-pointer py-1"
                     >
                       <option value="all">{t.allZones}</option>
                       {ALL_ZONES.map((z) => (
@@ -588,7 +591,7 @@ export function FilterBar({
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <span className="text-xs font-bold text-[#525e55]">{t.signatureDish}</span>
+                  <span className="text-xs font-semibold text-[var(--ink-primary)]">{t.signatureDish}</span>
                   <div className="flex flex-wrap gap-1.5">
                     {dishOptions.map((d) => (
                       <button
@@ -597,20 +600,20 @@ export function FilterBar({
                         data-testid={`dish-filter-${d.val}`}
                         aria-pressed={filters.dish === d.val}
                         onClick={() => handleDishToggle(d.val)}
-                        className={`btn-tactile min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
+                        className={`btn-tactile rl-btn-sm rounded-lg whitespace-nowrap cursor-pointer ${
                           filters.dish === d.val
-                            ? 'bg-[#006d43] text-white shadow-xs'
-                            : 'bg-[#f2f5f3] text-[#3d4a41] hover:bg-[#e5ece7]'
+                            ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)] font-semibold shadow-layered-sm'
+                            : 'bg-[var(--bg-subtle)] text-[var(--ink-body)] font-normal hover:bg-[var(--border-subtle)]'
                         }`}
                       >
-                        {d.label}
+                        {toSentenceCaseLabel(d.label, lang)}
                       </button>
                     ))}
                   </div>
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <span className="text-xs font-bold text-[#525e55]">{t.mealPeriodsGroup}</span>
+                  <span className="text-xs font-semibold text-[var(--ink-primary)]">{t.mealPeriodsGroup}</span>
                   <div className="flex flex-wrap gap-1.5">
                     {MEAL_OPTIONS.map((meal) => (
                       <button
@@ -619,13 +622,13 @@ export function FilterBar({
                         data-testid={`meal-filter-${meal}`}
                         aria-pressed={filters.meal === meal}
                         onClick={() => handleMealToggle(meal)}
-                        className={`btn-tactile min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
+                        className={`btn-tactile rl-btn-sm rounded-lg whitespace-nowrap cursor-pointer ${
                           filters.meal === meal
-                            ? 'bg-[#006d43] text-white shadow-xs'
-                            : 'bg-[#f2f5f3] text-[#3d4a41] hover:bg-[#e5ece7]'
+                            ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)] font-semibold shadow-layered-sm'
+                            : 'bg-[var(--bg-subtle)] text-[var(--ink-body)] font-normal hover:bg-[var(--border-subtle)]'
                         }`}
                       >
-                        {translateMealLabel(meal, lang)}
+                        {toSentenceCaseLabel(translateMealLabel(meal, lang), lang)}
                       </button>
                     ))}
                   </div>
@@ -633,9 +636,9 @@ export function FilterBar({
               </div>
 
               {/* Column 2: Expanded Cuisines & Dietary */}
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-6">
                 <div className="flex flex-col gap-2">
-                  <span className="text-xs font-bold text-[#525e55]">{t.cuisineGroup}</span>
+                  <span className="text-xs font-semibold text-[var(--ink-primary)]">{t.cuisineGroup}</span>
                   <div className="flex flex-wrap gap-1.5">
                     {CUISINE_OPTIONS.map((cuisine) => (
                       <button
@@ -644,20 +647,20 @@ export function FilterBar({
                         data-testid={`cuisine-filter-${cuisine}`}
                         aria-pressed={filters.cuisine === cuisine}
                         onClick={() => handleCuisineToggle(cuisine)}
-                        className={`btn-tactile min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
+                        className={`btn-tactile rl-btn-sm rounded-lg whitespace-nowrap cursor-pointer ${
                           filters.cuisine === cuisine
-                            ? 'bg-[#006d43] text-white shadow-xs'
-                            : 'bg-[#f2f5f3] text-[#3d4a41] hover:bg-[#e5ece7]'
+                            ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)] font-semibold shadow-layered-sm'
+                            : 'bg-[var(--bg-subtle)] text-[var(--ink-body)] font-normal hover:bg-[var(--border-subtle)]'
                         }`}
                       >
-                        {translateCuisineLabel(cuisine, lang)}
+                        {toSentenceCaseLabel(translateCuisineLabel(cuisine, lang), lang)}
                       </button>
                     ))}
                   </div>
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <span className="text-xs font-bold text-[#525e55]">{t.dietary}</span>
+                  <span className="text-xs font-semibold text-[var(--ink-primary)]">{t.dietary}</span>
                   <div className="flex flex-wrap gap-1.5">
                     {DIETARY_OPTIONS.map((dietary) => (
                       <button
@@ -666,13 +669,13 @@ export function FilterBar({
                         data-testid={`dietary-filter-${dietary}`}
                         aria-pressed={filters.dietary === dietary}
                         onClick={() => handleDietaryToggle(dietary)}
-                        className={`btn-tactile min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
+                        className={`btn-tactile rl-btn-sm rounded-lg whitespace-nowrap cursor-pointer ${
                           filters.dietary === dietary
-                            ? 'bg-[#006d43] text-white shadow-xs'
-                            : 'bg-[#f2f5f3] text-[#3d4a41] hover:bg-[#e5ece7]'
+                            ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)] font-semibold shadow-layered-sm'
+                            : 'bg-[var(--bg-subtle)] text-[var(--ink-body)] font-normal hover:bg-[var(--border-subtle)]'
                         }`}
                       >
-                        {translateDietaryLabel(dietary, lang)}
+                        {toSentenceCaseLabel(translateDietaryLabel(dietary, lang), lang)}
                       </button>
                     ))}
                   </div>
@@ -680,12 +683,12 @@ export function FilterBar({
               </div>
 
               {/* Column 3: Real-Time Price Budget, Food Macros & Rating/Badges */}
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-6">
                 {/* Price Tier + Real-Time VND Budget Cap */}
                 <div className="flex flex-col gap-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-[#525e55]">{t.priceBudget}</span>
-                    <span className="text-[11px] font-extrabold text-[#006d43] tabular-nums">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="text-xs font-semibold text-[var(--ink-primary)]">{t.priceBudget}</span>
+                    <span className="text-xs font-normal text-[var(--brand-accent)] tabular-nums">
                       {typeof filters.maxPriceVnd === 'number' && filters.maxPriceVnd > 0
                         ? `≤ ${formatVndCompact(filters.maxPriceVnd, lang)}`
                         : t.maxBudgetAny}
@@ -699,10 +702,10 @@ export function FilterBar({
                         data-testid={`price-filter-${level}`}
                         aria-pressed={filters.priceLevel === level}
                         onClick={() => handlePriceToggle(level)}
-                        className={`btn-tactile min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
+                        className={`btn-tactile rl-btn-sm rounded-lg whitespace-nowrap cursor-pointer ${
                           filters.priceLevel === level
-                            ? 'bg-[#006d43] text-white shadow-xs'
-                            : 'bg-[#f2f5f3] text-[#3d4a41] hover:bg-[#e5ece7]'
+                            ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)] font-semibold shadow-layered-sm'
+                            : 'bg-[var(--bg-subtle)] text-[var(--ink-body)] font-normal hover:bg-[var(--border-subtle)]'
                         }`}
                       >
                         {getPriceLabel(level)}
@@ -710,7 +713,7 @@ export function FilterBar({
                     ))}
                   </div>
 
-                  {/* Quick VND Caps + Precision Slider */}
+                  {/* Quick VND Caps + Labeled Precision Slider */}
                   <div className="flex flex-wrap gap-1.5 pt-0.5">
                     {QUICK_BUDGET_CAPS.map((cap) => {
                       const active = filters.maxPriceVnd === cap;
@@ -726,10 +729,10 @@ export function FilterBar({
                               maxPriceVnd: active ? null : cap
                             })
                           }
-                          className={`btn-tactile min-h-[30px] px-2 py-0.5 rounded-lg text-[11px] font-bold tabular-nums cursor-pointer ${
+                          className={`btn-tactile rl-btn-sm rounded-lg tabular-nums cursor-pointer ${
                             active
-                              ? 'bg-[#141a17] text-white'
-                              : 'bg-white border border-[#dde5e0] text-[#3d4a41] hover:bg-[#f2f5f3]'
+                              ? 'bg-[var(--slate-900)] text-[#edf2f9] font-semibold'
+                              : 'bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--ink-body)] font-normal hover:bg-[var(--bg-subtle)]'
                           }`}
                         >
                           ≤ {formatVndCompact(cap, lang)}
@@ -737,8 +740,8 @@ export function FilterBar({
                       );
                     })}
                   </div>
-                  <div className="flex items-center gap-2 pt-0.5">
-                    <label htmlFor="budget-cap-slider" className="sr-only">
+                  <div className="flex flex-col gap-1 pt-1">
+                    <label htmlFor="budget-cap-slider" className="text-xs font-medium text-[var(--ink-muted)]">
                       {t.maxBudgetLabel}
                     </label>
                     <input
@@ -756,14 +759,14 @@ export function FilterBar({
                           maxPriceVnd: val >= 300000 ? null : val
                         });
                       }}
-                      className="flex-1 accent-[#006d43] cursor-pointer h-1.5"
+                      className="w-full accent-[var(--brand-primary)] cursor-pointer h-1.5"
                     />
                   </div>
                 </div>
 
                 {/* Expanded Food Macros + Precision Calorie / Protein Sliders */}
                 <div className="flex flex-col gap-2">
-                  <span className="text-xs font-bold text-[#525e55]">{t.macroFocus}</span>
+                  <span className="text-xs font-semibold text-[var(--ink-primary)]">{t.macroFocus}</span>
                   <div className="flex flex-wrap gap-1.5">
                     {MACRO_FOCUS_OPTIONS.map((focus) => (
                       <button
@@ -772,10 +775,10 @@ export function FilterBar({
                         data-testid={`macro-filter-${focus}`}
                         aria-pressed={filters.macroFocus === focus}
                         onClick={() => handleMacroToggle(focus)}
-                        className={`btn-tactile min-h-[34px] px-2.5 py-1 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer ${
+                        className={`btn-tactile rl-btn-sm rounded-lg whitespace-nowrap cursor-pointer ${
                           filters.macroFocus === focus
-                            ? 'bg-[#006d43] text-white shadow-xs'
-                            : 'bg-[#f2f5f3] text-[#3d4a41] hover:bg-[#e5ece7]'
+                            ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)] font-semibold shadow-layered-sm'
+                            : 'bg-[var(--bg-subtle)] text-[var(--ink-body)] font-normal hover:bg-[var(--border-subtle)]'
                         }`}
                       >
                         {getMacroLabel(focus)}
@@ -784,12 +787,12 @@ export function FilterBar({
                   </div>
 
                   <div className="grid grid-cols-2 gap-2.5 pt-1">
-                    <div className="p-2 rounded-xl bg-[#f2f5f3] border border-[#dde5e0] flex flex-col gap-1">
-                      <div className="flex items-center justify-between text-[11px]">
-                        <label htmlFor="max-calories-slider" className="font-bold text-[#525e55]">
+                    <div className="p-2.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] flex flex-col gap-1.5">
+                      <div className="flex items-baseline justify-between text-xs gap-1">
+                        <label htmlFor="max-calories-slider" className="font-medium text-[var(--ink-muted)]">
                           {t.maxCaloriesLabel}
                         </label>
-                        <span className="font-extrabold text-[#141a17] tabular-nums">
+                        <span className="font-semibold text-[var(--ink-primary)] tabular-nums">
                           {filters.maxCalories ? `≤ ${filters.maxCalories}` : '∞'}
                         </span>
                       </div>
@@ -808,16 +811,16 @@ export function FilterBar({
                             maxCalories: val >= 800 ? null : val
                           });
                         }}
-                        className="w-full accent-[#006d43] cursor-pointer h-1.5"
+                        className="w-full accent-[var(--brand-primary)] cursor-pointer h-1.5"
                       />
                     </div>
 
-                    <div className="p-2 rounded-xl bg-[#f2f5f3] border border-[#dde5e0] flex flex-col gap-1">
-                      <div className="flex items-center justify-between text-[11px]">
-                        <label htmlFor="min-protein-slider" className="font-bold text-[#525e55]">
+                    <div className="p-2.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] flex flex-col gap-1.5">
+                      <div className="flex items-baseline justify-between text-xs gap-1">
+                        <label htmlFor="min-protein-slider" className="font-medium text-[var(--ink-muted)]">
                           {t.minProteinLabel}
                         </label>
-                        <span className="font-extrabold text-[#006d43] tabular-nums">
+                        <span className="font-semibold text-[var(--brand-accent)] tabular-nums">
                           {filters.minProtein ? `≥ ${filters.minProtein}g` : '0g+'}
                         </span>
                       </div>
@@ -836,14 +839,14 @@ export function FilterBar({
                             minProtein: val <= 0 ? null : val
                           });
                         }}
-                        className="w-full accent-[#006d43] cursor-pointer h-1.5"
+                        className="w-full accent-[var(--brand-primary)] cursor-pointer h-1.5"
                       />
                     </div>
                   </div>
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <span className="text-xs font-bold text-[#525e55]">{t.ratingAndPick}</span>
+                  <span className="text-xs font-semibold text-[var(--ink-primary)]">{t.ratingAndPick}</span>
                   <div className="flex flex-wrap gap-1.5">
                     {ratingOptions.map((rOpt) => (
                       <button
@@ -862,10 +865,10 @@ export function FilterBar({
                                 : rOpt.val
                           })
                         }
-                        className={`btn-tactile min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap cursor-pointer tabular-nums ${
+                        className={`btn-tactile rl-btn-sm rounded-lg whitespace-nowrap cursor-pointer tabular-nums ${
                           filters.minRating === rOpt.val
-                            ? 'bg-[#006d43] text-white shadow-xs'
-                            : 'bg-[#f2f5f3] text-[#3d4a41] hover:bg-[#e5ece7]'
+                            ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)] font-semibold shadow-layered-sm'
+                            : 'bg-[var(--bg-subtle)] text-[var(--ink-body)] font-normal hover:bg-[var(--border-subtle)]'
                         }`}
                       >
                         {rOpt.label}
@@ -881,14 +884,14 @@ export function FilterBar({
                           data-testid={`badge-filter-${badge}`}
                           aria-pressed={isActive}
                           onClick={() => handleBadgeToggle(badge)}
-                          className={`btn-tactile min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap inline-flex items-center gap-1 cursor-pointer ${
+                          className={`btn-tactile rl-btn-sm rounded-lg whitespace-nowrap inline-flex items-center gap-1 cursor-pointer ${
                             isActive
                               ? isTravelers
-                                ? 'bg-[#855300] text-white shadow-xs'
-                                : 'bg-[#006d43] text-white shadow-xs'
+                                ? 'bg-[var(--amber-accent-ink)] text-[#fbf6ee] font-semibold shadow-layered-sm'
+                                : 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)] font-semibold shadow-layered-sm'
                               : isTravelers
-                              ? 'bg-[#ffddb8] text-[#2a1700] hover:bg-[#ffb95f]'
-                              : 'bg-[#f2f5f3] text-[#3d4a41] hover:bg-[#e5ece7]'
+                              ? 'bg-[var(--amber-chip-bg)] text-[var(--amber-soft-ink)] border border-[var(--amber-soft-border)] font-normal hover:opacity-90'
+                              : 'bg-[var(--bg-subtle)] text-[var(--ink-body)] font-normal hover:bg-[var(--border-subtle)]'
                           }`}
                         >
                           {isTravelers && <Star aria-hidden="true" className="w-3.5 h-3.5" />}

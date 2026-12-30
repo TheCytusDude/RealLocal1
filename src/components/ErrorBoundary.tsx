@@ -33,13 +33,13 @@ export class ErrorBoundary extends React.Component<
         const lower = parsed.error.toLowerCase();
         if (lower.includes('permission') || lower.includes('insufficient')) {
           return {
-            title: 'Database Access Restricted',
+            title: 'Database access restricted',
             detail:
               'Firestore permission was denied while syncing directory data. Please refresh or sign in with a verified Google account.'
           };
         }
         return {
-          title: 'Connection Interrupted',
+          title: 'Connection interrupted',
           detail: parsed.error
         };
       }
@@ -48,7 +48,7 @@ export class ErrorBoundary extends React.Component<
     }
     return {
       title: 'Something went wrong',
-      detail: 'Please reload the page to restore the Hoàn Kiếm directory.'
+      detail: 'Please reload the page to restore the Hoàn Kiếm food guide.'
     };
   }
 
@@ -56,21 +56,21 @@ export class ErrorBoundary extends React.Component<
     if (this.state.hasError) {
       const { title, detail } = this.getFriendlyErrorCopy();
       return (
-        <div className="min-h-dvh bg-[#f8faf9] text-[#141a17] flex items-center justify-center p-6">
-          <div className="max-w-md w-full bg-white rounded-2xl border border-[#dde5e0] p-6 sm:p-8 shadow-md text-center flex flex-col items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-[#ffdad6] text-[#ba1a1a] flex items-center justify-center">
-              <span aria-hidden="true" className="material-symbols-outlined text-[24px]">
+        <div className="min-h-dvh bg-[var(--bg-canvas)] text-[var(--ink-primary)] flex items-center justify-center p-6">
+          <div className="max-w-md w-full bg-[var(--bg-surface)] rounded-2xl border border-[var(--border-subtle)] p-6 sm:p-8 shadow-layered-md text-left flex flex-col items-start gap-3.5">
+            <div className="w-11 h-11 rounded-full bg-[var(--danger-soft-bg)] border border-[var(--danger-soft-border)] text-[var(--danger-soft-ink)] flex items-center justify-center">
+              <span aria-hidden="true" className="material-symbols-outlined text-[22px]">
                 error_outline
               </span>
             </div>
-            <h1 className="font-extrabold text-xl text-[#141a17]">{title}</h1>
-            <p className="text-sm text-[#3d4a41] leading-relaxed">{detail}</p>
+            <h1 className="font-bold text-xl text-[var(--ink-primary)] leading-[1.1]">{title}</h1>
+            <p className="text-sm font-normal text-[var(--ink-body)] leading-relaxed">{detail}</p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-sm cursor-pointer transition-colors"
+              className="rl-btn-md mt-1 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-medium cursor-pointer transition-colors shadow-layered-sm"
             >
-              Reload Page
+              Reload food guide
             </button>
           </div>
         </div>

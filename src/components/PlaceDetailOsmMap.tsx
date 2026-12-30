@@ -150,9 +150,9 @@ export function PlaceDetailOsmMap({ lang, place }: PlaceDetailOsmMapProps) {
   const mapEngineLabel = MAPBOX_ACCESS_TOKEN ? 'Mapbox · OSM' : 'OpenStreetMap';
 
   return (
-    <div className="flex flex-col gap-3 pt-2 border-t border-[#e5ece7]">
+    <div className="flex flex-col gap-3 pt-4 border-t border-[var(--border-subtle)]">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-xs font-extrabold text-[#006d43] flex items-center gap-1.5 min-w-0">
+        <span className="text-xs font-medium text-[var(--brand-accent)] flex items-center gap-1.5 min-w-0">
           <span aria-hidden="true" className="material-symbols-outlined text-[16px] shrink-0">map</span>
           <span className="truncate">
             {lang === 'vn' ? 'Bản đồ' : 'Map'} ({mapEngineLabel}) — {place.name}
@@ -162,7 +162,7 @@ export function PlaceDetailOsmMap({ lang, place }: PlaceDetailOsmMapProps) {
 
       <div
         data-testid={`modal-osm-map-${place.id}`}
-        className="relative w-full aspect-[16/10] min-h-[240px] rounded-2xl overflow-hidden border border-[#dde5e0] bg-[#eef3f0]"
+        className="relative w-full aspect-[16/10] min-h-[240px] rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)] shadow-layered-sm"
       >
         <div ref={containerRef} className="w-full h-full" />
       </div>
@@ -170,17 +170,17 @@ export function PlaceDetailOsmMap({ lang, place }: PlaceDetailOsmMapProps) {
       {routeInfo && (
         <div
           data-testid="modal-osm-route-summary"
-          className="px-3 py-2 rounded-xl bg-[#eef7f2] border border-[#b9dfc9] flex items-center justify-between gap-2 text-xs"
+          className="px-3.5 py-2.5 rounded-xl bg-[var(--brand-soft-bg)] border border-[var(--brand-soft-border)] text-[var(--brand-soft-ink)] flex items-center justify-between gap-2 text-xs"
         >
-          <div className="min-w-0 text-[#141a17] font-semibold truncate">
-            <span className="font-extrabold text-[#006d43]">
+          <div className="min-w-0 font-normal truncate">
+            <span className="font-bold">
               {routeInfo.distanceM >= 1000
                 ? `${(routeInfo.distanceM / 1000).toFixed(1)} km`
                 : `${routeInfo.distanceM} m`}
               {' · ~'}
               {routeInfo.durationMin} {lang === 'vn' ? 'phút đi bộ' : 'min walk'}
             </span>
-            <span className="text-[#45544c] ml-1.5 text-[11px]">
+            <span className="opacity-85 ml-1.5 text-[11px]">
               ({routeInfo.provider}
               {routeInfo.usedFallbackOrigin
                 ? lang === 'vn'
@@ -193,44 +193,44 @@ export function PlaceDetailOsmMap({ lang, place }: PlaceDetailOsmMapProps) {
           <button
             type="button"
             onClick={clearRouteOverlay}
-            aria-label="Clear walking route"
-            className="p-1 rounded-lg text-[#525e55] hover:bg-white cursor-pointer shrink-0"
+            aria-label={lang === 'vn' ? 'Xóa tuyến đi bộ' : 'Clear walking route'}
+            className="p-1 rounded-lg text-[var(--brand-soft-ink)] hover:bg-[var(--bg-surface)]/60 cursor-pointer shrink-0"
           >
             <X className="w-3.5 h-3.5" />
           </button>
         </div>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
+      <div className="flex flex-col gap-2 pt-0.5">
         <button
           type="button"
           disabled={routeLoading}
           onClick={() => void handleDrawRoute()}
           data-testid="modal-directions-osm-btn"
-          className="cc-plunger-btn min-h-[44px] px-4 py-2.5 rounded-xl bg-[#007a4b] hover:bg-[#006d43] disabled:opacity-60 text-white font-bold text-xs flex items-center justify-center gap-2 cursor-pointer"
+          className="cc-plunger-btn rl-btn-md w-full rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-60 text-[var(--brand-on-primary)] font-medium flex items-center justify-center gap-2 cursor-pointer shadow-layered-sm whitespace-nowrap"
         >
           <Navigation className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>
             {routeLoading
               ? lang === 'vn'
                 ? 'Đang tính tuyến đi bộ...'
-                : 'Routing walk...'
+                : 'Finding walking route...'
               : lang === 'vn'
-              ? 'Chỉ đường đi bộ (OSM/Mapbox)'
-              : 'Walking Route (OSM/Mapbox)'}
+              ? 'Hiện đường đi bộ'
+              : 'Show walking route'}
           </span>
         </button>
 
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full">
           <a
             href={osmUrl}
             target="_blank"
             rel="noopener noreferrer"
             data-testid="modal-open-osm-btn"
-            className="btn-tactile min-h-[44px] px-3 py-2.5 rounded-xl bg-[#f2f5f3] hover:bg-[#eaf0ec] text-[#141a17] border border-[#dde5e0] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+            className="btn-tactile rl-btn-md w-full rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] text-[var(--ink-primary)] border border-[var(--border-subtle)] font-medium flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
           >
-            <ExternalLink className="w-3.5 h-3.5 text-[#006d43] shrink-0" aria-hidden="true" />
-            <span>OSM</span>
+            <ExternalLink className="w-3.5 h-3.5 text-[var(--brand-accent)] shrink-0" aria-hidden="true" />
+            <span>{lang === 'vn' ? 'Mở OpenStreetMap' : 'Open OpenStreetMap'}</span>
           </a>
 
           <a
@@ -238,10 +238,10 @@ export function PlaceDetailOsmMap({ lang, place }: PlaceDetailOsmMapProps) {
             target="_blank"
             rel="noopener noreferrer"
             data-testid="modal-open-google-maps-btn"
-            className="btn-tactile min-h-[44px] px-3 py-2.5 rounded-xl bg-[#f2f5f3] hover:bg-[#eaf0ec] text-[#141a17] border border-[#dde5e0] font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+            className="btn-tactile rl-btn-md w-full rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] text-[var(--ink-primary)] border border-[var(--border-subtle)] font-medium flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
           >
-            <ExternalLink className="w-3.5 h-3.5 text-[#006d43] shrink-0" aria-hidden="true" />
-            <span>Maps</span>
+            <ExternalLink className="w-3.5 h-3.5 text-[var(--brand-accent)] shrink-0" aria-hidden="true" />
+            <span>{lang === 'vn' ? 'Mở Google Maps' : 'Open Google Maps'}</span>
           </a>
         </div>
       </div>

@@ -174,15 +174,19 @@ export function CommandPaletteModal({
   const renderActionIcon = (id: PaletteActionItem['id']) => {
     switch (id) {
       case 'random':
-        return <Dices aria-hidden="true" className="w-4 h-4 text-[#007a4b]" />;
+        return <Dices aria-hidden="true" className="w-4 h-4 text-[var(--brand-accent)]" />;
       case 'review':
-        return <MessageSquarePlus aria-hidden="true" className="w-4 h-4 text-[#007a4b]" />;
+        return <MessageSquarePlus aria-hidden="true" className="w-4 h-4 text-[var(--brand-accent)]" />;
       case 'add':
-        return <PlusCircle aria-hidden="true" className="w-4 h-4 text-[#007a4b]" />;
+        return <PlusCircle aria-hidden="true" className="w-4 h-4 text-[var(--brand-accent)]" />;
       case 'lang':
-        return <Languages aria-hidden="true" className="w-4 h-4 text-[#007a4b]" />;
+        return <Languages aria-hidden="true" className="w-4 h-4 text-[var(--brand-accent)]" />;
     }
   };
+
+  const searchLabelText = lang === 'vn' ? 'Tìm quán hoặc lệnh nhanh' : 'Search spots or quick actions';
+  const clearSearchText = lang === 'vn' ? 'Xóa tìm kiếm' : 'Clear search';
+  const addSpotText = lang === 'vn' ? 'Thêm quán ăn mới' : 'Add a food spot';
 
   return (
     <AnimatePresence>
@@ -198,7 +202,7 @@ export function CommandPaletteModal({
           aria-modal="true"
           aria-label={t.title}
           data-testid="command-palette-modal"
-          className="fixed inset-0 z-50 bg-[#141a17]/65 backdrop-blur-sm flex items-start justify-center p-3 sm:p-6 pt-[10vh] sm:pt-[12vh]"
+          className="fixed inset-0 z-50 bg-[#0b1018]/65 backdrop-blur-sm flex items-start justify-center p-3 sm:p-6 pt-[10vh] sm:pt-[12vh]"
         >
           <motion.div
             key="command-palette-panel"
@@ -208,46 +212,82 @@ export function CommandPaletteModal({
             transition={{ duration: shouldReduceMotion ? 0 : 0.18, ease: MOTION_CURVE_OUT_EXPO }}
             onClick={(e) => e.stopPropagation()}
             onKeyDown={handleKeyDown}
-            className="w-full max-w-xl rounded-2xl bg-[#ffffff] border border-[#e3d9d3] shadow-beautiful-lg overflow-hidden"
+            className="w-full max-w-xl rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] shadow-layered-lg overflow-hidden"
           >
-            {/* Top Search Bar */}
-            <div className="flex items-center gap-2.5 px-4 py-3 border-b border-[#e4ebe6] bg-white">
-              <Search aria-hidden="true" className="w-4 h-4 text-[#006d43] shrink-0" />
-              <input
-                ref={inputRef}
-                type="text"
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value);
-                  setActiveIdx(0);
-                }}
-                placeholder={t.placeholder}
-                aria-label={t.placeholder}
-                data-testid="command-palette-input"
-                className="flex-1 min-w-0 bg-transparent text-sm text-[#141a17] placeholder:text-[#768279] focus:outline-none"
-              />
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label={t.hintEsc}
-                data-testid="command-palette-close"
-                className="w-8 h-8 rounded-lg hover:bg-[#eaf0ec] text-[#525e55] hover:text-[#141a17] flex items-center justify-center cursor-pointer shrink-0"
-              >
-                <X aria-hidden="true" className="w-4 h-4" />
-              </button>
+            {/* Top Search Bar with Visible Label Above Input */}
+            <div className="px-4 pt-3.5 pb-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <label
+                  htmlFor="command-palette-search-input"
+                  className="text-xs font-medium text-[var(--ink-muted)]"
+                >
+                  {searchLabelText}
+                </label>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label={t.hintEsc}
+                  data-testid="command-palette-close"
+                  className="w-8 h-8 rounded-lg hover:bg-[var(--bg-subtle)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] flex items-center justify-center cursor-pointer shrink-0 transition-colors"
+                >
+                  <X aria-hidden="true" className="w-4 h-4" />
+                </button>
+              </div>
+              <div className="flex items-center gap-2.5 px-3 py-2 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] focus-within:ring-2 focus-within:ring-[var(--brand-accent)]">
+                <Search aria-hidden="true" className="w-4 h-4 text-[var(--brand-accent)] shrink-0" />
+                <input
+                  ref={inputRef}
+                  id="command-palette-search-input"
+                  type="text"
+                  value={query}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setActiveIdx(0);
+                  }}
+                  placeholder={t.placeholder}
+                  data-testid="command-palette-input"
+                  className="flex-1 min-w-0 bg-transparent text-sm font-normal text-[var(--ink-primary)] placeholder:text-[var(--ink-faint)] focus:outline-none"
+                />
+              </div>
             </div>
 
             {/* Results & Quick Actions */}
-            <div className="max-h-[60vh] overflow-y-auto p-2.5 space-y-3">
+            <div className="max-h-[60vh] overflow-y-auto p-3 space-y-4">
               {flatEntries.length === 0 ? (
-                <div className="py-8 px-4 text-center text-xs font-semibold text-[#525e55]">
-                  {t.empty}
+                <div className="py-6 px-3 flex flex-col items-start text-left gap-3.5">
+                  <p className="text-sm font-normal text-[var(--ink-muted)] leading-relaxed max-w-md">
+                    {t.empty}
+                  </p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setQuery('');
+                        setActiveIdx(0);
+                        inputRef.current?.focus();
+                      }}
+                      className="btn-tactile rl-btn-sm rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] text-[var(--ink-primary)] border border-[var(--border-subtle)] font-medium cursor-pointer"
+                    >
+                      {clearSearchText}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onClose();
+                        onOpenAddPlace();
+                      }}
+                      className="btn-tactile rl-btn-sm rounded-lg bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <PlusCircle aria-hidden="true" className="w-3.5 h-3.5" />
+                      <span>{addSpotText}</span>
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <>
                   {matchingSpots.length > 0 && (
                     <div>
-                      <div className="px-2.5 pb-1 text-[11px] font-extrabold uppercase tracking-wider text-[#43574c]">
+                      <div className="px-2.5 pb-1.5 text-xs font-medium text-[var(--ink-muted)]">
                         {t.spotsLabel}
                       </div>
                       <div className="space-y-1">
@@ -263,16 +303,20 @@ export function CommandPaletteModal({
                                 onClose();
                                 onSelectPlace(spot);
                               }}
-                              className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-left transition-colors cursor-pointer ${
+                              className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-left transition-colors cursor-pointer ${
                                 isHighlighted
-                                  ? 'bg-[#e8f4ee] text-[#173529]'
-                                  : 'hover:bg-[#f2f5f3] text-[#141a17]'
+                                  ? 'bg-[var(--brand-soft-bg)] text-[var(--brand-soft-ink)]'
+                                  : 'hover:bg-[var(--bg-subtle)] text-[var(--ink-primary)]'
                               }`}
                             >
-                              <div className="min-w-0 flex-1">
+                              <div className="min-w-0 flex-1 flex flex-col gap-0.5">
                                 <div className="text-sm font-bold truncate">{spot.name}</div>
-                                <div className="text-[11px] text-[#525e55] flex items-center gap-1.5 truncate">
-                                  <span className="truncate text-[#006d43] font-semibold">
+                                <div
+                                  className={`text-xs font-normal flex items-center gap-1.5 truncate ${
+                                    isHighlighted ? 'text-[var(--brand-soft-ink)] opacity-90' : 'text-[var(--ink-muted)]'
+                                  }`}
+                                >
+                                  <span className={`truncate ${isHighlighted ? '' : 'text-[var(--brand-accent)]'}`}>
                                     {extractCleanFoodName(spot.featuredDish || spot.vietnameseDish)}
                                   </span>
                                   <span aria-hidden="true">·</span>
@@ -283,11 +327,19 @@ export function CommandPaletteModal({
                                 </div>
                               </div>
                               <div className="flex items-center gap-2 shrink-0">
-                                <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#141a17] tabular-nums">
-                                  <Star aria-hidden="true" className="w-3 h-3 fill-[#007a4b] text-[#007a4b]" />
+                                <span className="inline-flex items-baseline gap-1 text-xs font-normal tabular-nums">
+                                  <Star
+                                    aria-hidden="true"
+                                    className="w-3 h-3 self-center fill-[var(--amber-star)] text-[var(--amber-star-stroke)]"
+                                  />
                                   {formatRating(spot.rating)}
                                 </span>
-                                <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 text-[#43574c]" />
+                                <ArrowUpRight
+                                  aria-hidden="true"
+                                  className={`w-3.5 h-3.5 ${
+                                    isHighlighted ? 'text-[var(--brand-soft-ink)]' : 'text-[var(--ink-muted)]'
+                                  }`}
+                                />
                               </div>
                             </button>
                           );
@@ -298,7 +350,7 @@ export function CommandPaletteModal({
 
                   {actions.length > 0 && (
                     <div>
-                      <div className="px-2.5 pb-1 text-[11px] font-extrabold uppercase tracking-wider text-[#43574c]">
+                      <div className="px-2.5 pb-1.5 text-xs font-medium text-[var(--ink-muted)]">
                         {t.quickActionsLabel}
                       </div>
                       <div className="space-y-1">
@@ -312,17 +364,22 @@ export function CommandPaletteModal({
                               data-testid={`command-palette-action-${action.id}`}
                               onMouseEnter={() => setActiveIdx(flatIndex)}
                               onClick={action.run}
-                              className={`w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl text-left text-xs font-bold transition-colors cursor-pointer ${
+                              className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-left text-xs font-medium transition-colors cursor-pointer ${
                                 isHighlighted
-                                  ? 'bg-[#e8f4ee] text-[#173529]'
-                                  : 'hover:bg-[#f2f5f3] text-[#141a17]'
+                                  ? 'bg-[var(--brand-soft-bg)] text-[var(--brand-soft-ink)]'
+                                  : 'hover:bg-[var(--bg-subtle)] text-[var(--ink-primary)]'
                               }`}
                             >
                               <span className="inline-flex items-center gap-2.5">
                                 {renderActionIcon(action.id)}
                                 <span>{action.label}</span>
                               </span>
-                              <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 text-[#43574c]" />
+                              <ArrowUpRight
+                                aria-hidden="true"
+                                className={`w-3.5 h-3.5 ${
+                                  isHighlighted ? 'text-[var(--brand-soft-ink)]' : 'text-[var(--ink-muted)]'
+                                }`}
+                              />
                             </button>
                           );
                         })}
@@ -334,9 +391,9 @@ export function CommandPaletteModal({
             </div>
 
             {/* Footer Shortcuts Hint */}
-            <div className="px-4 py-2 bg-[#f2f5f3] border-t border-[#e4ebe6] flex items-center justify-between gap-2 text-[11px] font-semibold text-[#525e55]">
+            <div className="px-4 py-2.5 bg-[var(--bg-subtle)] border-t border-[var(--border-subtle)] flex items-center justify-between gap-2 text-xs font-normal text-[var(--ink-muted)]">
               <span className="inline-flex items-center gap-1.5">
-                <Command aria-hidden="true" className="w-3 h-3 text-[#006d43]" />
+                <Command aria-hidden="true" className="w-3.5 h-3.5 text-[var(--brand-accent)]" />
                 <span>{t.hintNav}</span>
               </span>
               <span>{t.hintEsc}</span>

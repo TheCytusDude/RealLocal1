@@ -104,6 +104,7 @@ export function TripadvisorOsmMap({
   const [is3D, setIs3D] = useState<boolean>(true);
   const [mapReady, setMapReady] = useState<boolean>(false);
   const [mapError, setMapError] = useState<string | null>(null);
+  const [mapRetryKey, setMapRetryKey] = useState<number>(0);
   const [previewOpen, setPreviewOpen] = useState<boolean>(true);
   const [styleMenuOpen, setStyleMenuOpen] = useState<boolean>(false);
   const [routeLoading, setRouteLoading] = useState<boolean>(false);
@@ -231,41 +232,43 @@ export function TripadvisorOsmMap({
     () =>
       lang === 'vn'
         ? {
-            styleLight: 'Tối giản',
+            styleLight: 'Bản đồ tối giản',
             style3D: 'Phố 3D',
             styleMapbox: 'Mapbox',
-            toggle3D: 'Góc nghiêng 3D',
-            resetView: 'Xem toàn khu vực',
-            details: 'Chi tiết & Macro',
-            directions: 'Chỉ đường',
-            review: 'Đánh giá',
+            toggle3D: 'Góc nhìn 3D',
+            resetView: `Xem tất cả ${mappablePlaces.length} quán`,
+            details: 'Xem chi tiết & macro',
+            directions: 'Hiện đường đi bộ',
+            review: 'Viết đánh giá',
             mustTry: 'Nên thử',
             reviews: 'đánh giá',
             osmNote: 'Bản đồ vector OpenStreetMap (tương thích Mapbox)',
             errorTitle: 'Không thể tải bản đồ WebGL',
             errorSub: 'Trình duyệt hiện tại không hỗ trợ WebGL hoặc bị chặn tải tile.',
+            retryMap: 'Thử tải lại bản đồ',
             openGmaps: 'Mở Google Maps'
           }
         : {
             styleLight: 'Clean',
-            style3D: '3D Street',
+            style3D: '3D street',
             styleMapbox: 'Mapbox',
-            toggle3D: '3D Tilt',
-            resetView: 'Fit all spots',
-            details: 'Details & Macros',
-            directions: 'Directions',
-            review: 'Review',
-            mustTry: 'Must Try',
+            toggle3D: '3D view',
+            resetView: `Fit all ${mappablePlaces.length} spots`,
+            details: 'View details & macros',
+            directions: 'Show walking route',
+            review: 'Write review',
+            mustTry: 'Must try',
             reviews: 'reviews',
             osmNote: 'OpenStreetMap vector tiles (Mapbox-ready)',
             errorTitle: 'Unable to load WebGL map',
             errorSub: 'WebGL is unavailable or map tiles are blocked in this browser.',
+            retryMap: 'Retry map',
             openGmaps: 'Open Google Maps'
           },
-    [lang]
+    [lang, mappablePlaces.length]
   );
 
-  // Initialize MapLibre GL map once
+  // Initialize MapLibre GL map once (or retry on error)
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
@@ -329,7 +332,7 @@ export function TripadvisorOsmMap({
       mapRef.current = null;
       setMapReady(false);
     };
-  }, []);
+  }, [mapRetryKey]);
 
   // Switch basemap style cleanly
   const prevStyleRef = useRef<OsmMapStyleId>(styleId);
@@ -471,23 +474,37 @@ export function TripadvisorOsmMap({
   if (mapError) {
     return (
       <div
-        className={`flex flex-col items-center justify-center p-8 text-center rounded-2xl border border-[#dde5e0] bg-[#f2f5f3] text-[#141a17] min-h-[420px] ${className}`}
+        className={`flex flex-col items-start justify-center gap-3 p-8 text-left rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--ink-primary)] min-h-[420px] shadow-layered-sm ${className}`}
         data-testid="osm-map-fallback"
       >
-        <Navigation className="w-8 h-8 text-[#007a4b] mb-3" />
-        <h3 className="font-bold text-base mb-1">{copy.errorTitle}</h3>
-        <p className="text-xs text-[#525e55] max-w-xs mb-4">{copy.errorSub}</p>
-        {activePlace && (
-          <a
-            href={buildGoogleMapsPlaceUrl(activePlace)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#006d43] text-white text-xs font-bold hover:bg-[#005a37] transition-colors"
+        <Navigation className="w-8 h-8 text-[var(--brand-accent)]" />
+        <h3 className="font-bold text-lg leading-[1.1]">{copy.errorTitle}</h3>
+        <p className="text-sm font-normal text-[var(--ink-muted)] max-w-md leading-relaxed">
+          {copy.errorSub}
+        </p>
+        <div className="flex flex-wrap items-center gap-2.5 pt-1">
+          <button
+            type="button"
+            onClick={() => {
+              setMapError(null);
+              setMapRetryKey((k) => k + 1);
+            }}
+            className="btn-tactile rl-btn-md rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-medium transition-colors cursor-pointer"
           >
-            <span>{copy.openGmaps}</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
-        )}
+            {copy.retryMap}
+          </button>
+          {activePlace && (
+            <a
+              href={buildGoogleMapsPlaceUrl(activePlace)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rl-btn-md inline-flex items-center gap-1.5 rounded-xl bg-[var(--bg-surface)] hover:bg-[var(--bg-muted)] text-[var(--ink-primary)] border border-[var(--border-subtle)] font-medium transition-colors"
+            >
+              <span>{copy.openGmaps}</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          )}
+        </div>
       </div>
     );
   }
@@ -501,25 +518,26 @@ export function TripadvisorOsmMap({
   const reviewCount = activePlace
     ? activePlace.reviewCount || activePlace.reviewsCount || 0
     : 0;
+  const locale = lang === 'vn' ? 'vi-VN' : 'en-US';
 
   return (
     <div
-      className={`relative w-full h-[540px] lg:h-[calc(100vh-148px)] lg:min-h-[560px] lg:max-h-[780px] rounded-2xl overflow-hidden border border-[#d6e0d9] bg-[#eef3f0] shadow-beautiful-md ${className}`}
+      className={`relative w-full h-[540px] lg:h-[calc(100vh-148px)] lg:min-h-[560px] lg:max-h-[780px] rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)] shadow-layered-md ${className}`}
       data-testid="tripadvisor-osm-map"
     >
       {/* MapLibre GL Canvas */}
       <div ref={containerRef} className="w-full h-full" />
 
-      {/* Top-Left Floating Toolbar: Style Switcher + 3D + Fit Bounds (Liquid Glass + Swiss hairline) */}
+      {/* Top-Left Floating Toolbar: Style Switcher + 3D + Fit Bounds */}
       <div className="absolute top-3 left-3 z-20 flex flex-wrap items-center gap-1.5 max-w-[calc(100%-64px)]">
         <div className="relative">
           <button
             type="button"
             onClick={() => setStyleMenuOpen((prev) => !prev)}
-            className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg bg-white/82 backdrop-blur-md border border-white/70 ring-1 ring-[#141a17]/10 shadow-[0_4px_16px_rgba(20,26,23,0.10)] text-[11px] font-bold text-[#141a17] hover:bg-white/95 transition-colors cursor-pointer"
+            className="rl-btn-sm inline-flex items-center gap-1.5 rounded-lg bg-[var(--bg-surface)]/92 backdrop-blur-md border border-[var(--border-subtle)] shadow-layered-md font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-surface)] transition-colors cursor-pointer"
             data-testid="osm-style-trigger"
           >
-            <Layers className="w-3.5 h-3.5 text-[#007a4b]" />
+            <Layers className="w-3.5 h-3.5 text-[var(--brand-accent)]" />
             <span>
               {styleId === 'mapbox'
                 ? copy.styleMapbox
@@ -530,17 +548,17 @@ export function TripadvisorOsmMap({
           </button>
 
           {styleMenuOpen && (
-            <div className="absolute top-10 left-0 w-36 rounded-xl bg-white/98 backdrop-blur-md border border-[#d6e0d9] shadow-lg p-1 flex flex-col gap-0.5 z-30">
+            <div className="absolute top-10 left-0 w-44 rounded-xl bg-[var(--bg-surface)]/98 backdrop-blur-md border border-[var(--border-subtle)] shadow-layered-lg p-1 flex flex-col gap-0.5 z-30">
               <button
                 type="button"
                 onClick={() => {
                   setStyleId('positron');
                   setStyleMenuOpen(false);
                 }}
-                className={`text-left px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
+                className={`text-left rl-btn-sm rounded-lg font-medium transition-colors cursor-pointer ${
                   styleId === 'positron'
-                    ? 'bg-[#e6f5ee] text-[#006d43]'
-                    : 'text-[#3d4a41] hover:bg-[#f2f5f3]'
+                    ? 'bg-[var(--brand-soft-bg)] text-[var(--brand-soft-ink)]'
+                    : 'text-[var(--ink-body)] hover:bg-[var(--bg-subtle)]'
                 }`}
               >
                 {copy.styleLight} (OSM)
@@ -551,10 +569,10 @@ export function TripadvisorOsmMap({
                   setStyleId('liberty');
                   setStyleMenuOpen(false);
                 }}
-                className={`text-left px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
+                className={`text-left rl-btn-sm rounded-lg font-medium transition-colors cursor-pointer ${
                   styleId === 'liberty'
-                    ? 'bg-[#e6f5ee] text-[#006d43]'
-                    : 'text-[#3d4a41] hover:bg-[#f2f5f3]'
+                    ? 'bg-[var(--brand-soft-bg)] text-[var(--brand-soft-ink)]'
+                    : 'text-[var(--ink-body)] hover:bg-[var(--bg-subtle)]'
                 }`}
               >
                 {copy.style3D} (OSM)
@@ -566,10 +584,10 @@ export function TripadvisorOsmMap({
                     setStyleId('mapbox');
                     setStyleMenuOpen(false);
                   }}
-                  className={`text-left px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
+                  className={`text-left rl-btn-sm rounded-lg font-medium transition-colors cursor-pointer ${
                     styleId === 'mapbox'
-                      ? 'bg-[#e6f5ee] text-[#006d43]'
-                      : 'text-[#3d4a41] hover:bg-[#f2f5f3]'
+                      ? 'bg-[var(--brand-soft-bg)] text-[var(--brand-soft-ink)]'
+                      : 'text-[var(--ink-body)] hover:bg-[var(--bg-subtle)]'
                   }`}
                 >
                   {copy.styleMapbox}
@@ -584,50 +602,50 @@ export function TripadvisorOsmMap({
           onClick={() => setIs3D((prev) => !prev)}
           aria-pressed={is3D}
           title={copy.toggle3D}
-          className={`inline-flex items-center gap-1 h-8 px-2.5 rounded-lg backdrop-blur-md border shadow-[0_4px_16px_rgba(20,26,23,0.10)] text-[11px] font-bold transition-colors cursor-pointer ${
+          className={`rl-btn-sm inline-flex items-center gap-1 rounded-lg backdrop-blur-md border shadow-layered-md font-medium transition-colors cursor-pointer ${
             is3D
-              ? 'bg-[#006d43]/95 border-[#006d43] text-white'
-              : 'bg-white/82 border-white/70 ring-1 ring-[#141a17]/10 text-[#141a17] hover:bg-white/95'
+              ? 'bg-[var(--brand-primary)] border-[var(--brand-primary)] text-[var(--brand-on-primary)]'
+              : 'bg-[var(--bg-surface)]/92 border-[var(--border-subtle)] text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]'
           }`}
           data-testid="osm-3d-toggle"
         >
           <Box className="w-3.5 h-3.5" />
-          <span>3D</span>
+          <span>{copy.toggle3D}</span>
         </button>
 
         <button
           type="button"
           onClick={handleResetBounds}
           title={copy.resetView}
-          className="inline-flex items-center gap-1 h-8 px-2.5 rounded-lg bg-white/82 backdrop-blur-md border border-white/70 ring-1 ring-[#141a17]/10 shadow-[0_4px_16px_rgba(20,26,23,0.10)] text-[11px] font-bold text-[#141a17] hover:bg-white/95 transition-colors cursor-pointer tabular-nums"
+          className="rl-btn-sm inline-flex items-center gap-1.5 rounded-lg bg-[var(--bg-surface)]/92 backdrop-blur-md border border-[var(--border-subtle)] shadow-layered-md font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-surface)] transition-colors cursor-pointer tabular-nums"
           data-testid="osm-fit-bounds"
         >
-          <Crosshair className="w-3.5 h-3.5 text-[#007a4b]" />
-          <span className="hidden sm:inline">{mappablePlaces.length}</span>
+          <Crosshair className="w-3.5 h-3.5 text-[var(--brand-accent)]" />
+          <span className="hidden sm:inline">{copy.resetView}</span>
         </button>
       </div>
 
-      {/* Compact Hover Card (appears when hovering a different pin/row than the active preview card) */}
+      {/* Compact Hover Card */}
       {hoveredPlace && (
         <div
           role="status"
           aria-live="polite"
           data-testid="osm-hover-card"
-          className="pointer-events-none hidden sm:flex items-center gap-2.5 absolute top-14 left-3 z-20 w-[268px] p-2 rounded-xl bg-white/88 backdrop-blur-md border border-white/80 ring-1 ring-[#141a17]/10 shadow-[0_8px_24px_rgba(20,26,23,0.14)]"
+          className="pointer-events-none hidden sm:flex items-center gap-2.5 absolute top-14 left-3 z-20 w-[276px] p-2.5 rounded-xl bg-[var(--bg-surface)]/95 backdrop-blur-md border border-[var(--border-subtle)] shadow-layered-lg"
         >
           <img
             src={hoveredPlace.imageUrl}
             alt=""
             referrerPolicy="no-referrer"
-            className="w-11 h-11 rounded-lg object-cover shrink-0 bg-[#eef3f0]"
+            className="w-11 h-11 rounded-lg object-cover shrink-0 bg-[var(--bg-subtle)]"
           />
-          <div className="min-w-0 flex-1">
-            <div className="flex items-center justify-between gap-1.5">
-              <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#007a4b] truncate">
+          <div className="min-w-0 flex-1 flex flex-col gap-0.5">
+            <div className="flex items-baseline justify-between gap-1.5">
+              <span className="text-[11px] font-normal text-[var(--brand-accent)] truncate">
                 {hoveredPlace.zone}
               </span>
-              <span className="inline-flex items-center gap-0.5 text-[10.5px] font-extrabold text-[#141a17] tabular-nums shrink-0">
-                <Star className="w-2.5 h-2.5 fill-[#00aa6c] text-[#00aa6c]" />
+              <span className="inline-flex items-baseline gap-0.5 text-xs font-normal text-[var(--ink-primary)] tabular-nums shrink-0">
+                <Star className="w-2.5 h-2.5 self-center fill-[var(--brand-accent)] text-[var(--brand-accent)]" />
                 {formatRating(
                   typeof hoveredPlace.rating === 'number' && hoveredPlace.rating > 0
                     ? hoveredPlace.rating
@@ -635,35 +653,35 @@ export function TripadvisorOsmMap({
                 )}
               </span>
             </div>
-            <div className="text-xs font-extrabold text-[#141a17] truncate">
+            <div className="text-xs font-bold text-[var(--ink-primary)] truncate">
               {hoveredPlace.name}
             </div>
-            <div className="text-[10.5px] text-[#45544c] truncate">
+            <div className="text-[11px] font-normal text-[var(--ink-muted)] truncate">
               {extractCleanFoodName(hoveredPlace.featuredDish || hoveredPlace.vietnameseDish || hoveredPlace.address)}
             </div>
           </div>
         </div>
       )}
 
-      {/* Subtle Map Provider Badge (top-left second row on narrow or bottom-left when preview closed) */}
+      {/* Subtle Map Provider Badge */}
       {!previewOpen && (
-        <div className="absolute bottom-3 left-3 z-20 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-sm border border-[#d6e0d9] text-[10px] font-semibold text-[#45544c] shadow-sm">
+        <div className="absolute bottom-3 left-3 z-20 px-3 py-1 rounded-full bg-[var(--bg-surface)]/92 backdrop-blur-sm border border-[var(--border-subtle)] text-[11px] font-normal text-[var(--ink-muted)] shadow-layered-sm">
           {copy.osmNote}
         </div>
       )}
 
-      {/* Tripadvisor-style Floating Mini Preview Card (Liquid Glass + Swiss alignment) */}
+      {/* Floating Mini Preview Card */}
       {activePlace && previewOpen && (
         <div
-          className="absolute bottom-3 left-3 right-3 sm:right-auto sm:w-[348px] z-20 rounded-2xl bg-white/90 backdrop-blur-md border border-white/80 ring-1 ring-[#141a17]/10 shadow-[0_12px_32px_rgba(20,26,23,0.16)] overflow-hidden"
+          className="absolute bottom-3 left-3 right-3 sm:right-auto sm:w-[368px] z-20 rounded-2xl bg-[var(--bg-surface)]/96 backdrop-blur-md border border-[var(--border-subtle)] shadow-layered-lg overflow-hidden"
           data-testid="osm-preview-card"
         >
-          <div className="flex gap-3 p-3">
+          <div className="flex gap-3 p-3.5">
             {/* Thumbnail */}
             <button
               type="button"
               onClick={() => onOpenPlaceDetail(activePlace)}
-              className="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-[#eef3f0] cursor-pointer group"
+              className="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-[var(--bg-subtle)] cursor-pointer group"
             >
               <img
                 src={activePlace.imageUrl}
@@ -672,17 +690,17 @@ export function TripadvisorOsmMap({
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
               />
               {isMustTryPlace(ratingValue) && (
-                <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-[#00aa6c] text-white text-[9px] font-extrabold uppercase tracking-wide shadow-xs">
+                <span className="absolute bottom-1 left-1 px-2 py-0.5 rounded bg-[var(--brand-primary)]/95 text-[var(--brand-on-primary)] text-[10px] font-medium shadow-layered-sm">
                   {copy.mustTry}
                 </span>
               )}
             </button>
 
             {/* Core Info */}
-            <div className="min-w-0 flex-1 flex flex-col justify-between">
+            <div className="min-w-0 flex-1 flex flex-col justify-between gap-1.5">
               <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
-                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-[#007a4b] truncate">
+                <div className="min-w-0 flex flex-col gap-0.5">
+                  <div className="text-[11px] font-normal text-[var(--brand-accent)] truncate">
                     {activePlace.zone}
                     {activePlace.priceRange
                       ? ` · ${activePlace.priceRange}`
@@ -693,7 +711,7 @@ export function TripadvisorOsmMap({
                   <button
                     type="button"
                     onClick={() => onOpenPlaceDetail(activePlace)}
-                    className="text-left font-extrabold text-sm text-[#141a17] hover:text-[#006d43] transition-colors truncate block w-full cursor-pointer"
+                    className="text-left font-bold text-sm leading-[1.2] text-[var(--ink-primary)] hover:text-[var(--brand-accent)] transition-colors truncate block w-full cursor-pointer"
                   >
                     {activePlace.name}
                   </button>
@@ -701,44 +719,44 @@ export function TripadvisorOsmMap({
                 <button
                   type="button"
                   onClick={() => setPreviewOpen(false)}
-                  aria-label="Close preview"
-                  className="p-1 rounded-full text-[#5c6d64] hover:bg-[#f2f5f3] hover:text-[#141a17] transition-colors cursor-pointer shrink-0"
+                  aria-label={lang === 'vn' ? 'Đóng thẻ xem trước' : 'Close preview'}
+                  className="p-1.5 rounded-full text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer shrink-0"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               </div>
 
               {/* Rating Bubbles */}
-              <div className="flex items-center gap-1.5 mt-0.5">
-                <span className="inline-flex items-center gap-0.5" aria-hidden="true">
+              <div className="flex items-baseline gap-1.5">
+                <span className="inline-flex items-center gap-0.5 self-center" aria-hidden="true">
                   {getRatingBubbles(ratingValue).map((state, idx) => (
                     <span
                       key={idx}
                       className={`w-2.5 h-2.5 rounded-full ${
                         state === 'full'
-                          ? 'bg-[#00aa6c]'
+                          ? 'bg-[var(--brand-accent)]'
                           : state === 'half'
-                          ? 'bg-[#00aa6c]/55'
-                          : 'bg-[#dde5e0]'
+                          ? 'bg-[var(--brand-accent)]/50'
+                          : 'bg-[var(--bg-muted)]'
                       }`}
                     />
                   ))}
                 </span>
-                <span className="text-[11px] font-extrabold text-[#141a17] tabular-nums inline-flex items-center gap-0.5">
-                  <Star className="w-3 h-3 fill-[#00aa6c] text-[#00aa6c]" />
+                <span className="text-xs font-medium text-[var(--ink-primary)] tabular-nums inline-flex items-baseline gap-0.5">
+                  <Star className="w-3 h-3 self-center fill-[var(--brand-accent)] text-[var(--brand-accent)]" />
                   {formatRating(ratingValue)}
                 </span>
-                <span className="text-[11px] text-[#525e55] tabular-nums">
-                  ({reviewCount.toLocaleString(lang === 'vn' ? 'vi-VN' : 'en-US')})
+                <span className="text-[11px] font-normal text-[var(--ink-muted)] tabular-nums">
+                  ({reviewCount.toLocaleString(locale)})
                 </span>
               </div>
 
               {/* Dish / Description highlight */}
-              <div className="text-[11px] font-bold text-[#141a17] truncate mt-0.5">
+              <div className="text-xs font-normal text-[var(--ink-body)] truncate">
                 {extractCleanFoodName(activePlace.featuredDish || activePlace.vietnameseDish || activePlace.address)}
               </div>
               {(activePlace.descriptionVn || activePlace.description) && (
-                <p className="text-[11px] leading-snug text-[#45544c] line-clamp-2 mt-0.5">
+                <p className="text-xs font-normal leading-snug text-[var(--ink-muted)] line-clamp-2">
                   {lang === 'vn'
                     ? activePlace.descriptionVn || activePlace.description
                     : activePlace.description || activePlace.descriptionVn}
@@ -748,11 +766,11 @@ export function TripadvisorOsmMap({
           </div>
 
           {/* Action Bar */}
-          <div className="flex items-center gap-1.5 px-3 pb-3 pt-0.5">
+          <div className="flex flex-wrap items-center gap-1.5 px-3.5 pb-3.5 pt-0.5">
             <button
               type="button"
               onClick={() => onOpenPlaceDetail(activePlace)}
-              className="flex-1 h-8 px-2.5 rounded-lg bg-[#006d43] hover:bg-[#005a37] text-white text-[11px] font-bold transition-colors cursor-pointer"
+              className="flex-1 rl-btn-sm rounded-lg bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-medium transition-colors cursor-pointer whitespace-nowrap"
               data-testid="osm-preview-details-btn"
             >
               {copy.details}
@@ -762,32 +780,32 @@ export function TripadvisorOsmMap({
               disabled={routeLoading}
               onClick={() => void handleDrawWalkingRoute(activePlace)}
               data-testid="osm-preview-route-btn"
-              className="h-8 px-2.5 rounded-lg bg-[#f2f5f3] hover:bg-[#e4ebe6] disabled:opacity-60 text-[#141a17] text-[11px] font-bold inline-flex items-center gap-1 transition-colors cursor-pointer"
+              className="rl-btn-sm rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] disabled:opacity-60 text-[var(--ink-primary)] border border-[var(--border-subtle)] font-medium inline-flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
             >
-              <Navigation className="w-3 h-3 text-[#007a4b]" />
+              <Navigation className="w-3 h-3 text-[var(--brand-accent)]" />
               <span>{routeLoading ? (lang === 'vn' ? 'Đang tìm...' : 'Routing...') : copy.directions}</span>
             </button>
             <button
               type="button"
               onClick={() => onWriteReview(activePlace.id)}
-              className="h-8 w-8 rounded-lg bg-[#f2f5f3] hover:bg-[#e4ebe6] text-[#141a17] inline-flex items-center justify-center transition-colors cursor-pointer"
+              className="h-[30px] w-[30px] rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] border border-[var(--border-subtle)] text-[var(--ink-primary)] inline-flex items-center justify-center transition-colors cursor-pointer shrink-0"
               title={copy.review}
               aria-label={copy.review}
             >
-              <MessageSquarePlus className="w-3.5 h-3.5 text-[#007a4b]" />
+              <MessageSquarePlus className="w-3.5 h-3.5 text-[var(--brand-accent)]" />
             </button>
           </div>
           {routeInfo && routeInfo.placeId === activePlace.id && (
-            <div className="mx-3 mb-3 px-2.5 py-2 rounded-lg bg-[#eef7f2] border border-[#b9dfc9] flex items-center justify-between gap-2 text-[11px]">
-              <div className="min-w-0 text-[#141a17] font-semibold truncate">
-                <span className="font-extrabold text-[#006d43]">
+            <div className="mx-3.5 mb-3.5 px-3 py-2 rounded-lg bg-[var(--brand-soft-bg)] border border-[var(--brand-soft-border)] text-[var(--brand-soft-ink)] flex items-center justify-between gap-2 text-xs">
+              <div className="min-w-0 font-normal truncate">
+                <span className="font-bold">
                   {routeInfo.distanceM >= 1000
                     ? `${(routeInfo.distanceM / 1000).toFixed(1)} km`
                     : `${routeInfo.distanceM} m`}
                   {' · ~'}
                   {routeInfo.durationMin} {lang === 'vn' ? 'phút đi bộ' : 'min walk'}
                 </span>
-                <span className="text-[#45544c] ml-1.5">
+                <span className="opacity-85 ml-1.5">
                   ({routeInfo.provider}
                   {routeInfo.usedFallbackOrigin
                     ? lang === 'vn'
@@ -802,16 +820,16 @@ export function TripadvisorOsmMap({
                   href={buildGoogleMapsDirectionsUrl(activePlace)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#006d43] hover:underline font-bold whitespace-nowrap inline-flex items-center gap-0.5"
+                  className="text-[var(--brand-soft-ink)] hover:underline font-medium whitespace-nowrap inline-flex items-center gap-1"
                 >
                   <ExternalLink className="w-3 h-3" />
-                  <span>Maps</span>
+                  <span>{copy.openGmaps}</span>
                 </a>
                 <button
                   type="button"
                   onClick={clearRouteOverlay}
-                  aria-label="Clear route"
-                  className="p-0.5 rounded text-[#525e55] hover:bg-white cursor-pointer"
+                  aria-label={lang === 'vn' ? 'Xóa đường đi' : 'Clear route'}
+                  className="p-1 rounded text-[var(--brand-soft-ink)] hover:bg-[var(--bg-surface)]/60 cursor-pointer"
                 >
                   <X className="w-3 h-3" />
                 </button>

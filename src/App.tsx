@@ -222,6 +222,16 @@ export default function App() {
   const [dailySync, setDailySync] = useState<DailySyncSnapshot | null>(null);
 
   const [lang, setLang] = useState<Language>(() => getInitialLanguage());
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window === 'undefined') return 'light';
+    try {
+      const saved = window.localStorage?.getItem('reallocal_hoankiem_theme');
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch {
+      // ignore storage errors
+    }
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  });
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState<boolean>(false);
   const [liveViews, setLiveViews] = useState<LiveViewsState>({
@@ -300,6 +310,38 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang === 'vn' ? 'vi' : 'en';
   }, [lang]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onSchemeChange = (e: MediaQueryListEvent) => {
+      try {
+        const saved = window.localStorage?.getItem('reallocal_hoankiem_theme');
+        if (saved === 'light' || saved === 'dark') return;
+      } catch {
+        // ignore storage errors
+      }
+      setTheme(e.matches ? 'dark' : 'light');
+    };
+    mq.addEventListener('change', onSchemeChange);
+    return () => mq.removeEventListener('change', onSchemeChange);
+  }, []);
+
+  const handleToggleTheme = () => {
+    setTheme((prev) => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      try {
+        window.localStorage?.setItem('reallocal_hoankiem_theme', next);
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
 
   useEffect(() => {
     const onGlobalKeyDown = (e: KeyboardEvent) => {
@@ -1294,11 +1336,13 @@ export default function App() {
 
   if (reviewsTabState.active) {
     return (
-      <Suspense fallback={<div className="min-h-dvh bg-[#f8faf9]" />}>
+      <Suspense fallback={<div className="min-h-dvh bg-[var(--bg-canvas)]" />}>
         <ToastContainer toasts={toasts} onDismiss={handleDismissToast} />
         <ReviewsTabView
           lang={lang}
           onChangeLang={handleChangeLang}
+          theme={theme}
+          onToggleTheme={handleToggleTheme}
           places={places}
           reviews={reviews}
           initialLanguageFilter={reviewsTabState.reviewLang}
@@ -1317,6 +1361,7 @@ export default function App() {
             defaultAuthorName={defaultAuthorName}
             isAuthenticated={isAuthenticated}
             onGoogleSignIn={handleGoogleSignIn}
+            onDelete={handleDeleteReview}
             onClose={() => {
               setReviewModalOpen(false);
               setEditingReview(null);
@@ -1330,7 +1375,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="min-h-dvh flex flex-col bg-[#f8faf9] text-[#141a17]">
+    <div className="min-h-dvh flex flex-col bg-[var(--bg-canvas)] text-[var(--ink-body)]">
       {/* Dynamic Toast Container */}
       <ToastContainer toasts={toasts} onDismiss={handleDismissToast} />
 
@@ -1347,6 +1392,8 @@ export default function App() {
         lang={lang}
         isBusy={placesLoading || reviewsLoading}
         onChangeLang={handleChangeLang}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
         isAuthenticated={isAuthenticated}
         userEmail={currentUser?.email}
         onGoogleSignIn={handleGoogleSignIn}
@@ -1420,7 +1467,7 @@ export default function App() {
           />
 
           {/* Real-Time Community Reviews & Live Views */}
-          <section className="section-corner-marks w-full py-8 md:py-12 border-t border-[#dde5e0]" id="reviews-section">
+          <section className="section-corner-marks w-full pt-12 md:pt-16 pb-10 md:pb-14 border-t border-[var(--border-subtle)]" id="reviews-section">
             <span aria-hidden="true" className="section-corner-mark tl" />
             <span aria-hidden="true" className="section-corner-mark tr" />
             <div className="max-w-4xl mx-auto px-4 md:px-6">
@@ -1533,6 +1580,7 @@ export default function App() {
             defaultAuthorName={defaultAuthorName}
             isAuthenticated={isAuthenticated}
             onGoogleSignIn={handleGoogleSignIn}
+            onDelete={handleDeleteReview}
             onClose={() => {
               setReviewModalOpen(false);
               setEditingReview(null);

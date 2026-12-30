@@ -28,7 +28,7 @@ export function BrandLogo({
 
   const surfaceClass =
     variant === 'dark'
-      ? 'bg-[#f7f8f2] px-3.5 py-1 rounded-full ring-1 ring-[#9bf0bc]/35 group-hover:ring-[#9bf0bc]/85 shadow-[0_6px_18px_-6px_rgba(0,0,0,0.45)]'
+      ? 'bg-[#e3eaf3] px-3.5 py-1 rounded-full ring-1 ring-[var(--brand-accent)]/35 group-hover:ring-[var(--brand-accent)]/75 shadow-layered-sm'
       : 'px-1 rounded-full';
 
   return (

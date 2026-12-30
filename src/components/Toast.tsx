@@ -98,15 +98,17 @@ export function ToastContainer({ toasts, onDismiss }: ToastProps) {
               exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.95 }}
               transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: MOTION_CURVE_OUT_EXPO }}
               data-testid={toast.onAction ? 'undo-toast-card' : 'toast-card'}
-              className={`pointer-events-auto px-4 py-3 rounded-xl shadow-beautiful-lg text-white font-medium text-sm flex items-center gap-2.5 border border-white/10 ${
-                toast.type === 'info' ? 'bg-[#141a17]' : 'bg-[#006d43]'
+              className={`pointer-events-auto px-5 py-2.5 rounded-xl shadow-layered-lg font-normal text-sm flex items-center gap-2.5 border ${
+                toast.type === 'info'
+                  ? 'bg-[#162030] border-[#2c3b54] text-[#e6edf7]'
+                  : 'bg-[var(--brand-primary)] border-[var(--brand-soft-ink)]/25 text-[var(--brand-on-primary)]'
               }`}
               role="status"
             >
               {toast.type === 'info' ? (
-                <Info aria-hidden="true" className="w-4 h-4 text-[#ffb257] shrink-0" />
+                <Info aria-hidden="true" className="w-4 h-4 text-[#d9a452] shrink-0" />
               ) : (
-                <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-[#9bf0bc] shrink-0" />
+                <CheckCircle2 aria-hidden="true" className="w-4 h-4 text-[#a9e5cc] shrink-0" />
               )}
 
               <span className="leading-snug">{toast.text}</span>
@@ -119,10 +121,10 @@ export function ToastContainer({ toasts, onDismiss }: ToastProps) {
                     toast.onAction?.();
                     onDismiss(toast.id);
                   }}
-                  className="btn-tactile ml-1 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+                  className="btn-tactile rl-btn-sm ml-1 rounded-lg bg-[#f1f6fb]/15 hover:bg-[#f1f6fb]/25 text-inherit font-medium inline-flex items-center gap-1.5 cursor-pointer shrink-0"
                 >
                   <UndoCountdownRing durationMs={durationMs} />
-                  <Undo2 aria-hidden="true" className="w-3.5 h-3.5 text-[#ffb257]" />
+                  <Undo2 aria-hidden="true" className="w-3.5 h-3.5 text-[#d9a452]" />
                   <span>{toast.actionLabel}</span>
                 </button>
               )}
@@ -130,8 +132,8 @@ export function ToastContainer({ toasts, onDismiss }: ToastProps) {
               <button
                 type="button"
                 onClick={() => onDismiss(toast.id)}
-                className="btn-tactile ml-1 text-white/75 hover:text-white cursor-pointer shrink-0"
-                aria-label="Dismiss toast"
+                className="btn-tactile ml-1 opacity-80 hover:opacity-100 cursor-pointer shrink-0 p-1 rounded-md"
+                aria-label="Dismiss notification"
               >
                 <X aria-hidden="true" className="w-4 h-4" />
               </button>

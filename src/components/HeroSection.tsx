@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, ArrowUpRight, MapPinPlus, Search, Star, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, MapPinPlus, Search, Star, X } from 'lucide-react';
 import heroDuskBg from '../assets/images/hero_hoankiem_dusk.webp';
 import { Language, Place } from '../types';
 import { extractCleanFoodName } from '../utils/directory';
@@ -95,17 +95,18 @@ export function HeroSection({
     document.getElementById('directory-grid')?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const spotCountLabel = activeSpotCount || 45;
   const minimalSubtitle =
     lang === 'vn'
-      ? `${activeSpotCount || 45} quán bản địa quanh Hồ Hoàn Kiếm & Nhà Thờ Lớn — giá, macro và đánh giá thực tế.`
-      : `${activeSpotCount || 45} local spots around Hoàn Kiếm Lake & St. Joseph’s Cathedral — real prices, macros & reviews.`;
+      ? `${spotCountLabel} quán bản địa quanh Hồ Hoàn Kiếm và Nhà Thờ Lớn — giá thực tế, macro món ăn và đánh giá trung thực từ cộng đồng.`
+      : `${spotCountLabel} local spots around Hoàn Kiếm Lake and St. Joseph’s Cathedral — real prices, dish macros, and honest community reviews.`;
 
   return (
     <section
       data-testid="hero-section"
-      className="relative w-full min-h-[320px] sm:min-h-[410px] flex items-center justify-center pt-20 pb-8 sm:pt-28 sm:pb-14 px-4 md:px-6 bg-[#141a17]"
+      className="relative w-full min-h-[380px] sm:min-h-[460px] flex items-center pt-24 pb-10 sm:pt-32 sm:pb-16 px-4 md:px-6 bg-[#0e141f]"
     >
-      {/* Calm atmospheric backdrop with simple gradient scrim */}
+      {/* Calm atmospheric backdrop with blue-slate gradient scrim */}
       <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
         <img
           src={heroDuskBg}
@@ -124,191 +125,248 @@ export function HeroSection({
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(16, 24, 20, 0.56) 0%, rgba(16, 24, 20, 0.72) 100%)'
+              'linear-gradient(105deg, rgba(14, 20, 31, 0.86) 0%, rgba(14, 20, 31, 0.72) 55%, rgba(14, 20, 31, 0.56) 100%)'
           }}
         />
       </div>
 
-      {/* Minimal Centered Editorial Stack */}
-      <div className="relative z-20 max-w-2xl w-full mx-auto flex flex-col items-center text-center">
-        <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#d5e0d9] mb-3">
-          {lang === 'vn' ? 'Hoàn Kiếm · Nhà Thờ Lớn' : 'Hoàn Kiếm · Cathedral Quarter'}
-        </p>
+      {/* Left-Aligned Editorial Stack (Rules 1, 3, 6, 15, 18, 20) */}
+      <div className="relative z-20 max-w-6xl w-full mx-auto">
+        <div className="max-w-2xl flex flex-col items-start text-left">
+          <p className="text-xs font-normal tracking-[0.06em] text-[#c7d4e6] mb-3">
+            {lang === 'vn' ? 'Hoàn Kiếm · Nhà Thờ Lớn' : 'Hoàn Kiếm · Cathedral Quarter'}
+          </p>
 
-        <h1 className="font-extrabold text-3xl sm:text-5xl text-[#f8faf9] tracking-[-0.025em] leading-[1.08] max-w-xl">
-          {t.title}
-        </h1>
+          <h1 className="font-extrabold text-3xl sm:text-5xl md:text-[54px] text-[#f0f4fa] tracking-[-0.025em] leading-[1.08]">
+            {t.title}
+          </h1>
 
-        <p className="mt-3 text-sm sm:text-[15px] text-[#dce4df] max-w-lg leading-relaxed">
-          {minimalSubtitle}
-        </p>
+          <p className="mt-4 text-[15px] sm:text-base font-normal text-[#d4dfed] max-w-[54ch] leading-relaxed">
+            {minimalSubtitle}
+          </p>
 
-        {/* Search Pill + Inline Add Spot Button */}
-        <div className="relative w-full max-w-2xl mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-        <form
-          ref={searchWrapperRef}
-          onSubmit={handleSubmit}
-          data-testid="hero-search-bar"
-          className="relative flex-1 min-w-0"
-        >
-          <div
-            className={`flex items-center gap-1.5 rounded-full bg-white p-1.5 pl-4 shadow-[0_12px_36px_-12px_rgba(0,0,0,0.45)] border transition-colors ${
-              isFocused ? 'border-[#007a4b] ring-2 ring-[#007a4b]/25' : 'border-white/80'
-            }`}
-          >
-            <Search
-              aria-hidden="true"
-              className="w-4 h-4 text-[#525e55] shrink-0"
-            />
-
-            <input
-              ref={inputRef}
-              type="text"
-              value={searchQuery}
-              onFocus={() => setIsFocused(true)}
-              onChange={(e) => onSearchChange(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.nativeEvent.isComposing) return;
-                if (e.key === 'Escape') {
-                  if (searchQuery) onClearSearch();
-                  setIsFocused(false);
-                }
-              }}
-              placeholder={
-                lang === 'vn'
-                  ? 'Tìm món ăn hoặc tên quán...'
-                  : 'Search dishes or spots...'
-              }
-              aria-label={t.searchAria}
-              aria-expanded={isFocused}
-              data-testid="hero-search-input"
-              className="flex-1 min-w-0 h-11 sm:h-10 bg-transparent text-base sm:text-sm text-[#141a17] placeholder:text-[#66736b] focus:outline-none"
-            />
-
-            <AnimatePresence>
-              {searchQuery && (
-                <motion.button
-                  key="hero-search-clear-btn"
-                  type="button"
-                  initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.85 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85 }}
-                  transition={{ duration: 0.14 }}
-                  onClick={onClearSearch}
-                  aria-label={t.clearSearchAria}
-                  data-testid="hero-search-clear"
-                  className="w-8 h-8 rounded-full text-[#525e55] hover:text-[#141a17] hover:bg-[#eff3f0] flex items-center justify-center cursor-pointer shrink-0"
-                >
-                  <X className="w-4 h-4" />
-                </motion.button>
-              )}
-            </AnimatePresence>
-
+          {/* Oversized Primary Landing CTA + Subordinate Secondary Button (Rules 2, 13, 14, 20) */}
+          <div className="mt-7 flex flex-wrap items-center gap-3.5">
             <button
-              type="submit"
-              className="h-10 px-4 sm:px-5 rounded-full bg-[#006d43] hover:bg-[#005736] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer"
+              type="button"
+              data-testid="hero-explore-cta-btn"
+              onClick={() =>
+                document.getElementById('directory-grid')?.scrollIntoView({ behavior: 'smooth' })
+              }
+              className="btn-tactile rl-btn-hero min-h-[60px] sm:min-h-[66px] px-9 sm:px-12 rounded-full bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-bold shadow-layered-lg inline-flex items-center gap-2.5 cursor-pointer whitespace-nowrap transition-colors"
             >
-              <span>{t.findSpot}</span>
-              <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
+              <span>
+                {lang === 'vn'
+                  ? `Khám phá ${spotCountLabel} quán`
+                  : `Explore ${spotCountLabel} spots`}
+              </span>
+              <ArrowDown aria-hidden="true" className="w-5 h-5 shrink-0" />
             </button>
+
+            {onOpenAddPlace && (
+              <button
+                type="button"
+                data-testid="hero-add-spot-btn"
+                onClick={onOpenAddPlace}
+                className="btn-tactile rl-btn-lg rounded-full bg-[#1a2332]/75 hover:bg-[#233045]/90 text-[#e8eef7] border border-[#c7d4e6]/30 backdrop-blur-sm font-medium inline-flex items-center justify-center gap-2 shrink-0 transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <MapPinPlus aria-hidden="true" className="w-4 h-4 shrink-0" />
+                <span>{lang === 'vn' ? 'Thêm quán' : 'Add a spot'}</span>
+              </button>
+            )}
           </div>
 
-          {/* Clean Live Suggestions Dropdown */}
-          <AnimatePresence>
-            {isFocused && (
-              <motion.div
-                key="hero-search-suggestions"
-                data-testid="hero-search-suggestions"
-                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -4 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
-                transition={{ duration: shouldReduceMotion ? 0 : 0.15 }}
-                className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 rounded-2xl bg-white text-[#141a17] border border-[#dde5e0] shadow-xl p-2 text-left"
-              >
-                <div className="flex items-center justify-between px-2.5 pb-1.5 border-b border-[#edf1ee]">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#525e55]">
-                    {searchQuery.trim() ? t.suggestionsLabel : t.popularSearchesLabel}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setIsFocused(false)}
-                    className="text-[11px] font-semibold text-[#525e55] hover:text-[#141a17] px-1.5 py-0.5 rounded cursor-pointer"
-                  >
-                    ESC
-                  </button>
-                </div>
-
-                <div className="mt-1 flex flex-col">
-                  {liveMatches.length > 0 ? (
-                    liveMatches.map((spot) => (
-                      <button
-                        key={spot.id}
-                        type="button"
-                        data-testid={`hero-suggestion-${spot.id}`}
-                        onClick={() => {
-                          setIsFocused(false);
-                          if (onSelectSpot) {
-                            onSelectSpot(spot.id);
-                          } else {
-                            handleApplyQuickPrompt(spot.name);
-                          }
-                        }}
-                        className="w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-xl hover:bg-[#f2f5f3] text-left transition-colors cursor-pointer"
-                      >
-                        <div className="min-w-0 flex-1">
-                          <div className="text-sm font-semibold text-[#141a17] truncate">
-                            {spot.name}
-                          </div>
-                          <div className="text-xs text-[#525e55] truncate">
-                            {extractCleanFoodName(spot.featuredDish)} · {spot.zone}
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          <span className="inline-flex items-center gap-0.5 text-xs font-bold text-[#006d43] tabular-nums">
-                            <Star aria-hidden="true" className="w-3 h-3 fill-[#006d43] text-[#006d43]" />
-                            {spot.rating.toFixed(1)}
-                          </span>
-                          <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 text-[#525e55]" />
-                        </div>
-                      </button>
-                    ))
-                  ) : (
-                    <div className="px-2.5 py-3 text-xs text-[#525e55] text-center">
-                      {t.noSearchMatches}
-                    </div>
-                  )}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </form>
-
-        {onOpenAddPlace && (
-          <button
-            type="button"
-            data-testid="hero-add-spot-btn"
-            onClick={onOpenAddPlace}
-            className="h-[52px] sm:h-[54px] px-4 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-sm text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 shrink-0 transition-colors cursor-pointer whitespace-nowrap"
+          {/* Search Form with Visible Label Above Field (Rules 7, 11, 13, 14, 19) */}
+          <form
+            ref={searchWrapperRef}
+            onSubmit={handleSubmit}
+            data-testid="hero-search-bar"
+            className="relative w-full max-w-xl mt-7 flex flex-col gap-2"
           >
-            <MapPinPlus aria-hidden="true" className="w-4 h-4 shrink-0" />
-            <span>{lang === 'vn' ? 'Thêm quán' : 'Add Spot'}</span>
-          </button>
-        )}
-        </div>
-
-        {/* Quiet Quick-Dish Pills (single-row swipe on mobile) */}
-        <div className="mt-4 w-full flex items-center gap-2 overflow-x-auto no-scrollbar sm:flex-wrap sm:justify-center pb-0.5">
-          {QUICK_PROMPTS.map((item, idx) => (
-            <button
-              key={item.query}
-              type="button"
-              data-testid={idx === 0 ? 'hero-animated-prompt' : undefined}
-              onClick={() => handleApplyQuickPrompt(item.query)}
-              className="shrink-0 whitespace-nowrap px-3 py-1.5 sm:py-1 rounded-full bg-white/12 hover:bg-white/22 border border-white/20 text-[#f8faf9] text-xs font-medium backdrop-blur-xs transition-colors cursor-pointer"
+            <label
+              htmlFor="hero-search-input"
+              className="text-xs sm:text-[13px] font-medium text-[#dbe4f0]"
             >
-              {lang === 'vn' ? item.labelVn : item.labelEn}
-            </button>
-          ))}
+              {lang === 'vn'
+                ? 'Tìm món ăn, quán hoặc tên phố'
+                : 'Search dishes, stalls, or streets'}
+            </label>
+
+            <div
+              className={`flex items-center gap-2 rounded-full bg-[var(--bg-surface)] p-1.5 pl-4 shadow-layered-lg border transition-colors ${
+                isFocused
+                  ? 'border-[var(--brand-accent)] ring-2 ring-[var(--brand-accent)]/25'
+                  : 'border-[var(--border-subtle)]'
+              }`}
+            >
+              <Search
+                aria-hidden="true"
+                className="w-4 h-4 text-[var(--ink-muted)] shrink-0"
+              />
+
+              <input
+                ref={inputRef}
+                id="hero-search-input"
+                type="text"
+                value={searchQuery}
+                onFocus={() => setIsFocused(true)}
+                onChange={(e) => onSearchChange(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.nativeEvent.isComposing) return;
+                  if (e.key === 'Escape') {
+                    if (searchQuery) onClearSearch();
+                    setIsFocused(false);
+                  }
+                }}
+                placeholder={
+                  lang === 'vn'
+                    ? 'Ví dụ: Phở bò, Bún chả…'
+                    : 'e.g. Phở bò, egg coffee…'
+                }
+                aria-expanded={isFocused}
+                data-testid="hero-search-input"
+                className="flex-1 min-w-0 h-10 bg-transparent text-base sm:text-sm font-normal text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none"
+              />
+
+              <AnimatePresence>
+                {searchQuery && (
+                  <motion.button
+                    key="hero-search-clear-btn"
+                    type="button"
+                    initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.85 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.85 }}
+                    transition={{ duration: 0.14 }}
+                    onClick={onClearSearch}
+                    aria-label={t.clearSearchAria}
+                    data-testid="hero-search-clear"
+                    className="w-8 h-8 rounded-full text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] flex items-center justify-center cursor-pointer shrink-0"
+                  >
+                    <X className="w-4 h-4" />
+                  </motion.button>
+                )}
+              </AnimatePresence>
+
+              <button
+                type="submit"
+                className="rl-btn-md rounded-full bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-semibold inline-flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer"
+              >
+                <span>{t.findSpot}</span>
+                <ArrowRight aria-hidden="true" className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            {/* Clean Live Suggestions Dropdown */}
+            <AnimatePresence>
+              {isFocused && (
+                <motion.div
+                  key="hero-search-suggestions"
+                  data-testid="hero-search-suggestions"
+                  initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                  transition={{ duration: shouldReduceMotion ? 0 : 0.15 }}
+                  className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 rounded-2xl bg-[var(--bg-surface)] text-[var(--ink-body)] border border-[var(--border-subtle)] shadow-layered-lg p-2.5 text-left"
+                >
+                  <div className="flex items-center justify-between px-2.5 pb-2 border-b border-[var(--border-subtle)]">
+                    <span className="text-xs font-medium text-[var(--ink-muted)]">
+                      {searchQuery.trim() ? t.suggestionsLabel : t.popularSearchesLabel}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setIsFocused(false)}
+                      aria-label="Close suggestions"
+                      className="rl-btn-sm rounded-lg text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] font-medium cursor-pointer"
+                    >
+                      Close
+                    </button>
+                  </div>
+
+                  <div className="mt-1.5 flex flex-col">
+                    {liveMatches.length > 0 ? (
+                      liveMatches.map((spot) => (
+                        <button
+                          key={spot.id}
+                          type="button"
+                          data-testid={`hero-suggestion-${spot.id}`}
+                          onClick={() => {
+                            setIsFocused(false);
+                            if (onSelectSpot) {
+                              onSelectSpot(spot.id);
+                            } else {
+                              handleApplyQuickPrompt(spot.name);
+                            }
+                          }}
+                          className="w-full flex items-center justify-between gap-3 px-2.5 py-2 rounded-xl hover:bg-[var(--bg-subtle)] text-left transition-colors cursor-pointer"
+                        >
+                          <div className="min-w-0 flex-1 flex flex-col gap-0.5">
+                            <div className="text-sm font-semibold text-[var(--ink-primary)] truncate">
+                              {spot.name}
+                            </div>
+                            <div className="text-xs font-normal text-[var(--ink-muted)] truncate">
+                              {extractCleanFoodName(spot.featuredDish)} · {spot.zone}
+                            </div>
+                          </div>
+                          <div className="flex items-baseline gap-1.5 shrink-0">
+                            <span className="inline-flex items-baseline gap-1 text-xs font-semibold text-[var(--brand-accent)] tabular-nums">
+                              <Star aria-hidden="true" className="w-3 h-3 fill-[var(--brand-accent)] text-[var(--brand-accent)] self-center" />
+                              {spot.rating.toFixed(1)}
+                            </span>
+                            <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 text-[var(--ink-muted)] self-center" />
+                          </div>
+                        </button>
+                      ))
+                    ) : (
+                      <div className="px-3 py-4 text-left flex flex-col items-start gap-3">
+                        <p className="text-sm font-normal text-[var(--ink-body)]">
+                          {t.noSearchMatches}
+                        </p>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onClearSearch();
+                              inputRef.current?.focus();
+                            }}
+                            className="rl-btn-sm rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--border-subtle)] text-[var(--ink-primary)] font-medium cursor-pointer"
+                          >
+                            {lang === 'vn' ? 'Xóa tìm kiếm' : 'Clear search'}
+                          </button>
+                          {onOpenAddPlace && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setIsFocused(false);
+                                onOpenAddPlace();
+                              }}
+                              className="rl-btn-sm rounded-lg bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-medium cursor-pointer"
+                            >
+                              {lang === 'vn' ? 'Thêm quán' : 'Add a spot'}
+                            </button>
+                          )}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </form>
+
+          {/* Quiet Quick-Dish Pills (single-row swipe on mobile) */}
+          <div className="mt-4 w-full flex items-center gap-2 overflow-x-auto no-scrollbar sm:flex-wrap pb-0.5">
+            {QUICK_PROMPTS.map((item, idx) => (
+              <button
+                key={item.query}
+                type="button"
+                data-testid={idx === 0 ? 'hero-animated-prompt' : undefined}
+                onClick={() => handleApplyQuickPrompt(item.query)}
+                className="rl-btn-sm shrink-0 whitespace-nowrap rounded-full bg-[#1a2332]/70 hover:bg-[#243248]/85 border border-[#c7d4e6]/25 text-[#e6edf7] font-normal backdrop-blur-xs transition-colors cursor-pointer"
+              >
+                {lang === 'vn' ? item.labelVn : item.labelEn}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </section>

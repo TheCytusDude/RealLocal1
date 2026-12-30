@@ -47,7 +47,7 @@ export function DirectoryGrid({
   onSelectPlace,
   onOpenPlaceDetail,
   onWriteReview,
-  onOpenAddPlace: _onOpenAddPlace,
+  onOpenAddPlace,
   onFillSlot,
   onOpenCommandPalette: _onOpenCommandPalette,
   onResetFilters
@@ -90,20 +90,25 @@ export function DirectoryGrid({
   }, [azGroups, activeAzLetter]);
 
   const locale = lang === 'vn' ? 'vi-VN' : 'en-US';
+  const viewDetailsLabel = lang === 'vn' ? 'Xem chi tiết' : 'View details';
+  const openMapLabel = lang === 'vn' ? 'Mở bản đồ' : 'Open map';
+  const writeReviewLabel = lang === 'vn' ? 'Viết đánh giá' : 'Write review';
+  const loadingMapLabel =
+    lang === 'vn' ? 'Đang tải bản đồ Hoàn Kiếm...' : 'Loading Hoàn Kiếm map...';
 
   return (
-    <section className="section-corner-marks w-full py-6 md:py-9" id="directory-grid">
+    <section className="section-corner-marks w-full pt-10 md:pt-14 pb-8 md:pb-10" id="directory-grid">
       <span aria-hidden="true" className="section-corner-mark tl" />
       <span aria-hidden="true" className="section-corner-mark tr" />
       <div className="max-w-7xl mx-auto px-4 md:px-6">
         {/* Clean Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-          <div className="flex items-baseline gap-2 min-w-0">
+          <div className="flex items-baseline gap-2.5 min-w-0">
             <span aria-hidden="true" className="chapter-index shrink-0">01</span>
-            <h2 className="font-extrabold text-lg sm:text-xl md:text-2xl text-[#141a17] tracking-tight leading-snug">
+            <h2 className="font-bold text-xl sm:text-2xl text-[var(--ink-primary)] tracking-tight leading-[1.1]">
               {t.heading}
             </h2>
-            <span className="text-xs font-bold text-[#525e55] tabular-nums shrink-0">
+            <span className="text-sm font-normal text-[var(--ink-muted)] tabular-nums shrink-0">
               ({places.length})
             </span>
           </div>
@@ -111,18 +116,18 @@ export function DirectoryGrid({
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <div
               role="group"
-              aria-label="Browse layout mode"
-              className="cc-capsule-track inline-flex items-center p-0.5 rounded-lg bg-[#e4ebe6] border border-[#e3d9d3]"
+              aria-label={lang === 'vn' ? 'Chế độ hiển thị danh sách' : 'Browse layout mode'}
+              className="cc-capsule-track inline-flex items-center p-0.5 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-subtle)]"
             >
               <button
                 type="button"
                 data-testid="view-mode-map"
                 aria-pressed={viewMode === 'map'}
                 onClick={() => setViewMode('map')}
-                className={`relative min-h-[32px] px-2.5 py-1 rounded-md text-xs font-bold transition-colors cursor-pointer whitespace-nowrap inline-flex items-center gap-1 ${
+                className={`relative rl-btn-sm rounded-md font-medium transition-colors cursor-pointer whitespace-nowrap inline-flex items-center gap-1.5 ${
                   viewMode === 'map'
-                    ? 'text-[#141a17]'
-                    : 'text-[#525e55] hover:text-[#141a17]'
+                    ? 'text-[var(--ink-primary)]'
+                    : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 {viewMode === 'map' && (
@@ -130,10 +135,10 @@ export function DirectoryGrid({
                     layoutId="directory-view-pill"
                     transition={shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY}
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-md bg-white shadow-xs"
+                    className="absolute inset-0 rounded-md bg-[var(--bg-surface)] shadow-layered-sm"
                   />
                 )}
-                <MapIcon className="relative z-10 w-3.5 h-3.5 text-[#007a4b]" aria-hidden="true" />
+                <MapIcon className="relative z-10 w-3.5 h-3.5 text-[var(--brand-accent)]" aria-hidden="true" />
                 <span className="relative z-10">{t.mapMode}</span>
               </button>
               <button
@@ -141,10 +146,10 @@ export function DirectoryGrid({
                 data-testid="view-mode-az"
                 aria-pressed={viewMode === 'az'}
                 onClick={() => setViewMode('az')}
-                className={`relative min-h-[32px] px-2.5 py-1 rounded-md text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                className={`relative rl-btn-sm rounded-md font-medium transition-colors cursor-pointer whitespace-nowrap ${
                   viewMode === 'az'
-                    ? 'text-[#141a17]'
-                    : 'text-[#525e55] hover:text-[#141a17]'
+                    ? 'text-[var(--ink-primary)]'
+                    : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
                 }`}
               >
                 {viewMode === 'az' && (
@@ -152,7 +157,7 @@ export function DirectoryGrid({
                     layoutId="directory-view-pill"
                     transition={shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY}
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-md bg-white shadow-xs"
+                    className="absolute inset-0 rounded-md bg-[var(--bg-surface)] shadow-layered-sm"
                   />
                 )}
                 <span className="relative z-10">{t.azMode}</span>
@@ -168,30 +173,44 @@ export function DirectoryGrid({
               {[1, 2, 3, 4].map((idx) => (
                 <div
                   key={idx}
-                  className="p-2.5 rounded-xl bg-white border border-[#e5ece7] flex gap-3"
+                  className="p-2.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex gap-3"
                 >
-                  <div className="w-20 h-20 rounded-lg bg-[#dde5e0] shimmer-surface shrink-0" />
+                  <div className="w-20 h-20 rounded-lg bg-[var(--bg-muted)] shimmer-surface shrink-0" />
                   <div className="flex-1 space-y-2 py-1">
-                    <div className="h-3 w-24 bg-[#dde5e0] rounded shimmer-surface" />
-                    <div className="h-4 w-44 bg-[#dde5e0] rounded shimmer-surface" />
-                    <div className="h-3 w-36 bg-[#eaf0ec] rounded shimmer-surface" />
+                    <div className="h-3 w-24 bg-[var(--bg-muted)] rounded shimmer-surface" />
+                    <div className="h-4 w-44 bg-[var(--bg-muted)] rounded shimmer-surface" />
+                    <div className="h-3 w-36 bg-[var(--bg-subtle)] rounded shimmer-surface" />
                   </div>
                 </div>
               ))}
             </div>
-            <div className="hidden lg:block lg:col-span-7 h-[560px] rounded-2xl bg-[#eaf0ec] shimmer-surface border border-[#dde5e0]" />
+            <div className="hidden lg:block lg:col-span-7 h-[560px] rounded-2xl bg-[var(--bg-subtle)] shimmer-surface border border-[var(--border-subtle)]" />
           </div>
         ) : places.length === 0 ? (
-          <div className="flex flex-col items-center justify-center p-8 text-center bg-white rounded-2xl border border-[#dde5e0]">
-            <h3 className="font-bold text-lg text-[#141a17] mb-1">{t.emptyTitle}</h3>
-            <p className="text-xs text-[#525e55] mb-4 max-w-sm">{t.emptyBody}</p>
-            <button
-              type="button"
-              onClick={onResetFilters}
-              className="btn-tactile min-h-[40px] px-4 py-2 rounded-xl bg-[#006d43] hover:bg-[#005a37] text-white font-bold text-xs cursor-pointer"
-            >
-              {t.resetAll}
-            </button>
+          <div className="flex flex-col items-start text-left gap-3.5 p-7 md:p-8 bg-[var(--bg-surface)] rounded-2xl border border-[var(--border-subtle)] shadow-layered-sm">
+            <h3 className="font-bold text-lg text-[var(--ink-primary)] leading-[1.1]">
+              {t.emptyTitle}
+            </h3>
+            <p className="text-sm font-normal text-[var(--ink-muted)] max-w-lg leading-relaxed">
+              {t.emptyBody}
+            </p>
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={onResetFilters}
+                className="btn-tactile rl-btn-md rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-medium cursor-pointer shadow-layered-sm"
+              >
+                {t.resetAll}
+              </button>
+              <button
+                type="button"
+                onClick={onOpenAddPlace}
+                className="btn-tactile rl-btn-md rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] text-[var(--ink-primary)] border border-[var(--border-subtle)] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <PlusCircle className="w-4 h-4 text-[var(--brand-accent)]" aria-hidden="true" />
+                <span>{t.addSpot}</span>
+              </button>
+            </div>
           </div>
         ) : (
           <div ref={cardsContainerRef}>
@@ -204,35 +223,35 @@ export function DirectoryGrid({
                 transition={{ duration: shouldReduceMotion ? 0 : 0.16, ease: MOTION_CURVE_OUT_EXPO }}
                 className="flex flex-col gap-3"
               >
-                {/* Mobile / Tablet List & Map Switcher (list first on phones for instant LCP!) */}
-                <div className="sticky top-[62px] z-20 flex lg:hidden items-center justify-between gap-2 bg-white/95 backdrop-blur-md border border-[#dde5e0] rounded-xl p-1 shadow-xs">
+                {/* Mobile / Tablet List & Map Switcher */}
+                <div className="sticky top-[62px] z-20 flex lg:hidden items-center justify-between gap-1.5 bg-[var(--bg-surface)]/95 backdrop-blur-md border border-[var(--border-subtle)] rounded-xl p-1 shadow-layered-sm">
                   <button
                     type="button"
                     onClick={() => setMobileMapPane('list')}
-                    className={`flex-1 min-h-[42px] rounded-lg text-xs font-bold transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 ${
+                    className={`flex-1 rl-btn-sm rounded-lg font-medium transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap ${
                       mobileMapPane === 'list'
-                        ? 'bg-[#006d43] text-white'
-                        : 'text-[#45544c] hover:bg-[#f2f5f3]'
+                        ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)]'
+                        : 'text-[var(--ink-body)] hover:bg-[var(--bg-subtle)]'
                     }`}
                   >
-                    <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                    <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>{t.mapListToggle} ({places.length})</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setMobileMapPane('map')}
-                    className={`flex-1 min-h-[42px] rounded-lg text-xs font-bold transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 ${
+                    className={`flex-1 rl-btn-sm rounded-lg font-medium transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap ${
                       mobileMapPane === 'map'
-                        ? 'bg-[#006d43] text-white'
-                        : 'text-[#45544c] hover:bg-[#f2f5f3]'
+                        ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)]'
+                        : 'text-[var(--ink-body)] hover:bg-[var(--bg-subtle)]'
                     }`}
                   >
-                    <MapIcon className="w-3.5 h-3.5" aria-hidden="true" />
+                    <MapIcon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>{t.mapShowToggle} ({places.filter((p) => !p.isPlaceholder).length})</span>
                   </button>
                 </div>
 
-                {/* Tripadvisor-style Split View: Scrollable List (Left) + Sticky Vector Map (Right) */}
+                {/* Split View: Scrollable List (Left) + Sticky Vector Map (Right) */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
                   {/* Left: Compact Place List */}
                   <div
@@ -257,14 +276,14 @@ export function DirectoryGrid({
                             key={place.id}
                             type="button"
                             onClick={() => onFillSlot(place)}
-                            className="w-full text-left p-3 rounded-xl border border-dashed border-[#b6c8bc] bg-[#f4f8f5] hover:border-[#007a4b] transition-colors cursor-pointer flex items-center gap-3"
+                            className="w-full text-left p-3 rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--brand-soft-bg)] hover:border-[var(--brand-accent)] transition-colors cursor-pointer flex items-center gap-3"
                           >
-                            <PlusCircle className="w-5 h-5 text-[#007a4b] shrink-0" />
-                            <div className="min-w-0">
-                              <div className="font-bold text-xs text-[#141a17]">
+                            <PlusCircle className="w-5 h-5 text-[var(--brand-accent)] shrink-0" />
+                            <div className="min-w-0 flex flex-col gap-1">
+                              <div className="font-bold text-sm text-[var(--brand-soft-ink)] leading-[1.2]">
                                 {t.openSlotTitle} · {place.zone}
                               </div>
-                              <div className="text-[11px] text-[#525e55] truncate">
+                              <div className="text-xs font-normal text-[var(--brand-soft-ink)] opacity-85 truncate">
                                 {t.addPlaceAndFood}
                               </div>
                             </div>
@@ -278,17 +297,17 @@ export function DirectoryGrid({
                           onMouseEnter={() => setHoveredMapPlaceId(place.id)}
                           onMouseLeave={() => setHoveredMapPlaceId(null)}
                           onClick={() => onSelectPlace(place.id)}
-                          style={{ contentVisibility: 'auto', containIntrinsicSize: '112px' }}
-                          className={`w-full rounded-xl p-2.5 border transition-colors cursor-pointer flex gap-3 ${
+                          style={{ contentVisibility: 'auto', containIntrinsicSize: '120px' }}
+                          className={`w-full rounded-xl p-3 border transition-colors cursor-pointer flex gap-3 ${
                             isSelected
-                              ? 'bg-[#f1faf5] border-[#00aa6c] ring-1 ring-[#00aa6c]/25'
+                              ? 'bg-[var(--brand-soft-bg)] border-[var(--brand-primary)] ring-1 ring-[var(--brand-primary)]/25 shadow-layered-sm'
                               : isHovered
-                              ? 'bg-white border-[#007a4b]'
-                              : 'bg-white border-[#e2e9e4] hover:border-[#9eb5a6]'
+                              ? 'bg-[var(--bg-surface)] border-[var(--brand-accent)] shadow-layered-sm'
+                              : 'bg-[var(--bg-surface)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]'
                           }`}
                           data-testid={`map-list-item-${place.id}`}
                         >
-                          <div className="relative w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-[#eef3f0] ring-1 ring-inset ring-black/5">
+                          <div className="relative w-20 h-20 rounded-lg overflow-hidden shrink-0 bg-[var(--bg-subtle)] ring-1 ring-inset ring-black/5">
                             <img
                               src={place.imageUrl}
                               alt={place.name}
@@ -300,36 +319,62 @@ export function DirectoryGrid({
                               className="w-full h-full object-cover"
                             />
                             {isMustTryPlace(ratingVal) && (
-                              <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-[#006d43]/95 backdrop-blur-xs text-white text-[9px] font-extrabold uppercase tracking-wide">
+                              <span className="absolute bottom-1 left-1 px-2 py-0.5 rounded bg-[var(--brand-primary)]/95 backdrop-blur-xs text-[var(--brand-on-primary)] text-[10px] font-medium">
                                 {t.mustTry}
                               </span>
                             )}
                           </div>
 
-                          <div className="min-w-0 flex-1 flex flex-col justify-between">
-                            <div>
-                              <div className="flex items-center justify-between gap-2">
-                                <span className="text-[10px] font-extrabold uppercase tracking-[0.06em] text-[#006d43] truncate">
+                          <div className="min-w-0 flex-1 flex flex-col justify-between gap-2">
+                            <div className="flex flex-col gap-1.5">
+                              <div className="flex items-baseline justify-between gap-2">
+                                <span
+                                  className={`text-xs font-normal truncate ${
+                                    isSelected ? 'text-[var(--brand-soft-ink)]' : 'text-[var(--brand-accent)]'
+                                  }`}
+                                >
                                   {place.zone}
                                 </span>
-                                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-[#f2f7f4] text-[10.5px] font-extrabold text-[#141a17] tabular-nums shrink-0">
-                                  <Star className="w-2.5 h-2.5 fill-[#00aa6c] text-[#00aa6c]" />
-                                  {formatRating(ratingVal)}
-                                  <span className="font-medium text-[#525e55]">
+                                <span
+                                  className={`inline-flex items-baseline gap-1 px-2 py-0.5 rounded-full text-xs font-normal tabular-nums shrink-0 ${
+                                    isSelected
+                                      ? 'bg-[var(--bg-surface)]/75 text-[var(--brand-soft-ink)]'
+                                      : 'bg-[var(--bg-subtle)] text-[var(--ink-primary)]'
+                                  }`}
+                                >
+                                  <Star className="w-3 h-3 self-center fill-[var(--brand-accent)] text-[var(--brand-accent)]" />
+                                  <span>{formatRating(ratingVal)}</span>
+                                  <span
+                                    className={`text-[11px] font-normal ${
+                                      isSelected ? 'text-[var(--brand-soft-ink)] opacity-80' : 'text-[var(--ink-muted)]'
+                                    }`}
+                                  >
                                     ({reviewTotal.toLocaleString(locale)})
                                   </span>
                                 </span>
                               </div>
-                              <h3 className="font-extrabold text-sm text-[#141a17] truncate mt-0.5">
+                              <h3
+                                className={`font-bold text-sm truncate leading-[1.2] ${
+                                  isSelected ? 'text-[var(--brand-soft-ink)]' : 'text-[var(--ink-primary)]'
+                                }`}
+                              >
                                 {place.name}
                               </h3>
-                              <p className="text-[11px] font-semibold text-[#3d4a41] truncate mt-0.5">
+                              <p
+                                className={`text-xs font-normal truncate ${
+                                  isSelected ? 'text-[var(--brand-soft-ink)] opacity-90' : 'text-[var(--ink-body)]'
+                                }`}
+                              >
                                 {extractCleanFoodName(place.featuredDish || place.vietnameseDish || place.address)}
                               </p>
                             </div>
 
-                            <div className="flex items-center justify-between gap-2 mt-1.5">
-                              <span className="text-[11px] font-semibold text-[#525e55] truncate tabular-nums">
+                            <div className="flex items-center justify-between gap-2 pt-0.5">
+                              <span
+                                className={`text-xs font-normal truncate tabular-nums ${
+                                  isSelected ? 'text-[var(--brand-soft-ink)] opacity-85' : 'text-[var(--ink-muted)]'
+                                }`}
+                              >
                                 {place.priceRange || priceInfo.symbols} · {place.address.split(',')[0]}
                               </span>
                               <button
@@ -338,9 +383,13 @@ export function DirectoryGrid({
                                   e.stopPropagation();
                                   onOpenPlaceDetail(place);
                                 }}
-                                className="text-[11px] font-bold text-[#006d43] hover:underline shrink-0 cursor-pointer"
+                                className={`rl-btn-sm rounded-lg font-medium shrink-0 cursor-pointer transition-colors ${
+                                  isSelected
+                                    ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)] hover:bg-[var(--brand-primary-hover)]'
+                                    : 'bg-[var(--brand-soft-bg)] text-[var(--brand-soft-ink)] hover:bg-[var(--brand-soft-border)]/45 border border-[var(--brand-soft-border)]'
+                                }`}
                               >
-                                {lang === 'vn' ? 'Chi tiết →' : 'Details →'}
+                                {viewDetailsLabel}
                               </button>
                             </div>
                           </div>
@@ -349,7 +398,7 @@ export function DirectoryGrid({
                     })}
                   </div>
 
-                  {/* Right: Lazy-loaded Sticky OpenStreetMap / Mapbox Vector Map (deferred on mobile until Map tab tapped) */}
+                  {/* Right: Lazy-loaded Sticky OpenStreetMap / Mapbox Vector Map */}
                   <div
                     className={`${
                       mobileMapPane === 'map' ? 'block' : 'hidden lg:block'
@@ -358,9 +407,9 @@ export function DirectoryGrid({
                     {shouldMountMap && (
                       <Suspense
                         fallback={
-                          <div className="w-full h-[540px] lg:h-[calc(100vh-148px)] lg:min-h-[560px] lg:max-h-[780px] rounded-2xl border border-[#d6e0d9] bg-[#eef3f0] flex flex-col items-center justify-center gap-2 text-xs font-bold text-[#45544c]">
-                            <MapIcon className="w-7 h-7 text-[#007a4b] animate-pulse" aria-hidden="true" />
-                            <span>{lang === 'vn' ? 'Đang tải bản đồ Hoàn Kiếm...' : 'Loading Hoàn Kiếm map...'}</span>
+                          <div className="w-full h-[540px] lg:h-[calc(100vh-148px)] lg:min-h-[560px] lg:max-h-[780px] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] flex flex-col items-center justify-center gap-2 text-xs font-normal text-[var(--ink-muted)]">
+                            <MapIcon className="w-7 h-7 text-[var(--brand-accent)] animate-pulse" aria-hidden="true" />
+                            <span>{loadingMapLabel}</span>
                           </div>
                         }
                       >
@@ -386,15 +435,15 @@ export function DirectoryGrid({
                 initial={shouldReduceMotion ? false : { y: 4 }}
                 animate={{ y: 0 }}
                 transition={{ duration: shouldReduceMotion ? 0 : 0.16, ease: MOTION_CURVE_OUT_EXPO }}
-                className="space-y-4"
+                className="space-y-5"
               >
                 {/* Sticky A-Z Quick Jump Rail */}
                 <nav
                   aria-label={t.quickJump}
                   data-testid="az-jump-rail"
-                  className="sticky top-[74px] z-20 bg-[#f8faf9]/95 backdrop-blur-sm border border-[#dde5e0] rounded-xl px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar shadow-beautiful-sm"
+                  className="sticky top-[74px] z-20 bg-[var(--bg-canvas)]/95 backdrop-blur-sm border border-[var(--border-subtle)] rounded-xl px-3.5 py-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar shadow-layered-sm"
                 >
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#43574c] mr-1 shrink-0">
+                  <span className="text-xs font-normal text-[var(--ink-muted)] mr-1.5 shrink-0">
                     {t.quickJump}
                   </span>
                   {azGroups.map((group) => {
@@ -414,10 +463,10 @@ export function DirectoryGrid({
                               block: 'start'
                             });
                         }}
-                        className={`min-w-[30px] h-[30px] px-2 rounded-lg text-xs font-extrabold transition-colors cursor-pointer shrink-0 tabular-nums ${
+                        className={`min-w-[30px] h-[30px] px-2 rounded-lg text-xs font-medium transition-colors cursor-pointer shrink-0 tabular-nums ${
                           isActive
-                            ? 'bg-[#24483a] text-[#eff3f0]'
-                            : 'bg-white hover:bg-[#f2f5f3] text-[#141a17] border border-[#dde5e0]'
+                            ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)]'
+                            : 'bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] text-[var(--ink-primary)] border border-[var(--border-subtle)]'
                         }`}
                       >
                         {group.letter}
@@ -426,8 +475,8 @@ export function DirectoryGrid({
                   })}
                 </nav>
 
-                {/* Grouped Alphabetical Directory Rows */}
-                <div className="space-y-5">
+                {/* Grouped Alphabetical Directory Tables */}
+                <div className="space-y-6">
                   {azGroups.map((group) => {
                     const bucketId = `az-bucket-${group.letter === '#' ? 'hash' : group.letter}`;
                     return (
@@ -436,133 +485,169 @@ export function DirectoryGrid({
                         id={bucketId}
                         data-testid={bucketId}
                         style={{ contentVisibility: 'auto', containIntrinsicSize: '200px' }}
-                        className="scroll-mt-[132px] bg-white rounded-2xl border border-[#dde5e0] shadow-beautiful-sm overflow-hidden"
+                        className="scroll-mt-[132px] bg-[var(--bg-surface)] rounded-2xl border border-[var(--border-subtle)] shadow-layered-sm overflow-hidden"
                       >
-                        <div className="px-4 py-2.5 bg-[#f2f5f3] border-b border-[#e4ebe6] flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2.5">
-                            <span className="w-7 h-7 rounded-lg bg-[#24483a] text-[#eff3f0] font-extrabold text-sm flex items-center justify-center tabular-nums">
+                        <div className="px-4 py-3 bg-[var(--bg-subtle)] border-b border-[var(--border-subtle)] flex items-center justify-between gap-2">
+                          <div className="flex items-baseline gap-2.5">
+                            <span className="w-7 h-7 rounded-lg bg-[var(--brand-primary)] text-[var(--brand-on-primary)] font-bold text-sm flex items-center justify-center self-center tabular-nums">
                               {group.letter}
                             </span>
-                            <span className="text-xs font-extrabold uppercase tracking-wider text-[#43574c]">
+                            <h3 className="text-sm font-bold text-[var(--ink-primary)] leading-[1.1]">
                               {group.letter === '#' ? t.openSlotsBucket : `${t.azMode} · ${group.letter}`}
-                            </span>
+                            </h3>
                           </div>
-                          <span className="text-xs font-bold text-[#525e55] tabular-nums">
+                          <span className="text-xs font-normal text-[var(--ink-muted)] tabular-nums">
                             {group.places.length} {t.spotsCountLabel}
                           </span>
                         </div>
 
-                        <div className="divide-y divide-[#eaf0ec]">
-                          {group.places.map((place) => {
-                            if (place.isPlaceholder) {
-                              return (
-                                <div
-                                  key={place.id}
-                                  data-testid={`az-row-${place.id}`}
-                                  onClick={() => onFillSlot(place)}
-                                  role="button"
-                                  tabIndex={0}
-                                  onKeyDown={(e) => {
-                                    if (e.key === 'Enter' || e.key === ' ') {
-                                      e.preventDefault();
-                                      onFillSlot(place);
-                                    }
-                                  }}
-                                  className="px-4 py-3 flex items-center justify-between gap-3 hover:bg-[#f2f5f3]/70 transition-colors cursor-pointer"
-                                >
-                                  <div className="min-w-0">
-                                    <div className="text-sm font-bold text-[#141a17]">
-                                      {t.openSlotTitle} #{place.pinNumber}
-                                    </div>
-                                    <div className="text-xs text-[#525e55]">{place.zone}</div>
-                                  </div>
-                                  <button
-                                    type="button"
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      onFillSlot(place);
-                                    }}
-                                    className="btn-tactile px-3 py-1.5 rounded-lg bg-[#006d43] text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer shrink-0"
-                                  >
-                                    <PlusCircle aria-hidden="true" className="w-3.5 h-3.5" />
-                                    <span>{t.addPlaceAndFood}</span>
-                                  </button>
-                                </div>
-                              );
-                            }
+                        <div className="overflow-x-auto">
+                          <table className="w-full min-w-[990px] table-fixed border-collapse text-left">
+                            <colgroup>
+                              <col />
+                              <col className="w-[175px]" />
+                              <col className="w-[155px]" />
+                              <col className="w-[90px]" />
+                              <col className="w-[290px]" />
+                            </colgroup>
+                            <thead>
+                              <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-xs font-medium text-[var(--ink-muted)]">
+                                <th scope="col" className="px-4 py-2.5">
+                                  {lang === 'vn' ? 'Quán & món nổi bật' : 'Spot & dish'}
+                                </th>
+                                <th scope="col" className="px-4 py-2.5">
+                                  {lang === 'vn' ? 'Khu vực' : 'Zone'}
+                                </th>
+                                <th scope="col" className="px-4 py-2.5 text-right whitespace-nowrap">
+                                  {lang === 'vn' ? 'Giá tham khảo' : 'Price'}
+                                </th>
+                                <th scope="col" className="px-4 py-2.5 text-right whitespace-nowrap">
+                                  {lang === 'vn' ? 'Điểm' : 'Rating'}
+                                </th>
+                                <th scope="col" className="px-4 py-2.5 text-right whitespace-nowrap">
+                                  {lang === 'vn' ? 'Thao tác' : 'Actions'}
+                                </th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-[var(--border-subtle)]">
+                              {group.places.map((place) => {
+                                if (place.isPlaceholder) {
+                                  return (
+                                    <tr
+                                      key={place.id}
+                                      data-testid={`az-row-${place.id}`}
+                                      onClick={() => onFillSlot(place)}
+                                      tabIndex={0}
+                                      onKeyDown={(e) => {
+                                        if (e.target !== e.currentTarget) return;
+                                        if (e.key === 'Enter' || e.key === ' ') {
+                                          e.preventDefault();
+                                          onFillSlot(place);
+                                        }
+                                      }}
+                                      className="hover:bg-[var(--bg-subtle)]/70 transition-colors cursor-pointer"
+                                    >
+                                      <td colSpan={4} className="px-4 py-3">
+                                        <div className="text-sm font-bold text-[var(--ink-primary)]">
+                                          {t.openSlotTitle} #{place.pinNumber}
+                                        </div>
+                                        <div className="text-xs font-normal text-[var(--ink-muted)] mt-1">
+                                          {place.zone}
+                                        </div>
+                                      </td>
+                                      <td className="px-4 py-3 text-right whitespace-nowrap">
+                                        <button
+                                          type="button"
+                                          onClick={(e) => {
+                                            e.stopPropagation();
+                                            onFillSlot(place);
+                                          }}
+                                          className="btn-tactile rl-btn-sm rounded-lg bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                                        >
+                                          <PlusCircle aria-hidden="true" className="w-3.5 h-3.5" />
+                                          <span>{t.addPlaceAndFood}</span>
+                                        </button>
+                                      </td>
+                                    </tr>
+                                  );
+                                }
 
-                            const priceInfo = formatPriceLevel(place.priceLevel);
-                            const googleMapsUrl = buildGoogleMapsPlaceUrl(place);
-                            return (
-                              <div
-                                key={place.id}
-                                data-testid={`az-row-${place.id}`}
-                                tabIndex={0}
-                                role="button"
-                                onClick={() => {
-                                  onSelectPlace(place.id, false);
-                                  onOpenPlaceDetail(place);
-                                }}
-                                onKeyDown={(e) => {
-                                  if (e.target !== e.currentTarget) return;
-                                  if (e.key === 'Enter' || e.key === ' ') {
-                                    e.preventDefault();
-                                    onSelectPlace(place.id, false);
-                                    onOpenPlaceDetail(place);
-                                  }
-                                }}
-                                className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-[#f2f5f3]/80 transition-colors cursor-pointer"
-                              >
-                                <div className="min-w-0 flex-1 space-y-0.5">
-                                  <div className="flex items-center gap-2 flex-wrap">
-                                    <span className="font-extrabold text-sm text-[#141a17] hover:text-[#006d43]">
-                                      {place.name}
-                                    </span>
-                                    <span className="text-[11px] font-bold text-[#006d43]">
-                                      {extractCleanFoodName(place.featuredDish || place.vietnameseDish)}
-                                    </span>
-                                  </div>
-                                  <div className="text-xs text-[#525e55] flex items-center gap-1.5 flex-wrap">
-                                    <span className="font-semibold text-[#24483a]">{place.zone}</span>
-                                    <span aria-hidden="true">·</span>
-                                    <span className="truncate">{place.address}</span>
-                                    <span aria-hidden="true">·</span>
-                                    <span className="font-bold text-[#006d43] tabular-nums">
+                                const priceInfo = formatPriceLevel(place.priceLevel);
+                                const googleMapsUrl = buildGoogleMapsPlaceUrl(place);
+                                return (
+                                  <tr
+                                    key={place.id}
+                                    data-testid={`az-row-${place.id}`}
+                                    tabIndex={0}
+                                    onClick={() => {
+                                      onSelectPlace(place.id, false);
+                                      onOpenPlaceDetail(place);
+                                    }}
+                                    onKeyDown={(e) => {
+                                      if (e.target !== e.currentTarget) return;
+                                      if (e.key === 'Enter' || e.key === ' ') {
+                                        e.preventDefault();
+                                        onSelectPlace(place.id, false);
+                                        onOpenPlaceDetail(place);
+                                      }
+                                    }}
+                                    className="hover:bg-[var(--bg-subtle)]/75 transition-colors cursor-pointer align-middle"
+                                  >
+                                    <td className="px-4 py-3">
+                                      <div className="flex items-baseline gap-2 flex-wrap">
+                                        <span className="font-bold text-sm text-[var(--ink-primary)]">
+                                          {place.name}
+                                        </span>
+                                        <span className="text-xs font-normal text-[var(--brand-accent)]">
+                                          {extractCleanFoodName(place.featuredDish || place.vietnameseDish)}
+                                        </span>
+                                      </div>
+                                      <div className="text-xs font-normal text-[var(--ink-muted)] mt-1 truncate">
+                                        {place.address}
+                                      </div>
+                                    </td>
+                                    <td className="px-4 py-3 text-xs font-normal text-[var(--ink-body)] truncate">
+                                      {place.zone}
+                                    </td>
+                                    <td className="px-4 py-3 text-xs font-normal text-[var(--ink-body)] text-right tabular-nums whitespace-nowrap">
                                       {place.priceRange || priceInfo.symbols}
-                                    </span>
-                                  </div>
-                                </div>
-
-                                <div className="flex items-center gap-3 shrink-0 text-xs">
-                                  <span className="inline-flex items-center gap-1 font-extrabold text-[#141a17] tabular-nums">
-                                    <Star aria-hidden="true" className="w-3.5 h-3.5 fill-[#007a4b] text-[#007a4b]" />
-                                    {formatRating(place.rating)}
-                                  </span>
-                                  <a
-                                    href={googleMapsUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    onClick={(e) => e.stopPropagation()}
-                                    className="font-bold text-[#525e55] hover:text-[#006d43] inline-flex items-center gap-0.5"
-                                  >
-                                    <span>{t.mapLink}</span>
-                                    <ExternalLink aria-hidden="true" className="w-3 h-3" />
-                                  </a>
-                                  <button
-                                    type="button"
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      onWriteReview(place.id);
-                                    }}
-                                    className="font-bold text-[#006d43] hover:underline inline-flex items-center gap-1 cursor-pointer"
-                                  >
-                                    <MessageSquarePlus aria-hidden="true" className="w-3.5 h-3.5" />
-                                    <span>{t.reviewBtn}</span>
-                                  </button>
-                                </div>
-                              </div>
-                            );
-                          })}
+                                    </td>
+                                    <td className="px-4 py-3 text-xs font-normal text-[var(--ink-primary)] text-right tabular-nums whitespace-nowrap">
+                                      <span className="inline-flex items-center justify-end gap-1">
+                                        <Star aria-hidden="true" className="w-3 h-3 fill-[var(--brand-accent)] text-[var(--brand-accent)]" />
+                                        {formatRating(place.rating)}
+                                      </span>
+                                    </td>
+                                    <td className="px-4 py-3 text-right whitespace-nowrap">
+                                      <div className="inline-flex items-center justify-end gap-2">
+                                        <a
+                                          href={googleMapsUrl}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          onClick={(e) => e.stopPropagation()}
+                                          className="rl-btn-sm rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] text-[var(--ink-body)] font-medium inline-flex items-center gap-1"
+                                        >
+                                          <span>{openMapLabel}</span>
+                                          <ExternalLink aria-hidden="true" className="w-3 h-3" />
+                                        </a>
+                                        <button
+                                          type="button"
+                                          onClick={(e) => {
+                                            e.stopPropagation();
+                                            onWriteReview(place.id);
+                                          }}
+                                          className="rl-btn-sm rounded-lg bg-[var(--brand-soft-bg)] hover:bg-[var(--brand-soft-border)]/45 border border-[var(--brand-soft-border)] text-[var(--brand-soft-ink)] font-medium inline-flex items-center gap-1 cursor-pointer"
+                                        >
+                                          <MessageSquarePlus aria-hidden="true" className="w-3.5 h-3.5" />
+                                          <span>{writeReviewLabel}</span>
+                                        </button>
+                                      </div>
+                                    </td>
+                                  </tr>
+                                );
+                              })}
+                            </tbody>
+                          </table>
                         </div>
                       </div>
                     );

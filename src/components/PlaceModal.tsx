@@ -169,6 +169,7 @@ export function PlaceModal({
 
   const lastResolvedUrlRef = useRef<string>('');
   const lastResolvedNameRef = useRef<string>('');
+  const mapsUrlInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -651,7 +652,7 @@ export function PlaceModal({
 
   return (
     <div
-      className="modal-backdrop-enter fixed inset-0 z-[60] bg-[#141a17]/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto"
+      className="modal-backdrop-enter fixed inset-0 z-[60] bg-[#0b1018]/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -659,30 +660,33 @@ export function PlaceModal({
       data-testid="place-modal"
     >
       <div
-        className="modal-panel-enter relative overflow-hidden bg-white rounded-t-3xl sm:rounded-2xl max-w-2xl w-full p-5 sm:p-7 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-beautiful-lg border border-[#dde5e0] my-0 sm:my-8 max-h-[92dvh] overflow-y-auto"
+        className="modal-panel-enter relative overflow-hidden bg-[var(--bg-surface)] rounded-t-3xl sm:rounded-2xl max-w-2xl w-full p-5 sm:p-7 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-layered-lg border border-[var(--border-subtle)] my-0 sm:my-8 max-h-[92dvh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Mobile grab handle */}
         <div aria-hidden="true" className="sm:hidden w-full flex justify-center -mt-2 mb-3">
-          <span className="w-10 h-1 rounded-full bg-[#c9d4cd]" />
+          <span className="w-10 h-1 rounded-full bg-[var(--border-strong)]" />
         </div>
         {(isSaving || isFetchingMaps) && (
           <div
-            className="absolute top-0 left-0 right-0 h-1 bg-[#dde5e0] overflow-hidden"
+            className="absolute top-0 left-0 right-0 h-1 bg-[var(--bg-muted)] overflow-hidden"
             aria-hidden="true"
           >
-            <div className="h-full w-full bg-[#00aa6c] progress-indeterminate" />
+            <div className="h-full w-full bg-[var(--brand-accent)] progress-indeterminate" />
           </div>
         )}
 
         {/* Modal Header */}
-        <div className="flex items-start justify-between gap-4 mb-5 pb-4 border-b border-[#eaf0ec]">
-          <div>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#00aa6c]/12 text-[#006d43] font-semibold text-xs mb-1">
+        <div className="flex items-start justify-between gap-4 mb-5 pb-4 border-b border-[var(--border-subtle)]">
+          <div className="flex flex-col gap-2">
+            <span className="self-start inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--brand-soft-bg)] border border-[var(--brand-soft-border)] text-[var(--brand-soft-ink)] font-medium text-xs">
               <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
               {lang === 'vn' ? 'Hoàn Kiếm · Nhà Thờ Lớn' : 'Hoàn Kiếm · Cathedral'}
             </span>
-            <h3 id="place-modal-title" className="font-extrabold text-xl sm:text-2xl text-[#141a17]">
+            <h3
+              id="place-modal-title"
+              className="font-bold text-xl sm:text-2xl text-[var(--ink-primary)] leading-[1.1]"
+            >
               {editingPlace && editingPlace.isPlaceholder
                 ? `${t.fillSlotTitle} #${editingPlace.pinNumber}`
                 : editingPlace
@@ -694,21 +698,25 @@ export function PlaceModal({
             type="button"
             onClick={onClose}
             aria-label={t.cancel}
-            className="btn-tactile min-w-[44px] min-h-[44px] rounded-xl bg-[#eaf0ec] hover:bg-[#dde5e0] flex items-center justify-center text-[#141a17] cursor-pointer"
+            className="btn-tactile min-w-[40px] min-h-[40px] rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--ink-primary)] cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
         {!isAuthenticated && onGoogleSignIn && (
-          <div className="mb-4 p-4 rounded-xl bg-[#f2f5f3] border border-[#dde5e0] flex items-center justify-between gap-3">
-            <span className="text-xs font-bold text-[#141a17]">{t.signInPrompt}</span>
-            <GoogleSignInButton
-              dataTestId="place-modal-google-signin-btn"
-              lang={lang}
-              idleLabel={t.googleSignIn}
-              onSignIn={onGoogleSignIn}
-            />
+          <div className="mb-5 p-4 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 text-left">
+            <p className="text-sm font-normal text-[var(--ink-body)] leading-relaxed max-w-md">
+              {t.signInPrompt}
+            </p>
+            <div className="shrink-0">
+              <GoogleSignInButton
+                dataTestId="place-modal-google-signin-btn"
+                lang={lang}
+                idleLabel={t.googleSignIn}
+                onSignIn={onGoogleSignIn}
+              />
+            </div>
           </div>
         )}
 
@@ -716,26 +724,26 @@ export function PlaceModal({
           <div
             role="alert"
             data-testid="place-modal-error"
-            className="mb-5 p-3.5 rounded-xl bg-[#ffdad6] text-[#ba1a1a] text-xs font-bold border border-[#ba1a1a]/20 flex items-center gap-2"
+            className="mb-5 p-3.5 rounded-xl bg-[var(--danger-soft-bg)] text-[var(--danger-soft-ink)] text-xs font-medium border border-[var(--danger-soft-border)] flex items-center gap-2 text-left"
           >
             <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>{errorMessage}</span>
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+        <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
           {/* 1. Primary Google Maps Link Auto-Fill Box */}
-          <div className="p-4 rounded-2xl bg-[#f2f5f3] border border-[#cde0d4] flex flex-col gap-2.5">
-            <div className="flex items-start justify-between gap-2">
+          <div className="p-4 rounded-2xl bg-[var(--brand-soft-bg)] border border-[var(--brand-soft-border)] text-[var(--brand-soft-ink)] flex flex-col gap-3">
+            <div className="flex items-start justify-between gap-2 text-left">
               <div>
                 <label
                   htmlFor="place-gmaps-url-input"
-                  className="text-xs font-extrabold text-[#006d43] flex items-center gap-1.5"
+                  className="text-sm font-bold flex items-center gap-1.5 leading-[1.1]"
                 >
-                  <Link2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Link2 className="w-4 h-4" aria-hidden="true" />
                   <span>{t.gmapsAutoFillTitle}</span>
                 </label>
-                <p className="text-[11px] text-[#3d4a41] mt-0.5 leading-snug">
+                <p className="text-xs font-normal opacity-90 mt-3 leading-relaxed">
                   {t.gmapsAutoFillSubtitle}
                 </p>
               </div>
@@ -743,6 +751,7 @@ export function PlaceModal({
 
             <div className="flex flex-col sm:flex-row gap-2">
               <input
+                ref={mapsUrlInputRef}
                 id="place-gmaps-url-input"
                 data-testid="place-gmaps-url-input"
                 type="url"
@@ -754,14 +763,14 @@ export function PlaceModal({
                     : 'Optional: paste Google Maps link'
                 }
                 maxLength={600}
-                className="flex-1 min-h-[44px] px-3.5 rounded-xl bg-white text-[#141a17] text-base sm:text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+                className="flex-1 min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-surface)] text-[var(--ink-primary)] placeholder:text-[var(--ink-faint)] text-base sm:text-sm font-normal border border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-accent)]"
               />
               <button
                 type="button"
                 data-testid="place-gmaps-autofill-btn"
                 disabled={isFetchingMaps || (!googleMapsUrl.trim() && name.trim().length < 2)}
                 onClick={() => void fetchAndPopulateFromMapsLink(googleMapsUrl)}
-                className="btn-tactile min-h-[44px] px-4 py-2 rounded-xl bg-[#007a4b] hover:bg-[#006d43] disabled:opacity-55 text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                className="btn-tactile rl-btn-md rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-55 text-[var(--brand-on-primary)] font-medium flex items-center justify-center gap-1.5 cursor-pointer shrink-0 shadow-layered-sm whitespace-nowrap"
               >
                 {isFetchingMaps ? (
                   <>
@@ -771,7 +780,7 @@ export function PlaceModal({
                 ) : (
                   <>
                     <Sparkles className="w-4 h-4" aria-hidden="true" />
-                    <span>{t.gmapsAutoFillBtn}</span>
+                    <span>{lang === 'vn' ? 'Lấy từ Google Maps' : 'Fetch from Google Maps'}</span>
                   </>
                 )}
               </button>
@@ -780,15 +789,15 @@ export function PlaceModal({
             {mapsStatusMsg && (
               <div
                 data-testid="place-gmaps-status"
-                className="p-2.5 rounded-xl bg-[#e6f4ee] border border-[#00aa6c]/30 text-[11px] text-[#005c36] font-semibold flex flex-col gap-1"
+                className="p-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--brand-soft-border)] text-xs text-[var(--brand-soft-ink)] font-normal flex flex-col gap-1.5 text-left"
               >
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <span className="inline-flex items-center gap-1.5 font-bold">
-                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <div className="flex items-baseline justify-between gap-2 flex-wrap">
+                  <span className="inline-flex items-center gap-1.5 font-medium">
+                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0 text-[var(--brand-accent)]" aria-hidden="true" />
                     <span>{mapsStatusMsg}</span>
                   </span>
-                  <span className="inline-flex items-center gap-1 font-extrabold text-[#141a17]">
-                    <Star className="w-3.5 h-3.5 text-[#e08e00] fill-[#f59e0b]" aria-hidden="true" />
+                  <span className="inline-flex items-baseline gap-1 font-normal text-[var(--ink-primary)] tabular-nums">
+                    <Star className="w-3.5 h-3.5 self-center text-[var(--amber-star-stroke)] fill-[var(--amber-star)]" aria-hidden="true" />
                     <span>
                       {rating.toFixed(1)}
                       {reviewCount > 0 ? ` (${formatReviewCountLabel(reviewCount, lang)})` : ''}
@@ -796,7 +805,7 @@ export function PlaceModal({
                   </span>
                 </div>
                 {mapsPartialNotice && (
-                  <span className="text-[11px] font-medium text-[#3d4a41]">
+                  <span className="text-xs font-normal text-[var(--ink-muted)] leading-relaxed">
                     {t.gmapsAutoFillPartialNotice}
                   </span>
                 )}
@@ -807,7 +816,7 @@ export function PlaceModal({
           {/* 2. Spot Name & Featured Dish */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="place-name-input" className="text-xs font-bold text-[#141a17]">
+              <label htmlFor="place-name-input" className="text-xs font-medium text-[var(--ink-primary)]">
                 {t.spotName}
               </label>
               <input
@@ -818,7 +827,7 @@ export function PlaceModal({
                 onChange={(e) => setName(e.target.value)}
                 placeholder={t.spotNamePlaceholder}
                 maxLength={120}
-                className="min-h-[44px] px-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-base sm:text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+                className="min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] placeholder:text-[var(--ink-faint)] text-base sm:text-sm font-normal border border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-accent)]"
                 required
               />
             </div>
@@ -826,9 +835,9 @@ export function PlaceModal({
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="place-dish-input"
-                className="text-xs font-bold text-[#141a17] flex items-center gap-1.5"
+                className="text-xs font-medium text-[var(--ink-primary)] flex items-center gap-1.5"
               >
-                <Utensils className="w-3.5 h-3.5 text-[#006d43]" aria-hidden="true" />
+                <Utensils className="w-3.5 h-3.5 text-[var(--brand-accent)]" aria-hidden="true" />
                 <span>{t.featuredDish}</span>
               </label>
               <input
@@ -839,7 +848,7 @@ export function PlaceModal({
                 onChange={(e) => setFeaturedDish(e.target.value)}
                 placeholder={t.featuredDishPlaceholder}
                 maxLength={160}
-                className="min-h-[44px] px-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-base sm:text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+                className="min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] placeholder:text-[var(--ink-faint)] text-base sm:text-sm font-normal border border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-accent)]"
                 required
               />
             </div>
@@ -848,7 +857,7 @@ export function PlaceModal({
           {/* 3. Street Address & District Zone */}
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
             <div className="sm:col-span-7 flex flex-col gap-1.5">
-              <label htmlFor="place-address-input" className="text-xs font-bold text-[#141a17]">
+              <label htmlFor="place-address-input" className="text-xs font-medium text-[var(--ink-primary)]">
                 {t.streetAddress}
               </label>
               <input
@@ -859,13 +868,13 @@ export function PlaceModal({
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder={t.streetAddressPlaceholder}
                 maxLength={200}
-                className="min-h-[44px] px-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-base sm:text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
+                className="min-h-[44px] px-3.5 rounded-xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] placeholder:text-[var(--ink-faint)] text-base sm:text-sm font-normal border border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-accent)]"
                 required
               />
             </div>
 
             <div className="sm:col-span-5 flex flex-col gap-1.5">
-              <label htmlFor="place-zone-select" className="text-xs font-bold text-[#141a17]">
+              <label htmlFor="place-zone-select" className="text-xs font-medium text-[var(--ink-primary)]">
                 {t.districtZone}
               </label>
               <select
@@ -873,7 +882,7 @@ export function PlaceModal({
                 data-testid="place-zone-select"
                 value={zone}
                 onChange={(e) => setZone(e.target.value as Zone)}
-                className="min-h-[44px] px-3 rounded-xl bg-[#f2f5f3] text-[#141a17] text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c] cursor-pointer"
+                className="min-h-[44px] px-3 rounded-xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] text-sm font-normal border border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-accent)] cursor-pointer"
               >
                 {ALL_ZONES.map((z) => (
                   <option key={z.value} value={z.value}>
@@ -884,8 +893,7 @@ export function PlaceModal({
             </div>
           </div>
 
-          {/* Hide manual More details completely when adding a new spot (autofill saves everything automatically).
-              Only show manual editing fields when editing an existing place. */}
+          {/* Manual extra details shown only when editing an existing place */}
           {editingPlace && (
             <>
               <button
@@ -893,249 +901,293 @@ export function PlaceModal({
                 data-testid="place-modal-toggle-details"
                 aria-expanded={showMoreDetails}
                 onClick={() => setShowMoreDetails((prev) => !prev)}
-                className="w-full min-h-[42px] px-3.5 py-2 rounded-xl bg-[#f2f5f3] hover:bg-[#e7efea] border border-[#dde5e0] text-xs font-bold text-[#1e382c] flex items-center justify-between cursor-pointer transition-colors"
+                className="w-full rl-btn-md rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] border border-[var(--border-subtle)] text-[var(--ink-primary)] font-medium flex items-center justify-between cursor-pointer transition-colors"
               >
-                <span>
+                <span className="text-left">
                   {lang === 'vn'
                     ? 'Chỉnh sửa thông tin bổ sung (giá, giờ mở cửa, ảnh, đánh giá)'
                     : 'Edit extra details (price, hours, photos, reviews)'}
                 </span>
-                <span className="text-[#006d43] font-extrabold">
-                  {showMoreDetails ? (lang === 'vn' ? 'Ẩn ▲' : 'Hide ▲') : (lang === 'vn' ? 'Mở ▼' : 'Show ▼')}
+                <span className="text-[var(--brand-accent)] font-medium shrink-0 ml-2">
+                  {showMoreDetails
+                    ? lang === 'vn'
+                      ? 'Ẩn'
+                      : 'Hide'
+                    : lang === 'vn'
+                    ? 'Hiện'
+                    : 'Show'}
                 </span>
               </button>
 
               {showMoreDetails && (
-            <div className="flex flex-col gap-4">
-              {/* 4. Price Tier, Price Range & Hours / Contact */}
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
-            <div className="sm:col-span-5 flex flex-col gap-1.5">
-              <span className="text-xs font-bold text-[#141a17]">{t.priceLevel}</span>
-              <div className="grid grid-cols-3 gap-1.5" role="group" aria-label={t.priceLevel}>
-                {([1, 2, 3] as PriceLevel[]).map((lvl) => {
-                  const active = priceLevel === lvl;
-                  return (
-                    <button
-                      key={lvl}
-                      type="button"
-                      onClick={() => setPriceLevel(lvl)}
-                      aria-pressed={active}
-                      className={`min-h-[44px] rounded-xl font-extrabold text-sm border cursor-pointer transition-colors ${
-                        active
-                          ? 'bg-[#007a4b] text-white border-[#007a4b]'
-                          : 'bg-[#f2f5f3] text-[#3d4a41] border-[#dde5e0] hover:bg-[#eaf0ec]'
-                      }`}
-                    >
-                      {'₫'.repeat(lvl)}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+                <div className="flex flex-col gap-4">
+                  {/* 4. Price Tier, Price Range & Hours / Contact */}
+                  <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                    <fieldset className="sm:col-span-5 flex flex-col gap-1.5 border-0 p-0 m-0">
+                      <legend className="text-xs font-medium text-[var(--ink-primary)] mb-1.5">
+                        {t.priceLevel}
+                      </legend>
+                      <div className="grid grid-cols-3 gap-1.5">
+                        {([1, 2, 3] as PriceLevel[]).map((lvl) => {
+                          const active = priceLevel === lvl;
+                          return (
+                            <button
+                              key={lvl}
+                              type="button"
+                              onClick={() => setPriceLevel(lvl)}
+                              aria-pressed={active}
+                              className={`min-h-[42px] rounded-xl font-medium text-sm border cursor-pointer transition-colors ${
+                                active
+                                  ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)] border-[var(--brand-primary)]'
+                                  : 'bg-[var(--bg-subtle)] text-[var(--ink-body)] border-[var(--border-subtle)] hover:bg-[var(--bg-muted)]'
+                              }`}
+                            >
+                              {'₫'.repeat(lvl)}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </fieldset>
 
-            <div className="sm:col-span-7 flex flex-col gap-1.5">
-              <label htmlFor="place-price-range-input" className="text-xs font-bold text-[#141a17]">
-                {t.priceRangeLabel}
-              </label>
-              <input
-                id="place-price-range-input"
-                data-testid="place-price-range-input"
-                type="text"
-                value={priceRange}
-                onChange={(e) => setPriceRange(e.target.value)}
-                placeholder={t.priceRangePlaceholder}
-                maxLength={80}
-                className="min-h-[44px] px-3.5 rounded-xl bg-[#f2f5f3] text-[#141a17] text-sm border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
-              />
-            </div>
-          </div>
+                    <div className="sm:col-span-7 flex flex-col gap-1.5">
+                      <label htmlFor="place-price-range-input" className="text-xs font-medium text-[var(--ink-primary)]">
+                        {t.priceRangeLabel}
+                      </label>
+                      <input
+                        id="place-price-range-input"
+                        data-testid="place-price-range-input"
+                        type="text"
+                        value={priceRange}
+                        onChange={(e) => setPriceRange(e.target.value)}
+                        placeholder={t.priceRangePlaceholder}
+                        maxLength={80}
+                        className="min-h-[42px] px-3.5 rounded-xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] placeholder:text-[var(--ink-faint)] text-sm font-normal border border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-accent)]"
+                      />
+                    </div>
+                  </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="flex flex-col gap-1">
-              <label
-                htmlFor="place-hours-input"
-                className="text-xs font-bold text-[#3d4a41] flex items-center gap-1"
-              >
-                <Clock className="w-3.5 h-3.5 text-[#855300]" aria-hidden="true" />
-                <span>{t.openHoursLabel}</span>
-              </label>
-              <input
-                id="place-hours-input"
-                type="text"
-                value={openHours}
-                onChange={(e) => setOpenHours(e.target.value)}
-                placeholder={t.openHoursPlaceholder}
-                maxLength={140}
-                className="min-h-[40px] px-3 rounded-xl bg-[#f2f5f3] text-[#141a17] text-xs border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
-              />
-            </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div className="flex flex-col gap-1.5">
+                      <label
+                        htmlFor="place-hours-input"
+                        className="text-xs font-medium text-[var(--ink-primary)] flex items-center gap-1"
+                      >
+                        <Clock className="w-3.5 h-3.5 text-[var(--amber-accent-ink)]" aria-hidden="true" />
+                        <span>{t.openHoursLabel}</span>
+                      </label>
+                      <input
+                        id="place-hours-input"
+                        type="text"
+                        value={openHours}
+                        onChange={(e) => setOpenHours(e.target.value)}
+                        placeholder={t.openHoursPlaceholder}
+                        maxLength={140}
+                        className="min-h-[40px] px-3 rounded-xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] placeholder:text-[var(--ink-faint)] text-xs font-normal border border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-accent)]"
+                      />
+                    </div>
 
-            <div className="flex flex-col gap-1">
-              <label
-                htmlFor="place-phone-input"
-                className="text-xs font-bold text-[#3d4a41] flex items-center gap-1"
-              >
-                <Phone className="w-3.5 h-3.5 text-[#006d43]" aria-hidden="true" />
-                <span>{t.phoneLabel}</span>
-              </label>
-              <input
-                id="place-phone-input"
-                type="text"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="+84 ..."
-                maxLength={60}
-                className="min-h-[40px] px-3 rounded-xl bg-[#f2f5f3] text-[#141a17] text-xs border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
-              />
-            </div>
+                    <div className="flex flex-col gap-1.5">
+                      <label
+                        htmlFor="place-phone-input"
+                        className="text-xs font-medium text-[var(--ink-primary)] flex items-center gap-1"
+                      >
+                        <Phone className="w-3.5 h-3.5 text-[var(--brand-accent)]" aria-hidden="true" />
+                        <span>{t.phoneLabel}</span>
+                      </label>
+                      <input
+                        id="place-phone-input"
+                        type="text"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        placeholder="+84 ..."
+                        maxLength={60}
+                        className="min-h-[40px] px-3 rounded-xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] placeholder:text-[var(--ink-faint)] text-xs font-normal border border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-accent)]"
+                      />
+                    </div>
 
-            <div className="flex flex-col gap-1">
-              <label
-                htmlFor="place-website-input"
-                className="text-xs font-bold text-[#3d4a41] flex items-center gap-1"
-              >
-                <Globe className="w-3.5 h-3.5 text-[#006d43]" aria-hidden="true" />
-                <span>{t.websiteLabel}</span>
-              </label>
-              <input
-                id="place-website-input"
-                type="text"
-                value={website}
-                onChange={(e) => setWebsite(e.target.value)}
-                placeholder="example.vn"
-                maxLength={160}
-                className="min-h-[40px] px-3 rounded-xl bg-[#f2f5f3] text-[#141a17] text-xs border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
-              />
-            </div>
-          </div>
+                    <div className="flex flex-col gap-1.5">
+                      <label
+                        htmlFor="place-website-input"
+                        className="text-xs font-medium text-[var(--ink-primary)] flex items-center gap-1"
+                      >
+                        <Globe className="w-3.5 h-3.5 text-[var(--brand-accent)]" aria-hidden="true" />
+                        <span>{t.websiteLabel}</span>
+                      </label>
+                      <input
+                        id="place-website-input"
+                        type="text"
+                        value={website}
+                        onChange={(e) => setWebsite(e.target.value)}
+                        placeholder="example.vn"
+                        maxLength={160}
+                        className="min-h-[40px] px-3 rounded-xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] placeholder:text-[var(--ink-faint)] text-xs font-normal border border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-accent)]"
+                      />
+                    </div>
+                  </div>
 
-          {/* 5. Spot Photo & Gallery */}
-          <div className="p-3.5 rounded-2xl bg-[#f2f5f3] border border-[#dde5e0] flex flex-col gap-2.5">
-            <div className="flex items-center justify-between gap-2 flex-wrap">
-              <span className="text-xs font-bold text-[#141a17] flex items-center gap-1.5">
-                <ImageIcon className="w-3.5 h-3.5 text-[#006d43]" aria-hidden="true" />
-                <span>{t.photoGalleryLabel}</span>
-              </span>
-              <label className="btn-tactile min-h-[34px] px-3 py-1 rounded-lg bg-white hover:bg-[#eaf0ec] border border-[#dde5e0] text-xs font-bold text-[#006d43] inline-flex items-center gap-1.5 cursor-pointer">
-                <Upload className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{t.uploadPhoto}</span>
-                <input
-                  type="file"
-                  accept="image/*"
-                  onChange={handlePhotoUpload}
-                  className="sr-only"
-                />
-              </label>
-            </div>
-
-            <div className="flex items-center gap-3">
-              {imageUrl && (
-                <img
-                  src={imageUrl}
-                  alt={name || 'Spot preview'}
-                  referrerPolicy="no-referrer"
-                  className="w-20 h-14 rounded-xl object-cover border border-[#dde5e0] shrink-0 bg-white"
-                />
-              )}
-              <input
-                id="place-image-url-input"
-                data-testid="place-image-url-input"
-                type="text"
-                value={imageUrl.startsWith('data:image/') ? '' : imageUrl}
-                onChange={(e) => setImageUrl(e.target.value)}
-                placeholder={
-                  imageUrl.startsWith('data:image/')
-                    ? t.coordAutoNotice
-                    : t.imageUrlPlaceholder
-                }
-                maxLength={1200}
-                className="flex-1 min-h-[40px] px-3 rounded-xl bg-white text-[#141a17] text-xs border border-[#dde5e0] focus:outline-none focus:ring-2 focus:ring-[#00aa6c]"
-              />
-            </div>
-
-            {galleryImages.length > 1 && (
-              <div className="flex items-center gap-2 overflow-x-auto pt-1">
-                {galleryImages.map((img, idx) => (
-                  <button
-                    key={`${img}-${idx}`}
-                    type="button"
-                    onClick={() => setImageUrl(img)}
-                    className={`w-14 h-10 rounded-lg overflow-hidden border-2 shrink-0 cursor-pointer ${
-                      imageUrl === img ? 'border-[#007a4b]' : 'border-transparent opacity-75'
-                    }`}
-                  >
-                    <img
-                      src={img}
-                      alt={`Gallery ${idx + 1}`}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
-                    />
-                  </button>
-                ))}
-              </div>
-            )}
-
-            {!imageUrl && (
-              <span className="text-[11px] text-[#525e55]">{t.photoGalleryEmptyHint}</span>
-            )}
-          </div>
-
-          {/* 6. Authentic Google Maps Reviews Preview (NEVER AI-generated) */}
-          <div
-            data-testid="place-reviews-preview"
-            className="p-3.5 rounded-2xl bg-[#f8faf9] border border-[#dde5e0] flex flex-col gap-2"
-          >
-            <div className="flex items-center justify-between gap-2 flex-wrap">
-              <span className="text-xs font-bold text-[#141a17] flex items-center gap-1.5">
-                <MessageSquareText className="w-3.5 h-3.5 text-[#006d43]" aria-hidden="true" />
-                <span>
-                  {t.gmapsReviewsBadge} ({recentReviews.length})
-                </span>
-              </span>
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#006d43]">
-                <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{t.gmapsNoFakeReviewsNote}</span>
-              </span>
-            </div>
-
-            {recentReviews.length > 0 ? (
-              <div className="flex flex-col gap-2 max-h-40 overflow-y-auto pr-1">
-                {recentReviews.slice(0, 4).map((rev, idx) => (
-                  <div
-                    key={`${rev.authorName}-${idx}`}
-                    className="p-2.5 rounded-xl bg-white border border-[#eaf0ec] text-xs flex flex-col gap-1"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-[#141a17] truncate">
-                        {rev.authorName}
+                  {/* 5. Spot Photo & Gallery */}
+                  <div className="p-4 rounded-2xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] flex flex-col gap-3">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <span className="text-xs font-medium text-[var(--ink-primary)] flex items-center gap-1.5">
+                        <ImageIcon className="w-3.5 h-3.5 text-[var(--brand-accent)]" aria-hidden="true" />
+                        <span>{t.photoGalleryLabel}</span>
                       </span>
-                      <span className="font-bold text-[#006d43] shrink-0 tabular-nums">
-                        {rev.rating.toFixed(1)} ★ · {rev.relativeTime}
+                      <label className="btn-tactile rl-btn-sm rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-muted)] border border-[var(--border-subtle)] font-medium text-[var(--brand-accent)] inline-flex items-center gap-1.5 cursor-pointer">
+                        <Upload className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>{t.uploadPhoto}</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          onChange={handlePhotoUpload}
+                          className="sr-only"
+                        />
+                      </label>
+                    </div>
+
+                    <div className="flex items-start gap-3">
+                      {imageUrl && (
+                        <img
+                          src={imageUrl}
+                          alt={name || 'Spot preview'}
+                          referrerPolicy="no-referrer"
+                          className="w-20 h-14 mt-5 rounded-xl object-cover border border-[var(--border-subtle)] shrink-0 bg-[var(--bg-surface)]"
+                        />
+                      )}
+                      <div className="flex-1 flex flex-col gap-1.5 min-w-0">
+                        <label
+                          htmlFor="place-image-url-input"
+                          className="text-xs font-medium text-[var(--ink-muted)]"
+                        >
+                          {lang === 'vn' ? 'Đường dẫn ảnh quán' : 'Photo URL'}
+                        </label>
+                        <input
+                          id="place-image-url-input"
+                          data-testid="place-image-url-input"
+                          type="text"
+                          value={imageUrl.startsWith('data:image/') ? '' : imageUrl}
+                          onChange={(e) => setImageUrl(e.target.value)}
+                          placeholder={
+                            imageUrl.startsWith('data:image/')
+                              ? t.coordAutoNotice
+                              : t.imageUrlPlaceholder
+                          }
+                          maxLength={1200}
+                          className="w-full min-h-[40px] px-3 rounded-xl bg-[var(--bg-surface)] text-[var(--ink-primary)] placeholder:text-[var(--ink-faint)] text-xs font-normal border border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-accent)]"
+                        />
+                      </div>
+                    </div>
+
+                    {galleryImages.length > 1 && (
+                      <div className="flex items-center gap-2 overflow-x-auto pt-1">
+                        {galleryImages.map((img, idx) => (
+                          <button
+                            key={`${img}-${idx}`}
+                            type="button"
+                            onClick={() => setImageUrl(img)}
+                            className={`w-14 h-10 rounded-lg overflow-hidden border-2 shrink-0 cursor-pointer ${
+                              imageUrl === img
+                                ? 'border-[var(--brand-primary)]'
+                                : 'border-transparent opacity-75 hover:opacity-100'
+                            }`}
+                          >
+                            <img
+                              src={img}
+                              alt={`Gallery ${idx + 1}`}
+                              referrerPolicy="no-referrer"
+                              className="w-full h-full object-cover"
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    )}
+
+                    {!imageUrl && (
+                      <span className="text-xs font-normal text-[var(--ink-muted)] text-left">
+                        {t.photoGalleryEmptyHint}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* 6. Authentic Google Maps Reviews Preview */}
+                  <div
+                    data-testid="place-reviews-preview"
+                    className="p-4 rounded-2xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] flex flex-col gap-3 text-left"
+                  >
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <span className="text-xs font-medium text-[var(--ink-primary)] flex items-center gap-1.5">
+                        <MessageSquareText className="w-3.5 h-3.5 text-[var(--brand-accent)]" aria-hidden="true" />
+                        <span>
+                          {t.gmapsReviewsBadge} ({recentReviews.length})
+                        </span>
+                      </span>
+                      <span className="inline-flex items-center gap-1 text-xs font-normal text-[var(--brand-accent)]">
+                        <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>{t.gmapsNoFakeReviewsNote}</span>
                       </span>
                     </div>
-                    <p className="text-[#3d4a41] line-clamp-2 text-[11px] leading-snug">
-                      {rev.comment}
-                    </p>
+
+                    {recentReviews.length > 0 ? (
+                      <div className="flex flex-col gap-2 max-h-40 overflow-y-auto pr-1">
+                        {recentReviews.slice(0, 4).map((rev, idx) => (
+                          <div
+                            key={`${rev.authorName}-${idx}`}
+                            className="p-2.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs flex flex-col gap-1"
+                          >
+                            <div className="flex items-baseline justify-between gap-2">
+                              <span className="font-bold text-[var(--ink-primary)] truncate">
+                                {rev.authorName}
+                              </span>
+                              <span className="font-normal text-[var(--brand-accent)] shrink-0 tabular-nums">
+                                {rev.rating.toFixed(1)} ★ · {rev.relativeTime}
+                              </span>
+                            </div>
+                            <p className="text-[var(--ink-body)] font-normal line-clamp-2 text-xs leading-snug">
+                              {rev.comment}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="flex flex-col items-start gap-3">
+                        <p className="text-xs font-normal text-[var(--ink-muted)] leading-relaxed">
+                          {t.gmapsReviewsEmptyFreeNote}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (googleMapsUrl.trim() || name.trim().length >= 2) {
+                              void fetchAndPopulateFromMapsLink(googleMapsUrl);
+                            } else {
+                              mapsUrlInputRef.current?.focus();
+                            }
+                          }}
+                          className="btn-tactile rl-btn-sm rounded-lg bg-[var(--bg-surface)] hover:bg-[var(--bg-muted)] text-[var(--brand-accent)] border border-[var(--border-subtle)] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>
+                            {googleMapsUrl.trim()
+                              ? lang === 'vn'
+                                ? 'Lấy từ Google Maps'
+                                : 'Fetch from Google Maps'
+                              : lang === 'vn'
+                              ? 'Nhập link Google Maps'
+                              : 'Focus Google Maps link'}
+                          </span>
+                        </button>
+                      </div>
+                    )}
                   </div>
-                ))}
-              </div>
-            ) : (
-              <p className="text-[11px] text-[#525e55] leading-relaxed">
-                {t.gmapsReviewsEmptyFreeNote}
-              </p>
-            )}
-          </div>
-            </div>
-          )}
+                </div>
+              )}
             </>
           )}
 
           {/* Submit & Cancel Actions */}
-          <div className="pt-4 border-t border-[#eaf0ec] flex items-center justify-end gap-2.5 sm:gap-3">
+          <div className="pt-4 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-end gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="btn-tactile flex-1 sm:flex-none min-h-[46px] px-5 py-2.5 rounded-xl bg-[#eaf0ec] hover:bg-[#dde5e0] text-[#141a17] font-bold text-sm cursor-pointer"
+              className="btn-tactile rl-btn-md rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] text-[var(--ink-primary)] border border-[var(--border-subtle)] font-medium cursor-pointer"
             >
               {t.cancel}
             </button>
@@ -1143,11 +1195,11 @@ export function PlaceModal({
               type="submit"
               data-testid="place-modal-submit-btn"
               disabled={isSaving || isFetchingMaps}
-              className="cc-plunger-btn cta-primary-accent flex-1 sm:flex-none min-h-[46px] px-6 py-2.5 rounded-xl bg-[#007a4b] hover:bg-[#006d43] disabled:opacity-60 text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer"
+              className="cc-plunger-btn cta-primary-accent rl-btn-lg rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] disabled:opacity-60 text-[var(--brand-on-primary)] font-medium flex items-center justify-center gap-2 cursor-pointer shadow-layered-sm"
             >
               {isSaving ? (
                 <>
-                  <span className="w-4 h-4 rounded-full border-2 border-white border-t-transparent animate-spin" />
+                  <span className="w-4 h-4 rounded-full border-2 border-[var(--brand-on-primary)] border-t-transparent animate-spin" />
                   <span>{t.saving}</span>
                 </>
               ) : (
@@ -1155,10 +1207,16 @@ export function PlaceModal({
                   <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                   <span>
                     {editingPlace && editingPlace.isPlaceholder
-                      ? t.saveSlot
+                      ? lang === 'vn'
+                        ? 'Lưu quán vào ô trống'
+                        : 'Save spot details'
                       : editingPlace
-                      ? t.updateSpot
-                      : t.saveSpot}
+                      ? lang === 'vn'
+                        ? 'Lưu thay đổi quán'
+                        : 'Save spot changes'
+                      : lang === 'vn'
+                      ? 'Đăng quán ăn mới'
+                      : 'Publish food spot'}
                   </span>
                 </>
               )}

@@ -29,6 +29,7 @@ import {
   formatRelativeTimeLabel,
   formatReviewCountLabel,
   getTranslations,
+  toSentenceCaseLabel,
   translateCuisineLabel,
   translateDietaryLabel,
   translateGoogleCategory,
@@ -88,7 +89,7 @@ export function PlaceDetailModal({
   if (place.isPlaceholder) {
     return (
       <div
-        className="modal-backdrop-enter fixed inset-0 z-50 bg-[#141a17]/65 backdrop-blur-sm flex items-center justify-center p-4"
+        className="modal-backdrop-enter fixed inset-0 z-50 bg-[#0b1018]/65 backdrop-blur-sm flex items-center justify-center p-4"
         onClick={onClose}
         role="dialog"
         aria-modal="true"
@@ -96,17 +97,17 @@ export function PlaceDetailModal({
         data-testid="place-detail-modal"
       >
         <div
-          className="modal-panel-enter bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-beautiful-lg border border-[#dde5e0] flex flex-col gap-5"
+          className="modal-panel-enter bg-[var(--bg-surface)] rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-layered-lg border border-[var(--border-subtle)] flex flex-col gap-5"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex items-start justify-between gap-4">
-            <div>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#f2f5f3] border border-[#dde5e0] text-[#006d43] font-extrabold text-xs mb-2">
+            <div className="flex flex-col gap-2.5">
+              <span className="self-start inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--brand-soft-bg)] border border-[var(--brand-soft-border)] text-[var(--brand-soft-ink)] font-medium text-xs">
                 {tDir.slotLabel} #{place.pinNumber} · {place.zone}
               </span>
               <h3
                 id="place-detail-modal-title"
-                className="font-extrabold text-2xl text-[#141a17]"
+                className="font-bold text-2xl text-[var(--ink-primary)] leading-[1.1]"
               >
                 {t.blankSlotTitle}
               </h3>
@@ -116,31 +117,34 @@ export function PlaceDetailModal({
               onClick={onClose}
               aria-label={t.close}
               data-testid="close-place-detail-modal"
-              className="min-w-[44px] min-h-[44px] rounded-full bg-[#eaf0ec] hover:bg-[#dde5e0] text-[#141a17] flex items-center justify-center cursor-pointer"
+              className="min-w-[40px] min-h-[40px] rounded-full bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] text-[var(--ink-primary)] flex items-center justify-center cursor-pointer shrink-0"
             >
-              <span className="material-symbols-outlined text-[22px]">close</span>
+              <span className="material-symbols-outlined text-[20px]">close</span>
             </button>
           </div>
 
-          <div className="p-4 rounded-2xl bg-[#f2f5f3] border border-dashed border-[#bccabe] text-sm text-[#3d4a41] space-y-2">
+          <div className="p-4 rounded-2xl bg-[var(--bg-subtle)] border border-dashed border-[var(--border-strong)] text-sm font-normal text-[var(--ink-body)] space-y-2">
             <p>
-              <strong>{t.blankZoneLabel}</strong> {place.zone}
+              <span className="font-medium text-[var(--ink-primary)]">{t.blankZoneLabel}</span>{' '}
+              {place.zone}
             </p>
             <p>
-              <strong>{t.blankNameLabel}</strong> {t.blankNameValue}
+              <span className="font-medium text-[var(--ink-primary)]">{t.blankNameLabel}</span>{' '}
+              {t.blankNameValue}
             </p>
             <p>
-              <strong>{t.blankMacrosLabel}</strong> {t.blankMacrosValue}
+              <span className="font-medium text-[var(--ink-primary)]">{t.blankMacrosLabel}</span>{' '}
+              {t.blankMacrosValue}
             </p>
           </div>
 
-          <div className="flex items-center justify-end gap-3">
+          <div className="flex flex-wrap items-center justify-end gap-2.5">
             <button
               type="button"
               onClick={onClose}
-              className="btn-tactile min-h-[44px] px-4 py-2 rounded-xl bg-[#eaf0ec] hover:bg-[#dde5e0] text-[#141a17] font-bold text-sm cursor-pointer"
+              className="btn-tactile rl-btn-md rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] text-[var(--ink-primary)] border border-[var(--border-subtle)] font-medium cursor-pointer"
             >
-              {t.close}
+              {lang === 'vn' ? 'Đóng chi tiết' : 'Close details'}
             </button>
             <button
               type="button"
@@ -148,10 +152,10 @@ export function PlaceDetailModal({
                 onClose();
                 onFillSlot(place);
               }}
-              className="cc-plunger-btn min-h-[44px] px-5 py-2 rounded-xl bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-sm flex items-center gap-1.5 cursor-pointer"
+              className="cc-plunger-btn rl-btn-md rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-medium flex items-center gap-1.5 cursor-pointer shadow-layered-sm"
             >
               <span className="material-symbols-outlined text-[18px]">add_circle</span>
-              <span>{t.addPlaceAndFood}</span>
+              <span>{lang === 'vn' ? 'Thêm chi tiết quán' : 'Add spot details'}</span>
             </button>
           </div>
         </div>
@@ -161,8 +165,10 @@ export function PlaceDetailModal({
 
   const bubbles = getRatingBubbles(place.rating);
   const priceInfo = formatPriceLevel(place.priceLevel);
-  const localizedPriceLabel = formatPriceLevelLabel(place.priceLevel, lang);
-  const localizedCategory = translateGoogleCategory(place.googleCategory, lang);
+  const localizedPriceLabel = toSentenceCaseLabel(formatPriceLevelLabel(place.priceLevel, lang), lang);
+  const localizedCategory = place.googleCategory
+    ? toSentenceCaseLabel(translateGoogleCategory(place.googleCategory, lang), lang)
+    : '';
   const localizedHours = formatOpenHours(place.openHours, lang) || t.hoursFallback;
   const isMustTry = isMustTryPlace(place.rating);
 
@@ -181,7 +187,6 @@ export function PlaceDetailModal({
     sortBy: spotReviewSort,
     languageFilter: 'all'
   });
-  // Prefer active language first while keeping other reviews accessible instead of hiding them
   const prioritizedSpotReviews =
     spotReviewSort === 'recent'
       ? [
@@ -205,10 +210,21 @@ export function PlaceDetailModal({
     new Set([place.imageUrl, ...(place.images || [])].filter((u): u is string => Boolean(u && u.trim())))
   );
   const heroImageSrc = activePhotoUrl || place.imageUrl;
+  const locale = lang === 'vn' ? 'vi-VN' : 'en-US';
+  const ingredients = activeMacroProfile?.ingredients || [];
+  const totalWeightG = ingredients.reduce(
+    (sum, ing) => sum + (typeof ing.weightG === 'number' ? ing.weightG : 0),
+    0
+  );
+  const hasCalories = ingredients.some((ing) => typeof ing.calories === 'number');
+  const totalCalories = ingredients.reduce(
+    (sum, ing) => sum + (typeof ing.calories === 'number' ? ing.calories : 0),
+    0
+  );
 
   return (
     <div
-      className="modal-backdrop-enter fixed inset-0 z-50 bg-[#141a17]/45 backdrop-blur-[2px] flex items-end lg:items-stretch lg:justify-end"
+      className="modal-backdrop-enter fixed inset-0 z-50 bg-[#0b1018]/50 backdrop-blur-[2px] flex items-end lg:items-stretch lg:justify-end"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -216,19 +232,19 @@ export function PlaceDetailModal({
       data-testid="place-detail-modal"
     >
       <div
-        className="modal-panel-enter bg-white w-full max-h-[92vh] lg:max-h-full lg:h-full lg:max-w-[600px] rounded-t-3xl lg:rounded-none lg:rounded-l-2xl shadow-[0_0_48px_rgba(20,26,23,0.22)] border-t lg:border-t-0 lg:border-l border-[#dde5e0] overflow-hidden flex flex-col"
+        className="modal-panel-enter bg-[var(--bg-surface)] w-full max-h-[92vh] lg:max-h-full lg:h-full lg:max-w-[600px] rounded-t-3xl lg:rounded-none lg:rounded-l-2xl shadow-layered-lg border-t lg:border-t-0 lg:border-l border-[var(--border-subtle)] overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Mobile Bottom Sheet Grab Handle */}
         <div
           aria-hidden="true"
-          className="lg:hidden w-full flex justify-center pt-2.5 pb-1 bg-[#141a17] shrink-0"
+          className="lg:hidden w-full flex justify-center pt-2.5 pb-1 bg-[#111824] shrink-0"
         >
-          <span className="w-10 h-1 rounded-full bg-white/35" />
+          <span className="w-10 h-1 rounded-full bg-[#edf2f9]/35" />
         </div>
 
         {/* Top Hero Image & Badges Header */}
-        <div className="relative min-h-[200px] sm:min-h-[224px] w-full bg-[#141a17] shrink-0 flex flex-col justify-between p-4 sm:p-5 gap-4 overflow-hidden">
+        <div className="relative min-h-[200px] sm:min-h-[224px] w-full bg-[#111824] shrink-0 flex flex-col justify-between p-4 sm:p-5 gap-4 overflow-hidden">
           <img
             key={heroImageSrc}
             src={heroImageSrc}
@@ -242,13 +258,13 @@ export function PlaceDetailModal({
               (e.target as HTMLElement).style.display = 'none';
             }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#141a17]/90 via-[#141a17]/50 to-[#141a17]/30" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0d131d]/92 via-[#0d131d]/52 to-[#0d131d]/30" />
 
           {/* Top Bar */}
           <div className="relative z-10 flex items-start justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="cut-corner-chip inline-flex items-center gap-1.5 px-3 py-1 bg-black/60 backdrop-blur-sm text-white font-semibold text-xs">
-                <span aria-hidden="true" className="material-symbols-outlined text-[14px] text-[#77fbb5]">
+              <span className="cut-corner-chip inline-flex items-center gap-1.5 px-3 py-1 bg-[#0b1018]/65 backdrop-blur-sm text-[#edf2f9] font-normal text-xs">
+                <span aria-hidden="true" className="material-symbols-outlined text-[14px] text-[#7ed6b0]">
                   location_on
                 </span>
                 <span>
@@ -257,8 +273,8 @@ export function PlaceDetailModal({
                 </span>
               </span>
               {isMustTry && (
-                <span className="cc-holo-badge inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-white font-bold text-xs">
-                  <span aria-hidden="true" className="material-symbols-outlined text-[13px] text-[#9bf0bc]">
+                <span className="cc-holo-badge inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[#e7f8f0] font-medium text-xs">
+                  <span aria-hidden="true" className="material-symbols-outlined text-[13px] text-[#9be4c4]">
                     local_fire_department
                   </span>
                   {t.mustTry}
@@ -269,55 +285,55 @@ export function PlaceDetailModal({
             <button
               type="button"
               onClick={onClose}
-              aria-label={t.close}
+              aria-label={lang === 'vn' ? 'Đóng chi tiết' : 'Close details'}
               data-testid="close-place-detail-modal"
-              className="btn-tactile min-w-[44px] min-h-[44px] rounded-full bg-white/95 hover:bg-white text-[#141a17] shadow-md flex items-center justify-center cursor-pointer shrink-0"
+              className="btn-tactile min-w-[40px] min-h-[40px] rounded-full bg-[var(--bg-surface)]/95 hover:bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-layered-md flex items-center justify-center cursor-pointer shrink-0"
             >
-              <span aria-hidden="true" className="material-symbols-outlined text-[22px]">close</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[20px]">close</span>
             </button>
           </div>
 
           {/* Bottom Title Overlay */}
-          <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-3 text-white pt-1">
-            <div>
-              <div className="text-[#77fbb5] font-extrabold text-xs mb-1 leading-snug">
+          <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-3 text-[#edf2f9] pt-1">
+            <div className="flex flex-col gap-1.5">
+              <div className="text-[#8adab7] font-normal text-xs leading-snug">
                 {extractCleanFoodName(place.featuredDish || place.vietnameseDish)}
               </div>
               <h3
                 id="place-detail-modal-title"
-                className="font-extrabold text-xl sm:text-3xl leading-tight"
+                className="font-bold text-2xl sm:text-3xl leading-[1.1] text-[#f4f7fb]"
               >
                 {place.name}
               </h3>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 bg-black/55 backdrop-blur-md px-3 sm:px-3.5 py-2 rounded-2xl border border-white/15 self-start sm:self-auto shrink-0">
-              <div className="flex items-center gap-1">
+            <div className="flex flex-wrap items-baseline gap-2 bg-[#0b1018]/60 backdrop-blur-md px-3 sm:px-3.5 py-2 rounded-2xl border border-[#edf2f9]/15 self-start sm:self-auto shrink-0">
+              <div className="flex items-center gap-1 self-center">
                 {bubbles.map((b, idx) => (
                   <span
                     key={idx}
                     className={`w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full inline-block ${
                       b === 'full'
-                        ? 'bg-[#00aa6c]'
+                        ? 'bg-[#68b596]'
                         : b === 'half'
-                        ? 'bg-[#58de9b]'
-                        : 'bg-white/30'
+                        ? 'bg-[#8adab7]/70'
+                        : 'bg-[#edf2f9]/30'
                     }`}
                   />
                 ))}
               </div>
-              <span className="font-extrabold text-sm sm:text-base text-white">
+              <span className="font-bold text-sm sm:text-base text-[#f4f7fb] tabular-nums">
                 {formatRating(place.rating)} / 5.0
               </span>
-              <span className="text-xs text-white/85">
+              <span className="text-xs font-normal text-[#c8d3e3] tabular-nums">
                 ({formatReviewCountLabel(place.reviewsCount, lang)})
               </span>
               {typeof viewsCount === 'number' && viewsCount > 0 && (
                 <span
                   data-testid="modal-live-views"
-                  className="inline-flex items-center gap-1 pl-2 ml-1 border-l border-white/25 text-xs font-bold text-[#77fbb5] tabular-nums"
+                  className="inline-flex items-baseline gap-1 pl-2 ml-1 border-l border-[#edf2f9]/25 text-xs font-normal text-[#8adab7] tabular-nums"
                 >
-                  <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                  <Eye className="w-3.5 h-3.5 self-center" aria-hidden="true" />
                   <span>{formatViewCount(viewsCount)}</span>
                 </span>
               )}
@@ -329,7 +345,7 @@ export function PlaceDetailModal({
         {galleryImages.length > 1 && (
           <div
             data-testid="place-detail-gallery"
-            className="bg-[#141a17] px-4 sm:px-5 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar border-t border-white/10 shrink-0"
+            className="bg-[#111824] px-4 sm:px-5 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar border-t border-[#edf2f9]/10 shrink-0"
           >
             {galleryImages.map((imgUrl, idx) => {
               const isSelected = heroImageSrc === imgUrl;
@@ -342,7 +358,7 @@ export function PlaceDetailModal({
                   aria-pressed={isSelected}
                   className={`photo-frame-inset relative w-14 h-10 rounded-lg overflow-hidden shrink-0 cursor-pointer transition-[opacity,transform,border-color] duration-150 border-2 ${
                     isSelected
-                      ? 'border-[#00aa6c] ring-2 ring-[#77fbb5]/40 opacity-100 scale-[1.03]'
+                      ? 'border-[#68b596] ring-2 ring-[#8adab7]/40 opacity-100 scale-[1.03]'
                       : 'border-transparent opacity-70 hover:opacity-100'
                   }`}
                 >
@@ -359,63 +375,63 @@ export function PlaceDetailModal({
           </div>
         )}
 
-        {/* Scrollable Body (clean single-column Swiss editorial flow for Drawer/Sheet) */}
-        <div className="p-4 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] overflow-y-auto flex-1 flex flex-col gap-5">
+        {/* Scrollable Body */}
+        <div className="p-4 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] overflow-y-auto flex-1 flex flex-col gap-6">
           {/* Primary Column */}
-          <div className="flex flex-col gap-4">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-extrabold text-[#006d43] flex items-center gap-1.5">
-                <span aria-hidden="true" className="material-symbols-outlined text-[16px]">info</span>
+          <div className="flex flex-col">
+            <div className="mt-0 mb-2.5 flex items-center justify-between gap-2">
+              <h4 className="text-sm font-bold text-[var(--ink-primary)] leading-[1.1] flex items-center gap-1.5">
+                <span aria-hidden="true" className="material-symbols-outlined text-[16px] text-[var(--brand-accent)]">info</span>
                 {t.placeDetails}
-              </span>
+              </h4>
             </div>
 
             {/* Key Facts Grid */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="p-3.5 rounded-xl bg-[#f2f5f3] flex flex-col gap-1">
-                <span className="text-xs font-bold text-[#525e55] flex items-center gap-1">
-                  <span aria-hidden="true" className="material-symbols-outlined text-[14px] text-[#006d43]">
+              <div className="p-3.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] flex flex-col gap-1.5">
+                <span className="text-xs font-normal text-[var(--ink-muted)] flex items-center gap-1">
+                  <span aria-hidden="true" className="material-symbols-outlined text-[14px] text-[var(--brand-accent)]">
                     location_on
                   </span>
                   {t.address}
                 </span>
-                <span className="text-xs font-bold text-[#141a17] leading-snug">
+                <span className="text-xs font-medium text-[var(--ink-primary)] leading-snug">
                   {place.address}
                 </span>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#f2f5f3] flex flex-col gap-1">
-                <span className="text-xs font-bold text-[#525e55] flex items-center gap-1">
-                  <span aria-hidden="true" className="material-symbols-outlined text-[14px] text-[#855300]">
+              <div className="p-3.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] flex flex-col gap-1.5">
+                <span className="text-xs font-normal text-[var(--ink-muted)] flex items-center gap-1">
+                  <span aria-hidden="true" className="material-symbols-outlined text-[14px] text-[var(--amber-accent-ink)]">
                     schedule
                   </span>
                   {t.hours}
                 </span>
-                <span className="text-xs font-bold text-[#141a17]">
+                <span className="text-xs font-medium text-[var(--ink-primary)]">
                   {localizedHours}
                 </span>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#f2f5f3] flex flex-col gap-1">
-                <span className="text-xs font-bold text-[#525e55] flex items-center gap-1">
-                  <span aria-hidden="true" className="material-symbols-outlined text-[14px] text-[#006d43]">
+              <div className="p-3.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] flex flex-col gap-1.5">
+                <span className="text-xs font-normal text-[var(--ink-muted)] flex items-center gap-1">
+                  <span aria-hidden="true" className="material-symbols-outlined text-[14px] text-[var(--brand-accent)]">
                     payments
                   </span>
                   {t.price} ({priceInfo.symbols})
                 </span>
-                <span className="text-xs font-bold text-[#141a17]">
+                <span className="text-xs font-medium text-[var(--ink-primary)] tabular-nums">
                   {place.priceRange || localizedPriceLabel}
                 </span>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-[#f2f5f3] flex flex-col gap-1">
-                <span className="text-xs font-bold text-[#525e55] flex items-center gap-1">
-                  <span aria-hidden="true" className="material-symbols-outlined text-[14px] text-[#006d43]">
+              <div className="p-3.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] flex flex-col gap-1.5">
+                <span className="text-xs font-normal text-[var(--ink-muted)] flex items-center gap-1">
+                  <span aria-hidden="true" className="material-symbols-outlined text-[14px] text-[var(--brand-accent)]">
                     {place.phone ? 'call' : 'my_location'}
                   </span>
                   {place.phone ? t.contact : t.coordinates}
                 </span>
-                <span className="text-xs font-bold text-[#141a17] tabular-nums">
+                <span className="text-xs font-medium text-[var(--ink-primary)] tabular-nums">
                   {place.phone
                     ? `${place.phone}${place.website ? ` · ${place.website}` : ''}`
                     : `${place.geoCoordinates.lat.toFixed(4)}° N, ${place.geoCoordinates.lng.toFixed(4)}° E`}
@@ -434,18 +450,18 @@ export function PlaceDetailModal({
               place.whyFamous ||
               place.famousSinceVn ||
               place.famousSince) && (
-              <div className="flex flex-col gap-2.5">
+              <div className="mt-6 flex flex-col gap-3">
                 {(place.descriptionVn ||
                   place.description ||
                   place.whatMakesItSpecialVn ||
                   place.whatMakesItSpecial) && (
                   <div
                     data-testid="modal-dish-description"
-                    className="p-3.5 rounded-xl bg-[#eef8f3] border border-[#cde7da] text-[13px] leading-relaxed text-[#14261e] flex flex-col gap-2"
+                    className="p-4 rounded-xl bg-[var(--brand-soft-bg)] border border-[var(--brand-soft-border)] text-sm font-normal leading-relaxed text-[var(--brand-soft-ink)] flex flex-col gap-2.5 text-left"
                   >
                     {(place.descriptionVn || place.description) && (
                       <p>
-                        <span className="font-extrabold text-[#006d43] mr-1.5">
+                        <span className="font-bold mr-1.5">
                           {lang === 'vn' ? 'Về món ăn:' : 'About the dish:'}
                         </span>
                         {lang === 'vn'
@@ -455,8 +471,8 @@ export function PlaceDetailModal({
                     )}
 
                     {(place.whatMakesItSpecialVn || place.whatMakesItSpecial) && (
-                      <p className="pt-2 border-t border-[#cde7da]/80 text-[12.5px]">
-                        <span className="font-extrabold text-[#006d43] mr-1.5">
+                      <p className="pt-2.5 border-t border-[var(--brand-soft-border)]/80 text-xs font-normal leading-relaxed">
+                        <span className="font-bold mr-1.5">
                           {lang === 'vn' ? 'Điểm đặc biệt:' : 'What makes it special:'}
                         </span>
                         {lang === 'vn'
@@ -475,15 +491,15 @@ export function PlaceDetailModal({
                   place.famousSince) && (
                   <div
                     data-testid="modal-dish-history"
-                    className="p-3.5 rounded-xl bg-[#fbf8f1] border border-[#e8dec5] text-[12.5px] leading-relaxed text-[#2f2818] flex flex-col gap-2"
+                    className="p-4 rounded-xl bg-[var(--amber-soft-bg)] border border-[var(--amber-soft-border)] text-sm font-normal leading-relaxed text-[var(--amber-soft-ink)] flex flex-col gap-2.5 text-left"
                   >
                     {(place.historyVn || place.history) && (
                       <p>
-                        <span className="font-extrabold text-[#7d5a10] mr-1.5 inline-flex items-center gap-1">
+                        <span className="font-bold mr-1.5 inline-flex items-center gap-1">
                           <span aria-hidden="true" className="material-symbols-outlined text-[15px]">
                             history_edu
                           </span>
-                          {lang === 'vn' ? 'Lịch sử & Fun facts:' : 'Origin & Fun facts:'}
+                          {lang === 'vn' ? 'Lịch sử & fun facts:' : 'Origin & fun facts:'}
                         </span>
                         {lang === 'vn'
                           ? place.historyVn || place.history
@@ -493,10 +509,10 @@ export function PlaceDetailModal({
 
                     {((place.whyFamousVn || place.whyFamous) ||
                       (place.famousSinceVn || place.famousSince)) && (
-                      <div className="pt-2 border-t border-[#e8dec5] flex flex-col gap-1.5 text-[12px]">
+                      <div className="pt-2.5 border-t border-[var(--amber-soft-border)] flex flex-col gap-2 text-xs font-normal leading-relaxed">
                         {(place.whyFamousVn || place.whyFamous) && (
                           <p>
-                            <span className="font-extrabold text-[#7d5a10] mr-1.5">
+                            <span className="font-bold mr-1.5">
                               {lang === 'vn' ? 'Vì sao nổi tiếng:' : 'Why it is famous:'}
                             </span>
                             {lang === 'vn'
@@ -506,7 +522,7 @@ export function PlaceDetailModal({
                         )}
                         {(place.famousSinceVn || place.famousSince) && (
                           <p>
-                            <span className="font-extrabold text-[#7d5a10] mr-1.5">
+                            <span className="font-bold mr-1.5">
                               {lang === 'vn' ? 'Thời điểm nổi bật:' : 'Era & peak time:'}
                             </span>
                             {lang === 'vn'
@@ -525,15 +541,15 @@ export function PlaceDetailModal({
             {activeDish && (
               <div
                 data-testid="modal-vdd-nutrition-card"
-                className="p-4 rounded-2xl bg-[#f2f5f3] border border-[#dde5e0] flex flex-col gap-3 tabular-nums"
+                className="mt-6 p-4 rounded-2xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] flex flex-col gap-3 tabular-nums"
               >
-                <div>
-                  <div className="text-xs font-bold text-[#006d43]">
+                <div className="flex flex-col gap-1">
+                  <span className="text-xs font-normal text-[var(--brand-accent)]">
                     {t.foodMacros}
-                  </div>
-                  <div className="font-extrabold text-sm text-[#141a17]">
+                  </span>
+                  <h4 className="font-bold text-sm text-[var(--ink-primary)] leading-[1.1]">
                     {extractCleanFoodName(activeDish.dishName)}
-                  </div>
+                  </h4>
                 </div>
 
                 {simpleDishes.length > 1 && (
@@ -547,16 +563,16 @@ export function PlaceDetailModal({
                           aria-pressed={isActive}
                           data-testid={`modal-vdd-switch-${dish.id}`}
                           onClick={() => setSelectedDishIdx(idx)}
-                          className={`btn-tactile min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-bold text-left cursor-pointer border ${
+                          className={`btn-tactile px-3.5 py-2 rounded-xl text-xs text-left cursor-pointer border transition-colors ${
                             isActive
-                              ? 'bg-[#006d43] text-white border-[#006d43]'
-                              : 'bg-white text-[#3d4a41] border-[#dde5e0] hover:bg-[#eaf0ec]'
+                              ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)] border-[var(--brand-primary)]'
+                              : 'bg-[var(--bg-surface)] text-[var(--ink-body)] border-[var(--border-subtle)] hover:bg-[var(--bg-muted)]'
                           }`}
                         >
-                          <div className="truncate">{extractCleanFoodName(dish.dishName)}</div>
+                          <div className="font-medium truncate">{extractCleanFoodName(dish.dishName)}</div>
                           <div
-                            className={`text-[11px] ${
-                              isActive ? 'text-[#aaefc7]' : 'text-[#525e55]'
+                            className={`text-[11px] font-normal mt-0.5 ${
+                              isActive ? 'opacity-85' : 'text-[var(--ink-muted)]'
                             }`}
                           >
                             {dish.calories} kcal
@@ -567,46 +583,53 @@ export function PlaceDetailModal({
                   </div>
                 )}
 
-                <div className="grid grid-cols-4 divide-x divide-[#dde5e0] bg-white rounded-xl py-2.5 text-center">
+                <div className="grid grid-cols-4 divide-x divide-[var(--border-subtle)] bg-[var(--bg-surface)] border border-[var(--border-subtle)] rounded-xl py-2.5 text-center">
                   <div className="px-2">
-                    <div className="text-[11px] font-bold text-[#525e55]">{t.calories}</div>
-                    <div className="font-extrabold text-sm text-[#141a17]">
-                      {activeDish.calories} <span className="text-[11px] font-normal">kcal</span>
+                    <div className="text-[11px] font-normal text-[var(--ink-muted)]">{t.calories}</div>
+                    <div className="inline-flex items-baseline justify-center gap-0.5 mt-0.5">
+                      <span className="font-bold text-sm text-[var(--ink-primary)]">{activeDish.calories}</span>
+                      <span className="text-[11px] font-normal text-[var(--ink-muted)]">kcal</span>
                     </div>
                   </div>
                   <div className="px-2">
-                    <div className="text-[11px] font-bold text-[#006d43]">{t.protein}</div>
-                    <div className="font-extrabold text-sm text-[#006d43]">
+                    <div className="text-[11px] font-normal text-[var(--ink-muted)]">{t.protein}</div>
+                    <div className="font-bold text-sm text-[var(--brand-accent)] mt-0.5">
                       {activeDish.protein}g
                     </div>
                   </div>
                   <div className="px-2">
-                    <div className="text-[11px] font-bold text-[#855300]">{t.carbs}</div>
-                    <div className="font-extrabold text-sm text-[#855300]">
+                    <div className="text-[11px] font-normal text-[var(--ink-muted)]">{t.carbs}</div>
+                    <div className="font-bold text-sm text-[var(--amber-accent-ink)] mt-0.5">
                       {activeDish.carbs}g
                     </div>
                   </div>
                   <div className="px-2">
-                    <div className="text-[11px] font-bold text-[#3d4a41]">{t.fat}</div>
-                    <div className="font-extrabold text-sm text-[#141a17]">
+                    <div className="text-[11px] font-normal text-[var(--ink-muted)]">{t.fat}</div>
+                    <div className="font-bold text-sm text-[var(--ink-primary)] mt-0.5">
                       {activeDish.fat}g
                     </div>
                   </div>
                 </div>
 
                 {/* Expandable VDD Ingredients & Prep Notes Accordion */}
-                {(activeMacroProfile?.ingredients?.length || activeMacroProfile?.nutritionNote) && (
-                  <div className="border-t border-[#dde5e0] pt-2.5">
+                {(ingredients.length > 0 || activeMacroProfile?.nutritionNote) && (
+                  <div className="border-t border-[var(--border-subtle)] pt-2.5">
                     <button
                       type="button"
                       data-testid="macro-ingredients-accordion-btn"
                       aria-expanded={ingredientsOpen}
                       aria-controls="macro-ingredients-panel"
                       onClick={() => setIngredientsOpen((prev) => !prev)}
-                      className="w-full flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg hover:bg-white/75 text-xs font-bold text-[#006d43] transition-colors cursor-pointer"
+                      className="w-full rl-btn-sm flex items-center justify-between gap-2 rounded-lg hover:bg-[var(--bg-surface)] text-[var(--brand-accent)] font-medium transition-colors cursor-pointer"
                     >
                       <span className="truncate">
-                        {ingredientsOpen ? t.hideIngredients : t.ingredientsToggle}
+                        {ingredientsOpen
+                          ? lang === 'vn'
+                            ? 'Ẩn nguyên liệu và ghi chú chế biến'
+                            : 'Hide ingredients and prep notes'
+                          : lang === 'vn'
+                          ? 'Hiện nguyên liệu và ghi chú chế biến'
+                          : 'Show ingredients and prep notes'}
                         {activeMacroProfile?.vddCode ? ` · ${activeMacroProfile.vddCode}` : ''}
                       </span>
                       <ChevronDown
@@ -621,31 +644,60 @@ export function PlaceDetailModal({
                       <div
                         id="macro-ingredients-panel"
                         data-testid="macro-ingredients-panel"
-                        className="mt-2 p-3 rounded-xl bg-white border border-[#dde5e0] space-y-2.5 text-xs"
+                        className="mt-2 p-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-2.5 text-xs"
                       >
-                        {activeMacroProfile?.ingredients && activeMacroProfile.ingredients.length > 0 ? (
-                          <div className="divide-y divide-[#eaf0ec]">
-                            {activeMacroProfile.ingredients.map((ing, idx) => (
-                              <div
-                                key={`${ing.nameVi}-${idx}`}
-                                className="py-1.5 first:pt-0 last:pb-0 flex items-center justify-between gap-2"
-                              >
-                                <span className="font-semibold text-[#141a17] truncate">
-                                  {lang === 'vn' ? ing.nameVi : `${ing.nameEn} (${ing.nameVi})`}
-                                </span>
-                                <span className="text-[11px] font-bold text-[#525e55] tabular-nums shrink-0">
-                                  {ing.weightG}g
-                                  {typeof ing.calories === 'number' ? ` · ${ing.calories} kcal` : ''}
-                                </span>
-                              </div>
-                            ))}
+                        {ingredients.length > 0 ? (
+                          <div className="overflow-x-auto">
+                            <table className="w-full border-collapse text-left">
+                              <thead>
+                                <tr className="border-b border-[var(--border-subtle)] text-[11px] font-medium text-[var(--ink-muted)]">
+                                  <th scope="col" className="pb-1.5 pr-2">
+                                    {lang === 'vn' ? 'Nguyên liệu' : 'Ingredient'}
+                                  </th>
+                                  <th scope="col" className="pb-1.5 px-2 text-right whitespace-nowrap">
+                                    {lang === 'vn' ? 'Khối lượng' : 'Weight'}
+                                  </th>
+                                  <th scope="col" className="pb-1.5 pl-2 text-right whitespace-nowrap">
+                                    {lang === 'vn' ? 'Năng lượng' : 'Calories'}
+                                  </th>
+                                </tr>
+                              </thead>
+                              <tbody className="divide-y divide-[var(--border-subtle)]">
+                                {ingredients.map((ing, idx) => (
+                                  <tr key={`${ing.nameVi}-${idx}`}>
+                                    <td className="py-1.5 pr-2 font-normal text-[var(--ink-body)]">
+                                      {lang === 'vn' ? ing.nameVi : `${ing.nameEn} (${ing.nameVi})`}
+                                    </td>
+                                    <td className="py-1.5 px-2 text-right font-normal text-[var(--ink-primary)] tabular-nums whitespace-nowrap">
+                                      {ing.weightG}g
+                                    </td>
+                                    <td className="py-1.5 pl-2 text-right font-normal text-[var(--ink-muted)] tabular-nums whitespace-nowrap">
+                                      {typeof ing.calories === 'number' ? `${ing.calories} kcal` : '—'}
+                                    </td>
+                                  </tr>
+                                ))}
+                              </tbody>
+                              <tfoot>
+                                <tr className="border-t border-[var(--border-strong)] text-xs font-bold text-[var(--ink-primary)]">
+                                  <th scope="row" className="pt-2 pr-2 font-medium">
+                                    {lang === 'vn' ? 'Tổng cộng' : 'Total'}
+                                  </th>
+                                  <td className="pt-2 px-2 text-right tabular-nums whitespace-nowrap">
+                                    {totalWeightG}g
+                                  </td>
+                                  <td className="pt-2 pl-2 text-right tabular-nums whitespace-nowrap">
+                                    {hasCalories ? `${totalCalories} kcal` : '—'}
+                                  </td>
+                                </tr>
+                              </tfoot>
+                            </table>
                           </div>
                         ) : (
-                          <p className="text-[11px] text-[#525e55]">{t.ingredientsEmpty}</p>
+                          <p className="text-xs font-normal text-[var(--ink-muted)] text-left">{t.ingredientsEmpty}</p>
                         )}
 
                         {activeMacroProfile?.nutritionNote && (
-                          <p className="text-[11px] leading-relaxed text-[#525e55] pt-2 border-t border-[#eaf0ec]">
+                          <p className="text-xs font-normal leading-relaxed text-[var(--ink-muted)] pt-2 border-t border-[var(--border-subtle)] text-left">
                             {activeMacroProfile.nutritionNote}
                           </p>
                         )}
@@ -657,25 +709,25 @@ export function PlaceDetailModal({
             )}
 
             {/* Unboxed Meals, Cuisines & Dietary Metadata Line */}
-            <p className="text-xs text-[#525e55] leading-relaxed">
+            <p className="mt-4 text-xs font-normal text-[var(--ink-muted)] leading-relaxed text-left">
               {[
-                ...place.meals.map((meal) => translateMealLabel(meal, lang)),
-                ...place.cuisines.map((c) => translateCuisineLabel(c, lang)),
-                ...place.dietary.map((d) => translateDietaryLabel(d, lang))
+                ...place.meals.map((meal) => toSentenceCaseLabel(translateMealLabel(meal, lang), lang)),
+                ...place.cuisines.map((c) => toSentenceCaseLabel(translateCuisineLabel(c, lang), lang)),
+                ...place.dietary.map((d) => toSentenceCaseLabel(translateDietaryLabel(d, lang), lang))
               ].join(' · ')}
             </p>
 
-            {/* Separated Spot & Dish Reviews vs Web-User Reviews (more opens in a new tab) */}
+            {/* Separated Spot & Dish Reviews vs Web-User Reviews */}
             {allSpotReviews.length > 0 && (
               <div
                 data-testid="place-detail-reviews-section"
-                className="flex flex-col gap-2.5 pt-2 border-t border-[#eaf0ec]"
+                className="flex flex-col gap-3 mt-6 pt-5 border-t border-[var(--border-subtle)]"
               >
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <div
                     role="tablist"
                     aria-label={tRev.placeDishReviewsTitle}
-                    className="inline-flex items-center p-0.5 rounded-lg bg-[#eaf0ec] border border-[#dde5e0] gap-0.5"
+                    className="inline-flex items-center p-0.5 rounded-lg bg-[var(--bg-subtle)] border border-[var(--border-subtle)] gap-0.5"
                   >
                     <button
                       type="button"
@@ -683,10 +735,10 @@ export function PlaceDetailModal({
                       aria-selected={effectiveReviewTab === 'google-maps'}
                       data-testid="detail-tab-place-reviews"
                       onClick={() => setSpotReviewTab('google-maps')}
-                      className={`min-h-[30px] px-2.5 py-1 rounded-md text-[11px] font-extrabold cursor-pointer transition-colors ${
+                      className={`rl-btn-sm rounded-md font-medium cursor-pointer transition-colors ${
                         effectiveReviewTab === 'google-maps'
-                          ? 'bg-white text-[#141a17] shadow-xs'
-                          : 'text-[#45544c] hover:text-[#141a17]'
+                          ? 'bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-layered-sm'
+                          : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
                       }`}
                     >
                       {tRev.placeDishReviewsTitle} ({spotDishReviewsAll.length})
@@ -697,17 +749,17 @@ export function PlaceDetailModal({
                       aria-selected={effectiveReviewTab === 'web-user'}
                       data-testid="detail-tab-web-reviews"
                       onClick={() => setSpotReviewTab('web-user')}
-                      className={`min-h-[30px] px-2.5 py-1 rounded-md text-[11px] font-extrabold cursor-pointer transition-colors ${
+                      className={`rl-btn-sm rounded-md font-medium cursor-pointer transition-colors ${
                         effectiveReviewTab === 'web-user'
-                          ? 'bg-white text-[#006d43] shadow-xs'
-                          : 'text-[#45544c] hover:text-[#141a17]'
+                          ? 'bg-[var(--bg-surface)] text-[var(--brand-accent)] shadow-layered-sm'
+                          : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
                       }`}
                     >
                       {tRev.webUserReviewsTab} ({spotWebUserReviewsAll.length})
                     </button>
                   </div>
 
-                  <div className="flex items-center gap-1" role="group" aria-label={tRev.sortLabel}>
+                  <div className="flex flex-wrap items-center gap-1" role="group" aria-label={tRev.sortLabel}>
                     {(
                       [
                         { id: 'recent', label: tRev.sortRecent },
@@ -721,10 +773,10 @@ export function PlaceDetailModal({
                         data-testid={`spot-review-sort-${opt.id}`}
                         aria-pressed={spotReviewSort === opt.id}
                         onClick={() => setSpotReviewSort(opt.id)}
-                        className={`min-h-[30px] px-2.5 py-0.5 rounded-lg text-[11px] font-bold cursor-pointer border transition-colors ${
+                        className={`rl-btn-sm rounded-lg font-medium cursor-pointer border transition-colors ${
                           spotReviewSort === opt.id
-                            ? 'bg-[#141a17] text-white border-[#141a17]'
-                            : 'bg-[#f2f5f3] text-[#3d4a41] border-[#dde5e0] hover:border-[#007a4b]/40'
+                            ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)] border-[var(--brand-primary)]'
+                            : 'bg-[var(--bg-subtle)] text-[var(--ink-body)] border-[var(--border-subtle)] hover:border-[var(--border-strong)]'
                         }`}
                       >
                         {opt.label}
@@ -736,22 +788,22 @@ export function PlaceDetailModal({
                 {spotReviews.length === 0 ? (
                   <div
                     data-testid="spot-reviews-tab-empty"
-                    className="p-3.5 rounded-xl bg-[#f2f5f3] border border-[#dde5e0] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#525e55]"
+                    className="p-4 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] flex flex-col items-start gap-3 text-left text-xs text-[var(--ink-muted)]"
                   >
-                    <span>
+                    <p className="font-normal text-sm leading-relaxed">
                       {effectiveReviewTab === 'web-user'
                         ? tRev.webUserEmptyTitle
                         : tRev.emptyPrompt}
-                    </span>
+                    </p>
                     <button
                       type="button"
                       onClick={() => {
                         onClose();
                         onWriteReview(place.id);
                       }}
-                      className="btn-tactile self-start sm:self-auto px-3 py-1.5 rounded-lg bg-[#007a4b] hover:bg-[#006d43] text-white font-bold text-[11px] cursor-pointer shrink-0"
+                      className="btn-tactile rl-btn-sm rounded-lg bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-medium cursor-pointer shrink-0"
                     >
-                      {t.writeReview}
+                      {lang === 'vn' ? 'Viết đánh giá' : 'Write a review'}
                     </button>
                   </div>
                 ) : (
@@ -769,33 +821,37 @@ export function PlaceDetailModal({
                         target="_blank"
                         rel="noopener noreferrer"
                         data-testid={`spot-review-open-tab-${rev.id}`}
-                        className="w-full text-left p-3 rounded-xl bg-[#f2f5f3] hover:bg-[#eaf0ec] border border-[#dde5e0] hover:border-[#007a4b]/40 transition-colors text-xs flex flex-col gap-1 group"
+                        className="w-full text-left p-3.5 rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] transition-colors text-xs flex flex-col gap-2 group"
                       >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-bold text-[#141a17] truncate flex items-center gap-1.5">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <span className="text-[var(--ink-primary)] truncate flex items-baseline gap-1.5 min-w-0">
                             <span
-                              className={`px-1.5 py-0.2 rounded text-[11px] font-extrabold ${
+                              className={`px-1.5 py-0.5 rounded text-[10px] font-medium shrink-0 self-center border ${
                                 revLang === 'vn'
-                                  ? 'bg-[#ffe8e3] text-[#9b2c1a]'
-                                  : 'bg-[#e6f4ee] text-[#005c36]'
+                                  ? 'bg-[var(--danger-soft-bg)] text-[var(--danger-soft-ink)] border-[var(--danger-soft-border)]'
+                                  : 'bg-[var(--brand-soft-bg)] text-[var(--brand-soft-ink)] border-[var(--brand-soft-border)]'
                               }`}
                             >
-                              {revLang.toUpperCase()}
+                              {revLang === 'vn' ? 'VN' : 'EN'}
                             </span>
-                            <span className="truncate group-hover:text-[#005c36]">{rev.authorName}</span>
-                            <span className="text-[11px] font-semibold text-[#005c36] shrink-0">
-                              • {translateRoleLabel(rev.role, lang)}
+                            <span className="font-bold text-sm truncate group-hover:text-[var(--brand-accent)]">
+                              {rev.authorName}
+                            </span>
+                            <span className="text-[11px] font-normal text-[var(--ink-muted)] shrink-0">
+                              • {toSentenceCaseLabel(translateRoleLabel(rev.role, lang), lang)}
                             </span>
                           </span>
-                          <span className="font-extrabold text-[#007a4b] shrink-0 tabular-nums inline-flex items-center gap-1">
-                            <Star className="w-3 h-3 text-[#e08e00] fill-[#f59e0b]" aria-hidden="true" />
+                          <span className="font-normal text-[var(--ink-primary)] shrink-0 tabular-nums inline-flex items-baseline gap-1">
+                            <Star className="w-3 h-3 self-center text-[var(--amber-star-stroke)] fill-[var(--amber-star)]" aria-hidden="true" />
                             <span>{formatRating(rev.rating)} / 5.0</span>
-                            <ExternalLink className="w-3 h-3 opacity-60 group-hover:opacity-100" aria-hidden="true" />
+                            <ExternalLink className="w-3 h-3 self-center opacity-60 group-hover:opacity-100 text-[var(--ink-muted)]" aria-hidden="true" />
                           </span>
                         </div>
-                        <p className="text-[#3d4a41] line-clamp-3">{rev.comment}</p>
+                        <p className="text-xs font-normal leading-relaxed text-[var(--ink-body)] line-clamp-3 text-left">
+                          {rev.comment}
+                        </p>
                         {rev.time && (
-                          <span className="text-[11px] font-medium text-[#45544c]">
+                          <span className="text-[11px] font-normal text-[var(--ink-muted)]">
                             {formatRelativeTimeLabel(rev.time, lang)}
                           </span>
                         )}
@@ -804,15 +860,15 @@ export function PlaceDetailModal({
                   })
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                   <a
                     href={moreSpotReviewsHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     data-testid="spot-reviews-show-more-btn"
-                    className="btn-tactile min-h-[38px] px-3 py-1.5 rounded-xl bg-[#f2f5f3] hover:bg-[#eaf0ec] text-[#006d43] border border-[#dde5e0] text-xs font-bold inline-flex items-center justify-center gap-1.5"
+                    className="btn-tactile rl-btn-md rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] text-[var(--brand-accent)] border border-[var(--border-subtle)] font-medium inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
                   >
-                    <span>
+                    <span className="truncate">
                       {tRev.openMoreInNewTab} ({prioritizedSpotReviews.length})
                     </span>
                     <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -823,12 +879,12 @@ export function PlaceDetailModal({
                     target="_blank"
                     rel="noopener noreferrer"
                     data-testid="spot-reviews-gmaps-more-btn"
-                    className="btn-tactile min-h-[38px] px-3 py-1.5 rounded-xl bg-white hover:bg-[#f2f5f3] text-[#3d4a41] border border-[#dde5e0] text-xs font-bold inline-flex items-center justify-center gap-1.5"
+                    className="btn-tactile rl-btn-md rounded-xl bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] text-[var(--ink-body)] border border-[var(--border-subtle)] font-medium inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
                   >
-                    <span>
-                      {tRev.openGoogleMapsReviews} ({place.reviewsCount.toLocaleString(lang === 'vn' ? 'vi-VN' : 'en-US')})
+                    <span className="truncate">
+                      {tRev.openGoogleMapsReviews} ({place.reviewsCount.toLocaleString(locale)})
                     </span>
-                    <ExternalLink className="w-3.5 h-3.5 shrink-0 text-[#006d43]" aria-hidden="true" />
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0 text-[var(--brand-accent)]" aria-hidden="true" />
                   </a>
                 </div>
               </div>
@@ -841,17 +897,17 @@ export function PlaceDetailModal({
                 onClose();
                 onWriteReview(place.id);
               }}
-              className="btn-tactile w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#007a4b]/12 hover:bg-[#007a4b] text-[#006d43] hover:text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer"
+              className="btn-tactile rl-btn-lg mt-5 w-full rounded-xl bg-[var(--brand-soft-bg)] hover:bg-[var(--brand-primary)] text-[var(--brand-soft-ink)] hover:text-[var(--brand-on-primary)] border border-[var(--brand-soft-border)] font-medium flex items-center justify-center gap-2 cursor-pointer transition-colors"
             >
-              <span aria-hidden="true" className="material-symbols-outlined text-[17px]">rate_review</span>
-              <span>{t.writeReview}</span>
+              <span aria-hidden="true" className="material-symbols-outlined text-[18px]">rate_review</span>
+              <span>{lang === 'vn' ? 'Viết đánh giá' : 'Write a review'}</span>
             </button>
           </div>
 
           {/* Lazy-loaded Interactive OpenStreetMap / Mapbox Mini-Map & In-App Walking Directions */}
           <Suspense
             fallback={
-              <div className="w-full aspect-[16/10] min-h-[240px] rounded-2xl border border-[#dde5e0] bg-[#eef3f0] flex items-center justify-center text-xs font-bold text-[#45544c]">
+              <div className="w-full aspect-[16/10] min-h-[240px] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] flex items-center justify-center text-xs font-normal text-[var(--ink-muted)]">
                 {lang === 'vn' ? 'Đang tải bản đồ...' : 'Loading map...'}
               </div>
             }

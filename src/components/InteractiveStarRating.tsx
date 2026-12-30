@@ -83,13 +83,13 @@ export function InteractiveStarRating({
       className={
         embedded
           ? 'flex flex-wrap items-center justify-between gap-2'
-          : 'cc-capsule-track flex flex-wrap items-center justify-between gap-2.5 p-2.5 rounded-xl bg-[#f7efe9] border border-[#e3d9d3]'
+          : 'cc-capsule-track flex flex-wrap items-center justify-between gap-2.5 p-2.5 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)]'
       }
       onMouseLeave={() => setHoverRating(null)}
     >
       {sliderId ? (
         <div
-          className={`relative inline-flex items-center gap-1.5 py-1 px-1 rounded-lg focus-within:ring-2 focus-within:ring-[#00aa6c] ${
+          className={`relative inline-flex items-center gap-1.5 py-1 px-1 rounded-lg focus-within:ring-2 focus-within:ring-[var(--brand-accent)] ${
             disabled ? 'opacity-60' : ''
           }`}
         >
@@ -105,15 +105,11 @@ export function InteractiveStarRating({
                 }`}
                 aria-hidden="true"
               >
-                <Star className={`${sliderIconDims} text-[#d6ccc6] fill-[#e5ece7] transition-colors duration-150`} />
+                <Star className={`${sliderIconDims} text-[var(--border-strong)] fill-[var(--bg-muted)] transition-colors duration-150`} />
                 {fillRatio > 0 && (
                   <span className={`absolute inset-y-0 left-0 overflow-hidden ${widthClass}`}>
                     <Star
-                      className={`${sliderIconDims} shrink-0 transition-colors duration-150 ${
-                        isHoveredOrActive
-                          ? 'text-[#e08e00] fill-[#f59e0b]'
-                          : 'text-[#d97706] fill-[#fbbf24]'
-                      }`}
+                      className={`${sliderIconDims} shrink-0 transition-colors duration-150 text-[var(--amber-star-stroke)] fill-[var(--amber-star)]`}
                     />
                   </span>
                 )}
@@ -144,7 +140,6 @@ export function InteractiveStarRating({
           {[1, 2, 3, 4, 5].map((starIndex) => {
             const fillRatio = Math.max(0, Math.min(1, displayScore - (starIndex - 1)));
             const widthClass = getFillWidthClass(fillRatio);
-            const isHoveredOrActive = displayScore >= starIndex - 0.5;
             const shouldBounce = !shouldReduceMotion && lastClickedStar === starIndex;
 
             return (
@@ -167,22 +162,18 @@ export function InteractiveStarRating({
                 whileTap={disabled || shouldReduceMotion ? undefined : { scale: 0.88 }}
                 animate={shouldBounce ? { scale: [1, 1.24, 1] } : { scale: 1 }}
                 transition={{ type: 'spring', stiffness: 460, damping: 20 }}
-                className={`${btnDims} relative inline-flex items-center justify-center rounded-lg cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[#00aa6c]`}
+                className={`${btnDims} relative inline-flex items-center justify-center rounded-lg cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-accent)]`}
               >
                 <span className={`relative inline-block ${iconDims}`}>
                   <Star
                     aria-hidden="true"
-                    className={`${iconDims} text-[#d6ccc6] fill-[#e5ece7] transition-colors duration-150`}
+                    className={`${iconDims} text-[var(--border-strong)] fill-[var(--bg-muted)] transition-colors duration-150`}
                   />
                   {fillRatio > 0 && (
                     <span className={`absolute inset-y-0 left-0 overflow-hidden ${widthClass}`}>
                       <Star
                         aria-hidden="true"
-                        className={`${iconDims} shrink-0 transition-colors duration-150 ${
-                          isHoveredOrActive
-                            ? 'text-[#e08e00] fill-[#f59e0b]'
-                            : 'text-[#d97706] fill-[#fbbf24]'
-                        }`}
+                        className={`${iconDims} shrink-0 transition-colors duration-150 text-[var(--amber-star-stroke)] fill-[var(--amber-star)]`}
                       />
                     </span>
                   )}
@@ -202,18 +193,18 @@ export function InteractiveStarRating({
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -4, scale: 0.96 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.16 }}
             data-testid={`${testId}-tier-label`}
-            className={`text-xs font-extrabold px-2.5 py-1 rounded-lg ${
+            className={`text-xs font-medium px-2.5 py-1 rounded-lg border ${
               !shouldReduceMotion ? 'cc-tier-bump' : ''
             } ${
               roundedTier === 5
-                ? 'cc-holo-badge text-white'
+                ? 'cc-holo-badge border-transparent text-[#e9f8f1]'
                 : roundedTier >= 4
-                ? 'bg-[#e6f4ee] text-[#006d43]'
+                ? 'bg-[var(--brand-soft-bg)] border-[var(--brand-soft-border)] text-[var(--brand-soft-ink)]'
                 : roundedTier === 3
-                ? 'bg-[#fef3c7] text-[#92400e]'
+                ? 'bg-[var(--amber-chip-bg)] border-[var(--amber-soft-border)] text-[var(--amber-soft-ink)]'
                 : roundedTier > 0
-                ? 'bg-[#ffdad6] text-[#8c2d19]'
-                : 'bg-[#e5ece7] text-[#525e55]'
+                ? 'bg-[var(--danger-soft-bg)] border-[var(--danger-soft-border)] text-[var(--danger-soft-ink)]'
+                : 'bg-[var(--bg-muted)] border-[var(--border-subtle)] text-[var(--ink-muted)]'
             }`}
           >
             {activeTierLabel}
@@ -221,7 +212,7 @@ export function InteractiveStarRating({
         </AnimatePresence>
 
         {showScore && (
-          <span className="text-xs font-extrabold text-[#141a17] tabular-nums px-2 py-1 rounded-lg bg-white border border-[#dde5e0]">
+          <span className="text-xs font-medium text-[var(--ink-primary)] tabular-nums px-2 py-1 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
             {formatRating(displayScore)} / 5.0
           </span>
         )}
