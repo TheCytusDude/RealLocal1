@@ -6,6 +6,11 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { fetchGmapsPhoto, scrapeGmapsInput } from './src/server/gmapsService.ts';
 import { runDailyFirecrawlSync } from './src/server/dailySyncService.ts';
+import {
+  extractClientIp,
+  scrapeGmapsRateLimiter,
+  verifyCronAuthorization
+} from './src/server/apiSecurity.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -167,6 +172,19 @@ async function startServer() {
   });
 
   app.post('/api/scrape-gmaps', async (req, res) => {
+    const clientIp = extractClientIp(req.headers, req.ip);
+    const rate = scrapeGmapsRateLimiter.check(clientIp);
+    res.setHeader('X-RateLimit-Limit', String(rate.limit));
+    res.setHeader('X-RateLimit-Remaining', String(rate.remaining));
+    if (!rate.allowed) {
+      res.setHeader('Retry-After', String(rate.retryAfterSec));
+      res.setHeader('Cache-Control', 'no-store');
+      res.status(429).json({
+        ok: false,
+        error: 'Too many lookup requests. Please try again shortly.'
+      });
+      return;
+    }
     const pythonAvailable = fs.existsSync(VENV_PYTHON) && fs.existsSync(SCRAPER_SCRIPT);
     const result = await scrapeGmapsInput(req.body?.input, {
       runPythonFallback: pythonAvailable ? runScraplingLookup : undefined
@@ -177,12 +195,16 @@ async function startServer() {
   app.get('/api/daily-sync', async (req, res) => {
     try {
       const isCron = req.query?.cron === '1';
-      const force = req.query?.refresh === '1' || isCron;
-      const cronSecret = (process.env.CRON_SECRET || '').trim();
-      if (isCron && cronSecret) {
-        const authHeader = String(req.headers.authorization || '');
-        if (authHeader !== `Bearer ${cronSecret}`) {
-          res.status(401).json({ ok: false, error: 'Unauthorized cron trigger.' });
+      const isRefresh = req.query?.refresh === '1';
+      const force = isRefresh || isCron;
+      if (force) {
+        const auth = verifyCronAuthorization(
+          String(req.headers.authorization || ''),
+          process.env.CRON_SECRET
+        );
+        if (!auth.ok) {
+          res.setHeader('Cache-Control', 'no-store');
+          res.status(auth.status).json({ ok: false, error: auth.error });
           return;
         }
       }
@@ -201,13 +223,24 @@ async function startServer() {
 
   app.post('/api/daily-sync', async (req, res) => {
     try {
+      const auth = verifyCronAuthorization(
+        String(req.headers.authorization || ''),
+        process.env.CRON_SECRET
+      );
+      if (!auth.ok) {
+        res.setHeader('Cache-Control', 'no-store');
+        res.status(auth.status).json({ ok: false, error: auth.error });
+        return;
+      }
       const placeIds = Array.isArray(req.body?.placeIds)
         ? req.body.placeIds.filter((x: unknown): x is string => typeof x === 'string').slice(0, 10)
         : undefined;
       const snapshot = await runDailyFirecrawlSync({
         force: req.body?.force !== false,
+        bypassCooldown: true,
         placeIds
       });
+      res.setHeader('Cache-Control', 'no-store');
       res.json({ ok: true, ...snapshot });
     } catch (err) {
       console.error('[server] POST /api/daily-sync error:', err);

@@ -1,16 +1,23 @@
 import { runDailyFirecrawlSync } from '../src/server/dailySyncService.ts';
+import { verifyCronAuthorization } from '../src/server/apiSecurity.ts';
 
 export async function GET(request: Request) {
   try {
     const url = new URL(request.url);
     const isCron = url.searchParams.get('cron') === '1';
-    const force = isCron || url.searchParams.get('refresh') === '1';
-    const cronSecret = (process.env.CRON_SECRET || '').trim();
+    const isRefresh = url.searchParams.get('refresh') === '1';
+    const force = isCron || isRefresh;
 
-    if (isCron && cronSecret) {
-      const authHeader = request.headers.get('authorization') || '';
-      if (authHeader !== `Bearer ${cronSecret}`) {
-        return Response.json({ ok: false, error: 'Unauthorized cron trigger.' }, { status: 401 });
+    if (force) {
+      const auth = verifyCronAuthorization(
+        request.headers.get('authorization'),
+        process.env.CRON_SECRET
+      );
+      if (!auth.ok) {
+        return Response.json(
+          { ok: false, error: auth.error },
+          { status: auth.status, headers: { 'Cache-Control': 'no-store' } }
+        );
       }
     }
 
@@ -41,6 +48,17 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   try {
+    const auth = verifyCronAuthorization(
+      request.headers.get('authorization'),
+      process.env.CRON_SECRET
+    );
+    if (!auth.ok) {
+      return Response.json(
+        { ok: false, error: auth.error },
+        { status: auth.status, headers: { 'Cache-Control': 'no-store' } }
+      );
+    }
+
     const body = (await request.json().catch(() => ({}))) as {
       force?: boolean;
       placeIds?: string[];
@@ -50,9 +68,13 @@ export async function POST(request: Request) {
       : undefined;
     const snapshot = await runDailyFirecrawlSync({
       force: body.force !== false,
+      bypassCooldown: true,
       placeIds
     });
-    return Response.json({ ok: true, ...snapshot }, { status: 200 });
+    return Response.json(
+      { ok: true, ...snapshot },
+      { status: 200, headers: { 'Cache-Control': 'no-store' } }
+    );
   } catch (err) {
     console.error('[api/daily-sync] POST error:', err);
     return Response.json(
