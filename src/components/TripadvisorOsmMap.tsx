@@ -305,27 +305,44 @@ export function TripadvisorOsmMap({
       'bottom-right'
     );
 
+    const canvas = map.getCanvas();
+    const onContextLost = (ev: Event) => {
+      ev.preventDefault();
+    };
+    canvas.addEventListener('webglcontextlost', onContextLost);
+
     map.on('load', () => {
       setMapReady(true);
       setMapError(null);
     });
 
-    map.on('error', (e: { error?: { message?: string } }) => {
+    map.on('error', (e: { error?: unknown }) => {
+      const errObj = e?.error;
+      if (errObj instanceof maplibregl.GPUInitializationError) {
+        setMapError(errObj.message || 'WebGL unavailable');
+        return;
+      }
       // Only show hard fallback if map style never loaded
-      if (!map.isStyleLoaded() && e?.error) {
-        setMapError(e.error.message || 'Tile loading error');
+      if (!map.isStyleLoaded() && errObj instanceof Error && /style/i.test(errObj.message)) {
+        setMapError(errObj.message || 'Tile loading error');
       }
     });
 
     mapRef.current = map;
 
-    const resizeObserver = new ResizeObserver(() => {
-      map.resize();
-    });
-    resizeObserver.observe(containerRef.current);
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => {
+            if (containerRef.current && containerRef.current.clientWidth > 0 && containerRef.current.clientHeight > 0) {
+              map.resize();
+            }
+          })
+        : null;
+    resizeObserver?.observe(containerRef.current);
 
     return () => {
-      resizeObserver.disconnect();
+      resizeObserver?.disconnect();
+      canvas.removeEventListener('webglcontextlost', onContextLost);
       markersRef.current.forEach(({ marker }) => marker.remove());
       markersRef.current.clear();
       map.remove();
@@ -340,6 +357,7 @@ export function TripadvisorOsmMap({
     const map = mapRef.current;
     if (!map || prevStyleRef.current === styleId) return;
     prevStyleRef.current = styleId;
+    clearRouteOverlay();
     map.setStyle(getMapStyleUrl(styleId));
   }, [styleId]);
 
@@ -471,44 +489,6 @@ export function TripadvisorOsmMap({
     fitAllBounds(map, mappablePlaces, true);
   };
 
-  if (mapError) {
-    return (
-      <div
-        className={`flex flex-col items-start justify-center gap-3 p-8 text-left rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] text-[var(--ink-primary)] min-h-[420px] shadow-layered-sm ${className}`}
-        data-testid="osm-map-fallback"
-      >
-        <Navigation className="w-8 h-8 text-[var(--brand-accent)]" />
-        <h3 className="font-bold text-lg leading-[1.1]">{copy.errorTitle}</h3>
-        <p className="text-sm font-normal text-[var(--ink-muted)] max-w-md leading-relaxed">
-          {copy.errorSub}
-        </p>
-        <div className="flex flex-wrap items-center gap-2.5 pt-1">
-          <button
-            type="button"
-            onClick={() => {
-              setMapError(null);
-              setMapRetryKey((k) => k + 1);
-            }}
-            className="btn-tactile rl-btn-md rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-medium transition-colors cursor-pointer"
-          >
-            {copy.retryMap}
-          </button>
-          {activePlace && (
-            <a
-              href={buildGoogleMapsPlaceUrl(activePlace)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rl-btn-md inline-flex items-center gap-1.5 rounded-xl bg-[var(--bg-surface)] hover:bg-[var(--bg-muted)] text-[var(--ink-primary)] border border-[var(--border-subtle)] font-medium transition-colors"
-            >
-              <span>{copy.openGmaps}</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          )}
-        </div>
-      </div>
-    );
-  }
-
   const priceInfo = activePlace ? formatPriceLevel(activePlace.priceLevel) : null;
   const ratingValue = activePlace
     ? typeof activePlace.rating === 'number' && activePlace.rating > 0
@@ -522,11 +502,47 @@ export function TripadvisorOsmMap({
 
   return (
     <div
-      className={`relative w-full h-[540px] lg:h-[calc(100vh-148px)] lg:min-h-[560px] lg:max-h-[780px] rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)] shadow-layered-md ${className}`}
+      className={`relative w-full h-[540px] lg:h-[calc(100dvh-148px)] lg:min-h-[560px] lg:max-h-[780px] rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)] shadow-layered-md ${className}`}
       data-testid="tripadvisor-osm-map"
     >
-      {/* MapLibre GL Canvas */}
+      {/* MapLibre GL Canvas (always mounted so retries do not leak contexts) */}
       <div ref={containerRef} className="w-full h-full" />
+
+      {mapError && (
+        <div
+          className="absolute inset-0 z-30 flex flex-col items-start justify-center gap-3 p-8 text-left bg-[var(--bg-subtle)] text-[var(--ink-primary)]"
+          data-testid="osm-map-fallback"
+        >
+          <Navigation className="w-8 h-8 text-[var(--brand-accent)]" />
+          <h3 className="font-bold text-lg leading-[1.1]">{copy.errorTitle}</h3>
+          <p className="text-sm font-normal text-[var(--ink-muted)] max-w-md leading-relaxed">
+            {copy.errorSub}
+          </p>
+          <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <button
+              type="button"
+              onClick={() => {
+                setMapError(null);
+                setMapRetryKey((k) => k + 1);
+              }}
+              className="btn-tactile rl-btn-md rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-medium transition-colors cursor-pointer"
+            >
+              {copy.retryMap}
+            </button>
+            {activePlace && (
+              <a
+                href={buildGoogleMapsPlaceUrl(activePlace)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rl-btn-md inline-flex items-center gap-1.5 rounded-xl bg-[var(--bg-surface)] hover:bg-[var(--bg-muted)] text-[var(--ink-primary)] border border-[var(--border-subtle)] font-medium transition-colors"
+              >
+                <span>{copy.openGmaps}</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Top-Left Floating Toolbar: Style Switcher + 3D + Fit Bounds */}
       <div className="absolute top-3 left-3 z-20 flex flex-wrap items-center gap-1.5 max-w-[calc(100%-64px)]">

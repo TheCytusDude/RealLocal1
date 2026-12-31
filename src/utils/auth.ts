@@ -94,22 +94,52 @@ export function getAuthErrorMessage(error: unknown, mode: AuthMode): string {
   return 'Unable to complete authentication. Please try again.';
 }
 
-export function getGoogleAuthErrorMessage(error: unknown): string {
+export function getGoogleAuthErrorMessage(
+  error: unknown,
+  lang: 'en' | 'vn' = 'en'
+): string {
   const code = extractFirebaseErrorCode(error);
+  const isVn = lang === 'vn';
 
   if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
-    return AUTH_ERROR_MESSAGES.GOOGLE_POPUP_CLOSED;
+    return isVn
+      ? 'Cửa sổ đăng nhập Google đã đóng trước khi hoàn tất.'
+      : AUTH_ERROR_MESSAGES.GOOGLE_POPUP_CLOSED;
   }
 
   if (code === 'auth/popup-blocked') {
-    return AUTH_ERROR_MESSAGES.GOOGLE_POPUP_BLOCKED;
+    return isVn
+      ? 'Trình duyệt đang chặn cửa sổ bật lên (pop-up) đăng nhập Google. Vui lòng cho phép pop-up và thử lại.'
+      : AUTH_ERROR_MESSAGES.GOOGLE_POPUP_BLOCKED;
   }
 
   if (code === 'auth/account-exists-with-different-credential') {
-    return AUTH_ERROR_MESSAGES.GOOGLE_DIFFERENT_CREDENTIAL;
+    return isVn
+      ? 'Email này đã tồn tại với phương thức đăng nhập khác.'
+      : AUTH_ERROR_MESSAGES.GOOGLE_DIFFERENT_CREDENTIAL;
   }
 
-  return AUTH_ERROR_MESSAGES.GOOGLE_GENERIC;
+  if (code === 'auth/unauthorized-domain') {
+    return isVn
+      ? 'Tên miền hiện tại chưa được cấp phép đăng nhập Google trên Firebase.'
+      : 'This domain is not authorized for Google Sign-In in Firebase.';
+  }
+
+  if (code === 'auth/network-request-failed') {
+    return isVn
+      ? 'Lỗi kết nối mạng khi đăng nhập Google. Vui lòng kiểm tra mạng và thử lại.'
+      : 'Network error during Google sign-in. Please check your connection and try again.';
+  }
+
+  if (code === 'auth/operation-not-supported-in-this-environment') {
+    return isVn
+      ? 'Trình duyệt trong ứng dụng này không hỗ trợ đăng nhập Google pop-up. Vui lòng mở bằng Safari hoặc Chrome.'
+      : 'This in-app browser does not support Google sign-in popups. Please open in Safari or Chrome.';
+  }
+
+  return isVn
+    ? 'Không thể đăng nhập bằng Google. Vui lòng thử lại.'
+    : AUTH_ERROR_MESSAGES.GOOGLE_GENERIC;
 }
 
 export function validateAuthForm(email: string, password: string): string | null {

@@ -127,7 +127,7 @@ export function LegalModal({ lang, activeTab, onChangeTab, onClose }: LegalModal
 
   return (
     <div
-      className="modal-backdrop-enter fixed inset-0 z-50 bg-[#0b1018]/60 backdrop-blur-sm flex items-center justify-center p-4"
+      className="modal-backdrop-enter touch-none fixed inset-0 z-50 bg-[#0b1018]/60 backdrop-blur-sm flex items-center justify-center p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -135,7 +135,7 @@ export function LegalModal({ lang, activeTab, onChangeTab, onClose }: LegalModal
       data-testid="legal-modal"
     >
       <div
-        className="modal-panel-enter bg-[var(--bg-surface)] rounded-2xl max-w-2xl w-full max-h-[86vh] flex flex-col border border-[var(--border-subtle)] shadow-layered-lg overflow-hidden"
+        className="modal-panel-enter bg-[var(--bg-surface)] rounded-2xl max-w-2xl w-full max-h-[86dvh] flex flex-col border border-[var(--border-subtle)] shadow-layered-lg overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -193,7 +193,7 @@ export function LegalModal({ lang, activeTab, onChangeTab, onClose }: LegalModal
         </div>
 
         {/* Body */}
-        <div className="p-5 sm:p-6 overflow-y-auto flex-1 space-y-6 text-sm font-normal leading-relaxed text-[var(--ink-body)] text-left">
+        <div className="p-5 sm:p-6 overflow-y-auto overscroll-contain flex-1 space-y-6 text-sm font-normal leading-relaxed text-[var(--ink-body)] text-left">
           {sections.map((section) => (
             <section key={section.heading} className="space-y-2.5">
               <h3 className="font-bold text-base text-[var(--ink-primary)] leading-[1.1]">

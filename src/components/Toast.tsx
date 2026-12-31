@@ -80,7 +80,7 @@ export function ToastContainer({ toasts, onDismiss }: ToastProps) {
 
   return (
     <div
-      className="fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col items-end gap-2 pointer-events-none max-w-[calc(100vw-2rem)]"
+      className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] sm:bottom-6 sm:right-6 z-[70] flex flex-col items-end gap-2 pointer-events-none max-w-[calc(100vw-2rem)]"
       aria-live="polite"
     >
       <AnimatePresence initial={false}>

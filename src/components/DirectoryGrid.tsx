@@ -224,9 +224,15 @@ export function DirectoryGrid({
                 className="flex flex-col gap-3"
               >
                 {/* Mobile / Tablet List & Map Switcher */}
-                <div className="sticky top-[62px] z-20 flex lg:hidden items-center justify-between gap-1.5 bg-[var(--bg-surface)]/95 backdrop-blur-md border border-[var(--border-subtle)] rounded-xl p-1 shadow-layered-sm">
+                <div
+                  role="group"
+                  aria-label="Mobile view switcher"
+                  className="sticky top-[calc(62px+env(safe-area-inset-top))] z-20 flex lg:hidden items-center justify-between gap-1.5 bg-[var(--bg-surface)]/95 backdrop-blur-md border border-[var(--border-subtle)] rounded-xl p-1 shadow-layered-sm"
+                >
                   <button
                     type="button"
+                    data-testid="mobile-pane-list"
+                    aria-pressed={mobileMapPane === 'list'}
                     onClick={() => setMobileMapPane('list')}
                     className={`flex-1 rl-btn-sm rounded-lg font-medium transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap ${
                       mobileMapPane === 'list'
@@ -239,6 +245,8 @@ export function DirectoryGrid({
                   </button>
                   <button
                     type="button"
+                    data-testid="mobile-pane-map"
+                    aria-pressed={mobileMapPane === 'map'}
                     onClick={() => setMobileMapPane('map')}
                     className={`flex-1 rl-btn-sm rounded-lg font-medium transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap ${
                       mobileMapPane === 'map'
@@ -257,7 +265,7 @@ export function DirectoryGrid({
                   <div
                     className={`${
                       mobileMapPane === 'list' ? 'flex' : 'hidden lg:flex'
-                    } lg:col-span-5 flex-col gap-2.5 lg:max-h-[calc(100vh-148px)] lg:min-h-[560px] lg:overflow-y-auto lg:pr-1`}
+                    } lg:col-span-5 flex-col gap-2.5 lg:max-h-[calc(100dvh-148px)] lg:min-h-[560px] lg:overflow-y-auto lg:pr-1`}
                     data-testid="map-split-list"
                   >
                     {places.map((place, idx) => {
@@ -383,6 +391,7 @@ export function DirectoryGrid({
                                   e.stopPropagation();
                                   onOpenPlaceDetail(place);
                                 }}
+                                data-testid={`map-list-detail-btn-${place.id}`}
                                 className={`rl-btn-sm rounded-lg font-medium shrink-0 cursor-pointer transition-colors ${
                                   isSelected
                                     ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)] hover:bg-[var(--brand-primary-hover)]'
@@ -407,7 +416,7 @@ export function DirectoryGrid({
                     {shouldMountMap && (
                       <Suspense
                         fallback={
-                          <div className="w-full h-[540px] lg:h-[calc(100vh-148px)] lg:min-h-[560px] lg:max-h-[780px] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] flex flex-col items-center justify-center gap-2 text-xs font-normal text-[var(--ink-muted)]">
+                          <div className="w-full h-[540px] lg:h-[calc(100dvh-148px)] lg:min-h-[560px] lg:max-h-[780px] rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] flex flex-col items-center justify-center gap-2 text-xs font-normal text-[var(--ink-muted)]">
                             <MapIcon className="w-7 h-7 text-[var(--brand-accent)] animate-pulse" aria-hidden="true" />
                             <span>{loadingMapLabel}</span>
                           </div>
@@ -441,7 +450,7 @@ export function DirectoryGrid({
                 <nav
                   aria-label={t.quickJump}
                   data-testid="az-jump-rail"
-                  className="sticky top-[74px] z-20 bg-[var(--bg-canvas)]/95 backdrop-blur-sm border border-[var(--border-subtle)] rounded-xl px-3.5 py-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar shadow-layered-sm"
+                  className="sticky top-[calc(74px+env(safe-area-inset-top))] z-20 bg-[var(--bg-canvas)]/95 backdrop-blur-sm border border-[var(--border-subtle)] rounded-xl px-3.5 py-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar shadow-layered-sm"
                 >
                   <span className="text-xs font-normal text-[var(--ink-muted)] mr-1.5 shrink-0">
                     {t.quickJump}

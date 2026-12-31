@@ -88,4 +88,16 @@ test('getGoogleAuthErrorMessage: maps popup closed and blocked errors accurately
     getGoogleAuthErrorMessage({ code: 'auth/unknown' }),
     AUTH_ERROR_MESSAGES.GOOGLE_GENERIC
   );
+  assert.match(
+    getGoogleAuthErrorMessage({ code: 'auth/popup-blocked' }, 'vn'),
+    /pop-up/i
+  );
+  assert.match(
+    getGoogleAuthErrorMessage({ code: 'auth/network-request-failed' }, 'vn'),
+    /kết nối mạng/i
+  );
+  assert.match(
+    getGoogleAuthErrorMessage({ code: 'auth/operation-not-supported-in-this-environment' }, 'en'),
+    /Safari or Chrome/i
+  );
 });

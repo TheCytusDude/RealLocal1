@@ -28,14 +28,14 @@ export function TrailsModal({ lang, modal, onClose, onSelectSpot }: TrailsModalP
 
   return (
     <div
-      className="modal-backdrop-enter fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b1018]/60 backdrop-blur-xs"
+      className="modal-backdrop-enter touch-none fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b1018]/60 backdrop-blur-xs"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="guide-modal-title"
     >
       <div
-        className="modal-panel-enter bg-[var(--bg-surface)] rounded-3xl shadow-layered-lg max-w-2xl w-full max-h-[85vh] overflow-y-auto border border-[var(--border-subtle)] p-6 sm:p-8 flex flex-col gap-6"
+        className="modal-panel-enter bg-[var(--bg-surface)] rounded-3xl shadow-layered-lg max-w-2xl w-full max-h-[85dvh] overflow-y-auto overscroll-contain border border-[var(--border-subtle)] p-6 sm:p-8 pb-[max(1.5rem,env(safe-area-inset-bottom))] flex flex-col gap-6"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
@@ -106,7 +106,7 @@ export function TrailsModal({ lang, modal, onClose, onSelectSpot }: TrailsModalP
               {[
                 { id: 'place-2', name: '#1 Phở Bát Đàn', address: '49 P. Bát Đàn' },
                 { id: 'place-1', name: '#2 Café Giảng', address: '39 Nguyễn Hữu Huân' },
-                { id: 'place-5', name: '#3 Bánh mì 25', address: '25 P. Hàng Cá' }
+                { id: 'place-68', name: '#3 Phở 10 Lý Quốc Sư', address: '10 P. Lý Quốc Sư' }
               ].map((spot) => (
                 <div
                   key={spot.id}

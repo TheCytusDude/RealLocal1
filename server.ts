@@ -142,10 +142,38 @@ function runScraplingLookup(input: string): Promise<Record<string, unknown>> {
   return promise;
 }
 
+async function loadVercelSecurityHeaders(): Promise<Array<{ key: string; value: string }>> {
+  try {
+    const vercelConfigPath = path.join(__dirname, 'vercel.json');
+    if (!fs.existsSync(vercelConfigPath)) return [];
+    const raw = JSON.parse(fs.readFileSync(vercelConfigPath, 'utf8')) as {
+      headers?: Array<{ source?: string; headers?: Array<{ key: string; value: string }> }>;
+    };
+    const globalRule = raw.headers?.find((rule) => rule.source === '/(.*)');
+    return Array.isArray(globalRule?.headers) ? globalRule.headers : [];
+  } catch {
+    return [];
+  }
+}
+
 async function startServer() {
   const app = express();
   const httpServer = http.createServer(app);
   app.use(express.json({ limit: '64kb' }));
+
+  if (isProduction) {
+    const securityHeaders = await loadVercelSecurityHeaders();
+    if (securityHeaders.length > 0) {
+      app.use((_req, res, next) => {
+        for (const h of securityHeaders) {
+          if (h?.key && typeof h.value === 'string') {
+            res.setHeader(h.key, h.value);
+          }
+        }
+        next();
+      });
+    }
+  }
 
   app.get('/api/health', (_req, res) => {
     res.json({

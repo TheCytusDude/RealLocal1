@@ -119,6 +119,8 @@ import {
   LiveViewsState,
   resolvePlaceViews
 } from './utils/views';
+import { getGoogleAuthErrorMessage } from './utils/auth';
+import { useBodyScrollLock } from './utils/useBodyScrollLock';
 
 const DEFAULT_GMAPS_SPOT_IMAGE =
   'https://lh3.googleusercontent.com/grass-cs/AL4_8WgFwCVlsbL05cem4Co-wD874yAH5GyuicOmU_LAAhrDG01ghKi0uAC5Q5bYHcVqe3hxY1XpdufmPD1s8pnXJv_m-DbwfpxgyaR3AFIsj1GKxde03dr6ETau-yyaFLy73F2cDIpqJmjZWjpS=w800-h500-k-no';
@@ -970,15 +972,17 @@ export default function App() {
     try {
       const result = await signInWithPopup(auth, googleProvider);
       const displayIdentity =
-        result.user.email || result.user.displayName || 'verified diner';
+        result.user.email ||
+        result.user.displayName ||
+        (lang === 'vn' ? 'thực khách đã xác thực' : 'verified diner');
       showToast(
         lang === 'vn'
           ? `Đã đăng nhập Google với tài khoản ${displayIdentity}.`
           : `Signed in with Google as ${displayIdentity}.`
       );
       return true;
-    } catch {
-      showToast(tToasts.popupClosed, 'info');
+    } catch (err) {
+      showToast(getGoogleAuthErrorMessage(err, lang), 'info');
       return false;
     }
   };
@@ -1330,6 +1334,19 @@ export default function App() {
         (currentUser?.email ? currentUser.email.split('@')[0] : 'Verified Diner')
       : '';
 
+  const detailModalPlace = detailModalPlaceId
+    ? places.find((p) => p.id === detailModalPlaceId) || null
+    : null;
+  const hasOpenModal = Boolean(
+    detailModalPlace ||
+      placeModalOpen ||
+      reviewModalOpen ||
+      activeModal ||
+      legalModal ||
+      commandPaletteOpen
+  );
+  useBodyScrollLock(hasOpenModal);
+
   if (fatalFirestoreError) {
     throw fatalFirestoreError;
   }
@@ -1535,17 +1552,12 @@ export default function App() {
           />
         )}
 
-        {detailModalPlaceId && (
+        {detailModalPlace && (
           <PlaceDetailModal
             lang={lang}
-            place={places.find((p) => p.id === detailModalPlaceId) || null}
+            place={detailModalPlace}
             reviews={reviews}
-            viewsCount={
-              (() => {
-                const target = places.find((p) => p.id === detailModalPlaceId);
-                return target ? resolvePlaceViews(target, liveViews.placeViews) : undefined;
-              })()
-            }
+            viewsCount={resolvePlaceViews(detailModalPlace, liveViews.placeViews)}
             onClose={() => setDetailModalPlaceId(null)}
             onWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
             onFillSlot={(place) => {

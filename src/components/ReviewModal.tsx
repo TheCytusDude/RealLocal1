@@ -165,7 +165,7 @@ export function ReviewModal({
 
   return (
     <div
-      className="modal-backdrop-enter fixed inset-0 z-50 bg-[#0b1018]/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto"
+      className="modal-backdrop-enter touch-none fixed inset-0 z-50 bg-[#0b1018]/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -173,7 +173,7 @@ export function ReviewModal({
       data-testid="review-modal"
     >
       <div
-        className="modal-panel-enter relative overflow-hidden bg-[var(--bg-surface)] rounded-t-3xl sm:rounded-2xl max-w-xl w-full p-5 sm:p-7 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-layered-lg border border-[var(--border-subtle)] my-0 sm:my-8 max-h-[92dvh] overflow-y-auto"
+        className="modal-panel-enter relative overflow-hidden bg-[var(--bg-surface)] rounded-t-3xl sm:rounded-2xl max-w-xl w-full p-5 sm:p-7 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-layered-lg border border-[var(--border-subtle)] my-0 sm:my-8 max-h-[92dvh] overflow-y-auto overscroll-contain"
         onClick={(e) => e.stopPropagation()}
       >
         <div aria-hidden="true" className="sm:hidden w-full flex justify-center -mt-2 mb-3">

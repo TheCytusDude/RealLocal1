@@ -202,7 +202,7 @@ export function CommandPaletteModal({
           aria-modal="true"
           aria-label={t.title}
           data-testid="command-palette-modal"
-          className="fixed inset-0 z-50 bg-[#0b1018]/65 backdrop-blur-sm flex items-start justify-center p-3 sm:p-6 pt-[10vh] sm:pt-[12vh]"
+          className="touch-none fixed inset-0 z-50 bg-[#0b1018]/65 backdrop-blur-sm flex items-start justify-center p-3 sm:p-6 pt-[6dvh] sm:pt-[12dvh]"
         >
           <motion.div
             key="command-palette-panel"
@@ -252,7 +252,7 @@ export function CommandPaletteModal({
             </div>
 
             {/* Results & Quick Actions */}
-            <div className="max-h-[60vh] overflow-y-auto p-3 space-y-4">
+            <div className="max-h-[48dvh] sm:max-h-[60dvh] overflow-y-auto overscroll-contain p-3 space-y-4">
               {flatEntries.length === 0 ? (
                 <div className="py-6 px-3 flex flex-col items-start text-left gap-3.5">
                   <p className="text-sm font-normal text-[var(--ink-muted)] leading-relaxed max-w-md">

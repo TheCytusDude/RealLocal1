@@ -151,17 +151,17 @@ export function ReviewsTabView({
     >
       {/* Standalone Header Bar */}
       <header className="sticky top-0 z-40 bg-[var(--bg-elevated)] backdrop-blur-md border-b border-[var(--border-subtle)] shadow-layered-sm">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+        <div className="max-w-6xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2 min-w-0">
           <a
             href="/"
             data-testid="reviews-tab-back-link"
-            className="btn-tactile rl-btn-sm rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] text-[var(--ink-primary)] border border-[var(--border-subtle)] font-medium inline-flex items-center gap-1.5 whitespace-nowrap"
+            className="btn-tactile rl-btn-sm rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] text-[var(--ink-primary)] border border-[var(--border-subtle)] font-medium inline-flex items-center gap-1.5 min-w-0 shrink whitespace-nowrap"
           >
-            <ArrowLeft className="w-3.5 h-3.5 text-[var(--brand-accent)]" aria-hidden="true" />
-            <span>{t.backToDirectory}</span>
+            <ArrowLeft className="w-3.5 h-3.5 text-[var(--brand-accent)] shrink-0" aria-hidden="true" />
+            <span className="truncate">{t.backToDirectory}</span>
           </a>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             {onToggleTheme && (
               <button
                 type="button"
@@ -209,10 +209,11 @@ export function ReviewsTabView({
             <button
               type="button"
               onClick={() => onOpenWriteReview(placeFilter || activePlaces[0]?.id || 'place-1')}
-              className="btn-tactile rl-btn-sm rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-medium inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shadow-layered-sm"
+              aria-label={lang === 'vn' ? 'Viết đánh giá' : 'Write a review'}
+              className="btn-tactile rl-btn-sm rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-medium inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shadow-layered-sm shrink-0"
             >
-              <MessageSquare className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{lang === 'vn' ? 'Viết đánh giá' : 'Write a review'}</span>
+              <MessageSquare className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span className="hidden sm:inline">{lang === 'vn' ? 'Viết đánh giá' : 'Write a review'}</span>
             </button>
           </div>
         </div>
@@ -362,7 +363,7 @@ export function ReviewsTabView({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={tModal.searchPlaceholder}
-                  className="w-full min-h-[40px] pl-9 pr-3 rounded-xl bg-[var(--bg-subtle)] text-sm font-normal text-[var(--ink-primary)] placeholder:text-[var(--ink-faint)] border border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-accent)]"
+                  className="w-full min-h-[40px] pl-9 pr-3 rounded-xl bg-[var(--bg-subtle)] text-base sm:text-xs font-normal text-[var(--ink-primary)] placeholder:text-[var(--ink-faint)] border border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-accent)]"
                 />
               </div>
             </div>
@@ -379,7 +380,7 @@ export function ReviewsTabView({
                 data-testid="standalone-place-select"
                 value={placeFilter}
                 onChange={(e) => setPlaceFilter(e.target.value)}
-                className="w-full min-h-[40px] px-3 py-1.5 rounded-xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] text-sm font-normal border border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-accent)] cursor-pointer"
+                className="w-full min-h-[40px] px-3 py-1.5 rounded-xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] text-base sm:text-xs font-normal border border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-accent)] cursor-pointer"
               >
                 <option value="">{t.allPlacesLabel}</option>
                 {activePlaces.map((p) => (
@@ -402,7 +403,7 @@ export function ReviewsTabView({
                 data-testid="standalone-sort-select"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as ReviewSortOrder)}
-                className="w-full min-h-[40px] px-3 py-1.5 rounded-xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] text-sm font-normal border border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-accent)] cursor-pointer"
+                className="w-full min-h-[40px] px-3 py-1.5 rounded-xl bg-[var(--bg-subtle)] text-[var(--ink-primary)] text-base sm:text-xs font-normal border border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-accent)] cursor-pointer"
               >
                 <option value="recent">{t.sortRecent}</option>
                 <option value="worst-to-best">{t.sortWorstToBest}</option>

@@ -89,7 +89,7 @@ export function PlaceDetailModal({
   if (place.isPlaceholder) {
     return (
       <div
-        className="modal-backdrop-enter fixed inset-0 z-50 bg-[#0b1018]/65 backdrop-blur-sm flex items-center justify-center p-4"
+        className="modal-backdrop-enter touch-none fixed inset-0 z-50 bg-[#0b1018]/65 backdrop-blur-sm flex items-center justify-center p-4"
         onClick={onClose}
         role="dialog"
         aria-modal="true"
@@ -224,7 +224,7 @@ export function PlaceDetailModal({
 
   return (
     <div
-      className="modal-backdrop-enter fixed inset-0 z-50 bg-[#0b1018]/50 backdrop-blur-[2px] flex items-end lg:items-stretch lg:justify-end"
+      className="modal-backdrop-enter touch-none fixed inset-0 z-50 bg-[#0b1018]/50 backdrop-blur-[2px] flex items-end lg:items-stretch lg:justify-end"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -232,7 +232,7 @@ export function PlaceDetailModal({
       data-testid="place-detail-modal"
     >
       <div
-        className="modal-panel-enter bg-[var(--bg-surface)] w-full max-h-[92vh] lg:max-h-full lg:h-full lg:max-w-[600px] rounded-t-3xl lg:rounded-none lg:rounded-l-2xl shadow-layered-lg border-t lg:border-t-0 lg:border-l border-[var(--border-subtle)] overflow-hidden flex flex-col"
+        className="modal-panel-enter bg-[var(--bg-surface)] w-full max-h-[92dvh] lg:max-h-full lg:h-full lg:max-w-[600px] rounded-t-3xl lg:rounded-none lg:rounded-l-2xl shadow-layered-lg border-t lg:border-t-0 lg:border-l border-[var(--border-subtle)] overflow-hidden flex flex-col"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Mobile Bottom Sheet Grab Handle */}
@@ -376,7 +376,7 @@ export function PlaceDetailModal({
         )}
 
         {/* Scrollable Body */}
-        <div className="p-4 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] overflow-y-auto flex-1 flex flex-col gap-6">
+        <div className="p-4 sm:p-6 pb-[max(1.25rem,env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain flex-1 flex flex-col gap-6">
           {/* Primary Column */}
           <div className="flex flex-col">
             <div className="mt-0 mb-2.5 flex items-center justify-between gap-2">

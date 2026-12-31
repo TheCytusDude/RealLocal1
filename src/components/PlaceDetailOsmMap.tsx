@@ -27,6 +27,9 @@ export function PlaceDetailOsmMap({ lang, place }: PlaceDetailOsmMapProps) {
 
   const [routeLoading, setRouteLoading] = useState(false);
   const [routeInfo, setRouteInfo] = useState<WalkingRouteResult | null>(null);
+  const [routeError, setRouteError] = useState<string | null>(null);
+  const [mapError, setMapError] = useState<string | null>(null);
+  const [retryTick, setRetryTick] = useState(0);
 
   const lat = place.geoCoordinates?.lat ?? 21.0285;
   const lng = place.geoCoordinates?.lng ?? 105.8522;
@@ -37,12 +40,17 @@ export function PlaceDetailOsmMap({ lang, place }: PlaceDetailOsmMapProps) {
       originMarkerRef.current.remove();
       originMarkerRef.current = null;
     }
-    if (map) {
-      if (map.getLayer('detail-route-line')) map.removeLayer('detail-route-line');
-      if (map.getLayer('detail-route-casing')) map.removeLayer('detail-route-casing');
-      if (map.getSource('detail-route-source')) map.removeSource('detail-route-source');
+    if (map && map.isStyleLoaded()) {
+      try {
+        if (map.getLayer('detail-route-line')) map.removeLayer('detail-route-line');
+        if (map.getLayer('detail-route-casing')) map.removeLayer('detail-route-casing');
+        if (map.getSource('detail-route-source')) map.removeSource('detail-route-source');
+      } catch {
+        // Ignore transient style-teardown errors
+      }
     }
     setRouteInfo(null);
+    setRouteError(null);
   };
 
   useEffect(() => {
@@ -50,14 +58,46 @@ export function PlaceDetailOsmMap({ lang, place }: PlaceDetailOsmMapProps) {
     if (!container) return;
 
     setRouteInfo(null);
+    setRouteError(null);
+    setMapError(null);
 
-    const map = new maplibregl.Map({
-      container,
-      style: getPreferredVectorStyleUrl(),
-      center: [lng, lat],
-      zoom: 15.6,
-      attributionControl: { compact: true }
+    let map: maplibregl.Map;
+    try {
+      map = new maplibregl.Map({
+        container,
+        style: getPreferredVectorStyleUrl(),
+        center: [lng, lat],
+        zoom: 15.6,
+        attributionControl: { compact: true }
+      });
+    } catch (err) {
+      setMapError(err instanceof Error ? err.message : 'WebGL initialization failed');
+      return;
+    }
+
+    let hasLoaded = false;
+    map.on('load', () => {
+      hasLoaded = true;
+      setMapError(null);
     });
+
+    map.on('error', (e: { error?: unknown }) => {
+      const errObj = e?.error;
+      const isGpuFatal = errObj instanceof maplibregl.GPUInitializationError;
+      if (isGpuFatal) {
+        setMapError(errObj.message || 'WebGL unavailable');
+        return;
+      }
+      if (!hasLoaded && errObj instanceof Error && /style/i.test(errObj.message)) {
+        setMapError(errObj.message);
+      }
+    });
+
+    const canvas = map.getCanvas();
+    const onContextLost = (ev: Event) => {
+      ev.preventDefault();
+    };
+    canvas.addEventListener('webglcontextlost', onContextLost);
 
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
 
@@ -72,7 +112,19 @@ export function PlaceDetailOsmMap({ lang, place }: PlaceDetailOsmMapProps) {
 
     mapRef.current = map;
 
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => {
+            if (container.clientWidth > 0 && container.clientHeight > 0) {
+              map.resize();
+            }
+          })
+        : null;
+    resizeObserver?.observe(container);
+
     return () => {
+      resizeObserver?.disconnect();
+      canvas.removeEventListener('webglcontextlost', onContextLost);
       if (originMarkerRef.current) {
         originMarkerRef.current.remove();
         originMarkerRef.current = null;
@@ -81,13 +133,14 @@ export function PlaceDetailOsmMap({ lang, place }: PlaceDetailOsmMapProps) {
       map.remove();
       mapRef.current = null;
     };
-  }, [place.id, place.name, lat, lng]);
+  }, [place.id, place.name, lat, lng, retryTick]);
 
   const handleDrawRoute = async () => {
     const map = mapRef.current;
     if (!map) return;
 
     setRouteLoading(true);
+    setRouteError(null);
     try {
       const result = await fetchWalkingRoute([lng, lat]);
       if (mapRef.current !== map) return;
@@ -140,6 +193,12 @@ export function PlaceDetailOsmMap({ lang, place }: PlaceDetailOsmMapProps) {
       } else {
         map.once('load', applyLayers);
       }
+    } catch {
+      setRouteError(
+        lang === 'vn'
+          ? 'Không thể tính tuyến đi bộ lúc này. Bạn có thể mở Google Maps hoặc OSM bên dưới.'
+          : 'Could not calculate walking route right now. Use Google Maps or OSM below.'
+      );
     } finally {
       setRouteLoading(false);
     }
@@ -162,10 +221,39 @@ export function PlaceDetailOsmMap({ lang, place }: PlaceDetailOsmMapProps) {
 
       <div
         data-testid={`modal-osm-map-${place.id}`}
-        className="relative w-full aspect-[16/10] min-h-[240px] rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)] shadow-layered-sm"
+        className="relative w-full h-[240px] sm:h-[260px] rounded-2xl overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-subtle)] shadow-layered-sm"
       >
         <div ref={containerRef} className="w-full h-full" />
+        {mapError && (
+          <div
+            data-testid="detail-osm-map-fallback"
+            className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 p-4 text-center bg-[var(--bg-subtle)] text-[var(--ink-primary)]"
+          >
+            <Navigation className="w-6 h-6 text-[var(--brand-accent)]" aria-hidden="true" />
+            <p className="text-xs font-medium text-[var(--ink-muted)] max-w-xs">
+              {lang === 'vn'
+                ? 'Không tải được bản đồ tương tác trên thiết bị này.'
+                : 'Interactive map could not load on this device.'}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setMapError(null);
+                setRetryTick((t) => t + 1);
+              }}
+              className="px-3 py-1.5 rounded-lg bg-[var(--brand-primary)] text-[var(--brand-on-primary)] text-xs font-bold hover:bg-[var(--brand-primary-hover)] transition-colors cursor-pointer"
+            >
+              {lang === 'vn' ? 'Thử lại' : 'Retry'}
+            </button>
+          </div>
+        )}
       </div>
+
+      {routeError && (
+        <p className="text-xs text-[var(--danger-soft-ink)] bg-[var(--danger-soft-bg)] border border-[var(--danger-soft-border)] rounded-xl px-3 py-2">
+          {routeError}
+        </p>
+      )}
 
       {routeInfo && (
         <div

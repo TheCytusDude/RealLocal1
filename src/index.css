@@ -383,7 +383,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 88px;
+    scroll-padding-top: calc(88px + env(safe-area-inset-top));
     accent-color: var(--brand-primary);
     scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   }
@@ -396,7 +396,8 @@
     line-height: 1.6;
     margin: 0;
     padding: 0;
-    overflow-x: hidden;
+    padding-right: var(--scrollbar-comp, 0px);
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -409,6 +410,18 @@
 
   p, blockquote {
     text-wrap: pretty;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="button"]):not([type="submit"]),
+  select,
+  textarea {
+    font-size: max(16px, 1rem);
+  }
+
+  .top-progressive-blur {
+    display: none;
   }
 }
 
@@ -1824,22 +1837,44 @@
   border-top-color: var(--brand-accent);
 }
 
-.reallocal-map-pin[data-hovered="true"],
-.reallocal-map-pin:hover {
+.reallocal-map-pin[data-hovered="true"] {
   transform: scale(1.12) translateY(-2px);
 }
 
-.reallocal-map-pin[data-hovered="true"] .reallocal-map-pin__inner,
-.reallocal-map-pin:hover .reallocal-map-pin__inner {
+.reallocal-map-pin[data-hovered="true"] .reallocal-map-pin__inner {
   background: var(--slate-900);
   color: #edf2f9;
   border-color: var(--slate-900);
   box-shadow: var(--shadow-soft-md);
 }
 
-.reallocal-map-pin[data-hovered="true"] .reallocal-map-pin__tip,
-.reallocal-map-pin:hover .reallocal-map-pin__tip {
+.reallocal-map-pin[data-hovered="true"] .reallocal-map-pin__tip {
   border-top-color: var(--slate-900);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .reallocal-map-pin:hover {
+    transform: scale(1.12) translateY(-2px);
+  }
+
+  .reallocal-map-pin:hover .reallocal-map-pin__inner {
+    background: var(--slate-900);
+    color: #edf2f9;
+    border-color: var(--slate-900);
+    box-shadow: var(--shadow-soft-md);
+  }
+
+  .reallocal-map-pin:hover .reallocal-map-pin__tip {
+    border-top-color: var(--slate-900);
+  }
+}
+
+@media (pointer: coarse) {
+  .reallocal-map-pin {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: flex-end;
+  }
 }
 
 .reallocal-map-pin[data-active="true"] {
