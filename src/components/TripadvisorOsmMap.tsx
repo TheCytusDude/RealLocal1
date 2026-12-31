@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import * as maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 
@@ -25,6 +26,10 @@ import {
   getRatingBubbles,
   isMustTryPlace
 } from '../utils/directory';
+import {
+  SPRING_CRITICALLY_DAMPED,
+  SPRING_CRITICALLY_DAMPED_FAST
+} from '../utils/motion';
 import { fetchWalkingRoute } from '../utils/osmRouting';
 import { translateZoneLabel } from '../utils/i18n';
 
@@ -92,7 +97,9 @@ export function TripadvisorOsmMap({
   onWriteReview,
   className = ''
 }: TripadvisorOsmMapProps) {
+  const shouldReduceMotion = Boolean(useReducedMotion());
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const styleMenuRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markersRef = useRef<Map<string, { marker: maplibregl.Marker; el: HTMLButtonElement }>>(
     new Map()
@@ -117,6 +124,24 @@ export function TripadvisorOsmMap({
     provider: 'Mapbox' | 'OSRM';
   } | null>(null);
   const originMarkerRef = useRef<maplibregl.Marker | null>(null);
+
+  useEffect(() => {
+    if (!styleMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setStyleMenuOpen(false);
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (styleMenuRef.current && !styleMenuRef.current.contains(e.target as Node)) {
+        setStyleMenuOpen(false);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [styleMenuOpen]);
 
   const clearRouteOverlay = () => {
     const map = mapRef.current;
@@ -547,11 +572,12 @@ export function TripadvisorOsmMap({
 
       {/* Top-Left Floating Toolbar: Style Switcher + 3D + Fit Bounds */}
       <div className="absolute top-3 left-3 z-20 flex flex-wrap items-center gap-1.5 max-w-[calc(100%-64px)]">
-        <div className="relative">
+        <div ref={styleMenuRef} className="relative">
           <button
             type="button"
             onClick={() => setStyleMenuOpen((prev) => !prev)}
-            className="rl-btn-sm inline-flex items-center gap-1.5 rounded-lg bg-[var(--bg-surface)]/92 backdrop-blur-md border border-[var(--border-subtle)] shadow-layered-md font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-surface)] transition-colors cursor-pointer"
+            aria-expanded={styleMenuOpen}
+            className="apple-material-chrome btn-tactile rl-btn-sm inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-surface)] transition-colors cursor-pointer"
             data-testid="osm-style-trigger"
           >
             <Layers className="w-3.5 h-3.5 text-[var(--brand-accent)]" />
@@ -564,54 +590,63 @@ export function TripadvisorOsmMap({
             </span>
           </button>
 
-          {styleMenuOpen && (
-            <div className="absolute top-10 left-0 w-44 rounded-xl bg-[var(--bg-surface)]/98 backdrop-blur-md border border-[var(--border-subtle)] shadow-layered-lg p-1 flex flex-col gap-0.5 z-30">
-              <button
-                type="button"
-                onClick={() => {
-                  setStyleId('positron');
-                  setStyleMenuOpen(false);
-                }}
-                className={`text-left rl-btn-sm rounded-lg font-medium transition-colors cursor-pointer ${
-                  styleId === 'positron'
-                    ? 'bg-[var(--brand-soft-bg)] text-[var(--brand-soft-ink)]'
-                    : 'text-[var(--ink-body)] hover:bg-[var(--bg-subtle)]'
-                }`}
+          <AnimatePresence>
+            {styleMenuOpen && (
+              <motion.div
+                key="osm-style-dropdown"
+                initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94, y: -4 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94, y: -4 }}
+                transition={shouldReduceMotion ? { duration: 0.12 } : SPRING_CRITICALLY_DAMPED_FAST}
+                className="apple-material-sheet origin-top-left absolute top-10 left-0 w-44 rounded-xl border border-[var(--border-subtle)] p-1 flex flex-col gap-0.5 z-30"
               >
-                {copy.styleLight} (OSM)
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setStyleId('liberty');
-                  setStyleMenuOpen(false);
-                }}
-                className={`text-left rl-btn-sm rounded-lg font-medium transition-colors cursor-pointer ${
-                  styleId === 'liberty'
-                    ? 'bg-[var(--brand-soft-bg)] text-[var(--brand-soft-ink)]'
-                    : 'text-[var(--ink-body)] hover:bg-[var(--bg-subtle)]'
-                }`}
-              >
-                {copy.style3D} (OSM)
-              </button>
-              {MAPBOX_TOKEN && (
                 <button
                   type="button"
                   onClick={() => {
-                    setStyleId('mapbox');
+                    setStyleId('positron');
                     setStyleMenuOpen(false);
                   }}
-                  className={`text-left rl-btn-sm rounded-lg font-medium transition-colors cursor-pointer ${
-                    styleId === 'mapbox'
+                  className={`text-left btn-tactile rl-btn-sm rounded-lg font-medium transition-colors cursor-pointer ${
+                    styleId === 'positron'
                       ? 'bg-[var(--brand-soft-bg)] text-[var(--brand-soft-ink)]'
                       : 'text-[var(--ink-body)] hover:bg-[var(--bg-subtle)]'
                   }`}
                 >
-                  {copy.styleMapbox}
+                  {copy.styleLight} (OSM)
                 </button>
-              )}
-            </div>
-          )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStyleId('liberty');
+                    setStyleMenuOpen(false);
+                  }}
+                  className={`text-left btn-tactile rl-btn-sm rounded-lg font-medium transition-colors cursor-pointer ${
+                    styleId === 'liberty'
+                      ? 'bg-[var(--brand-soft-bg)] text-[var(--brand-soft-ink)]'
+                      : 'text-[var(--ink-body)] hover:bg-[var(--bg-subtle)]'
+                  }`}
+                >
+                  {copy.style3D} (OSM)
+                </button>
+                {MAPBOX_TOKEN && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setStyleId('mapbox');
+                      setStyleMenuOpen(false);
+                    }}
+                    className={`text-left btn-tactile rl-btn-sm rounded-lg font-medium transition-colors cursor-pointer ${
+                      styleId === 'mapbox'
+                        ? 'bg-[var(--brand-soft-bg)] text-[var(--brand-soft-ink)]'
+                        : 'text-[var(--ink-body)] hover:bg-[var(--bg-subtle)]'
+                    }`}
+                  >
+                    {copy.styleMapbox}
+                  </button>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
 
         <button
@@ -619,10 +654,10 @@ export function TripadvisorOsmMap({
           onClick={() => setIs3D((prev) => !prev)}
           aria-pressed={is3D}
           title={copy.toggle3D}
-          className={`rl-btn-sm inline-flex items-center gap-1 rounded-lg backdrop-blur-md border shadow-layered-md font-medium transition-colors cursor-pointer ${
+          className={`btn-tactile rl-btn-sm inline-flex items-center gap-1 rounded-lg border font-medium transition-colors cursor-pointer ${
             is3D
-              ? 'bg-[var(--brand-primary)] border-[var(--brand-primary)] text-[var(--brand-on-primary)]'
-              : 'bg-[var(--bg-surface)]/92 border-[var(--border-subtle)] text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]'
+              ? 'bg-[var(--brand-primary)] border-[var(--brand-primary)] text-[var(--brand-on-primary)] shadow-layered-md'
+              : 'apple-material-chrome border-[var(--border-subtle)] text-[var(--ink-primary)] hover:bg-[var(--bg-surface)]'
           }`}
           data-testid="osm-3d-toggle"
         >
@@ -634,7 +669,7 @@ export function TripadvisorOsmMap({
           type="button"
           onClick={handleResetBounds}
           title={copy.resetView}
-          className="rl-btn-sm inline-flex items-center gap-1.5 rounded-lg bg-[var(--bg-surface)]/92 backdrop-blur-md border border-[var(--border-subtle)] shadow-layered-md font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-surface)] transition-colors cursor-pointer tabular-nums"
+          className="apple-material-chrome btn-tactile rl-btn-sm inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] font-medium text-[var(--ink-primary)] hover:bg-[var(--bg-surface)] transition-colors cursor-pointer tabular-nums"
           data-testid="osm-fit-bounds"
         >
           <Crosshair className="w-3.5 h-3.5 text-[var(--brand-accent)]" />
@@ -643,218 +678,232 @@ export function TripadvisorOsmMap({
       </div>
 
       {/* Compact Hover Card */}
-      {hoveredPlace && (
-        <div
-          role="status"
-          aria-live="polite"
-          data-testid="osm-hover-card"
-          className="pointer-events-none hidden sm:flex items-center gap-2.5 absolute top-14 left-3 z-20 w-[276px] p-2.5 rounded-xl bg-[var(--bg-surface)]/95 backdrop-blur-md border border-[var(--border-subtle)] shadow-layered-lg"
-        >
-          <img
-            src={hoveredPlace.imageUrl}
-            alt=""
-            referrerPolicy="no-referrer"
-            className="w-11 h-11 rounded-lg object-cover shrink-0 bg-[var(--bg-subtle)]"
-          />
-          <div className="min-w-0 flex-1 flex flex-col gap-0.5">
-            <div className="flex items-baseline justify-between gap-1.5">
-              <span className="text-[11px] font-normal text-[var(--brand-accent)] truncate">
-                {translateZoneLabel(hoveredPlace.zone, lang)}
-              </span>
-              <span className="inline-flex items-baseline gap-0.5 text-xs font-normal text-[var(--ink-primary)] tabular-nums shrink-0">
-                <Star className="w-2.5 h-2.5 self-center fill-[var(--brand-accent)] text-[var(--brand-accent)]" />
-                {formatRating(
-                  typeof hoveredPlace.rating === 'number' && hoveredPlace.rating > 0
-                    ? hoveredPlace.rating
-                    : hoveredPlace.avgRating || 0
-                )}
-              </span>
+      <AnimatePresence>
+        {hoveredPlace && (
+          <motion.div
+            key="osm-hover-card"
+            role="status"
+            aria-live="polite"
+            data-testid="osm-hover-card"
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: -4 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: -4 }}
+            transition={shouldReduceMotion ? { duration: 0.1 } : SPRING_CRITICALLY_DAMPED_FAST}
+            className="apple-material-sheet origin-top-left pointer-events-none hidden sm:flex items-center gap-2.5 absolute top-14 left-3 z-20 w-[276px] p-2.5 rounded-xl border border-[var(--border-subtle)]"
+          >
+            <img
+              src={hoveredPlace.imageUrl}
+              alt=""
+              referrerPolicy="no-referrer"
+              className="w-11 h-11 rounded-lg object-cover shrink-0 bg-[var(--bg-subtle)]"
+            />
+            <div className="min-w-0 flex-1 flex flex-col gap-0.5">
+              <div className="flex items-baseline justify-between gap-1.5">
+                <span className="text-[11px] font-normal text-[var(--brand-accent)] truncate">
+                  {translateZoneLabel(hoveredPlace.zone, lang)}
+                </span>
+                <span className="inline-flex items-baseline gap-0.5 text-xs font-normal text-[var(--ink-primary)] tabular-nums shrink-0">
+                  <Star className="w-2.5 h-2.5 self-center fill-[var(--brand-accent)] text-[var(--brand-accent)]" />
+                  {formatRating(
+                    typeof hoveredPlace.rating === 'number' && hoveredPlace.rating > 0
+                      ? hoveredPlace.rating
+                      : hoveredPlace.avgRating || 0
+                  )}
+                </span>
+              </div>
+              <div className="text-xs font-bold text-[var(--ink-primary)] truncate">
+                {hoveredPlace.name}
+              </div>
+              <div className="text-[11px] font-normal text-[var(--ink-muted)] truncate">
+                {extractCleanFoodName(hoveredPlace.featuredDish || hoveredPlace.vietnameseDish || hoveredPlace.address)}
+              </div>
             </div>
-            <div className="text-xs font-bold text-[var(--ink-primary)] truncate">
-              {hoveredPlace.name}
-            </div>
-            <div className="text-[11px] font-normal text-[var(--ink-muted)] truncate">
-              {extractCleanFoodName(hoveredPlace.featuredDish || hoveredPlace.vietnameseDish || hoveredPlace.address)}
-            </div>
-          </div>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Subtle Map Provider Badge */}
       {!previewOpen && (
-        <div className="absolute bottom-3 left-3 z-20 px-3 py-1 rounded-full bg-[var(--bg-surface)]/92 backdrop-blur-sm border border-[var(--border-subtle)] text-[11px] font-normal text-[var(--ink-muted)] shadow-layered-sm">
+        <div className="apple-material-chrome absolute bottom-3 left-3 z-20 px-3 py-1 rounded-full border border-[var(--border-subtle)] text-[11px] font-normal text-[var(--ink-muted)]">
           {copy.osmNote}
         </div>
       )}
 
       {/* Floating Mini Preview Card */}
-      {activePlace && previewOpen && (
-        <div
-          className="absolute bottom-3 left-3 right-3 sm:right-auto sm:w-[368px] z-20 rounded-2xl bg-[var(--bg-surface)]/96 backdrop-blur-md border border-[var(--border-subtle)] shadow-layered-lg overflow-hidden"
-          data-testid="osm-preview-card"
-        >
-          <div className="flex gap-3 p-3.5">
-            {/* Thumbnail */}
-            <button
-              type="button"
-              onClick={() => onOpenPlaceDetail(activePlace)}
-              className="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-[var(--bg-subtle)] cursor-pointer group"
-            >
-              <img
-                src={activePlace.imageUrl}
-                alt={activePlace.name}
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
-              />
-              {isMustTryPlace(ratingValue) && (
-                <span className="absolute bottom-1 left-1 px-2 py-0.5 rounded bg-[var(--brand-primary)]/95 text-[var(--brand-on-primary)] text-[10px] font-medium shadow-layered-sm">
-                  {copy.mustTry}
-                </span>
-              )}
-            </button>
+      <AnimatePresence>
+        {activePlace && previewOpen && (
+          <motion.div
+            key="osm-preview-card"
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.97 }}
+            transition={shouldReduceMotion ? { duration: 0.14 } : SPRING_CRITICALLY_DAMPED}
+            className="apple-material-sheet origin-bottom absolute bottom-3 left-3 right-3 sm:right-auto sm:w-[368px] z-20 rounded-2xl border border-[var(--border-subtle)] overflow-hidden"
+            data-testid="osm-preview-card"
+          >
+            <div className="flex gap-3 p-3.5">
+              {/* Thumbnail */}
+              <button
+                type="button"
+                onClick={() => onOpenPlaceDetail(activePlace)}
+                className="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-[var(--bg-subtle)] cursor-pointer group"
+              >
+                <img
+                  src={activePlace.imageUrl}
+                  alt={activePlace.name}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                />
+                {isMustTryPlace(ratingValue) && (
+                  <span className="absolute bottom-1 left-1 px-2 py-0.5 rounded bg-[var(--brand-primary)]/95 text-[var(--brand-on-primary)] text-[10px] font-medium shadow-layered-sm">
+                    {copy.mustTry}
+                  </span>
+                )}
+              </button>
 
-            {/* Core Info */}
-            <div className="min-w-0 flex-1 flex flex-col justify-between gap-1.5">
-              <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0 flex flex-col gap-0.5">
-                  <div className="text-[11px] font-normal text-[var(--brand-accent)] truncate">
-                    {translateZoneLabel(activePlace.zone, lang)}
-                    {activePlace.priceRange
-                      ? ` · ${activePlace.priceRange}`
-                      : priceInfo
-                      ? ` · ${priceInfo.symbols}`
-                      : ''}
+              {/* Core Info */}
+              <div className="min-w-0 flex-1 flex flex-col justify-between gap-1.5">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0 flex flex-col gap-0.5">
+                    <div className="text-[11px] font-normal text-[var(--brand-accent)] truncate">
+                      {translateZoneLabel(activePlace.zone, lang)}
+                      {activePlace.priceRange
+                        ? ` · ${activePlace.priceRange}`
+                        : priceInfo
+                        ? ` · ${priceInfo.symbols}`
+                        : ''}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => onOpenPlaceDetail(activePlace)}
+                      className="text-left font-bold text-sm leading-[1.2] text-[var(--ink-primary)] hover:text-[var(--brand-accent)] transition-colors truncate block w-full cursor-pointer"
+                    >
+                      {activePlace.name}
+                    </button>
                   </div>
                   <button
                     type="button"
-                    onClick={() => onOpenPlaceDetail(activePlace)}
-                    className="text-left font-bold text-sm leading-[1.2] text-[var(--ink-primary)] hover:text-[var(--brand-accent)] transition-colors truncate block w-full cursor-pointer"
+                    onClick={() => setPreviewOpen(false)}
+                    aria-label={lang === 'vn' ? 'Đóng thẻ xem trước' : 'Close preview'}
+                    className="apple-icon-hit btn-tactile p-1.5 rounded-full text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer shrink-0"
                   >
-                    {activePlace.name}
+                    <X className="w-3.5 h-3.5" />
                   </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setPreviewOpen(false)}
-                  aria-label={lang === 'vn' ? 'Đóng thẻ xem trước' : 'Close preview'}
-                  className="p-1.5 rounded-full text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink-primary)] transition-colors cursor-pointer shrink-0"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </div>
 
-              {/* Rating Bubbles */}
-              <div className="flex items-baseline gap-1.5">
-                <span className="inline-flex items-center gap-0.5 self-center" aria-hidden="true">
-                  {getRatingBubbles(ratingValue).map((state, idx) => (
-                    <span
-                      key={idx}
-                      className={`w-2.5 h-2.5 rounded-full ${
-                        state === 'full'
-                          ? 'bg-[var(--brand-accent)]'
-                          : state === 'half'
-                          ? 'bg-[var(--brand-accent)]/50'
-                          : 'bg-[var(--bg-muted)]'
-                      }`}
-                    />
-                  ))}
-                </span>
-                <span className="text-xs font-medium text-[var(--ink-primary)] tabular-nums inline-flex items-baseline gap-0.5">
-                  <Star className="w-3 h-3 self-center fill-[var(--brand-accent)] text-[var(--brand-accent)]" />
-                  {formatRating(ratingValue)}
-                </span>
-                <span className="text-[11px] font-normal text-[var(--ink-muted)] tabular-nums">
-                  ({reviewCount.toLocaleString(locale)})
-                </span>
-              </div>
+                {/* Rating Bubbles */}
+                <div className="flex items-baseline gap-1.5">
+                  <span className="inline-flex items-center gap-0.5 self-center" aria-hidden="true">
+                    {getRatingBubbles(ratingValue).map((state, idx) => (
+                      <span
+                        key={idx}
+                        className={`w-2.5 h-2.5 rounded-full ${
+                          state === 'full'
+                            ? 'bg-[var(--brand-accent)]'
+                            : state === 'half'
+                            ? 'bg-[var(--brand-accent)]/50'
+                            : 'bg-[var(--bg-muted)]'
+                        }`}
+                      />
+                    ))}
+                  </span>
+                  <span className="text-xs font-medium text-[var(--ink-primary)] tabular-nums inline-flex items-baseline gap-0.5">
+                    <Star className="w-3 h-3 self-center fill-[var(--brand-accent)] text-[var(--brand-accent)]" />
+                    {formatRating(ratingValue)}
+                  </span>
+                  <span className="text-[11px] font-normal text-[var(--ink-muted)] tabular-nums">
+                    ({reviewCount.toLocaleString(locale)})
+                  </span>
+                </div>
 
-              {/* Dish / Description highlight */}
-              <div className="text-xs font-normal text-[var(--ink-body)] truncate">
-                {extractCleanFoodName(activePlace.featuredDish || activePlace.vietnameseDish || activePlace.address)}
-              </div>
-              {(activePlace.descriptionVn || activePlace.description) && (
-                <p className="text-xs font-normal leading-snug text-[var(--ink-muted)] line-clamp-2">
-                  {lang === 'vn'
-                    ? activePlace.descriptionVn || activePlace.description
-                    : activePlace.description || activePlace.descriptionVn}
-                </p>
-              )}
-            </div>
-          </div>
-
-          {/* Action Bar */}
-          <div className="flex flex-wrap items-center gap-1.5 px-3.5 pb-3.5 pt-0.5">
-            <button
-              type="button"
-              onClick={() => onOpenPlaceDetail(activePlace)}
-              className="flex-1 rl-btn-sm rounded-lg bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-medium transition-colors cursor-pointer whitespace-nowrap"
-              data-testid="osm-preview-details-btn"
-            >
-              {copy.details}
-            </button>
-            <button
-              type="button"
-              disabled={routeLoading}
-              onClick={() => void handleDrawWalkingRoute(activePlace)}
-              data-testid="osm-preview-route-btn"
-              className="rl-btn-sm rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] disabled:opacity-60 text-[var(--ink-primary)] border border-[var(--border-subtle)] font-medium inline-flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
-            >
-              <Navigation className="w-3 h-3 text-[var(--brand-accent)]" />
-              <span>{routeLoading ? (lang === 'vn' ? 'Đang tìm...' : 'Routing...') : copy.directions}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => onWriteReview(activePlace.id)}
-              className="h-[30px] w-[30px] rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] border border-[var(--border-subtle)] text-[var(--ink-primary)] inline-flex items-center justify-center transition-colors cursor-pointer shrink-0"
-              title={copy.review}
-              aria-label={copy.review}
-            >
-              <MessageSquarePlus className="w-3.5 h-3.5 text-[var(--brand-accent)]" />
-            </button>
-          </div>
-          {routeInfo && routeInfo.placeId === activePlace.id && (
-            <div className="mx-3.5 mb-3.5 px-3 py-2 rounded-lg bg-[var(--brand-soft-bg)] border border-[var(--brand-soft-border)] text-[var(--brand-soft-ink)] flex items-center justify-between gap-2 text-xs">
-              <div className="min-w-0 font-normal truncate">
-                <span className="font-bold">
-                  {routeInfo.distanceM >= 1000
-                    ? `${(routeInfo.distanceM / 1000).toFixed(1)} km`
-                    : `${routeInfo.distanceM} m`}
-                  {' · ~'}
-                  {routeInfo.durationMin} {lang === 'vn' ? 'phút đi bộ' : 'min walk'}
-                </span>
-                <span className="opacity-85 ml-1.5">
-                  ({routeInfo.provider}
-                  {routeInfo.usedFallbackOrigin
-                    ? lang === 'vn'
-                      ? ' · từ Hồ Hoàn Kiếm'
-                      : ' · from Lake Center'
-                    : ''}
-                  )
-                </span>
-              </div>
-              <div className="flex items-center gap-1.5 shrink-0">
-                <a
-                  href={buildGoogleMapsDirectionsUrl(activePlace)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[var(--brand-soft-ink)] hover:underline font-medium whitespace-nowrap inline-flex items-center gap-1"
-                >
-                  <ExternalLink className="w-3 h-3" />
-                  <span>{copy.openGmaps}</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={clearRouteOverlay}
-                  aria-label={lang === 'vn' ? 'Xóa đường đi' : 'Clear route'}
-                  className="p-1 rounded text-[var(--brand-soft-ink)] hover:bg-[var(--bg-surface)]/60 cursor-pointer"
-                >
-                  <X className="w-3 h-3" />
-                </button>
+                {/* Dish / Description highlight */}
+                <div className="text-xs font-normal text-[var(--ink-body)] truncate">
+                  {extractCleanFoodName(activePlace.featuredDish || activePlace.vietnameseDish || activePlace.address)}
+                </div>
+                {(activePlace.descriptionVn || activePlace.description) && (
+                  <p className="text-xs font-normal leading-snug text-[var(--ink-muted)] line-clamp-2">
+                    {lang === 'vn'
+                      ? activePlace.descriptionVn || activePlace.description
+                      : activePlace.description || activePlace.descriptionVn}
+                  </p>
+                )}
               </div>
             </div>
-          )}
-        </div>
-      )}
+
+            {/* Action Bar */}
+            <div className="flex flex-wrap items-center gap-1.5 px-3.5 pb-3.5 pt-0.5">
+              <button
+                type="button"
+                onClick={() => onOpenPlaceDetail(activePlace)}
+                className="btn-tactile flex-1 rl-btn-sm rounded-lg bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-medium transition-colors cursor-pointer whitespace-nowrap"
+                data-testid="osm-preview-details-btn"
+              >
+                {copy.details}
+              </button>
+              <button
+                type="button"
+                disabled={routeLoading}
+                onClick={() => void handleDrawWalkingRoute(activePlace)}
+                data-testid="osm-preview-route-btn"
+                className="btn-tactile rl-btn-sm rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] disabled:opacity-60 text-[var(--ink-primary)] border border-[var(--border-subtle)] font-medium inline-flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <Navigation className="w-3 h-3 text-[var(--brand-accent)]" />
+                <span>{routeLoading ? (lang === 'vn' ? 'Đang tìm...' : 'Routing...') : copy.directions}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onWriteReview(activePlace.id)}
+                className="apple-icon-hit btn-tactile h-[30px] w-[30px] rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] border border-[var(--border-subtle)] text-[var(--ink-primary)] inline-flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                title={copy.review}
+                aria-label={copy.review}
+              >
+                <MessageSquarePlus className="w-3.5 h-3.5 text-[var(--brand-accent)]" />
+              </button>
+            </div>
+            {routeInfo && routeInfo.placeId === activePlace.id && (
+              <div className="mx-3.5 mb-3.5 px-3 py-2 rounded-lg bg-[var(--brand-soft-bg)] border border-[var(--brand-soft-border)] text-[var(--brand-soft-ink)] flex items-center justify-between gap-2 text-xs">
+                <div className="min-w-0 font-normal truncate">
+                  <span className="font-bold">
+                    {routeInfo.distanceM >= 1000
+                      ? `${(routeInfo.distanceM / 1000).toFixed(1)} km`
+                      : `${routeInfo.distanceM} m`}
+                    {' · ~'}
+                    {routeInfo.durationMin} {lang === 'vn' ? 'phút đi bộ' : 'min walk'}
+                  </span>
+                  <span className="opacity-85 ml-1.5">
+                    ({routeInfo.provider}
+                    {routeInfo.usedFallbackOrigin
+                      ? lang === 'vn'
+                        ? ' · từ Hồ Hoàn Kiếm'
+                        : ' · from Lake Center'
+                      : ''}
+                    )
+                  </span>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <a
+                    href={buildGoogleMapsDirectionsUrl(activePlace)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[var(--brand-soft-ink)] hover:underline font-medium whitespace-nowrap inline-flex items-center gap-1"
+                  >
+                    <ExternalLink className="w-3 h-3" />
+                    <span>{copy.openGmaps}</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={clearRouteOverlay}
+                    aria-label={lang === 'vn' ? 'Xóa đường đi' : 'Clear route'}
+                    className="apple-icon-hit p-1 rounded text-[var(--brand-soft-ink)] hover:bg-[var(--bg-surface)]/60 cursor-pointer"
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </div>
+              </div>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

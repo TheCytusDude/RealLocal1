@@ -1,4 +1,12 @@
-import { lazy, Suspense, useState, useEffect } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import {
+  AnimatePresence,
+  animate,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useTransform
+} from 'motion/react';
 import { ChevronDown, ExternalLink, Eye, Star } from 'lucide-react';
 import { Language, Place, Review } from '../types';
 import { formatViewCount } from '../utils/views';
@@ -12,6 +20,12 @@ import {
   getPlaceMacroProfiles,
   extractCleanFoodName
 } from '../utils/directory';
+import {
+  rubberband,
+  shouldDismissFromGesture,
+  SPRING_CRITICALLY_DAMPED,
+  SPRING_SHEET_MOMENTUM
+} from '../utils/motion';
 
 const LazyPlaceDetailOsmMap = lazy(() =>
   import('./PlaceDetailOsmMap').then((mod) => ({ default: mod.PlaceDetailOsmMap }))
@@ -47,6 +61,25 @@ interface PlaceDetailModalProps {
   onWriteReview: (placeId: string) => void;
 }
 
+interface PlaceDetailContentProps extends Omit<PlaceDetailModalProps, 'place'> {
+  place: Place;
+}
+
+function useIsDesktopViewport(): boolean {
+  const [isDesktop, setIsDesktop] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true
+  );
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    setIsDesktop(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  return isDesktop;
+}
+
 export function PlaceDetailModal({
   lang,
   place,
@@ -55,25 +88,83 @@ export function PlaceDetailModal({
   onClose,
   onWriteReview
 }: PlaceDetailModalProps) {
+  return (
+    <AnimatePresence>
+      {place && (
+        <PlaceDetailContent
+          key={place.id}
+          lang={lang}
+          place={place}
+          reviews={reviews}
+          viewsCount={viewsCount}
+          onClose={onClose}
+          onWriteReview={onWriteReview}
+        />
+      )}
+    </AnimatePresence>
+  );
+}
+
+function PlaceDetailContent({
+  lang,
+  place,
+  reviews,
+  viewsCount,
+  onClose,
+  onWriteReview
+}: PlaceDetailContentProps) {
   const t = getTranslations(lang).placeDetail;
   const tRev = getTranslations(lang).reviews;
   const tDir = getTranslations(lang).directory;
+  const isDesktop = useIsDesktopViewport();
+  const shouldReduceMotion = Boolean(useReducedMotion());
+
   const [selectedDishIdx, setSelectedDishIdx] = useState<number>(0);
-  const [activePhotoUrl, setActivePhotoUrl] = useState<string>(place?.imageUrl || '');
+  const [activePhotoUrl, setActivePhotoUrl] = useState<string>(place.imageUrl || '');
   const [spotReviewSort, setSpotReviewSort] = useState<ReviewSortOrder>('recent');
   const [spotReviewTab, setSpotReviewTab] = useState<'google-maps' | 'web-user'>('google-maps');
   const [ingredientsOpen, setIngredientsOpen] = useState<boolean>(false);
 
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const dragX = useMotionValue(0);
+  const dragY = useMotionValue(0);
+  const activeAnimRef = useRef<{ stop: () => void } | null>(null);
+  const dragStateRef = useRef<{
+    pointerId: number;
+    startClientX: number;
+    startClientY: number;
+    startOffset: number;
+    committed: boolean;
+    samples: Array<{ pos: number; time: number }>;
+  } | null>(null);
+  const dismissedByDragRef = useRef(false);
+
+  const scrimFade = useTransform([dragX, dragY], (latest: number[]) => {
+    const xVal = latest[0] ?? 0;
+    const yVal = latest[1] ?? 0;
+    const active = Math.max(0, isDesktop ? xVal : yVal);
+    return Math.max(0.15, 1 - active / 520);
+  });
+
   useEffect(() => {
     setSelectedDishIdx(0);
-    setActivePhotoUrl(place?.imageUrl || '');
+    setActivePhotoUrl(place.imageUrl || '');
     setSpotReviewSort('recent');
     setSpotReviewTab('google-maps');
     setIngredientsOpen(false);
-  }, [place?.id, place?.imageUrl]);
+    dragX.set(0);
+    dragY.set(0);
+    dismissedByDragRef.current = false;
+  }, [place.id, place.imageUrl, dragX, dragY]);
 
   useEffect(() => {
-    if (!place) return;
+    const frameId = window.requestAnimationFrame(() => {
+      panelRef.current?.focus({ preventScroll: true });
+    });
+    return () => window.cancelAnimationFrame(frameId);
+  }, []);
+
+  useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
@@ -81,22 +172,148 @@ export function PlaceDetailModal({
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [place, onClose]);
+  }, [onClose]);
 
-  if (!place) return null;
+  const handleDragPointerDown = useCallback(
+    (e: React.PointerEvent<HTMLElement>) => {
+      if (shouldReduceMotion || e.button > 0) return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('button, a, input, select, textarea')) return;
+
+      // Interrupt any running spring from live presentation value
+      if (activeAnimRef.current) {
+        activeAnimRef.current.stop();
+        activeAnimRef.current = null;
+      }
+
+      const startOffset = isDesktop ? dragX.get() : dragY.get();
+      e.currentTarget.setPointerCapture?.(e.pointerId);
+      dragStateRef.current = {
+        pointerId: e.pointerId,
+        startClientX: e.clientX,
+        startClientY: e.clientY,
+        startOffset,
+        committed: false,
+        samples: [{ pos: isDesktop ? e.clientX : e.clientY, time: performance.now() }]
+      };
+    },
+    [shouldReduceMotion, isDesktop, dragX, dragY]
+  );
+
+  const handleDragPointerMove = useCallback(
+    (e: React.PointerEvent<HTMLElement>) => {
+      const state = dragStateRef.current;
+      if (!state || state.pointerId !== e.pointerId) return;
+
+      const deltaPrimary = isDesktop
+        ? e.clientX - state.startClientX
+        : e.clientY - state.startClientY;
+      const deltaCross = isDesktop
+        ? e.clientY - state.startClientY
+        : e.clientX - state.startClientX;
+
+      if (!state.committed) {
+        if (Math.abs(deltaPrimary) < 8) return;
+        if (Math.abs(deltaCross) > Math.abs(deltaPrimary) * 1.25) {
+          dragStateRef.current = null;
+          return;
+        }
+        state.committed = true;
+      }
+
+      const panelDim = isDesktop
+        ? panelRef.current?.offsetWidth || 600
+        : panelRef.current?.offsetHeight || 640;
+      const rawOffset = state.startOffset + deltaPrimary;
+      const applied = rawOffset < 0 ? rubberband(rawOffset, panelDim) : rawOffset;
+
+      if (isDesktop) {
+        dragX.set(applied);
+      } else {
+        dragY.set(applied);
+      }
+
+      const now = performance.now();
+      state.samples.push({ pos: isDesktop ? e.clientX : e.clientY, time: now });
+      const cutoff = now - 100;
+      while (state.samples.length > 2 && state.samples[0].time < cutoff) {
+        state.samples.shift();
+      }
+    },
+    [isDesktop, dragX, dragY]
+  );
+
+  const handleDragPointerEnd = useCallback(
+    (e: React.PointerEvent<HTMLElement>) => {
+      const state = dragStateRef.current;
+      if (!state || state.pointerId !== e.pointerId) return;
+      dragStateRef.current = null;
+      if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      }
+      if (!state.committed) return;
+
+      let velocity = 0;
+      if (state.samples.length >= 2) {
+        const first = state.samples[0];
+        const last = state.samples[state.samples.length - 1];
+        const dt = (last.time - first.time) / 1000;
+        if (dt > 0.005) {
+          velocity = (last.pos - first.pos) / dt;
+        }
+      }
+
+      const axis = isDesktop ? dragX : dragY;
+      const offset = axis.get();
+      const panelDim = isDesktop
+        ? panelRef.current?.offsetWidth || 600
+        : panelRef.current?.offsetHeight || 640;
+
+      if (shouldDismissFromGesture(offset, velocity, panelDim)) {
+        dismissedByDragRef.current = true;
+        activeAnimRef.current = animate(axis, panelDim + 24, {
+          ...SPRING_SHEET_MOMENTUM,
+          velocity,
+          onComplete: () => {
+            activeAnimRef.current = null;
+            onClose();
+          }
+        });
+      } else {
+        activeAnimRef.current = animate(axis, 0, {
+          ...SPRING_SHEET_MOMENTUM,
+          velocity,
+          onComplete: () => {
+            activeAnimRef.current = null;
+          }
+        });
+      }
+    },
+    [isDesktop, dragX, dragY, onClose]
+  );
 
   if (place.isPlaceholder) {
     return (
-      <div
-        className="modal-backdrop-enter touch-none fixed inset-0 z-50 bg-[#0b1018]/65 backdrop-blur-sm flex items-center justify-center p-4"
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: shouldReduceMotion ? 0.14 : 0.2 }}
+        className="touch-none fixed inset-0 z-50 bg-[#0b1018]/65 backdrop-blur-sm flex items-center justify-center p-4"
         onClick={onClose}
         role="dialog"
         aria-modal="true"
         aria-labelledby="place-detail-modal-title"
         data-testid="place-detail-modal"
       >
-        <div
-          className="modal-panel-enter bg-[var(--bg-surface)] rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-layered-lg border border-[var(--border-subtle)] flex flex-col gap-5"
+        <motion.div
+          ref={panelRef}
+          tabIndex={-1}
+          initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.96 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.97 }}
+          transition={shouldReduceMotion ? { duration: 0.16 } : SPRING_CRITICALLY_DAMPED}
+          className="apple-surface-elevated rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-[var(--border-subtle)] flex flex-col gap-5 outline-none"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex items-start justify-between gap-4">
@@ -116,7 +333,7 @@ export function PlaceDetailModal({
               onClick={onClose}
               aria-label={t.close}
               data-testid="close-place-detail-modal"
-              className="min-w-[40px] min-h-[40px] rounded-full bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] text-[var(--ink-primary)] flex items-center justify-center cursor-pointer shrink-0"
+              className="apple-icon-hit btn-tactile min-w-[40px] min-h-[40px] rounded-full bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] text-[var(--ink-primary)] flex items-center justify-center cursor-pointer shrink-0"
             >
               <span className="material-symbols-outlined text-[20px]">close</span>
             </button>
@@ -146,8 +363,8 @@ export function PlaceDetailModal({
               {lang === 'vn' ? 'Đóng chi tiết' : 'Close details'}
             </button>
           </div>
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     );
   }
 
@@ -210,76 +427,138 @@ export function PlaceDetailModal({
     0
   );
 
+  const sheetInitial = shouldReduceMotion
+    ? { opacity: 0 }
+    : isDesktop
+    ? { x: '100%' }
+    : { y: '100%' };
+  const sheetAnimate = shouldReduceMotion ? { opacity: 1 } : { x: 0, y: 0 };
+  const sheetExit = shouldReduceMotion
+    ? { opacity: 0 }
+    : dismissedByDragRef.current
+    ? { opacity: 0, transition: { duration: 0.08 } }
+    : isDesktop
+    ? { x: '100%' }
+    : { y: '100%' };
+
   return (
-    <div
-      className="modal-backdrop-enter touch-none fixed inset-0 z-50 bg-[#0b1018]/50 backdrop-blur-[2px] flex items-end lg:items-stretch lg:justify-end"
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: shouldReduceMotion ? 0.14 : 0.22 }}
+      className="touch-none fixed inset-0 z-50 flex items-end lg:items-stretch lg:justify-end"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="place-detail-modal-title"
       data-testid="place-detail-modal"
     >
-      <div
-        className="modal-panel-enter bg-[var(--bg-surface)] w-full max-h-[92dvh] lg:max-h-full lg:h-full lg:max-w-[600px] rounded-t-3xl lg:rounded-none lg:rounded-l-2xl shadow-layered-lg border-t lg:border-t-0 lg:border-l border-[var(--border-subtle)] overflow-hidden flex flex-col"
+      {/* Dynamic Backdrop Scrim that fades continuously as the user drags */}
+      <motion.div
+        aria-hidden="true"
+        style={shouldReduceMotion ? undefined : { opacity: scrimFade }}
+        className="absolute inset-0 bg-[#0b1018]/52 backdrop-blur-[2px]"
+      />
+
+      {/* Symmetric Enter/Exit Motion Container */}
+      <motion.div
+        initial={sheetInitial}
+        animate={sheetAnimate}
+        exit={sheetExit}
+        transition={shouldReduceMotion ? { duration: 0.16 } : SPRING_CRITICALLY_DAMPED}
+        className="relative z-10 w-full max-h-[92dvh] lg:max-h-full lg:h-full lg:max-w-[600px] flex"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Mobile Bottom Sheet Grab Handle */}
-        <div
-          aria-hidden="true"
-          className="lg:hidden w-full flex justify-center pt-2.5 pb-1 bg-[#111824] shrink-0"
+        {/* Interactive 1:1 Pointer-Drag Surface */}
+        <motion.div
+          ref={panelRef}
+          tabIndex={-1}
+          style={shouldReduceMotion ? undefined : { x: dragX, y: dragY }}
+          className="apple-surface-elevated relative w-full max-h-[92dvh] lg:max-h-full lg:h-full rounded-t-3xl lg:rounded-none lg:rounded-l-2xl border-t lg:border-t-0 lg:border-l border-[var(--border-subtle)] overflow-hidden flex flex-col outline-none"
         >
-          <span className="w-10 h-1 rounded-full bg-[#edf2f9]/35" />
-        </div>
-
-        {/* Top Hero Image & Badges Header */}
-        <div className="relative min-h-[200px] sm:min-h-[224px] w-full bg-[#111824] shrink-0 flex flex-col justify-between p-4 sm:p-5 gap-4 overflow-hidden">
-          <img
-            key={heroImageSrc}
-            src={heroImageSrc}
-            alt={place.imagePrompt || place.name}
-            referrerPolicy="no-referrer"
-            className="absolute inset-0 w-full h-full object-cover"
-            onLoad={(e) => {
-              (e.target as HTMLElement).style.display = '';
-            }}
-            onError={(e) => {
-              (e.target as HTMLElement).style.display = 'none';
-            }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0d131d]/92 via-[#0d131d]/52 to-[#0d131d]/30" />
-
-          {/* Top Bar */}
-          <div className="relative z-10 flex items-start justify-between gap-2.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="cut-corner-chip inline-flex items-center gap-1.5 px-3 py-1 bg-[#0b1018]/65 backdrop-blur-sm text-[#edf2f9] font-normal text-xs">
-                <span aria-hidden="true" className="material-symbols-outlined text-[14px] text-[#7ed6b0]">
-                  location_on
-                </span>
-                <span>
-                  {t.spotPrefix} #{place.pinNumber} · {translateZoneLabel(place.zone, lang)}
-                  {localizedCategory ? ` · ${localizedCategory}` : ''}
-                </span>
-              </span>
-              {isMustTry && (
-                <span className="cc-holo-badge inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[#e7f8f0] font-medium text-xs">
-                  <span aria-hidden="true" className="material-symbols-outlined text-[13px] text-[#9be4c4]">
-                    local_fire_department
-                  </span>
-                  {t.mustTry}
-                </span>
-              )}
-            </div>
-
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label={lang === 'vn' ? 'Đóng chi tiết' : 'Close details'}
-              data-testid="close-place-detail-modal"
-              className="btn-tactile min-w-[40px] min-h-[40px] rounded-full bg-[var(--bg-surface)]/95 hover:bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-layered-md flex items-center justify-center cursor-pointer shrink-0"
-            >
-              <span aria-hidden="true" className="material-symbols-outlined text-[20px]">close</span>
-            </button>
+          {/* Desktop Subtle Left-Edge Drag Rail */}
+          <div
+            aria-hidden="true"
+            onPointerDown={handleDragPointerDown}
+            onPointerMove={handleDragPointerMove}
+            onPointerUp={handleDragPointerEnd}
+            onPointerCancel={handleDragPointerEnd}
+            className="hidden lg:flex items-center justify-center absolute left-0 top-0 bottom-0 w-3 z-30 cursor-grab active:cursor-grabbing group"
+            style={{ touchAction: 'pan-y' }}
+          >
+            <span className="w-1 h-14 rounded-full bg-[var(--ink-faint)]/0 group-hover:bg-[var(--brand-accent)]/60 transition-colors" />
           </div>
+
+          {/* Mobile Bottom Sheet Grab Handle (direct 1:1 drag zone) */}
+          <div
+            data-testid="sheet-drag-handle"
+            aria-hidden="true"
+            onPointerDown={handleDragPointerDown}
+            onPointerMove={handleDragPointerMove}
+            onPointerUp={handleDragPointerEnd}
+            onPointerCancel={handleDragPointerEnd}
+            className="lg:hidden w-full flex justify-center pt-3 pb-2 bg-[#111824] shrink-0 cursor-grab active:cursor-grabbing select-none"
+            style={{ touchAction: 'none' }}
+          >
+            <span className="w-10 h-1.5 rounded-full bg-[#edf2f9]/40" />
+          </div>
+
+          {/* Top Hero Image & Badges Header (also draggable to dismiss) */}
+          <div
+            onPointerDown={handleDragPointerDown}
+            onPointerMove={handleDragPointerMove}
+            onPointerUp={handleDragPointerEnd}
+            onPointerCancel={handleDragPointerEnd}
+            className="relative min-h-[200px] sm:min-h-[224px] w-full bg-[#111824] shrink-0 flex flex-col justify-between p-4 sm:p-5 gap-4 overflow-hidden cursor-grab active:cursor-grabbing"
+          >
+            <img
+              key={heroImageSrc}
+              src={heroImageSrc}
+              alt={place.imagePrompt || place.name}
+              referrerPolicy="no-referrer"
+              className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none"
+              onLoad={(e) => {
+                (e.target as HTMLElement).style.display = '';
+              }}
+              onError={(e) => {
+                (e.target as HTMLElement).style.display = 'none';
+              }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0d131d]/92 via-[#0d131d]/52 to-[#0d131d]/30 pointer-events-none" />
+
+            {/* Top Bar */}
+            <div className="relative z-10 flex items-start justify-between gap-2.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="cut-corner-chip inline-flex items-center gap-1.5 px-3 py-1 bg-[#0b1018]/65 backdrop-blur-sm text-[#edf2f9] font-normal text-xs">
+                  <span aria-hidden="true" className="material-symbols-outlined text-[14px] text-[#7ed6b0]">
+                    location_on
+                  </span>
+                  <span>
+                    {t.spotPrefix} #{place.pinNumber} · {translateZoneLabel(place.zone, lang)}
+                    {localizedCategory ? ` · ${localizedCategory}` : ''}
+                  </span>
+                </span>
+                {isMustTry && (
+                  <span className="cc-holo-badge inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[#e7f8f0] font-medium text-xs">
+                    <span aria-hidden="true" className="material-symbols-outlined text-[13px] text-[#9be4c4]">
+                      local_fire_department
+                    </span>
+                    {t.mustTry}
+                  </span>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label={lang === 'vn' ? 'Đóng chi tiết' : 'Close details'}
+                data-testid="close-place-detail-modal"
+                className="apple-icon-hit btn-tactile min-w-[40px] min-h-[40px] rounded-full bg-[var(--bg-surface)]/95 hover:bg-[var(--bg-surface)] text-[var(--ink-primary)] shadow-layered-md flex items-center justify-center cursor-pointer shrink-0"
+              >
+                <span aria-hidden="true" className="material-symbols-outlined text-[20px]">close</span>
+              </button>
+            </div>
 
           {/* Bottom Title Overlay */}
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-2.5 sm:gap-3 text-[#edf2f9] pt-1">
@@ -333,7 +612,7 @@ export function PlaceDetailModal({
         {galleryImages.length > 1 && (
           <div
             data-testid="place-detail-gallery"
-            className="bg-[#111824] px-4 sm:px-5 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar border-t border-[#edf2f9]/10 shrink-0"
+            className="apple-scroll-snap-x bg-[#111824] px-4 sm:px-5 py-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar border-t border-[#edf2f9]/10 shrink-0"
           >
             {galleryImages.map((imgUrl, idx) => {
               const isSelected = heroImageSrc === imgUrl;
@@ -903,7 +1182,8 @@ export function PlaceDetailModal({
             <LazyPlaceDetailOsmMap lang={lang} place={place} />
           </Suspense>
         </div>
-      </div>
-    </div>
+        </motion.div>
+      </motion.div>
+    </motion.div>
   );
 }

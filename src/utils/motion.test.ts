@@ -11,7 +11,10 @@ import {
   computeFlashlightSample,
   wrapRingIndex,
   computeShortestRingDelta,
-  computeCurvedRingCardStyle
+  computeCurvedRingCardStyle,
+  projectMomentum,
+  rubberband,
+  shouldDismissFromGesture
 } from './motion';
 
 test('computeScrollProgress: clamps between 0 and 1 and handles non-scrollable pages', () => {
@@ -153,6 +156,41 @@ test('computeCurvedRingCardStyle: places center card forward and recedes periphe
   assert.equal(farBack.isVisible, false);
   assert.equal(farBack.opacity, 0);
 });
+
+test('projectMomentum: matches Apple exponential-decay formula and guards invalid inputs', () => {
+  assert.equal(projectMomentum(0), 0);
+  const projected = projectMomentum(1000, 0.998);
+  assert.ok(Math.abs(projected - 499) < 0.01);
+  assert.ok(Math.abs(projectMomentum(-500, 0.99) - -49.5) < 0.01);
+  assert.equal(projectMomentum(Number.NaN), 0);
+  assert.equal(projectMomentum(500, 1), 0);
+  assert.equal(projectMomentum(500, 0), 0);
+});
+
+test('rubberband: applies progressive diminishing resistance and preserves sign', () => {
+  assert.equal(rubberband(0, 500), 0);
+  const small = rubberband(20, 500, 0.55);
+  const large = rubberband(200, 500, 0.55);
+  assert.ok(small > 0 && small < 20);
+  assert.ok(large > small && large < 200);
+  assert.ok(Math.abs(rubberband(-100, 500) + rubberband(100, 500)) < 0.0001);
+  assert.equal(rubberband(100, 0), 0);
+  assert.equal(rubberband(Number.POSITIVE_INFINITY, 500), 0);
+});
+
+test('shouldDismissFromGesture: projects momentum against threshold and blocks backward flicks', () => {
+  // Small drag with strong forward flick dismisses
+  assert.equal(shouldDismissFromGesture(40, 800, 600), true);
+  // Small drag with low velocity stays open
+  assert.equal(shouldDismissFromGesture(40, 50, 600), false);
+  // Past threshold with zero velocity dismisses
+  assert.equal(shouldDismissFromGesture(260, 0, 600), true);
+  // Dragging backward or flicking strongly back cancels dismissal
+  assert.equal(shouldDismissFromGesture(-20, 1000, 600), false);
+  assert.equal(shouldDismissFromGesture(300, -600, 600), false);
+  assert.equal(shouldDismissFromGesture(100, 100, 0), false);
+});
+
 
 
 

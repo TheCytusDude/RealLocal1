@@ -25,6 +25,88 @@ export const SPRING_GENTLE = {
   mass: 0.9
 };
 
+/** Apple WWDC default UI spring: critically damped, zero overshoot */
+export const SPRING_CRITICALLY_DAMPED = {
+  type: 'spring' as const,
+  bounce: 0,
+  duration: 0.36
+};
+
+/** Apple WWDC fast UI spring for popovers, dropdowns, hovercards, and mobile menu */
+export const SPRING_CRITICALLY_DAMPED_FAST = {
+  type: 'spring' as const,
+  bounce: 0,
+  duration: 0.26
+};
+
+/** Apple WWDC momentum spring: slight bounce reserved for drag/flick releases */
+export const SPRING_SHEET_MOMENTUM = {
+  type: 'spring' as const,
+  bounce: 0.16,
+  duration: 0.34
+};
+
+/**
+ * Projects resting displacement from release velocity using Apple's exponential-decay
+ * formula from Designing Fluid Interfaces (WWDC 2018).
+ */
+export function projectMomentum(velocityPxPerSec: number, decelerationRate = 0.998): number {
+  if (
+    !Number.isFinite(velocityPxPerSec) ||
+    !Number.isFinite(decelerationRate) ||
+    decelerationRate <= 0 ||
+    decelerationRate >= 1
+  ) {
+    return 0;
+  }
+  return ((velocityPxPerSec / 1000) * decelerationRate) / (1 - decelerationRate);
+}
+
+/**
+ * Applies progressive rubber-band resistance beyond a scroll or drag boundary.
+ * Preserves the sign of `overshoot`.
+ */
+export function rubberband(overshoot: number, dimension: number, constant = 0.55): number {
+  if (
+    !Number.isFinite(overshoot) ||
+    !Number.isFinite(dimension) ||
+    dimension <= 0 ||
+    !Number.isFinite(constant) ||
+    constant <= 0
+  ) {
+    return 0;
+  }
+  return (overshoot * dimension * constant) / (dimension + constant * Math.abs(overshoot));
+}
+
+/**
+ * Determines whether a drag/flick gesture should dismiss a sheet or drawer
+ * using projected momentum against the panel dimension threshold.
+ */
+export function shouldDismissFromGesture(
+  offsetPx: number,
+  velocityPxPerSec: number,
+  dimensionPx: number,
+  thresholdRatio = 0.38,
+  decelerationRate = 0.998
+): boolean {
+  if (
+    !Number.isFinite(offsetPx) ||
+    !Number.isFinite(velocityPxPerSec) ||
+    !Number.isFinite(dimensionPx) ||
+    dimensionPx <= 0 ||
+    !Number.isFinite(thresholdRatio) ||
+    thresholdRatio <= 0
+  ) {
+    return false;
+  }
+  if (offsetPx <= 0 || velocityPxPerSec < -450) {
+    return false;
+  }
+  const projected = offsetPx + projectMomentum(velocityPxPerSec, decelerationRate);
+  return projected > dimensionPx * thresholdRatio;
+}
+
 /**
  * Computes normalized vertical page scroll progress in [0, 1].
  * Handles iOS rubber-band negative scroll and zero-scrollable-height pages safely.

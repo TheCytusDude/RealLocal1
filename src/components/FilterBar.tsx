@@ -35,7 +35,7 @@ import {
   formatZoneOptionLabel,
   toSentenceCaseLabel
 } from '../utils/i18n';
-import { MOTION_CURVE_OUT_EXPO, SPRING_SNAPPY } from '../utils/motion';
+import { MOTION_CURVE_OUT_EXPO, SPRING_CRITICALLY_DAMPED } from '../utils/motion';
 
 interface FilterBarProps {
   lang: Language;
@@ -371,7 +371,7 @@ export function FilterBar({
                   {isActive && (
                     <motion.span
                       layoutId="status-filter-pill"
-                      transition={shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY}
+                      transition={shouldReduceMotion ? { duration: 0 } : SPRING_CRITICALLY_DAMPED}
                       aria-hidden="true"
                       className="absolute inset-0 rounded-lg bg-[var(--brand-primary)] shadow-layered-sm"
                     />
@@ -396,7 +396,7 @@ export function FilterBar({
             data-testid="quick-food-strip"
             role="group"
             aria-label={t.signatureDish}
-            className="relative scroll-edge-fade-x w-full md:flex-1 md:min-w-0 overflow-x-auto no-scrollbar pr-4 pb-0.5"
+            className="apple-scroll-snap-x relative scroll-edge-fade-x w-full md:flex-1 md:min-w-0 overflow-x-auto no-scrollbar pr-4 pb-0.5"
           >
             <div className="inline-flex items-center p-1 rounded-full bg-[var(--bg-subtle)] border border-[var(--border-subtle)] gap-0.5">
               <button

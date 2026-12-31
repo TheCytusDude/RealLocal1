@@ -149,8 +149,12 @@ export function ReviewsTabView({
       data-testid="reviews-standalone-tab-view"
       className="min-h-dvh flex flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)]"
     >
+      <a href="#reviews-main-content" className="skip-link">
+        {lang === 'vn' ? 'Chuyển đến nội dung chính' : 'Skip to main content'}
+      </a>
+
       {/* Standalone Header Bar */}
-      <header className="sticky top-0 z-40 bg-[var(--bg-elevated)] backdrop-blur-md border-b border-[var(--border-subtle)] shadow-layered-sm">
+      <header className="apple-material-chrome sticky top-0 z-40 border-b border-[var(--border-subtle)] shadow-layered-sm">
         <div className="max-w-6xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2 min-w-0">
           <a
             href="/"
@@ -169,7 +173,7 @@ export function ReviewsTabView({
                 onClick={onToggleTheme}
                 aria-label={themeToggleLabel}
                 title={themeToggleLabel}
-                className="btn-tactile h-8 w-8 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] border border-[var(--border-subtle)] text-[var(--ink-primary)] flex items-center justify-center cursor-pointer transition-colors"
+                className="apple-icon-hit btn-tactile h-8 w-8 rounded-lg bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] border border-[var(--border-subtle)] text-[var(--ink-primary)] flex items-center justify-center cursor-pointer transition-colors"
               >
                 {theme === 'dark' ? (
                   <Sun className="w-4 h-4 text-[var(--amber-accent-ink)]" aria-hidden="true" />
@@ -219,7 +223,7 @@ export function ReviewsTabView({
         </div>
       </header>
 
-      <main className="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-10 flex-1 flex flex-col gap-6">
+      <main id="reviews-main-content" tabIndex={-1} className="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-8 sm:pt-10 pb-10 flex-1 flex flex-col gap-6 outline-none">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="text-left">
             <span className="text-xs font-normal text-[var(--brand-accent)] inline-flex items-center gap-1">

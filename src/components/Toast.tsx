@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { CheckCircle2, Info, Undo2, X } from 'lucide-react';
-import { MOTION_CURVE_OUT_EXPO } from '../utils/motion';
+import { projectMomentum, SPRING_CRITICALLY_DAMPED } from '../utils/motion';
 
 export interface ToastMessage {
   id: string;
@@ -94,12 +94,23 @@ export function ToastContainer({ toasts, onDismiss, lang = 'en' }: ToastProps) {
             <motion.div
               key={toast.id}
               layout={!shouldReduceMotion}
-              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14, scale: 0.96 }}
+              drag={shouldReduceMotion ? false : 'x'}
+              dragConstraints={{ left: 0 }}
+              dragElastic={{ left: 0.14, right: 0.65 }}
+              style={{ touchAction: 'pan-y' }}
+              onDragEnd={(_e, info) => {
+                if (info.offset.x + projectMomentum(info.velocity.x, 0.99) > 96) {
+                  onDismiss(toast.id);
+                }
+              }}
+              initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale }}
-              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.95 }}
-              transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: MOTION_CURVE_OUT_EXPO }}
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, x: 24, scale: 0.95 }}
+              transition={shouldReduceMotion ? { duration: 0.12 } : SPRING_CRITICALLY_DAMPED}
               data-testid={toast.onAction ? 'undo-toast-card' : 'toast-card'}
               className={`pointer-events-auto px-5 py-2.5 rounded-xl shadow-layered-lg font-normal text-sm flex items-center gap-2.5 border ${
+                shouldReduceMotion ? '' : 'cursor-grab active:cursor-grabbing'
+              } ${
                 toast.type === 'info'
                   ? 'bg-[#162030] border-[#2c3b54] text-[#e6edf7]'
                   : 'bg-[var(--brand-primary)] border-[var(--brand-soft-ink)]/25 text-[var(--brand-on-primary)]'
@@ -133,7 +144,7 @@ export function ToastContainer({ toasts, onDismiss, lang = 'en' }: ToastProps) {
               <button
                 type="button"
                 onClick={() => onDismiss(toast.id)}
-                className="btn-tactile ml-1 opacity-80 hover:opacity-100 cursor-pointer shrink-0 p-1 rounded-md"
+                className="apple-icon-hit btn-tactile ml-1 opacity-80 hover:opacity-100 cursor-pointer shrink-0 p-1 rounded-md"
                 aria-label={lang === 'vn' ? 'Đóng thông báo' : 'Dismiss notification'}
               >
                 <X aria-hidden="true" className="w-4 h-4" />

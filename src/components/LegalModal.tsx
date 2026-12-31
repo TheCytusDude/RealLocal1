@@ -1,6 +1,8 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { FileText, ShieldCheck, X } from 'lucide-react';
 import { Language } from '../types';
+import { SPRING_CRITICALLY_DAMPED } from '../utils/motion';
 
 export type LegalTab = 'privacy' | 'terms';
 
@@ -12,16 +14,21 @@ interface LegalModalProps {
 }
 
 export function LegalModal({ lang, activeTab, onChangeTab, onClose }: LegalModalProps) {
+  const shouldReduceMotion = Boolean(useReducedMotion());
+  const panelRef = useRef<HTMLDivElement | null>(null);
+
   useEffect(() => {
     if (!activeTab) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    const frameId = window.requestAnimationFrame(() => panelRef.current?.focus());
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [activeTab, onClose]);
-
-  if (!activeTab) return null;
 
   const isVn = lang === 'vn';
   const copy = isVn
@@ -126,95 +133,111 @@ export function LegalModal({ lang, activeTab, onChangeTab, onClose }: LegalModal
   const title = activeTab === 'privacy' ? copy.privacyTitle : copy.termsTitle;
 
   return (
-    <div
-      className="modal-backdrop-enter touch-none fixed inset-0 z-50 bg-[#0b1018]/60 backdrop-blur-sm flex items-center justify-center p-4"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="legal-modal-title"
-      data-testid="legal-modal"
-    >
-      <div
-        className="modal-panel-enter bg-[var(--bg-surface)] rounded-2xl max-w-2xl w-full max-h-[86dvh] flex flex-col border border-[var(--border-subtle)] shadow-layered-lg overflow-hidden"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Header */}
-        <div className="px-5 pt-4 pb-3 border-b border-[var(--border-subtle)] flex items-center justify-between gap-3 shrink-0 bg-[var(--bg-subtle)]">
-          <div className="min-w-0 flex flex-col gap-1">
-            <h2
-              id="legal-modal-title"
-              className="font-bold text-lg text-[var(--ink-primary)] leading-[1.1] truncate"
-            >
-              {title}
-            </h2>
-            <p className="text-xs font-normal text-[var(--ink-muted)]">{copy.updated}</p>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={copy.close}
-            data-testid="close-legal-modal"
-            className="w-9 h-9 rounded-full bg-[var(--bg-surface)] hover:bg-[var(--bg-muted)] border border-[var(--border-subtle)] text-[var(--ink-primary)] flex items-center justify-center cursor-pointer shrink-0 transition-colors"
+    <AnimatePresence>
+      {activeTab && (
+        <motion.div
+          key="legal-modal-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: shouldReduceMotion ? 0.12 : 0.2 }}
+          className="touch-none fixed inset-0 z-50 bg-[#0b1018]/60 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={onClose}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="legal-modal-title"
+          data-testid="legal-modal"
+        >
+          <motion.div
+            key="legal-modal-panel"
+            ref={panelRef}
+            tabIndex={-1}
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 6 }}
+            transition={shouldReduceMotion ? { duration: 0.14 } : SPRING_CRITICALLY_DAMPED}
+            className="apple-surface-elevated rounded-2xl max-w-2xl w-full max-h-[86dvh] flex flex-col border border-[var(--border-subtle)] overflow-hidden outline-none"
+            onClick={(e) => e.stopPropagation()}
           >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
+            {/* Header */}
+            <div className="px-5 pt-4 pb-3 border-b border-[var(--border-subtle)] flex items-center justify-between gap-3 shrink-0 bg-[var(--bg-subtle)]">
+              <div className="min-w-0 flex flex-col gap-1">
+                <h2
+                  id="legal-modal-title"
+                  className="font-bold text-lg text-[var(--ink-primary)] leading-[1.1] truncate"
+                >
+                  {title}
+                </h2>
+                <p className="text-xs font-normal text-[var(--ink-muted)]">{copy.updated}</p>
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label={copy.close}
+                data-testid="close-legal-modal"
+                className="apple-icon-hit btn-tactile w-9 h-9 rounded-full bg-[var(--bg-surface)] hover:bg-[var(--bg-muted)] border border-[var(--border-subtle)] text-[var(--ink-primary)] flex items-center justify-center cursor-pointer shrink-0 transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
 
-        {/* Switch Tabs */}
-        <div className="px-5 py-2.5 border-b border-[var(--border-subtle)] flex items-center gap-2 bg-[var(--bg-surface)] shrink-0">
-          <button
-            type="button"
-            onClick={() => onChangeTab('privacy')}
-            aria-pressed={activeTab === 'privacy'}
-            data-testid="legal-tab-privacy"
-            className={`rl-btn-sm inline-flex items-center gap-1.5 rounded-lg font-medium transition-colors cursor-pointer ${
-              activeTab === 'privacy'
-                ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)]'
-                : 'bg-[var(--bg-subtle)] text-[var(--ink-body)] hover:bg-[var(--bg-muted)]'
-            }`}
-          >
-            <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{copy.privacyTab}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onChangeTab('terms')}
-            aria-pressed={activeTab === 'terms'}
-            data-testid="legal-tab-terms"
-            className={`rl-btn-sm inline-flex items-center gap-1.5 rounded-lg font-medium transition-colors cursor-pointer ${
-              activeTab === 'terms'
-                ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)]'
-                : 'bg-[var(--bg-subtle)] text-[var(--ink-body)] hover:bg-[var(--bg-muted)]'
-            }`}
-          >
-            <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{copy.termsTab}</span>
-          </button>
-        </div>
+            {/* Switch Tabs */}
+            <div className="px-5 py-2.5 border-b border-[var(--border-subtle)] flex items-center gap-2 bg-[var(--bg-surface)] shrink-0">
+              <button
+                type="button"
+                onClick={() => onChangeTab('privacy')}
+                aria-pressed={activeTab === 'privacy'}
+                data-testid="legal-tab-privacy"
+                className={`btn-tactile rl-btn-sm inline-flex items-center gap-1.5 rounded-lg font-medium transition-colors cursor-pointer ${
+                  activeTab === 'privacy'
+                    ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)]'
+                    : 'bg-[var(--bg-subtle)] text-[var(--ink-body)] hover:bg-[var(--bg-muted)]'
+                }`}
+              >
+                <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{copy.privacyTab}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onChangeTab('terms')}
+                aria-pressed={activeTab === 'terms'}
+                data-testid="legal-tab-terms"
+                className={`btn-tactile rl-btn-sm inline-flex items-center gap-1.5 rounded-lg font-medium transition-colors cursor-pointer ${
+                  activeTab === 'terms'
+                    ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)]'
+                    : 'bg-[var(--bg-subtle)] text-[var(--ink-body)] hover:bg-[var(--bg-muted)]'
+                }`}
+              >
+                <FileText className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{copy.termsTab}</span>
+              </button>
+            </div>
 
-        {/* Body */}
-        <div className="p-5 sm:p-6 overflow-y-auto overscroll-contain flex-1 space-y-6 text-sm font-normal leading-relaxed text-[var(--ink-body)] text-left">
-          {sections.map((section) => (
-            <section key={section.heading} className="space-y-2.5">
-              <h3 className="font-bold text-base text-[var(--ink-primary)] leading-[1.1]">
-                {section.heading}
-              </h3>
-              <p className="font-normal">{section.body}</p>
-            </section>
-          ))}
-        </div>
+            {/* Body */}
+            <div className="p-5 sm:p-6 overflow-y-auto overscroll-contain flex-1 space-y-6 text-sm font-normal leading-relaxed text-[var(--ink-body)] text-left">
+              {sections.map((section) => (
+                <section key={section.heading} className="space-y-2.5">
+                  <h3 className="font-bold text-base text-[var(--ink-primary)] leading-[1.1]">
+                    {section.heading}
+                  </h3>
+                  <p className="font-normal">{section.body}</p>
+                </section>
+              ))}
+            </div>
 
-        {/* Footer Action */}
-        <div className="px-5 py-3 border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)] flex justify-end shrink-0">
-          <button
-            type="button"
-            onClick={onClose}
-            className="rl-btn-md rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-medium cursor-pointer transition-colors shadow-layered-sm"
-          >
-            {isVn ? 'Đóng thông báo pháp lý' : copy.close}
-          </button>
-        </div>
-      </div>
-    </div>
+            {/* Footer Action */}
+            <div className="px-5 py-3 border-t border-[var(--border-subtle)] bg-[var(--bg-subtle)] flex justify-end shrink-0">
+              <button
+                type="button"
+                onClick={onClose}
+                className="btn-tactile rl-btn-md rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-medium cursor-pointer transition-colors shadow-layered-sm"
+              >
+                {isVn ? 'Đóng thông báo pháp lý' : copy.close}
+              </button>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

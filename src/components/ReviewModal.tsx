@@ -1,9 +1,11 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ShieldCheck } from 'lucide-react';
 import { Language, Place, Review, ReviewerRole } from '../types';
 import { REVIEW_CONSTRAINTS, formatFirestoreUserError } from '../firebase';
 import { clampRating, extractCleanFoodName, formatRating } from '../utils/directory';
 import { getTranslations } from '../utils/i18n';
+import { SPRING_CRITICALLY_DAMPED } from '../utils/motion';
 import { InteractiveStarRating } from './InteractiveStarRating';
 import { GoogleSignInButton } from './GoogleSignInButton';
 import { validateReviewText } from '../utils/reviewModeration';
@@ -45,6 +47,8 @@ export function ReviewModal({
   onDelete
 }: ReviewModalProps) {
   const t = getTranslations(lang).reviewModal;
+  const shouldReduceMotion = Boolean(useReducedMotion());
+  const panelRef = useRef<HTMLDivElement | null>(null);
   const reviewablePlaces = useMemo(() => {
     const active = places.filter((p) => !p.isPlaceholder && p.name.trim().length > 0);
     return active.length > 0 ? active : places;
@@ -68,7 +72,11 @@ export function ReviewModal({
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    const frameId = window.requestAnimationFrame(() => panelRef.current?.focus());
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [isOpen, onClose]);
 
   useEffect(() => {
@@ -95,8 +103,6 @@ export function ReviewModal({
       setComment('');
     }
   }, [isOpen, editingReview, preselectedPlaceId, reviewablePlaces, defaultAuthorName]);
-
-  if (!isOpen) return null;
 
   const handleConfirmDelete = async () => {
     if (!editingReview || !onDelete || isDeleting || isSaving) return;
@@ -164,51 +170,65 @@ export function ReviewModal({
   };
 
   return (
-    <div
-      className="modal-backdrop-enter touch-none fixed inset-0 z-50 bg-[#0b1018]/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="review-modal-title"
-      data-testid="review-modal"
-    >
-      <div
-        className="modal-panel-enter relative overflow-hidden bg-[var(--bg-surface)] rounded-t-3xl sm:rounded-2xl max-w-xl w-full p-5 sm:p-7 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-layered-lg border border-[var(--border-subtle)] my-0 sm:my-8 max-h-[92dvh] overflow-y-auto overscroll-contain"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div aria-hidden="true" className="sm:hidden w-full flex justify-center -mt-2 mb-3">
-          <span className="w-10 h-1 rounded-full bg-[var(--border-strong)]" />
-        </div>
-        {(isSaving || isDeleting) && (
-          <div
-            className="absolute top-0 left-0 right-0 h-1 bg-[var(--bg-muted)] overflow-hidden"
-            aria-hidden="true"
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          key="review-modal-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: shouldReduceMotion ? 0.12 : 0.2 }}
+          className="touch-none fixed inset-0 z-50 bg-[#0b1018]/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+          onClick={onClose}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="review-modal-title"
+          data-testid="review-modal"
+        >
+          <motion.div
+            key="review-modal-panel"
+            ref={panelRef}
+            tabIndex={-1}
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 20, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.97 }}
+            transition={shouldReduceMotion ? { duration: 0.14 } : SPRING_CRITICALLY_DAMPED}
+            className="apple-surface-elevated relative overflow-hidden rounded-t-3xl sm:rounded-2xl max-w-xl w-full p-5 sm:p-7 pb-[max(1.25rem,env(safe-area-inset-bottom))] border border-[var(--border-subtle)] my-0 sm:my-8 max-h-[92dvh] overflow-y-auto overscroll-contain outline-none"
+            onClick={(e) => e.stopPropagation()}
           >
-            <div className="h-full w-full bg-[var(--brand-accent)] progress-indeterminate" />
-          </div>
-        )}
-        <div className="flex items-start justify-between gap-4 mb-5 pb-4 border-b border-[var(--border-subtle)]">
-          <div className="flex flex-col gap-2">
-            <span className="self-start inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--brand-soft-bg)] border border-[var(--brand-soft-border)] text-[var(--brand-soft-ink)] font-medium text-xs">
-              <span className="material-symbols-outlined text-[14px]">rate_review</span>
-              {t.badge}
-            </span>
-            <h3
-              id="review-modal-title"
-              className="font-bold text-xl sm:text-2xl text-[var(--ink-primary)] leading-[1.1]"
-            >
-              {editingReview ? t.editTitle : t.writeTitle}
-            </h3>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={t.cancel}
-            className="btn-tactile min-w-[40px] min-h-[40px] rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--ink-primary)] cursor-pointer shrink-0"
-          >
-            <span className="material-symbols-outlined text-[20px]">close</span>
-          </button>
-        </div>
+            <div aria-hidden="true" className="sm:hidden w-full flex justify-center -mt-2 mb-3">
+              <span className="w-10 h-1 rounded-full bg-[var(--border-strong)]" />
+            </div>
+            {(isSaving || isDeleting) && (
+              <div
+                className="absolute top-0 left-0 right-0 h-1 bg-[var(--bg-muted)] overflow-hidden"
+                aria-hidden="true"
+              >
+                <div className="h-full w-full bg-[var(--brand-accent)] progress-indeterminate" />
+              </div>
+            )}
+            <div className="flex items-start justify-between gap-4 mb-5 pb-4 border-b border-[var(--border-subtle)]">
+              <div className="flex flex-col gap-2">
+                <span className="self-start inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--brand-soft-bg)] border border-[var(--brand-soft-border)] text-[var(--brand-soft-ink)] font-medium text-xs">
+                  <span className="material-symbols-outlined text-[14px]">rate_review</span>
+                  {t.badge}
+                </span>
+                <h3
+                  id="review-modal-title"
+                  className="font-bold text-xl sm:text-2xl text-[var(--ink-primary)] leading-[1.1]"
+                >
+                  {editingReview ? t.editTitle : t.writeTitle}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label={t.cancel}
+                className="apple-icon-hit btn-tactile min-w-[40px] min-h-[40px] rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--ink-primary)] cursor-pointer shrink-0"
+              >
+                <span className="material-symbols-outlined text-[20px]">close</span>
+              </button>
+            </div>
 
         {errorMessage && (
           <div
@@ -476,7 +496,9 @@ export function ReviewModal({
             </div>
           </form>
         )}
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

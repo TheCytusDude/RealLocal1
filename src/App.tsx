@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { lazy, Suspense, useState, useMemo, useEffect, useCallback } from 'react';
+import { lazy, Suspense, useState, useMemo, useEffect, useCallback, useRef } from 'react';
 import { MotionConfig } from 'motion/react';
 import {
   Place,
@@ -104,9 +104,6 @@ const ReviewModal = lazy(() =>
 );
 const ReviewsTabView = lazy(() =>
   import('./components/ReviewsTabView').then((m) => ({ default: m.ReviewsTabView }))
-);
-const CommandPaletteModal = lazy(() =>
-  import('./components/CommandPaletteModal').then((m) => ({ default: m.CommandPaletteModal }))
 );
 import {
   applyViewHit,
@@ -228,13 +225,72 @@ export default function App() {
     return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   });
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
-  const [commandPaletteOpen, setCommandPaletteOpen] = useState<boolean>(false);
   const [liveViews, setLiveViews] = useState<LiveViewsState>({
     totalViews: 4820,
     activeViewers: 1,
     placeViews: {},
     updatedAt: ''
   });
+
+  // Lazy-mount latches keep chunks code-split until first use, then mounted for AnimatePresence exits
+  const [hasOpenedDetail, setHasOpenedDetail] = useState(false);
+  const [hasOpenedReviewModal, setHasOpenedReviewModal] = useState(false);
+  const [hasOpenedTrails, setHasOpenedTrails] = useState(false);
+  const [hasOpenedLegal, setHasOpenedLegal] = useState(false);
+
+  const appShellRef = useRef<HTMLDivElement | null>(null);
+  const lastFocusedRef = useRef<HTMLElement | null>(null);
+  const themeTimerRef = useRef<number | null>(null);
+
+  const hasOpenOverlay = Boolean(
+    detailModalPlaceId ||
+      reviewModalOpen ||
+      activeModal ||
+      legalModal
+  );
+
+  useEffect(() => {
+    if (detailModalPlaceId) setHasOpenedDetail(true);
+  }, [detailModalPlaceId]);
+  useEffect(() => {
+    if (reviewModalOpen) setHasOpenedReviewModal(true);
+  }, [reviewModalOpen]);
+  useEffect(() => {
+    if (activeModal) setHasOpenedTrails(true);
+  }, [activeModal]);
+  useEffect(() => {
+    if (legalModal) setHasOpenedLegal(true);
+  }, [legalModal]);
+
+  // Lock background shell via native inert and restore trigger focus on modal close
+  // (body scroll lock is owned by useBodyScrollLock)
+  useEffect(() => {
+    const shell = appShellRef.current;
+    if (hasOpenOverlay) {
+      if (!lastFocusedRef.current && document.activeElement instanceof HTMLElement) {
+        lastFocusedRef.current = document.activeElement;
+      }
+      if (shell) shell.inert = true;
+    } else {
+      if (shell) shell.inert = false;
+      const prev = lastFocusedRef.current;
+      lastFocusedRef.current = null;
+      if (prev && prev.isConnected) {
+        window.requestAnimationFrame(() => prev.focus({ preventScroll: true }));
+      }
+    }
+    return () => {
+      if (shell) shell.inert = false;
+    };
+  }, [hasOpenOverlay]);
+
+  useEffect(() => {
+    return () => {
+      if (themeTimerRef.current !== null) {
+        window.clearTimeout(themeTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -327,6 +383,20 @@ export default function App() {
   }, []);
 
   const handleToggleTheme = () => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced && typeof document !== 'undefined') {
+      document.documentElement.classList.add('theme-transitioning');
+      if (themeTimerRef.current !== null) {
+        window.clearTimeout(themeTimerRef.current);
+      }
+      themeTimerRef.current = window.setTimeout(() => {
+        document.documentElement.classList.remove('theme-transitioning');
+        themeTimerRef.current = null;
+      }, 260);
+    }
+
     setTheme((prev) => {
       const next = prev === 'dark' ? 'light' : 'dark';
       try {
@@ -337,17 +407,6 @@ export default function App() {
       return next;
     });
   };
-
-  useEffect(() => {
-    const onGlobalKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setCommandPaletteOpen((prev) => !prev);
-      }
-    };
-    window.addEventListener('keydown', onGlobalKeyDown);
-    return () => window.removeEventListener('keydown', onGlobalKeyDown);
-  }, []);
 
   const handleChangeLang = (nextLang: Language) => {
     if (nextLang === lang) return;
@@ -1143,8 +1202,7 @@ export default function App() {
     detailModalPlace ||
       reviewModalOpen ||
       activeModal ||
-      legalModal ||
-      commandPaletteOpen
+      legalModal
   );
   useBodyScrollLock(hasOpenModal);
 
@@ -1154,163 +1212,171 @@ export default function App() {
 
   if (reviewsTabState.active) {
     return (
-      <Suspense fallback={<div className="min-h-dvh bg-[var(--bg-canvas)]" />}>
-        <ToastContainer toasts={toasts} onDismiss={handleDismissToast} lang={lang} />
-        <ReviewsTabView
-          lang={lang}
-          onChangeLang={handleChangeLang}
-          theme={theme}
-          onToggleTheme={handleToggleTheme}
-          places={places}
-          reviews={reviews}
-          initialLanguageFilter={reviewsTabState.reviewLang}
-          initialSourceFilter={reviewsTabState.source}
-          initialPlaceId={reviewsTabState.placeId}
-          focusedReviewId={reviewsTabState.reviewId}
-          onOpenWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
-        />
-        {reviewModalOpen && (
-          <ReviewModal
-            lang={lang}
-            isOpen={reviewModalOpen}
-            places={places}
-            preselectedPlaceId={reviewModalPlaceId}
-            editingReview={editingReview}
-            defaultAuthorName={defaultAuthorName}
-            isAuthenticated={isAuthenticated}
-            onGoogleSignIn={handleGoogleSignIn}
-            onDelete={handleDeleteReview}
-            onClose={() => {
-              setReviewModalOpen(false);
-              setEditingReview(null);
-            }}
-            onSave={handleSaveReview}
-          />
-        )}
-      </Suspense>
+      <MotionConfig reducedMotion="user">
+        <Suspense fallback={<div className="min-h-dvh bg-[var(--bg-canvas)]" />}>
+          <div ref={appShellRef} className="min-h-dvh flex flex-col">
+            <ReviewsTabView
+              lang={lang}
+              onChangeLang={handleChangeLang}
+              theme={theme}
+              onToggleTheme={handleToggleTheme}
+              places={places}
+              reviews={reviews}
+              initialLanguageFilter={reviewsTabState.reviewLang}
+              initialSourceFilter={reviewsTabState.source}
+              initialPlaceId={reviewsTabState.placeId}
+              focusedReviewId={reviewsTabState.reviewId}
+              onOpenWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
+            />
+          </div>
+          <ToastContainer toasts={toasts} onDismiss={handleDismissToast} lang={lang} />
+          {hasOpenedReviewModal && (
+            <ReviewModal
+              lang={lang}
+              isOpen={reviewModalOpen}
+              places={places}
+              preselectedPlaceId={reviewModalPlaceId}
+              editingReview={editingReview}
+              defaultAuthorName={defaultAuthorName}
+              isAuthenticated={isAuthenticated}
+              onGoogleSignIn={handleGoogleSignIn}
+              onDelete={handleDeleteReview}
+              onClose={() => {
+                setReviewModalOpen(false);
+                setEditingReview(null);
+              }}
+              onSave={handleSaveReview}
+            />
+          )}
+        </Suspense>
+      </MotionConfig>
     );
   }
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="min-h-dvh flex flex-col bg-[var(--bg-canvas)] text-[var(--ink-body)]">
-      {/* Dynamic Toast Container */}
-      <ToastContainer toasts={toasts} onDismiss={handleDismissToast} lang={lang} />
+      <div ref={appShellRef} className="min-h-dvh flex flex-col bg-[var(--bg-canvas)] text-[var(--ink-body)]">
+        <a href="#main-content" className="skip-link">
+          {lang === 'vn' ? 'Bỏ qua đến nội dung chính' : 'Skip to main content'}
+        </a>
 
-      {/* Top Stepped Progressive Blur behind fixed header (`progressive-blur`) */}
-      <div aria-hidden="true" className="top-progressive-blur">
-        <div />
-        <div />
-        <div />
-        <div />
-      </div>
+        {/* Top Stepped Progressive Blur behind fixed header (`progressive-blur`) */}
+        <div aria-hidden="true" className="top-progressive-blur">
+          <div />
+          <div />
+          <div />
+          <div />
+        </div>
 
-      {/* Main Global Header */}
-      <Header
-        lang={lang}
-        isBusy={placesLoading || reviewsLoading}
-        onChangeLang={handleChangeLang}
-        theme={theme}
-        onToggleTheme={handleToggleTheme}
-        isAuthenticated={isAuthenticated}
-        userEmail={currentUser?.email}
-        onGoogleSignIn={handleGoogleSignIn}
-        onLogout={handleLogout}
-      />
-
-      <main className="w-full flex-1 flex flex-col">
-        {/* Full-Bleed Place Hero / Search / 5-Stream Live Sync */}
-        <HeroSection
+        {/* Main Global Header */}
+        <Header
           lang={lang}
-          searchQuery={filters.searchQuery}
-          onSearchChange={handleSearchChange}
-          onClearSearch={handleClearSearch}
-          liveSummary={liveSummary}
-          places={places}
-          onSelectSpot={(spotId) => {
-            handleSelectPlace(spotId);
-            setDetailModalPlaceId(spotId);
-            const found = places.find((p) => p.id === spotId);
-            if (found) recordPlaceView(found);
-          }}
+          isBusy={placesLoading || reviewsLoading}
+          onChangeLang={handleChangeLang}
+          theme={theme}
+          onToggleTheme={handleToggleTheme}
+          isAuthenticated={isAuthenticated}
+          userEmail={currentUser?.email}
+          onGoogleSignIn={handleGoogleSignIn}
+          onLogout={handleLogout}
         />
 
-        <div className="editorial-container-lines">
-          {/* Unified Zone & Food Filter Bar */}
-          <FilterBar
+        <main id="main-content" tabIndex={-1} className="w-full flex-1 flex flex-col outline-none">
+          {/* Full-Bleed Place Hero / Search / 5-Stream Live Sync */}
+          <HeroSection
             lang={lang}
-            filters={filters}
+            searchQuery={filters.searchQuery}
+            onSearchChange={handleSearchChange}
+            onClearSearch={handleClearSearch}
+            liveSummary={liveSummary}
             places={places}
-            dishOptions={dynamicDishOptions}
-            totalCount={places.length}
-            filledCount={filledStallCount}
-            openSlotCount={places.length - filledStallCount}
-            matchingCount={filteredPlaces.length}
-            onFilterChange={handleFilterChange}
-            onResetFilters={handleResetFilters}
-          />
-
-          {/* Swipeable / Grid / A–Z Places with Live Prices, Views & Food Macros */}
-          <DirectoryGrid
-            lang={lang}
-            places={filteredPlaces}
-            placeViewsMap={liveViews.placeViews}
-            isLoading={placesLoading && places.length === 0}
-            selectedPlaceId={selectedPlaceId}
-            onSelectPlace={handleSelectPlace}
-            onOpenPlaceDetail={(place) => {
-              setSelectedPlaceId(place.id);
-              setDetailModalPlaceId(place.id);
-              recordPlaceView(place);
+            onSelectSpot={(spotId) => {
+              handleSelectPlace(spotId);
+              setDetailModalPlaceId(spotId);
+              const found = places.find((p) => p.id === spotId);
+              if (found) recordPlaceView(found);
             }}
-            onWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
-            onOpenCommandPalette={() => setCommandPaletteOpen(true)}
-            onResetFilters={handleResetFilters}
           />
 
-          {/* Real-Time Community Reviews & Live Views */}
-          <section className="section-corner-marks w-full pt-12 md:pt-16 pb-10 md:pb-14 border-t border-[var(--border-subtle)]" id="reviews-section">
-            <span aria-hidden="true" className="section-corner-mark tl" />
-            <span aria-hidden="true" className="section-corner-mark tr" />
-            <div className="max-w-4xl mx-auto px-4 md:px-6">
-              <TasteLedger
-                lang={lang}
-                reviews={webUserReviews}
-                totalAllReviewsCount={reviews.length}
-                isLoading={reviewsLoading && webUserReviews.length === 0}
-                currentUserUid={isAuthenticated ? currentUser?.uid : null}
-                activeFilter={reviewFilter}
-                onChangeFilter={(filter) => setReviewFilter(filter)}
-                onOpenWriteReview={() => handleOpenWriteReviewModal()}
-                onEditReview={(rev) => {
-                  setEditingReview(rev);
-                  setReviewModalPlaceId(rev.placeId);
-                  setReviewModalOpen(true);
-                }}
-                onDeleteReview={handleDeleteReview}
-              />
-            </div>
-        </section>
-        </div>
-      </main>
+          <div className="editorial-container-lines">
+            {/* Unified Zone & Food Filter Bar */}
+            <FilterBar
+              lang={lang}
+              filters={filters}
+              places={places}
+              dishOptions={dynamicDishOptions}
+              totalCount={places.length}
+              filledCount={filledStallCount}
+              openSlotCount={places.length - filledStallCount}
+              matchingCount={filteredPlaces.length}
+              onFilterChange={handleFilterChange}
+              onResetFilters={handleResetFilters}
+            />
 
-      {/* Global Forest Footer (Evergrid Footer 01) */}
-      <Footer
-        lang={lang}
-        onOpenWriteReview={() => handleOpenWriteReviewModal()}
-        onOpenModal={(modal) => setActiveModal(modal)}
-        onOpenLegalModal={(tab) => setLegalModal(tab)}
-        onSelectZone={(zone) =>
-          handleFilterChange({
-            ...filters,
-            zone
-          })
-        }
-      />
+            {/* Map & List / A–Z Places with Live Prices, Views & Food Macros */}
+            <DirectoryGrid
+              lang={lang}
+              places={filteredPlaces}
+              placeViewsMap={liveViews.placeViews}
+              isLoading={placesLoading && places.length === 0}
+              selectedPlaceId={selectedPlaceId}
+              onSelectPlace={handleSelectPlace}
+              onOpenPlaceDetail={(place) => {
+                setSelectedPlaceId(place.id);
+                setDetailModalPlaceId(place.id);
+                recordPlaceView(place);
+              }}
+              onWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
+              onResetFilters={handleResetFilters}
+            />
 
-      {/* Lazy-Loaded Modals (mounted only when open to keep initial JS lightweight on mobile/desktop) */}
+            {/* Real-Time Community Reviews & Live Views */}
+            <section className="section-corner-marks w-full pt-12 md:pt-16 pb-10 md:pb-14 border-t border-[var(--border-subtle)]" id="reviews-section">
+              <span aria-hidden="true" className="section-corner-mark tl" />
+              <span aria-hidden="true" className="section-corner-mark tr" />
+              <div className="max-w-4xl mx-auto px-4 md:px-6">
+                <TasteLedger
+                  lang={lang}
+                  reviews={webUserReviews}
+                  totalAllReviewsCount={reviews.length}
+                  isLoading={reviewsLoading && webUserReviews.length === 0}
+                  currentUserUid={isAuthenticated ? currentUser?.uid : null}
+                  activeFilter={reviewFilter}
+                  onChangeFilter={(filter) => setReviewFilter(filter)}
+                  onOpenWriteReview={() => handleOpenWriteReviewModal()}
+                  onEditReview={(rev) => {
+                    setEditingReview(rev);
+                    setReviewModalPlaceId(rev.placeId);
+                    setReviewModalOpen(true);
+                  }}
+                  onDeleteReview={handleDeleteReview}
+                />
+              </div>
+            </section>
+          </div>
+        </main>
+
+        {/* Global Forest Footer (Evergrid Footer 01) */}
+        <Footer
+          lang={lang}
+          onOpenWriteReview={() => handleOpenWriteReviewModal()}
+          onOpenModal={(modal) => setActiveModal(modal)}
+          onOpenLegalModal={(tab) => setLegalModal(tab)}
+          onSelectZone={(zone) =>
+            handleFilterChange({
+              ...filters,
+              zone
+            })
+          }
+        />
+      </div>
+
+      {/* Dynamic Toast Container (kept outside inert shell so toasts remain actionable) */}
+      <ToastContainer toasts={toasts} onDismiss={handleDismissToast} lang={lang} />
+
+      {/* Lazy-Loaded Modals (code-split until first open, then latched for symmetric exit motion) */}
       <Suspense fallback={null}>
-        {activeModal && (
+        {hasOpenedTrails && (
           <TrailsModal
             lang={lang}
             modal={activeModal}
@@ -1324,7 +1390,7 @@ export default function App() {
           />
         )}
 
-        {legalModal && (
+        {hasOpenedLegal && (
           <LegalModal
             lang={lang}
             activeTab={legalModal}
@@ -1333,18 +1399,22 @@ export default function App() {
           />
         )}
 
-        {detailModalPlace && (
+        {hasOpenedDetail && (
           <PlaceDetailModal
             lang={lang}
             place={detailModalPlace}
             reviews={reviews}
-            viewsCount={resolvePlaceViews(detailModalPlace, liveViews.placeViews)}
+            viewsCount={
+              detailModalPlace
+                ? resolvePlaceViews(detailModalPlace, liveViews.placeViews)
+                : undefined
+            }
             onClose={() => setDetailModalPlaceId(null)}
             onWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
           />
         )}
 
-        {reviewModalOpen && (
+        {hasOpenedReviewModal && (
           <ReviewModal
             lang={lang}
             isOpen={reviewModalOpen}
@@ -1362,25 +1432,7 @@ export default function App() {
             onSave={handleSaveReview}
           />
         )}
-
-        {commandPaletteOpen && (
-          <CommandPaletteModal
-            isOpen={commandPaletteOpen}
-            lang={lang}
-            places={places}
-            selectedPlaceId={selectedPlaceId}
-            onClose={() => setCommandPaletteOpen(false)}
-            onSelectPlace={(place) => {
-              handleSelectPlace(place.id);
-              setDetailModalPlaceId(place.id);
-              recordPlaceView(place);
-            }}
-            onWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
-            onToggleLang={() => handleChangeLang(lang === 'en' ? 'vn' : 'en')}
-          />
-        )}
       </Suspense>
-    </div>
     </MotionConfig>
   );
 }

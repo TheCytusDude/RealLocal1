@@ -17,9 +17,13 @@
   /* Light semantic surfaces & inks */
   --bg-canvas: var(--slate-50);
   --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
   --bg-subtle: var(--slate-100);
   --bg-muted: var(--slate-200);
   --bg-elevated: rgba(255, 255, 255, 0.92);
+  --material-chrome-bg: rgba(255, 255, 255, 0.78);
+  --material-sheet-bg: rgba(255, 255, 255, 0.9);
+  --material-specular: inset 0 1px 0 rgba(255, 255, 255, 0.72);
   --border-subtle: var(--slate-200);
   --border-strong: var(--slate-300);
   --ink-primary: var(--slate-900);
@@ -123,9 +127,13 @@
     color-scheme: dark;
     --bg-canvas: #0e141f;
     --bg-surface: #151d2b;
+    --bg-surface-elevated: #1b2536;
     --bg-subtle: #1c2638;
     --bg-muted: #243147;
     --bg-elevated: rgba(21, 29, 43, 0.92);
+    --material-chrome-bg: rgba(21, 29, 43, 0.78);
+    --material-sheet-bg: rgba(27, 37, 54, 0.88);
+    --material-specular: inset 0 1px 0 rgba(237, 242, 249, 0.12);
     --border-subtle: #28354b;
     --border-strong: #374863;
     --ink-primary: #edf2f9;
@@ -186,9 +194,13 @@
   color-scheme: dark;
   --bg-canvas: #0e141f;
   --bg-surface: #151d2b;
+  --bg-surface-elevated: #1b2536;
   --bg-subtle: #1c2638;
   --bg-muted: #243147;
   --bg-elevated: rgba(21, 29, 43, 0.92);
+  --material-chrome-bg: rgba(21, 29, 43, 0.78);
+  --material-sheet-bg: rgba(27, 37, 54, 0.88);
+  --material-specular: inset 0 1px 0 rgba(237, 242, 249, 0.12);
   --border-subtle: #28354b;
   --border-strong: #374863;
   --ink-primary: #edf2f9;
@@ -252,6 +264,67 @@
 
 .shadow-layered-lg {
   box-shadow: var(--shadow-soft-lg);
+}
+
+/* Apple Translucent Material & Elevated Surface Hierarchy */
+.apple-material-chrome {
+  background-color: var(--material-chrome-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: var(--material-specular), var(--shadow-soft-md);
+}
+
+.apple-material-sheet {
+  background-color: var(--material-sheet-bg);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: var(--material-specular), var(--shadow-soft-lg);
+}
+
+.apple-surface-elevated {
+  background-color: var(--bg-surface-elevated);
+  box-shadow: var(--material-specular), var(--shadow-soft-lg);
+}
+
+.apple-scroll-snap-x {
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+}
+
+.apple-scroll-snap-x > * {
+  scroll-snap-align: start;
+}
+
+/* Skip Link for Keyboard Access (visible only on focus) */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 60;
+  padding: 0.625rem 1.125rem;
+  border-radius: 9999px;
+  background-color: var(--bg-surface-elevated);
+  color: var(--ink-primary);
+  border: 1.5px solid var(--brand-primary);
+  box-shadow: var(--shadow-soft-lg);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+.apple-icon-hit {
+  position: relative;
 }
 
 /* Button Proportion & Padding Standards (Rules 2, 13 & 20) */
@@ -393,6 +466,7 @@
     color: var(--ink-body);
     font-family: var(--font-body);
     font-weight: 400;
+    font-optical-sizing: auto;
     line-height: 1.6;
     margin: 0;
     padding: 0;
@@ -404,8 +478,18 @@
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     color: var(--ink-primary);
+    font-optical-sizing: auto;
     line-height: 1.1;
     text-wrap: balance;
+  }
+
+  h1 { letter-spacing: -0.025em; }
+  h2 { letter-spacing: -0.02em; }
+  h3 { letter-spacing: -0.012em; }
+  h4 { letter-spacing: -0.008em; }
+
+  :where(a, button, input, select, textarea, summary, [role="button"]) {
+    touch-action: manipulation;
   }
 
   p, blockquote {
@@ -430,6 +514,17 @@
   color: var(--brand-soft-ink);
 }
 
+/* Smooth theme cross-ease (only when motion is allowed) */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-transitioning,
+  html.theme-transitioning * {
+    transition:
+      background-color 220ms ease-out,
+      color 220ms ease-out,
+      border-color 220ms ease-out !important;
+  }
+}
+
 /* Keyboard-visible focus rings across all interactive controls */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--brand-primary);
@@ -440,10 +535,10 @@
   outline: none;
 }
 
-/* Tactile Micro-interactions (Compositor-only transform & cheap color, <= 180ms settle) */
+/* Tactile Micro-interactions (Instant pointer-down response, smooth spring-like settle) */
 .btn-tactile {
   transition:
-    transform 160ms var(--ease-out-expo),
+    transform 180ms var(--ease-out-expo),
     background-color 160ms var(--ease-out-expo),
     border-color 160ms var(--ease-out-expo),
     color 160ms var(--ease-out-expo),
@@ -451,7 +546,8 @@
 }
 
 .btn-tactile:active:not(:disabled) {
-  transform: translate3d(0, 0, 0) scale(0.975);
+  transform: translate3d(0, 0, 0) scale(0.97);
+  transition-duration: 90ms;
 }
 
 /* Clean Typography Nav Link Underline */
@@ -1278,7 +1374,7 @@
 
   ::view-transition-old(root),
   ::view-transition-new(root) {
-    animation-duration: 0.01ms !important;
+    animation: none !important;
   }
 
   .hero-stagger-1,
@@ -1303,7 +1399,19 @@
     transition: none !important;
   }
 
-  .btn-tactile,
+  .btn-tactile {
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease,
+      opacity 140ms ease !important;
+  }
+
+  .btn-tactile:hover:not(:disabled),
+  .btn-tactile:active:not(:disabled) {
+    transform: none !important;
+  }
+
   .card-interactive,
   .card-interactive::before,
   .card-interactive::after,
@@ -1933,4 +2041,84 @@
     filter: invert(0.92);
   }
 }
+
+/* Accessibility Signal 2: Reduced Transparency (Apple HIG / apple-design §14) */
+@media (prefers-reduced-transparency: reduce) {
+  .top-progressive-blur {
+    display: none;
+  }
+
+  .apple-material-chrome,
+  .apple-material-sheet,
+  .ev-nav-pill,
+  .maplibregl-ctrl-attrib {
+    background-color: var(--bg-surface-elevated) !important;
+    color: var(--ink-primary) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    border-color: var(--border-strong) !important;
+  }
+}
+
+/* Accessibility Signal 3: Increased Contrast (Apple HIG WCAG AAA / apple-design §14) */
+@media (prefers-contrast: more) {
+  :root {
+    --border-subtle: var(--slate-400);
+    --border-strong: var(--slate-600);
+    --ink-body: var(--slate-900);
+    --ink-muted: var(--slate-600);
+  }
+
+  :root[data-theme="dark"] {
+    --border-subtle: #6c7e99;
+    --border-strong: #93a4bd;
+    --ink-body: #edf2f9;
+    --ink-muted: #c8d3e3;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --border-subtle: #6c7e99;
+      --border-strong: #93a4bd;
+      --ink-body: #edf2f9;
+      --ink-muted: #c8d3e3;
+    }
+  }
+
+  .apple-material-chrome,
+  .apple-material-sheet,
+  .ev-nav-pill,
+  .maplibregl-ctrl-attrib {
+    background-color: var(--bg-surface-elevated) !important;
+    color: var(--ink-primary) !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    border: 1.5px solid var(--border-strong) !important;
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid var(--brand-primary);
+    outline-offset: 3px;
+  }
+}
+
+/* Apple HIG Touch Ergonomics on Coarse Pointers (iOS/iPadOS 44x44pt hit targets) */
+@media (pointer: coarse) {
+  .apple-icon-hit {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .apple-icon-hit::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+  }
+
+  .rl-btn-sm {
+    min-height: 2.375rem;
+    min-width: 2.375rem;
+  }
+}
+
 

@@ -5,6 +5,7 @@ import heroDuskBg from '../assets/images/hero_hoankiem_dusk.webp';
 import { Language, Place } from '../types';
 import { extractCleanFoodName } from '../utils/directory';
 import { getTranslations, translateZoneLabel } from '../utils/i18n';
+import { SPRING_CRITICALLY_DAMPED_FAST } from '../utils/motion';
 import { LiveSyncSummary } from '../utils/views';
 
 interface HeroSectionProps {
@@ -226,7 +227,7 @@ export function HeroSection({
                     onClick={onClearSearch}
                     aria-label={t.clearSearchAria}
                     data-testid="hero-search-clear"
-                    className="w-8 h-8 rounded-full text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] flex items-center justify-center cursor-pointer shrink-0"
+                    className="apple-icon-hit w-8 h-8 rounded-full text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] flex items-center justify-center cursor-pointer shrink-0"
                   >
                     <X className="w-4 h-4" />
                   </motion.button>
@@ -248,11 +249,11 @@ export function HeroSection({
                 <motion.div
                   key="hero-search-suggestions"
                   data-testid="hero-search-suggestions"
-                  initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
-                  transition={{ duration: shouldReduceMotion ? 0 : 0.15 }}
-                  className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 rounded-2xl bg-[var(--bg-surface)] text-[var(--ink-body)] border border-[var(--border-subtle)] shadow-layered-lg p-2.5 text-left"
+                  initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -4, scale: 0.98 }}
+                  transition={shouldReduceMotion ? { duration: 0.12 } : SPRING_CRITICALLY_DAMPED_FAST}
+                  className="apple-material-sheet origin-top absolute left-0 right-0 top-[calc(100%+8px)] z-50 rounded-2xl text-[var(--ink-body)] border border-[var(--border-subtle)] shadow-layered-lg p-2.5 text-left"
                 >
                   <div className="flex items-center justify-between px-2.5 pb-2 border-b border-[var(--border-subtle)]">
                     <span className="text-xs font-medium text-[var(--ink-muted)]">
@@ -328,14 +329,14 @@ export function HeroSection({
           </form>
 
           {/* Quiet Quick-Dish Pills (single-row swipe on mobile) */}
-          <div className="mt-4 w-full flex items-center gap-2 overflow-x-auto no-scrollbar sm:flex-wrap pb-0.5">
+          <div className="apple-scroll-snap-x mt-4 w-full flex items-center gap-2 overflow-x-auto no-scrollbar sm:flex-wrap pb-0.5">
             {QUICK_PROMPTS.map((item, idx) => (
               <button
                 key={item.query}
                 type="button"
                 data-testid={idx === 0 ? 'hero-animated-prompt' : undefined}
                 onClick={() => handleApplyQuickPrompt(item.query)}
-                className="rl-btn-sm shrink-0 whitespace-nowrap rounded-full bg-[#1a2332]/70 hover:bg-[#243248]/85 border border-[#c7d4e6]/25 text-[#e6edf7] font-normal backdrop-blur-xs transition-colors cursor-pointer"
+                className="btn-tactile rl-btn-sm shrink-0 whitespace-nowrap rounded-full bg-[#1a2332]/70 hover:bg-[#243248]/85 border border-[#c7d4e6]/25 text-[#e6edf7] font-normal backdrop-blur-xs transition-colors cursor-pointer"
               >
                 {lang === 'vn' ? item.labelVn : item.labelEn}
               </button>

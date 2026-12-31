@@ -3,7 +3,11 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { LogOut, Menu, Moon, Sun, X } from 'lucide-react';
 import { Language } from '../types';
 import { getTranslations } from '../utils/i18n';
-import { computeScrollProgress, MOTION_CURVE_OUT_EXPO, SPRING_SNAPPY } from '../utils/motion';
+import {
+  computeScrollProgress,
+  SPRING_CRITICALLY_DAMPED,
+  SPRING_CRITICALLY_DAMPED_FAST
+} from '../utils/motion';
 import { BrandLogo } from './BrandLogo';
 import { GoogleSignInButton } from './GoogleSignInButton';
 
@@ -33,6 +37,7 @@ export function Header({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState<'places' | 'reviews' | null>(null);
+  const headerRef = useRef<HTMLElement | null>(null);
   const progressBarRef = useRef<HTMLDivElement | null>(null);
   const shouldReduceMotion = Boolean(useReducedMotion());
   const t = getTranslations(lang).header;
@@ -45,6 +50,26 @@ export function Header({
       : lang === 'vn'
       ? 'Chuyển sang giao diện tối'
       : 'Switch to dark mode';
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', onPointerDown);
+    };
+  }, [mobileMenuOpen]);
 
   useEffect(() => {
     let rafId = 0;
@@ -87,10 +112,13 @@ export function Header({
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 px-2.5 sm:px-5 pt-[max(0.5rem,env(safe-area-inset-top))] sm:pt-[max(0.75rem,env(safe-area-inset-top))] pointer-events-none">
+    <header
+      ref={headerRef}
+      className="fixed top-0 left-0 right-0 z-40 px-2.5 sm:px-5 pt-[max(0.5rem,env(safe-area-inset-top))] sm:pt-[max(0.75rem,env(safe-area-inset-top))] pointer-events-none"
+    >
       <div
-        className={`max-w-6xl mx-auto rounded-full px-3 sm:px-5 h-12 sm:h-14 flex items-center justify-between gap-2 pointer-events-auto relative overflow-hidden bg-[var(--bg-elevated)] backdrop-blur-md border border-[var(--border-subtle)] transition-shadow duration-200 ${
-          isScrolled ? 'shadow-layered-md' : 'shadow-layered-sm'
+        className={`apple-material-chrome max-w-6xl mx-auto rounded-full px-3 sm:px-5 h-12 sm:h-14 flex items-center justify-between gap-2 pointer-events-auto relative overflow-hidden border transition-[border-color,box-shadow] duration-200 ${
+          isScrolled ? 'border-[var(--border-strong)]/80' : 'border-[var(--border-subtle)]'
         }`}
       >
         {/* Zone 1: Brand Wordmark + Smooth Logo Emblem */}
@@ -147,7 +175,7 @@ export function Header({
               {lang === 'en' && (
                 <motion.span
                   layoutId="header-lang-pill"
-                  transition={shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY}
+                  transition={shouldReduceMotion ? { duration: 0 } : SPRING_CRITICALLY_DAMPED}
                   aria-hidden="true"
                   className="absolute inset-0 rounded-full bg-[var(--brand-primary)] shadow-layered-sm"
                 />
@@ -168,7 +196,7 @@ export function Header({
               {lang === 'vn' && (
                 <motion.span
                   layoutId="header-lang-pill"
-                  transition={shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY}
+                  transition={shouldReduceMotion ? { duration: 0 } : SPRING_CRITICALLY_DAMPED}
                   aria-hidden="true"
                   className="absolute inset-0 rounded-full bg-[var(--brand-primary)] shadow-layered-sm"
                 />
@@ -185,7 +213,7 @@ export function Header({
               aria-label={themeToggleLabel}
               aria-pressed={theme === 'dark'}
               title={themeToggleLabel}
-              className="btn-tactile w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[var(--bg-subtle)] hover:bg-[var(--border-subtle)] text-[var(--ink-primary)] border border-[var(--border-subtle)] flex items-center justify-center cursor-pointer shrink-0 transition-colors"
+              className="apple-icon-hit btn-tactile w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[var(--bg-subtle)] hover:bg-[var(--border-subtle)] text-[var(--ink-primary)] border border-[var(--border-subtle)] flex items-center justify-center cursor-pointer shrink-0 transition-colors"
             >
               {theme === 'dark' ? (
                 <Sun aria-hidden="true" className="w-4 h-4 text-[var(--amber-accent-ink)]" />
@@ -230,7 +258,7 @@ export function Header({
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden min-w-[36px] min-h-[36px] rounded-full text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] flex items-center justify-center cursor-pointer shrink-0"
+            className="apple-icon-hit btn-tactile md:hidden min-w-[36px] min-h-[36px] rounded-full text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] flex items-center justify-center cursor-pointer shrink-0"
             aria-label={t.menuLabel}
             aria-expanded={mobileMenuOpen}
           >
@@ -265,11 +293,11 @@ export function Header({
         {mobileMenuOpen && (
           <motion.div
             key="mobile-nav-drawer"
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -8, scale: 0.985 }}
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.985 }}
-            transition={{ duration: shouldReduceMotion ? 0 : 0.2, ease: MOTION_CURVE_OUT_EXPO }}
-            className="md:hidden mt-2 max-w-6xl mx-auto rounded-2xl bg-[var(--bg-elevated)] backdrop-blur-md border border-[var(--border-subtle)] px-5 py-3.5 flex flex-col gap-2 shadow-layered-lg pointer-events-auto origin-top"
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }}
+            transition={shouldReduceMotion ? { duration: 0.12 } : SPRING_CRITICALLY_DAMPED_FAST}
+            className="apple-material-sheet origin-top md:hidden mt-2 max-w-6xl mx-auto rounded-2xl border border-[var(--border-subtle)] px-5 py-3.5 flex flex-col gap-2 pointer-events-auto"
           >
             <a
               href="#directory-grid"
@@ -298,7 +326,7 @@ export function Header({
                       setMobileMenuOpen(false);
                       onLogout();
                     }}
-                    className="rl-btn-md inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] text-[var(--ink-primary)] border border-[var(--border-subtle)] font-medium cursor-pointer shrink-0"
+                    className="btn-tactile rl-btn-md inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] text-[var(--ink-primary)] border border-[var(--border-subtle)] font-medium cursor-pointer shrink-0"
                   >
                     <LogOut aria-hidden="true" className="w-3.5 h-3.5 text-[var(--brand-primary)]" />
                     <span>{t.logout}</span>

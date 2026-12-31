@@ -17,7 +17,7 @@ import {
   groupPlacesAlphabetically
 } from '../utils/directory';
 import { getTranslations, translateZoneLabel } from '../utils/i18n';
-import { MOTION_CURVE_OUT_EXPO, SPRING_SNAPPY } from '../utils/motion';
+import { MOTION_CURVE_OUT_EXPO, SPRING_CRITICALLY_DAMPED } from '../utils/motion';
 
 const LazyTripadvisorOsmMap = lazy(() =>
   import('./TripadvisorOsmMap').then((mod) => ({ default: mod.TripadvisorOsmMap }))
@@ -32,7 +32,6 @@ interface DirectoryGridProps {
   onSelectPlace: (placeId: string, shouldScrollToMacro?: boolean) => void;
   onOpenPlaceDetail: (place: Place) => void;
   onWriteReview: (placeId: string) => void;
-  onOpenCommandPalette?: () => void;
   onResetFilters: () => void;
 }
 
@@ -44,7 +43,6 @@ export function DirectoryGrid({
   onSelectPlace,
   onOpenPlaceDetail,
   onWriteReview,
-  onOpenCommandPalette: _onOpenCommandPalette,
   onResetFilters
 }: DirectoryGridProps) {
   const t = getTranslations(lang).directory;
@@ -128,7 +126,7 @@ export function DirectoryGrid({
                 {viewMode === 'map' && (
                   <motion.span
                     layoutId="directory-view-pill"
-                    transition={shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY}
+                    transition={shouldReduceMotion ? { duration: 0 } : SPRING_CRITICALLY_DAMPED}
                     aria-hidden="true"
                     className="absolute inset-0 rounded-md bg-[var(--bg-surface)] shadow-layered-sm"
                   />
@@ -150,7 +148,7 @@ export function DirectoryGrid({
                 {viewMode === 'az' && (
                   <motion.span
                     layoutId="directory-view-pill"
-                    transition={shouldReduceMotion ? { duration: 0 } : SPRING_SNAPPY}
+                    transition={shouldReduceMotion ? { duration: 0 } : SPRING_CRITICALLY_DAMPED}
                     aria-hidden="true"
                     className="absolute inset-0 rounded-md bg-[var(--bg-surface)] shadow-layered-sm"
                   />
@@ -214,14 +212,14 @@ export function DirectoryGrid({
                 <div
                   role="group"
                   aria-label={lang === 'vn' ? 'Chuyển danh sách và bản đồ' : 'Mobile view switcher'}
-                  className="sticky top-[calc(62px+env(safe-area-inset-top))] z-20 flex lg:hidden items-center justify-between gap-1.5 bg-[var(--bg-surface)]/95 backdrop-blur-md border border-[var(--border-subtle)] rounded-xl p-1 shadow-layered-sm"
+                  className="apple-material-chrome sticky top-[calc(62px+env(safe-area-inset-top))] z-20 flex lg:hidden items-center justify-between gap-1.5 border border-[var(--border-subtle)] rounded-xl p-1"
                 >
                   <button
                     type="button"
                     data-testid="mobile-pane-list"
                     aria-pressed={mobileMapPane === 'list'}
                     onClick={() => setMobileMapPane('list')}
-                    className={`flex-1 rl-btn-sm rounded-lg font-medium transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap ${
+                    className={`btn-tactile flex-1 rl-btn-sm rounded-lg font-medium transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap ${
                       mobileMapPane === 'list'
                         ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)]'
                         : 'text-[var(--ink-body)] hover:bg-[var(--bg-subtle)]'
@@ -235,7 +233,7 @@ export function DirectoryGrid({
                     data-testid="mobile-pane-map"
                     aria-pressed={mobileMapPane === 'map'}
                     onClick={() => setMobileMapPane('map')}
-                    className={`flex-1 rl-btn-sm rounded-lg font-medium transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap ${
+                    className={`btn-tactile flex-1 rl-btn-sm rounded-lg font-medium transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap ${
                       mobileMapPane === 'map'
                         ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)]'
                         : 'text-[var(--ink-body)] hover:bg-[var(--bg-subtle)]'
@@ -420,7 +418,7 @@ export function DirectoryGrid({
                 <nav
                   aria-label={t.quickJump}
                   data-testid="az-jump-rail"
-                  className="sticky top-[calc(74px+env(safe-area-inset-top))] z-20 bg-[var(--bg-canvas)]/95 backdrop-blur-sm border border-[var(--border-subtle)] rounded-xl px-3.5 py-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar shadow-layered-sm"
+                  className="apple-material-chrome apple-scroll-snap-x sticky top-[calc(74px+env(safe-area-inset-top))] z-20 border border-[var(--border-subtle)] rounded-xl px-3.5 py-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar"
                 >
                   <span className="text-xs font-normal text-[var(--ink-muted)] mr-1.5 shrink-0">
                     {t.quickJump}
@@ -442,7 +440,7 @@ export function DirectoryGrid({
                               block: 'start'
                             });
                         }}
-                        className={`min-w-[30px] h-[30px] px-2 rounded-lg text-xs font-medium transition-colors cursor-pointer shrink-0 tabular-nums ${
+                        className={`btn-tactile min-w-[30px] h-[30px] px-2 rounded-lg text-xs font-medium transition-colors cursor-pointer shrink-0 tabular-nums ${
                           isActive
                             ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)]'
                             : 'bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] text-[var(--ink-primary)] border border-[var(--border-subtle)]'

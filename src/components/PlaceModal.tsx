@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
   CheckCircle2,
   AlertCircle,
@@ -46,6 +47,7 @@ import {
   sanitizeRecentReviews,
   sanitizeScrapedGmapsPayload
 } from '../utils/scraplingGmaps';
+import { SPRING_CRITICALLY_DAMPED } from '../utils/motion';
 import { formatFirestoreUserError } from '../firebase';
 import { GoogleSignInButton } from './GoogleSignInButton';
 
@@ -134,6 +136,8 @@ export function PlaceModal({
   onSave
 }: PlaceModalProps) {
   const t = getTranslations(lang).placeModal;
+  const shouldReduceMotion = Boolean(useReducedMotion());
+  const panelRef = useRef<HTMLDivElement | null>(null);
 
   const [googleMapsUrl, setGoogleMapsUrl] = useState('');
   const [name, setName] = useState('');
@@ -177,7 +181,11 @@ export function PlaceModal({
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    const frameId = window.requestAnimationFrame(() => panelRef.current?.focus());
+    return () => {
+      window.cancelAnimationFrame(frameId);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [isOpen, onClose]);
 
   useEffect(() => {
@@ -460,8 +468,6 @@ export function PlaceModal({
     return () => window.clearTimeout(timer);
   }, [isOpen, editingPlace, name, googleMapsUrl]);
 
-  if (!isOpen) return null;
-
   const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
@@ -651,58 +657,72 @@ export function PlaceModal({
   };
 
   return (
-    <div
-      className="modal-backdrop-enter touch-none fixed inset-0 z-[60] bg-[#0b1018]/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="place-modal-title"
-      data-testid="place-modal"
-    >
-      <div
-        className="modal-panel-enter relative overflow-hidden bg-[var(--bg-surface)] rounded-t-3xl sm:rounded-2xl max-w-2xl w-full p-5 sm:p-7 pb-[max(1.25rem,env(safe-area-inset-bottom))] shadow-layered-lg border border-[var(--border-subtle)] my-0 sm:my-8 max-h-[92dvh] overflow-y-auto overscroll-contain"
-        onClick={(e) => e.stopPropagation()}
-      >
-        {/* Mobile grab handle */}
-        <div aria-hidden="true" className="sm:hidden w-full flex justify-center -mt-2 mb-3">
-          <span className="w-10 h-1 rounded-full bg-[var(--border-strong)]" />
-        </div>
-        {(isSaving || isFetchingMaps) && (
-          <div
-            className="absolute top-0 left-0 right-0 h-1 bg-[var(--bg-muted)] overflow-hidden"
-            aria-hidden="true"
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          key="place-modal-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: shouldReduceMotion ? 0.12 : 0.2 }}
+          className="touch-none fixed inset-0 z-[60] bg-[#0b1018]/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+          onClick={onClose}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="place-modal-title"
+          data-testid="place-modal"
+        >
+          <motion.div
+            key="place-modal-panel"
+            ref={panelRef}
+            tabIndex={-1}
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 20, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.97 }}
+            transition={shouldReduceMotion ? { duration: 0.14 } : SPRING_CRITICALLY_DAMPED}
+            className="apple-surface-elevated relative overflow-hidden rounded-t-3xl sm:rounded-2xl max-w-2xl w-full p-5 sm:p-7 pb-[max(1.25rem,env(safe-area-inset-bottom))] border border-[var(--border-subtle)] my-0 sm:my-8 max-h-[92dvh] overflow-y-auto overscroll-contain outline-none"
+            onClick={(e) => e.stopPropagation()}
           >
-            <div className="h-full w-full bg-[var(--brand-accent)] progress-indeterminate" />
-          </div>
-        )}
+            {/* Mobile grab handle */}
+            <div aria-hidden="true" className="sm:hidden w-full flex justify-center -mt-2 mb-3">
+              <span className="w-10 h-1 rounded-full bg-[var(--border-strong)]" />
+            </div>
+            {(isSaving || isFetchingMaps) && (
+              <div
+                className="absolute top-0 left-0 right-0 h-1 bg-[var(--bg-muted)] overflow-hidden"
+                aria-hidden="true"
+              >
+                <div className="h-full w-full bg-[var(--brand-accent)] progress-indeterminate" />
+              </div>
+            )}
 
-        {/* Modal Header */}
-        <div className="flex items-start justify-between gap-4 mb-5 pb-4 border-b border-[var(--border-subtle)]">
-          <div className="flex flex-col gap-2">
-            <span className="self-start inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--brand-soft-bg)] border border-[var(--brand-soft-border)] text-[var(--brand-soft-ink)] font-medium text-xs">
-              <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-              {lang === 'vn' ? 'Hoàn Kiếm · Nhà Thờ Lớn' : 'Hoàn Kiếm · Cathedral'}
-            </span>
-            <h3
-              id="place-modal-title"
-              className="font-bold text-xl sm:text-2xl text-[var(--ink-primary)] leading-[1.1]"
-            >
-              {editingPlace && editingPlace.isPlaceholder
-                ? `${t.fillSlotTitle} #${editingPlace.pinNumber}`
-                : editingPlace
-                ? `${t.editSpotTitle}: ${editingPlace.name}`
-                : t.addSpotTitle}
-            </h3>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={t.cancel}
-            className="btn-tactile min-w-[40px] min-h-[40px] rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--ink-primary)] cursor-pointer shrink-0"
-          >
-            <X className="w-5 h-5" aria-hidden="true" />
-          </button>
-        </div>
+            {/* Modal Header */}
+            <div className="flex items-start justify-between gap-4 mb-5 pb-4 border-b border-[var(--border-subtle)]">
+              <div className="flex flex-col gap-2">
+                <span className="self-start inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--brand-soft-bg)] border border-[var(--brand-soft-border)] text-[var(--brand-soft-ink)] font-medium text-xs">
+                  <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                  {lang === 'vn' ? 'Hoàn Kiếm · Nhà Thờ Lớn' : 'Hoàn Kiếm · Cathedral'}
+                </span>
+                <h3
+                  id="place-modal-title"
+                  className="font-bold text-xl sm:text-2xl text-[var(--ink-primary)] leading-[1.1]"
+                >
+                  {editingPlace && editingPlace.isPlaceholder
+                    ? `${t.fillSlotTitle} #${editingPlace.pinNumber}`
+                    : editingPlace
+                    ? `${t.editSpotTitle}: ${editingPlace.name}`
+                    : t.addSpotTitle}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label={t.cancel}
+                className="apple-icon-hit btn-tactile min-w-[40px] min-h-[40px] rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--ink-primary)] cursor-pointer shrink-0"
+              >
+                <X className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </div>
 
         {!isAuthenticated && onGoogleSignIn && (
           <div className="mb-5 p-4 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 text-left">
@@ -1223,7 +1243,9 @@ export function PlaceModal({
             </button>
           </div>
         </form>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
