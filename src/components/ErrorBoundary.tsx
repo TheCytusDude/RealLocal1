@@ -1,4 +1,5 @@
 import React from 'react';
+import { getInitialLanguage } from '../utils/i18n';
 
 interface ErrorBoundaryState {
   hasError: boolean;
@@ -25,36 +26,53 @@ export class ErrorBoundary extends React.Component<
     console.error('Application ErrorBoundary caught:', error, info);
   }
 
-  private getFriendlyErrorCopy(): { title: string; detail: string } {
+  private getFriendlyErrorCopy(): { title: string; detail: string; reload: string } {
+    const isVn = typeof window !== 'undefined' && getInitialLanguage() === 'vn';
     const raw = this.state.message;
     try {
       const parsed = JSON.parse(raw) as { error?: string; operationType?: string; path?: string };
       if (parsed && typeof parsed.error === 'string') {
         const lower = parsed.error.toLowerCase();
         if (lower.includes('permission') || lower.includes('insufficient')) {
-          return {
-            title: 'Database access restricted',
-            detail:
-              'Firestore permission was denied while syncing directory data. Please refresh or sign in with a verified Google account.'
-          };
+          return isVn
+            ? {
+                title: 'Hạn chế truy cập dữ liệu',
+                detail:
+                  'Không có quyền truy cập Firestore khi đồng bộ danh bạ. Vui lòng tải lại hoặc đăng nhập bằng tài khoản Google đã xác thực.',
+                reload: 'Tải lại cẩm nang'
+              }
+            : {
+                title: 'Database access restricted',
+                detail:
+                  'Firestore permission was denied while syncing directory data. Please refresh or sign in with a verified Google account.',
+                reload: 'Reload food guide'
+              };
         }
         return {
-          title: 'Connection interrupted',
-          detail: parsed.error
+          title: isVn ? 'Kết nối bị gián đoạn' : 'Connection interrupted',
+          detail: parsed.error,
+          reload: isVn ? 'Tải lại cẩm nang' : 'Reload food guide'
         };
       }
     } catch {
       // Non-JSON error message
     }
-    return {
-      title: 'Something went wrong',
-      detail: 'Please reload the page to restore the Hoàn Kiếm food guide.'
-    };
+    return isVn
+      ? {
+          title: 'Đã xảy ra lỗi',
+          detail: 'Vui lòng tải lại trang để khôi phục cẩm nang ẩm thực Hoàn Kiếm.',
+          reload: 'Tải lại cẩm nang'
+        }
+      : {
+          title: 'Something went wrong',
+          detail: 'Please reload the page to restore the Hoàn Kiếm food guide.',
+          reload: 'Reload food guide'
+        };
   }
 
   override render() {
     if (this.state.hasError) {
-      const { title, detail } = this.getFriendlyErrorCopy();
+      const { title, detail, reload } = this.getFriendlyErrorCopy();
       return (
         <div className="min-h-dvh bg-[var(--bg-canvas)] text-[var(--ink-primary)] flex items-center justify-center p-6">
           <div className="max-w-md w-full bg-[var(--bg-surface)] rounded-2xl border border-[var(--border-subtle)] p-6 sm:p-8 shadow-layered-md text-left flex flex-col items-start gap-3.5">
@@ -70,7 +88,7 @@ export class ErrorBoundary extends React.Component<
               onClick={() => window.location.reload()}
               className="rl-btn-md mt-1 rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-medium cursor-pointer transition-colors shadow-layered-sm"
             >
-              Reload food guide
+              {reload}
             </button>
           </div>
         </div>

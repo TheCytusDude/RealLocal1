@@ -5,7 +5,6 @@ import {
   MapPin,
   ExternalLink,
   MessageSquarePlus,
-  PlusCircle,
   Star
 } from 'lucide-react';
 import { Language, Place } from '../types';
@@ -17,7 +16,7 @@ import {
   extractCleanFoodName,
   groupPlacesAlphabetically
 } from '../utils/directory';
-import { getTranslations } from '../utils/i18n';
+import { getTranslations, translateZoneLabel } from '../utils/i18n';
 import { MOTION_CURVE_OUT_EXPO, SPRING_SNAPPY } from '../utils/motion';
 
 const LazyTripadvisorOsmMap = lazy(() =>
@@ -33,8 +32,6 @@ interface DirectoryGridProps {
   onSelectPlace: (placeId: string, shouldScrollToMacro?: boolean) => void;
   onOpenPlaceDetail: (place: Place) => void;
   onWriteReview: (placeId: string) => void;
-  onOpenAddPlace: () => void;
-  onFillSlot: (place: Place) => void;
   onOpenCommandPalette?: () => void;
   onResetFilters: () => void;
 }
@@ -47,8 +44,6 @@ export function DirectoryGrid({
   onSelectPlace,
   onOpenPlaceDetail,
   onWriteReview,
-  onOpenAddPlace,
-  onFillSlot,
   onOpenCommandPalette: _onOpenCommandPalette,
   onResetFilters
 }: DirectoryGridProps) {
@@ -202,14 +197,6 @@ export function DirectoryGrid({
               >
                 {t.resetAll}
               </button>
-              <button
-                type="button"
-                onClick={onOpenAddPlace}
-                className="btn-tactile rl-btn-md rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] text-[var(--ink-primary)] border border-[var(--border-subtle)] font-medium inline-flex items-center gap-1.5 cursor-pointer"
-              >
-                <PlusCircle className="w-4 h-4 text-[var(--brand-accent)]" aria-hidden="true" />
-                <span>{t.addSpot}</span>
-              </button>
             </div>
           </div>
         ) : (
@@ -226,7 +213,7 @@ export function DirectoryGrid({
                 {/* Mobile / Tablet List & Map Switcher */}
                 <div
                   role="group"
-                  aria-label="Mobile view switcher"
+                  aria-label={lang === 'vn' ? 'Chuyển danh sách và bản đồ' : 'Mobile view switcher'}
                   className="sticky top-[calc(62px+env(safe-area-inset-top))] z-20 flex lg:hidden items-center justify-between gap-1.5 bg-[var(--bg-surface)]/95 backdrop-blur-md border border-[var(--border-subtle)] rounded-xl p-1 shadow-layered-sm"
                 >
                   <button
@@ -279,24 +266,7 @@ export function DirectoryGrid({
                       const priceInfo = formatPriceLevel(place.priceLevel);
 
                       if (place.isPlaceholder) {
-                        return (
-                          <button
-                            key={place.id}
-                            type="button"
-                            onClick={() => onFillSlot(place)}
-                            className="w-full text-left p-3 rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--brand-soft-bg)] hover:border-[var(--brand-accent)] transition-colors cursor-pointer flex items-center gap-3"
-                          >
-                            <PlusCircle className="w-5 h-5 text-[var(--brand-accent)] shrink-0" />
-                            <div className="min-w-0 flex flex-col gap-1">
-                              <div className="font-bold text-sm text-[var(--brand-soft-ink)] leading-[1.2]">
-                                {t.openSlotTitle} · {place.zone}
-                              </div>
-                              <div className="text-xs font-normal text-[var(--brand-soft-ink)] opacity-85 truncate">
-                                {t.addPlaceAndFood}
-                              </div>
-                            </div>
-                          </button>
-                        );
+                        return null;
                       }
 
                       return (
@@ -341,7 +311,7 @@ export function DirectoryGrid({
                                     isSelected ? 'text-[var(--brand-soft-ink)]' : 'text-[var(--brand-accent)]'
                                   }`}
                                 >
-                                  {place.zone}
+                                  {translateZoneLabel(place.zone, lang)}
                                 </span>
                                 <span
                                   className={`inline-flex items-baseline gap-1 px-2 py-0.5 rounded-full text-xs font-normal tabular-nums shrink-0 ${
@@ -541,44 +511,7 @@ export function DirectoryGrid({
                             <tbody className="divide-y divide-[var(--border-subtle)]">
                               {group.places.map((place) => {
                                 if (place.isPlaceholder) {
-                                  return (
-                                    <tr
-                                      key={place.id}
-                                      data-testid={`az-row-${place.id}`}
-                                      onClick={() => onFillSlot(place)}
-                                      tabIndex={0}
-                                      onKeyDown={(e) => {
-                                        if (e.target !== e.currentTarget) return;
-                                        if (e.key === 'Enter' || e.key === ' ') {
-                                          e.preventDefault();
-                                          onFillSlot(place);
-                                        }
-                                      }}
-                                      className="hover:bg-[var(--bg-subtle)]/70 transition-colors cursor-pointer"
-                                    >
-                                      <td colSpan={4} className="px-4 py-3">
-                                        <div className="text-sm font-bold text-[var(--ink-primary)]">
-                                          {t.openSlotTitle} #{place.pinNumber}
-                                        </div>
-                                        <div className="text-xs font-normal text-[var(--ink-muted)] mt-1">
-                                          {place.zone}
-                                        </div>
-                                      </td>
-                                      <td className="px-4 py-3 text-right whitespace-nowrap">
-                                        <button
-                                          type="button"
-                                          onClick={(e) => {
-                                            e.stopPropagation();
-                                            onFillSlot(place);
-                                          }}
-                                          className="btn-tactile rl-btn-sm rounded-lg bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-medium inline-flex items-center gap-1.5 cursor-pointer"
-                                        >
-                                          <PlusCircle aria-hidden="true" className="w-3.5 h-3.5" />
-                                          <span>{t.addPlaceAndFood}</span>
-                                        </button>
-                                      </td>
-                                    </tr>
-                                  );
+                                  return null;
                                 }
 
                                 const priceInfo = formatPriceLevel(place.priceLevel);
@@ -616,7 +549,7 @@ export function DirectoryGrid({
                                       </div>
                                     </td>
                                     <td className="px-4 py-3 text-xs font-normal text-[var(--ink-body)] truncate">
-                                      {place.zone}
+                                      {translateZoneLabel(place.zone, lang)}
                                     </td>
                                     <td className="px-4 py-3 text-xs font-normal text-[var(--ink-body)] text-right tabular-nums whitespace-nowrap">
                                       {place.priceRange || priceInfo.symbols}

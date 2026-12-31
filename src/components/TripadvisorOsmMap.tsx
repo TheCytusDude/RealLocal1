@@ -26,6 +26,7 @@ import {
   isMustTryPlace
 } from '../utils/directory';
 import { fetchWalkingRoute } from '../utils/osmRouting';
+import { translateZoneLabel } from '../utils/i18n';
 
 export type OsmMapStyleId = 'positron' | 'liberty' | 'mapbox';
 
@@ -393,7 +394,7 @@ export function TripadvisorOsmMap({
         typeof place.rating === 'number' && place.rating > 0
           ? place.rating
           : place.avgRating || 0;
-      const ratingText = ratingNum > 0 ? formatRating(ratingNum) : 'New';
+      const ratingText = ratingNum > 0 ? formatRating(ratingNum) : lang === 'vn' ? 'Mới' : 'New';
       const mustTry = isMustTryPlace(ratingNum);
 
       let entry = markersRef.current.get(place.id);
@@ -403,7 +404,7 @@ export function TripadvisorOsmMap({
         el.setAttribute('data-testid', `osm-pin-${place.id}`);
         el.setAttribute(
           'aria-label',
-          `${place.name} (${ratingText} ★, ${place.zone})`
+          `${place.name} (${ratingText} ★, ${translateZoneLabel(place.zone, lang)})`
         );
         el.className = 'reallocal-map-pin';
 
@@ -658,7 +659,7 @@ export function TripadvisorOsmMap({
           <div className="min-w-0 flex-1 flex flex-col gap-0.5">
             <div className="flex items-baseline justify-between gap-1.5">
               <span className="text-[11px] font-normal text-[var(--brand-accent)] truncate">
-                {hoveredPlace.zone}
+                {translateZoneLabel(hoveredPlace.zone, lang)}
               </span>
               <span className="inline-flex items-baseline gap-0.5 text-xs font-normal text-[var(--ink-primary)] tabular-nums shrink-0">
                 <Star className="w-2.5 h-2.5 self-center fill-[var(--brand-accent)] text-[var(--brand-accent)]" />
@@ -717,7 +718,7 @@ export function TripadvisorOsmMap({
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0 flex flex-col gap-0.5">
                   <div className="text-[11px] font-normal text-[var(--brand-accent)] truncate">
-                    {activePlace.zone}
+                    {translateZoneLabel(activePlace.zone, lang)}
                     {activePlace.priceRange
                       ? ` · ${activePlace.priceRange}`
                       : priceInfo

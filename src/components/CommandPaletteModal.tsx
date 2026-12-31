@@ -7,7 +7,6 @@ import {
   Languages,
   MapPin,
   MessageSquarePlus,
-  PlusCircle,
   Search,
   Star,
   X
@@ -19,7 +18,7 @@ import {
   pickRandomActivePlace,
   searchCommandPaletteSpots
 } from '../utils/directory';
-import { getTranslations } from '../utils/i18n';
+import { getTranslations, translateZoneLabel } from '../utils/i18n';
 import { MOTION_CURVE_OUT_EXPO } from '../utils/motion';
 
 interface CommandPaletteModalProps {
@@ -30,12 +29,11 @@ interface CommandPaletteModalProps {
   onClose: () => void;
   onSelectPlace: (place: Place) => void;
   onWriteReview: (placeId: string) => void;
-  onOpenAddPlace: () => void;
   onToggleLang: () => void;
 }
 
 interface PaletteActionItem {
-  id: 'random' | 'review' | 'add' | 'lang';
+  id: 'random' | 'review' | 'lang';
   label: string;
   keywords: string;
   run: () => void;
@@ -49,7 +47,6 @@ export function CommandPaletteModal({
   onClose,
   onSelectPlace,
   onWriteReview,
-  onOpenAddPlace,
   onToggleLang
 }: CommandPaletteModalProps) {
   const t = getTranslations(lang).commandPalette;
@@ -98,15 +95,6 @@ export function CommandPaletteModal({
         }
       },
       {
-        id: 'add',
-        label: t.actionAddSpot,
-        keywords: 'add spot missing place them quan moi',
-        run: () => {
-          onClose();
-          onOpenAddPlace();
-        }
-      },
-      {
         id: 'lang',
         label: t.actionLang,
         keywords: 'language english vietnamese ngon ngu tieng viet anh',
@@ -122,7 +110,7 @@ export function CommandPaletteModal({
     return allActions.filter(
       (a) => a.label.toLowerCase().includes(q) || a.keywords.includes(q)
     );
-  }, [t, places, selectedPlaceId, query, onClose, onSelectPlace, onWriteReview, onOpenAddPlace, onToggleLang]);
+  }, [t, places, selectedPlaceId, query, onClose, onSelectPlace, onWriteReview, onToggleLang]);
 
   const flatEntries = useMemo(() => {
     const list: Array<
@@ -177,8 +165,6 @@ export function CommandPaletteModal({
         return <Dices aria-hidden="true" className="w-4 h-4 text-[var(--brand-accent)]" />;
       case 'review':
         return <MessageSquarePlus aria-hidden="true" className="w-4 h-4 text-[var(--brand-accent)]" />;
-      case 'add':
-        return <PlusCircle aria-hidden="true" className="w-4 h-4 text-[var(--brand-accent)]" />;
       case 'lang':
         return <Languages aria-hidden="true" className="w-4 h-4 text-[var(--brand-accent)]" />;
     }
@@ -186,7 +172,6 @@ export function CommandPaletteModal({
 
   const searchLabelText = lang === 'vn' ? 'Tìm quán hoặc lệnh nhanh' : 'Search spots or quick actions';
   const clearSearchText = lang === 'vn' ? 'Xóa tìm kiếm' : 'Clear search';
-  const addSpotText = lang === 'vn' ? 'Thêm quán ăn mới' : 'Add a food spot';
 
   return (
     <AnimatePresence>
@@ -270,17 +255,6 @@ export function CommandPaletteModal({
                     >
                       {clearSearchText}
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onClose();
-                        onOpenAddPlace();
-                      }}
-                      className="btn-tactile rl-btn-sm rounded-lg bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-medium inline-flex items-center gap-1.5 cursor-pointer"
-                    >
-                      <PlusCircle aria-hidden="true" className="w-3.5 h-3.5" />
-                      <span>{addSpotText}</span>
-                    </button>
                   </div>
                 </div>
               ) : (
@@ -322,7 +296,7 @@ export function CommandPaletteModal({
                                   <span aria-hidden="true">·</span>
                                   <span className="inline-flex items-center gap-0.5 shrink-0">
                                     <MapPin aria-hidden="true" className="w-3 h-3" />
-                                    {spot.zone}
+                                    {translateZoneLabel(spot.zone, lang)}
                                   </span>
                                 </div>
                               </div>

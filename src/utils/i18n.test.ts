@@ -6,6 +6,7 @@ import {
   translateCuisineLabel,
   translateDietaryLabel,
   translateRoleLabel,
+  translateZoneLabel,
   formatZoneOptionLabel
 } from './i18n';
 
@@ -52,13 +53,21 @@ test('i18n option and role translators translate cleanly between EN and VN', () 
   assert.equal(translateRoleLabel('Local resident', 'vn'), 'Người Hà Nội');
   assert.equal(translateRoleLabel('Visitor', 'vn'), 'Thực khách');
 
+  assert.equal(translateZoneLabel('Old Quarter', 'en'), 'Old Quarter');
+  assert.equal(translateZoneLabel('Old Quarter', 'vn'), 'Phố Cổ');
+  assert.equal(translateZoneLabel('Lake Area', 'vn'), 'Khu vực Bờ Hồ');
+  assert.equal(translateZoneLabel('French Quarter', 'vn'), 'Khu Phố Pháp');
+  assert.equal(translateZoneLabel('Nhà Thờ', 'en'), 'Cathedral Quarter');
+  assert.equal(translateZoneLabel('Nhà Thờ', 'vn'), 'Nhà Thờ');
+  assert.equal(translateZoneLabel('Đồng Xuân', 'vn'), 'Đồng Xuân');
+
   assert.equal(
     formatZoneOptionLabel({ value: 'Old Quarter', label: 'Old Quarter (Phố Cổ)' }, 'en'),
-    'Old Quarter (Phố Cổ)'
+    'Old Quarter'
   );
   assert.equal(
     formatZoneOptionLabel({ value: 'Old Quarter', label: 'Old Quarter (Phố Cổ)' }, 'vn'),
-    'Phố Cổ (Old Quarter)'
+    'Phố Cổ'
   );
   assert.equal(
     formatZoneOptionLabel({ value: 'Đồng Xuân', label: 'Đồng Xuân' }, 'vn'),

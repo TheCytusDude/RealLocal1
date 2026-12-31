@@ -26,7 +26,6 @@ import {
   filterPlaces,
   recalculatePlaceRating,
   latLngToSvgCoords,
-  clampToHoanKiemBounds,
   getPlaceEmbedMapUrl,
   buildGoogleMapsPlaceUrl,
   clampRating,
@@ -87,7 +86,6 @@ import { DirectoryGrid } from './components/DirectoryGrid';
 import { TasteLedger } from './components/TasteLedger';
 import { Footer } from './components/Footer';
 import type { LegalTab } from './components/LegalModal';
-import type { PlaceFormPayload } from './components/PlaceModal';
 import type { ReviewFormPayload } from './components/ReviewModal';
 import { ToastContainer, ToastMessage } from './components/Toast';
 
@@ -97,9 +95,6 @@ const TrailsModal = lazy(() =>
 );
 const LegalModal = lazy(() =>
   import('./components/LegalModal').then((m) => ({ default: m.LegalModal }))
-);
-const PlaceModal = lazy(() =>
-  import('./components/PlaceModal').then((m) => ({ default: m.PlaceModal }))
 );
 const PlaceDetailModal = lazy(() =>
   import('./components/PlaceDetailModal').then((m) => ({ default: m.PlaceDetailModal }))
@@ -209,8 +204,6 @@ export default function App() {
   const [legalModal, setLegalModal] = useState<LegalTab | null>(null);
 
   // Community CRUD Modal States
-  const [placeModalOpen, setPlaceModalOpen] = useState<boolean>(false);
-  const [editingPlace, setEditingPlace] = useState<Place | null>(null);
   const [reviewModalOpen, setReviewModalOpen] = useState<boolean>(false);
   const [reviewModalPlaceId, setReviewModalPlaceId] = useState<string>('place-1');
   const [editingReview, setEditingReview] = useState<Review | null>(null);
@@ -1011,197 +1004,6 @@ export default function App() {
     return user;
   };
 
-  // Save Place (Add, Edit, or Fill Blank Slot via PlaceModal; syncs to Firestore when signed in, saves locally otherwise)
-  const handleSavePlace = async (payload: PlaceFormPayload, editingId?: string) => {
-    const user = getVerifiedGoogleUser();
-
-    const rawId = editingId || `place-${Date.now()}`;
-    const placeId = REVIEW_CONSTRAINTS.ID_PATTERN.test(rawId)
-      ? rawId.slice(0, REVIEW_CONSTRAINTS.PLACE_ID_MAX_LEN)
-      : `place-${Date.now()}`;
-    const safeCoords = clampToHoanKiemBounds(payload.lat, payload.lng);
-    const safeZone = VALID_ZONE_VALUES.includes(payload.zone) ? payload.zone : 'Old Quarter';
-    const svgCoords = latLngToSvgCoords(safeCoords.lat, safeCoords.lng);
-    const existing = places.find((p) => p.id === placeId);
-    const avgRating = clampRating(payload.rating ?? (existing ? existing.avgRating : 4.5));
-    const reviewCount = Math.max(0, existing && !existing.isPlaceholder ? existing.reviewCount : 1);
-    const safeName = payload.name.trim().slice(0, 120) || 'Hoàn Kiếm Spot';
-    const safeDish = payload.featuredDish.trim().slice(0, 160) || 'Local Specialty';
-    const safeAddress = payload.address.trim().slice(0, 200) || 'Hoàn Kiếm District';
-    const safeTopQuote = (payload.topQuote || '').trim().slice(0, 300);
-    const safePriceLevel = (payload.priceLevel >= 1 && payload.priceLevel <= 3 ? payload.priceLevel : 1) as 1 | 2 | 3;
-    const safeImageUrl =
-      payload.imageUrl && payload.imageUrl.length <= 100000
-        ? payload.imageUrl
-        : DEFAULT_GMAPS_SPOT_IMAGE;
-
-    const safeFilters = {
-      establishmentType: 'Restaurants',
-      mealTypes: payload.mealTypes.slice(0, 10),
-      cuisines: (payload.cuisines.length > 0 ? payload.cuisines : ['Vietnamese']).slice(0, 15),
-      dietary: payload.dietary.slice(0, 10),
-      dishes: payload.dishes.slice(0, 20),
-      badges: payload.badges.slice(0, 10)
-    };
-
-    const safeReviewCount =
-      typeof payload.reviewCount === 'number' && payload.reviewCount > 1
-        ? Math.round(payload.reviewCount)
-        : reviewCount;
-    const safeOpenHours = (payload.openHours || existing?.openHours || '07:00 – 21:30').trim().slice(0, 140);
-    const safePhone = (payload.phone || existing?.phone || '').trim().slice(0, 60) || undefined;
-    const safeWebsite = (payload.website || existing?.website || '').trim().slice(0, 160) || undefined;
-    const safeCategory =
-      (payload.googleCategory || existing?.googleCategory || safeFilters.cuisines[0] || 'Nhà hàng Việt Nam')
-        .trim()
-        .slice(0, 100);
-    const safePriceRange = (payload.priceRange || existing?.priceRange || '').trim().slice(0, 80) || undefined;
-    const safeReviewsText =
-      (
-        payload.googleReviewsText ||
-        (existing && !existing.isPlaceholder ? existing.googleReviewsText : undefined) ||
-        `${safeReviewCount} bài viết`
-      )
-        .trim()
-        .slice(0, 80);
-    const safeGoogleMapsUrl =
-      (payload.googleMapsUrl || existing?.googleMapsUrl || '').trim().slice(0, 600) || undefined;
-    const safeGalleryImages = sanitizeImageList(
-      payload.images ?? existing?.images,
-      safeImageUrl.length <= 1200 ? safeImageUrl : null
-    );
-    const safeRecentReviews = sanitizeRecentReviews(
-      payload.recentReviews ?? existing?.recentReviews
-    );
-
-    const maxExistingPin = places.reduce((max, p) => Math.max(max, p.pinNumber || 0), 0);
-    const candidatePin = maxExistingPin + 1;
-    const fallbackPin = candidatePin === 15 ? 16 : candidatePin;
-
-    const newPlaceObj: Place = {
-      id: placeId,
-      pinNumber: existing && existing.pinNumber !== 15 ? existing.pinNumber : fallbackPin,
-      name: safeName,
-      featuredDish: safeDish,
-      vietnameseDish: safeDish,
-      address: safeAddress,
-      zone: safeZone,
-      avgRating,
-      rating: avgRating,
-      reviewCount: safeReviewCount,
-      reviewsCount: safeReviewCount,
-      googleReviewsText: safeReviewsText,
-      googleCategory: safeCategory,
-      openHours: safeOpenHours,
-      phone: safePhone,
-      website: safeWebsite,
-      priceRange: safePriceRange,
-      googleMapsUrl: safeGoogleMapsUrl,
-      images: safeGalleryImages.length > 0 ? safeGalleryImages : undefined,
-      recentReviews: safeRecentReviews.length > 0 ? safeRecentReviews : undefined,
-      meals: safeFilters.mealTypes,
-      cuisines: safeFilters.cuisines,
-      dietary: safeFilters.dietary,
-      dishes: safeFilters.dishes,
-      badges: safeFilters.badges,
-      filters: safeFilters,
-      coordinates: svgCoords,
-      geoCoordinates: safeCoords,
-      topQuote: safeTopQuote,
-      imageUrl: safeImageUrl,
-      imagePrompt: `${safeName} - ${safeDish}`,
-      priceLevel: safePriceLevel,
-      isPlaceholder: false,
-      simpleMacros: payload.simpleMacros
-    };
-
-    const persistLocally = () => {
-      setLocalPlaces((prev) => {
-        const next = [...prev.filter((p) => p.id !== placeId), newPlaceObj];
-        try {
-          if (typeof window !== 'undefined' && window.localStorage) {
-            window.localStorage.setItem(LOCAL_PLACES_STORAGE_KEY, JSON.stringify(next));
-          }
-        } catch {
-          // Ignore storage quota errors
-        }
-        return next;
-      });
-    };
-
-    let savedToCloud = false;
-    if (user) {
-      try {
-        await setDoc(doc(db, 'places', placeId), {
-          uid: user.uid,
-          name: safeName,
-          featuredDish: safeDish,
-          address: safeAddress,
-          zone: safeZone,
-          coordinates: safeCoords,
-          svgCoordinates: svgCoords,
-          filters: safeFilters,
-          avgRating,
-          reviewCount: safeReviewCount,
-          imageUrl: safeImageUrl,
-          topQuote: safeTopQuote,
-          priceLevel: safePriceLevel,
-          pinNumber: Math.min(500, Math.max(1, newPlaceObj.pinNumber)),
-          isPlaceholder: false,
-          ...(safeGalleryImages.length > 0 ? { images: safeGalleryImages } : {}),
-          ...(safeRecentReviews.length > 0 ? { recentReviews: safeRecentReviews } : {}),
-          ...(safeOpenHours ? { openHours: safeOpenHours } : {}),
-          ...(safePhone ? { phone: safePhone } : {}),
-          ...(safeWebsite ? { website: safeWebsite } : {}),
-          ...(safeCategory ? { googleCategory: safeCategory } : {}),
-          ...(safePriceRange ? { priceRange: safePriceRange } : {}),
-          ...(safeReviewsText ? { googleReviewsText: safeReviewsText } : {}),
-          ...(safeGoogleMapsUrl ? { googleMapsUrl: safeGoogleMapsUrl } : {}),
-          ...(payload.simpleMacros ? { simpleMacros: payload.simpleMacros } : {}),
-          createdAt: serverTimestamp()
-        });
-        savedToCloud = true;
-        setLocalPlaces((prev) => {
-          const next = prev.filter((p) => p.id !== placeId);
-          try {
-            if (typeof window !== 'undefined' && window.localStorage) {
-              window.localStorage.setItem(LOCAL_PLACES_STORAGE_KEY, JSON.stringify(next));
-            }
-          } catch {
-            // ignore
-          }
-          return next;
-        });
-      } catch (err) {
-        const msg = (err instanceof Error ? err.message : String(err)).toLowerCase();
-        if (msg.includes('permission') || msg.includes('insufficient')) {
-          handleFirestoreError(err, OperationType.WRITE, `places/${placeId}`);
-          return;
-        }
-        persistLocally();
-      }
-    } else {
-      persistLocally();
-    }
-
-    setSelectedPlaceId(placeId);
-
-    showToast(
-      savedToCloud
-        ? editingId
-          ? lang === 'vn'
-            ? `Đã lưu "${safeName}" vào danh bạ Hoàn Kiếm!`
-            : `Saved "${safeName}" in Hoàn Kiếm directory!`
-          : lang === 'vn'
-          ? `Đã thêm "${safeName}" vào danh bạ Hoàn Kiếm!`
-          : `Added "${safeName}" to Hoàn Kiếm directory!`
-        : lang === 'vn'
-        ? `Đã lưu "${safeName}" trên trình duyệt!`
-        : `Saved "${safeName}" locally in browser!`,
-      'success'
-    );
-  };
-
   // Save Review (Real-Time Firestore Create or Update)
   const handleSaveReview = async (payload: ReviewFormPayload, editingReviewId?: string) => {
     const user = getVerifiedGoogleUser();
@@ -1339,7 +1141,6 @@ export default function App() {
     : null;
   const hasOpenModal = Boolean(
     detailModalPlace ||
-      placeModalOpen ||
       reviewModalOpen ||
       activeModal ||
       legalModal ||
@@ -1354,7 +1155,7 @@ export default function App() {
   if (reviewsTabState.active) {
     return (
       <Suspense fallback={<div className="min-h-dvh bg-[var(--bg-canvas)]" />}>
-        <ToastContainer toasts={toasts} onDismiss={handleDismissToast} />
+        <ToastContainer toasts={toasts} onDismiss={handleDismissToast} lang={lang} />
         <ReviewsTabView
           lang={lang}
           onChangeLang={handleChangeLang}
@@ -1394,7 +1195,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
     <div className="min-h-dvh flex flex-col bg-[var(--bg-canvas)] text-[var(--ink-body)]">
       {/* Dynamic Toast Container */}
-      <ToastContainer toasts={toasts} onDismiss={handleDismissToast} />
+      <ToastContainer toasts={toasts} onDismiss={handleDismissToast} lang={lang} />
 
       {/* Top Stepped Progressive Blur behind fixed header (`progressive-blur`) */}
       <div aria-hidden="true" className="top-progressive-blur">
@@ -1415,10 +1216,6 @@ export default function App() {
         userEmail={currentUser?.email}
         onGoogleSignIn={handleGoogleSignIn}
         onLogout={handleLogout}
-        onOpenAddPlace={() => {
-          setEditingPlace(null);
-          setPlaceModalOpen(true);
-        }}
       />
 
       <main className="w-full flex-1 flex flex-col">
@@ -1430,10 +1227,6 @@ export default function App() {
           onClearSearch={handleClearSearch}
           liveSummary={liveSummary}
           places={places}
-          onOpenAddPlace={() => {
-            setEditingPlace(null);
-            setPlaceModalOpen(true);
-          }}
           onSelectSpot={(spotId) => {
             handleSelectPlace(spotId);
             setDetailModalPlaceId(spotId);
@@ -1471,14 +1264,6 @@ export default function App() {
               recordPlaceView(place);
             }}
             onWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
-            onOpenAddPlace={() => {
-              setEditingPlace(null);
-              setPlaceModalOpen(true);
-            }}
-            onFillSlot={(place) => {
-              setEditingPlace(place);
-              setPlaceModalOpen(true);
-            }}
             onOpenCommandPalette={() => setCommandPaletteOpen(true)}
             onResetFilters={handleResetFilters}
           />
@@ -1513,10 +1298,6 @@ export default function App() {
       <Footer
         lang={lang}
         onOpenWriteReview={() => handleOpenWriteReviewModal()}
-        onOpenAddPlace={() => {
-          setEditingPlace(null);
-          setPlaceModalOpen(true);
-        }}
         onOpenModal={(modal) => setActiveModal(modal)}
         onOpenLegalModal={(tab) => setLegalModal(tab)}
         onSelectZone={(zone) =>
@@ -1560,25 +1341,6 @@ export default function App() {
             viewsCount={resolvePlaceViews(detailModalPlace, liveViews.placeViews)}
             onClose={() => setDetailModalPlaceId(null)}
             onWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
-            onFillSlot={(place) => {
-              setEditingPlace(place);
-              setPlaceModalOpen(true);
-            }}
-          />
-        )}
-
-        {placeModalOpen && (
-          <PlaceModal
-            lang={lang}
-            isOpen={placeModalOpen}
-            editingPlace={editingPlace}
-            isAuthenticated={isAuthenticated}
-            onGoogleSignIn={handleGoogleSignIn}
-            onClose={() => {
-              setPlaceModalOpen(false);
-              setEditingPlace(null);
-            }}
-            onSave={handleSavePlace}
           />
         )}
 
@@ -1614,10 +1376,6 @@ export default function App() {
               recordPlaceView(place);
             }}
             onWriteReview={(placeId) => handleOpenWriteReviewModal(placeId)}
-            onOpenAddPlace={() => {
-              setEditingPlace(null);
-              setPlaceModalOpen(true);
-            }}
             onToggleLang={() => handleChangeLang(lang === 'en' ? 'vn' : 'en')}
           />
         )}

@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowDown, ArrowRight, ArrowUpRight, MapPinPlus, Search, Star, X } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight, Search, Star, X } from 'lucide-react';
 import heroDuskBg from '../assets/images/hero_hoankiem_dusk.webp';
 import { Language, Place } from '../types';
 import { extractCleanFoodName } from '../utils/directory';
-import { getTranslations } from '../utils/i18n';
+import { getTranslations, translateZoneLabel } from '../utils/i18n';
 import { LiveSyncSummary } from '../utils/views';
 
 interface HeroSectionProps {
@@ -15,7 +15,6 @@ interface HeroSectionProps {
   liveSummary?: LiveSyncSummary;
   places?: Place[];
   onSelectSpot?: (placeId: string) => void;
-  onOpenAddPlace?: () => void;
 }
 
 const QUICK_PROMPTS: Array<{ query: string; labelEn: string; labelVn: string }> = [
@@ -32,8 +31,7 @@ export function HeroSection({
   onSearchChange,
   onClearSearch,
   places = [],
-  onSelectSpot,
-  onOpenAddPlace
+  onSelectSpot
 }: HeroSectionProps) {
   const t = getTranslations(lang).hero;
   const shouldReduceMotion = Boolean(useReducedMotion());
@@ -162,18 +160,6 @@ export function HeroSection({
               </span>
               <ArrowDown aria-hidden="true" className="w-5 h-5 shrink-0" />
             </button>
-
-            {onOpenAddPlace && (
-              <button
-                type="button"
-                data-testid="hero-add-spot-btn"
-                onClick={onOpenAddPlace}
-                className="btn-tactile rl-btn-lg rounded-full bg-[#1a2332]/75 hover:bg-[#233045]/90 text-[#e8eef7] border border-[#c7d4e6]/30 backdrop-blur-sm font-medium inline-flex items-center justify-center gap-2 shrink-0 transition-colors cursor-pointer whitespace-nowrap"
-              >
-                <MapPinPlus aria-hidden="true" className="w-4 h-4 shrink-0" />
-                <span>{lang === 'vn' ? 'Thêm quán' : 'Add a spot'}</span>
-              </button>
-            )}
           </div>
 
           {/* Search Form with Visible Label Above Field (Rules 7, 11, 13, 14, 19) */}
@@ -275,10 +261,10 @@ export function HeroSection({
                     <button
                       type="button"
                       onClick={() => setIsFocused(false)}
-                      aria-label="Close suggestions"
+                      aria-label={lang === 'vn' ? 'Đóng gợi ý' : 'Close suggestions'}
                       className="rl-btn-sm rounded-lg text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-subtle)] font-medium cursor-pointer"
                     >
-                      Close
+                      {lang === 'vn' ? 'Đóng' : 'Close'}
                     </button>
                   </div>
 
@@ -304,7 +290,7 @@ export function HeroSection({
                               {spot.name}
                             </div>
                             <div className="text-xs font-normal text-[var(--ink-muted)] truncate">
-                              {extractCleanFoodName(spot.featuredDish)} · {spot.zone}
+                              {extractCleanFoodName(spot.featuredDish)} · {translateZoneLabel(spot.zone, lang)}
                             </div>
                           </div>
                           <div className="flex items-baseline gap-1.5 shrink-0">
@@ -332,18 +318,6 @@ export function HeroSection({
                           >
                             {lang === 'vn' ? 'Xóa tìm kiếm' : 'Clear search'}
                           </button>
-                          {onOpenAddPlace && (
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setIsFocused(false);
-                                onOpenAddPlace();
-                              }}
-                              className="rl-btn-sm rounded-lg bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-medium cursor-pointer"
-                            >
-                              {lang === 'vn' ? 'Thêm quán' : 'Add a spot'}
-                            </button>
-                          )}
                         </div>
                       </div>
                     )}

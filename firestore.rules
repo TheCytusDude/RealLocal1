@@ -150,9 +150,7 @@ service cloud.firestore {
 
     match /places/{placeId} {
       allow read: if true;
-      allow create: if isSignedIn() && isValidId(placeId) && isValidPlace(incoming()) && ('uid' in incoming()) && incoming().uid == request.auth.uid;
-      allow update: if isSignedIn() && isValidId(placeId) && isValidPlace(incoming()) && ('uid' in existing()) && existing().uid == request.auth.uid && incoming().uid == existing().uid;
-      allow delete: if isSignedIn() && isValidId(placeId) && ('uid' in existing()) && existing().uid == request.auth.uid;
+      allow create, update, delete: if false;
     }
 
     match /reviews/{reviewId} {

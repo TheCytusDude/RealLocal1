@@ -444,8 +444,11 @@ test('scrapedOwnedPlaces.json contains strictly authentic Google Maps reviews fo
   const jsonPath = path.resolve(process.cwd(), 'src/data/scrapedOwnedPlaces.json');
   const raw = JSON.parse(fs.readFileSync(jsonPath, 'utf8')) as ScrapedGmapsPlace[];
 
-  assert.ok(raw.length >= 45, `Expected at least 45 active spots, got ${raw.length}`);
+  assert.ok(raw.length >= 46, `Expected at least 46 active spots, got ${raw.length}`);
   assert.equal(raw.some((p) => p.id === 'place-15' || p.pinNumber === 15), false);
+  const place78 = raw.find((p) => p.id === 'place-78');
+  assert.ok(place78, 'Missing place-78 (Bún Ốc Thúy - Đồng Xuân) in scrapedOwnedPlaces.json');
+  assert.equal(place78.zone, 'Đồng Xuân');
 
   for (const expectedId of ['place-33', 'place-34', 'place-68', 'place-69', 'place-70']) {
     const match = raw.find((p) => p.id === expectedId);

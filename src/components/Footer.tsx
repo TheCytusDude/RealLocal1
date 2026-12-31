@@ -6,7 +6,6 @@ import { LegalTab } from './LegalModal';
 interface FooterProps {
   lang: Language;
   onOpenWriteReview?: () => void;
-  onOpenAddPlace?: () => void;
   onOpenModal?: (modal: ActiveModal) => void;
   onOpenLegalModal?: (tab: LegalTab) => void;
   onSelectZone?: (zone: Zone) => void;
@@ -15,7 +14,6 @@ interface FooterProps {
 export function Footer({
   lang,
   onOpenWriteReview,
-  onOpenAddPlace,
   onOpenModal,
   onOpenLegalModal
 }: FooterProps) {
@@ -56,13 +54,6 @@ export function Footer({
               className="hover:text-[var(--footer-ink)] hover:underline underline-offset-4 transition-colors cursor-pointer"
             >
               {t.writeReview}
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenAddPlace?.()}
-              className="hover:text-[var(--footer-ink)] hover:underline underline-offset-4 transition-colors cursor-pointer"
-            >
-              {t.addSpot}
             </button>
             <button
               type="button"

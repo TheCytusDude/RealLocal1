@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { LogOut, MapPinPlus, Menu, Moon, Sun, X } from 'lucide-react';
+import { LogOut, Menu, Moon, Sun, X } from 'lucide-react';
 import { Language } from '../types';
 import { getTranslations } from '../utils/i18n';
 import { computeScrollProgress, MOTION_CURVE_OUT_EXPO, SPRING_SNAPPY } from '../utils/motion';
@@ -17,7 +17,6 @@ interface HeaderProps {
   isBusy?: boolean;
   onGoogleSignIn: () => Promise<boolean | void> | boolean | void;
   onLogout: () => void;
-  onOpenAddPlace: () => void;
 }
 
 export function Header({
@@ -29,8 +28,7 @@ export function Header({
   userEmail,
   isBusy = false,
   onGoogleSignIn,
-  onLogout,
-  onOpenAddPlace
+  onLogout
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -109,7 +107,7 @@ export function Header({
         </a>
 
         {/* Zone 2: Primary Links with Sweeping Emerald Underline + Scroll Spy */}
-        <nav className="hidden md:flex items-center gap-6" aria-label="Main navigation">
+        <nav className="hidden md:flex items-center gap-6" aria-label={lang === 'vn' ? 'Điều hướng chính' : 'Main navigation'}>
           <a
             href="#directory-grid"
             data-active={activeSection === 'places' ? 'true' : undefined}
@@ -132,7 +130,7 @@ export function Header({
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <div
             role="group"
-            aria-label="Language mode"
+            aria-label={lang === 'vn' ? 'Chọn ngôn ngữ' : 'Language mode'}
             className="inline-flex items-center p-0.5 rounded-full bg-[var(--bg-subtle)] border border-[var(--border-subtle)] shrink-0 h-8 sm:h-9"
           >
             <button
@@ -196,18 +194,6 @@ export function Header({
               )}
             </button>
           )}
-
-          <button
-            type="button"
-            onClick={onOpenAddPlace}
-            className="ev-btn-roll rl-btn-md hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-semibold cursor-pointer whitespace-nowrap shrink-0 transition-colors"
-          >
-            <MapPinPlus aria-hidden="true" className="w-4 h-4 shrink-0" />
-            <span className="ev-btn-text-holder">
-              <span>{t.addSpot}</span>
-              <span aria-hidden="true">{t.addSpot}</span>
-            </span>
-          </button>
 
           <div className="hidden sm:flex items-center">
             {isAuthenticated ? (
@@ -299,17 +285,6 @@ export function Header({
             >
               {t.reviews}
             </a>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenAddPlace();
-              }}
-              className="text-left py-1.5 text-[var(--brand-accent)] font-semibold text-sm inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <MapPinPlus aria-hidden="true" className="w-4 h-4" />
-              <span>{t.addSpot}</span>
-            </button>
 
             <div className="pt-2.5 mt-1 border-t border-[var(--border-subtle)] flex items-center justify-between gap-2">
               {isAuthenticated ? (

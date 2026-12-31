@@ -228,14 +228,21 @@ function isValidContributor(data: Record<string, any>, auth: AuthContext | null)
 }
 
 function evaluateCreatePlace(
-  placeId: string,
-  incoming: Record<string, any>,
-  auth: AuthContext | null
+  _placeId: string,
+  _incoming: Record<string, any>,
+  _auth: AuthContext | null
 ): 'ALLOWED' | 'PERMISSION_DENIED' {
-  if (!isSignedIn(auth) || !isValidId(placeId) || !isValidPlace(incoming, auth)) {
-    return 'PERMISSION_DENIED';
-  }
-  return 'ALLOWED';
+  // mirrors firestore.rules: allow create, update, delete: if false;
+  return 'PERMISSION_DENIED';
+}
+
+function evaluateUpdateOrDeletePlace(
+  _placeId: string,
+  _existing: Record<string, any>,
+  _auth: AuthContext | null
+): 'ALLOWED' | 'PERMISSION_DENIED' {
+  // mirrors firestore.rules: allow create, update, delete: if false;
+  return 'PERMISSION_DENIED';
 }
 
 function evaluateCreateReview(
@@ -304,8 +311,9 @@ const validContributor = {
   verifiedReviewsCount: 12
 };
 
-test('Verified Google user can create valid place, review, and contributor', () => {
-  assert.equal(evaluateCreatePlace('place-1', validPlace, validAuth), 'ALLOWED');
+test('Places collection is read-only for external users; verified Google user can create review and contributor', () => {
+  assert.equal(evaluateCreatePlace('place-1', validPlace, validAuth), 'PERMISSION_DENIED');
+  assert.equal(evaluateUpdateOrDeletePlace('place-1', validPlace, validAuth), 'PERMISSION_DENIED');
   assert.equal(evaluateCreateReview('rev-101', validReview, validAuth), 'ALLOWED');
   assert.equal(evaluateCreateContributor('contrib-1', validContributor, validAuth), 'ALLOWED');
 });
@@ -387,11 +395,10 @@ test('Rule #6: Contributor uid spoofing or invalid role is PERMISSION_DENIED', (
   );
 });
 
-test('Rule #7: All 13 zones and blank placeholder slots with simpleMacros are supported cleanly', () => {
+test('Rule #7: isValidPlace helper supports all 13 zones & placeholder slots while client writes remain PERMISSION_DENIED', () => {
   for (const zone of VALID_ZONES) {
     assert.equal(
-      evaluateCreatePlace(
-        'place-7',
+      isValidPlace(
         {
           name: '',
           featuredDish: '',
@@ -407,36 +414,37 @@ test('Rule #7: All 13 zones and blank placeholder slots with simpleMacros are su
         },
         validAuth
       ),
-      'ALLOWED'
+      true
+    );
+    assert.equal(
+      evaluateCreatePlace('place-7', { ...validPlace, zone }, validAuth),
+      'PERMISSION_DENIED'
     );
   }
 
   // Non-placeholder with empty name must be rejected
   assert.equal(
-    evaluateCreatePlace(
-      'place-8',
+    isValidPlace(
       { ...validPlace, name: '', isPlaceholder: false },
       validAuth
     ),
-    'PERMISSION_DENIED'
+    false
   );
 
   // Unknown zone must be rejected
   assert.equal(
-    evaluateCreatePlace(
-      'place-9',
+    isValidPlace(
       { ...validPlace, zone: 'Unknown Zone' },
       validAuth
     ),
-    'PERMISSION_DENIED'
+    false
   );
 });
 
-test('Rule #8: Compressed data URIs <= 100k chars are ALLOWED; > 100k or shadow keys are PERMISSION_DENIED', () => {
+test('Rule #8: isValidPlace schema checks compressed data URIs <= 100k chars; client writes remain PERMISSION_DENIED', () => {
   const safeDataUri = 'data:image/webp;base64,' + 'A'.repeat(85000);
   assert.equal(
-    evaluateCreatePlace(
-      'place-10',
+    isValidPlace(
       {
         ...validPlace,
         imageUrl: safeDataUri,
@@ -447,33 +455,30 @@ test('Rule #8: Compressed data URIs <= 100k chars are ALLOWED; > 100k or shadow 
       },
       validAuth
     ),
-    'ALLOWED'
+    true
   );
 
   const oversizedDataUri = 'data:image/jpeg;base64,' + 'A'.repeat(100001);
   assert.equal(
-    evaluateCreatePlace(
-      'place-11',
+    isValidPlace(
       { ...validPlace, imageUrl: oversizedDataUri },
       validAuth
     ),
-    'PERMISSION_DENIED'
+    false
   );
 
   assert.equal(
-    evaluateCreatePlace(
-      'place-12',
+    isValidPlace(
       { ...validPlace, adminOverride: true },
       validAuth
     ),
-    'PERMISSION_DENIED'
+    false
   );
 });
 
-test('Rule #9: Optional Scrapling Google Maps metadata fields validate within length bounds', () => {
+test('Rule #9: isValidPlace validates optional Scrapling Google Maps metadata fields within length bounds', () => {
   assert.equal(
-    evaluateCreatePlace(
-      'place-13',
+    isValidPlace(
       {
         ...validPlace,
         openHours: '07:00–22:00',
@@ -486,26 +491,24 @@ test('Rule #9: Optional Scrapling Google Maps metadata fields validate within le
       },
       validAuth
     ),
-    'ALLOWED'
+    true
   );
 
   assert.equal(
-    evaluateCreatePlace(
-      'place-14',
+    isValidPlace(
       {
         ...validPlace,
         openHours: 'x'.repeat(141)
       },
       validAuth
     ),
-    'PERMISSION_DENIED'
+    false
   );
 });
 
-test('Rule #10: Google Maps gallery images (<= 8) and authentic recentReviews (<= 10) validate cleanly', () => {
+test('Rule #10: isValidPlace validates Google Maps gallery images (<= 8) and authentic recentReviews (<= 10)', () => {
   assert.equal(
-    evaluateCreatePlace(
-      'place-16',
+    isValidPlace(
       {
         ...validPlace,
         images: ['https://example.com/a.jpg', 'https://example.com/b.jpg'],
@@ -521,24 +524,22 @@ test('Rule #10: Google Maps gallery images (<= 8) and authentic recentReviews (<
       },
       validAuth
     ),
-    'ALLOWED'
+    true
   );
 
   assert.equal(
-    evaluateCreatePlace(
-      'place-17',
+    isValidPlace(
       {
         ...validPlace,
         images: new Array(9).fill('https://example.com/a.jpg')
       },
       validAuth
     ),
-    'PERMISSION_DENIED'
+    false
   );
 
   assert.equal(
-    evaluateCreatePlace(
-      'place-18',
+    isValidPlace(
       {
         ...validPlace,
         recentReviews: [
@@ -553,7 +554,7 @@ test('Rule #10: Google Maps gallery images (<= 8) and authentic recentReviews (<
       },
       validAuth
     ),
-    'PERMISSION_DENIED'
+    false
   );
 });
 

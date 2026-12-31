@@ -38,6 +38,16 @@ from playwright.sync_api import sync_playwright
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DIST_DIR = ROOT_DIR / "dist"
 VERCEL_JSON = ROOT_DIR / "vercel.json"
+STATIC_PLACES_JSON = ROOT_DIR / "src" / "data" / "scrapedOwnedPlaces.json"
+
+
+def load_expected_spots_info() -> tuple[int, str]:
+    if not STATIC_PLACES_JSON.exists():
+        return 0, ""
+    raw = json.loads(STATIC_PLACES_JSON.read_text(encoding="utf-8"))
+    active = [p for p in raw if isinstance(p, dict) and not p.get("isPlaceholder") and p.get("id")]
+    newest_id = str(active[-1]["id"]) if active else ""
+    return len(active), newest_id
 
 PROFILES: list[dict[str, Any]] = [
     {
@@ -333,11 +343,92 @@ def audit_profile(
         if initial["brokenImgsCount"] > 0:
             warnings.append(f"{initial['brokenImgsCount']} broken images detected (3rd-party CDN check)")
 
-        # Desktop map check
+        # Desktop map check (including deep interactive checks)
         if prof["viewport"]["width"] >= 1024:
             has_canvas = initial["mapCanvas"] and initial["mapCanvas"]["w"] > 0 and initial["mapCanvas"]["h"] > 0
             if not has_canvas and not initial["mapFallback"]:
                 failures.append("Desktop MapLibre canvas missing and no fallback rendered")
+
+            if prof["name"] == "windows-desktop-chromium":
+                expected_count, newest_id = load_expected_spots_info()
+                pin_info = page.evaluate(
+                    """(newestId) => {
+                        const pins = Array.from(document.querySelectorAll('[data-testid^="osm-pin-"]'));
+                        const hasNewest = newestId
+                            ? !!document.querySelector(`[data-testid="osm-pin-${newestId}"]`)
+                            : false;
+                        return { pinCount: pins.length, hasNewest, newestId };
+                    }""",
+                    newest_id,
+                )
+                details["mapPins"] = pin_info
+                if pin_info["pinCount"] == 0:
+                    if not initial["mapFallback"]:
+                        failures.append("Zero MapLibre pins ([data-testid^='osm-pin-']) rendered")
+                elif using_local_static:
+                    if expected_count > 0 and pin_info["pinCount"] != expected_count:
+                        failures.append(
+                            f"Map pin count mismatch on local dist/: rendered {pin_info['pinCount']}, expected {expected_count}"
+                        )
+                    if newest_id and not pin_info["hasNewest"]:
+                        failures.append(f"Newest spot pin osm-pin-{newest_id} missing from DOM")
+                elif expected_count > 0 and pin_info["pinCount"] != expected_count:
+                    warnings.append(
+                        f"Live map pin count {pin_info['pinCount']} differs from local dataset {expected_count} (pending deploy?)"
+                    )
+
+                # Pin click -> preview card check
+                if pin_info["pinCount"] > 0:
+                    target_pin = (
+                        page.locator(f'[data-testid="osm-pin-{newest_id}"]')
+                        if newest_id and pin_info["hasNewest"]
+                        else page.locator('[data-testid^="osm-pin-"]').first
+                    )
+                    try:
+                        target_pin.click(force=True, timeout=4000)
+                        page.wait_for_timeout(450)
+                        preview = page.evaluate(
+                            """() => {
+                                const card = document.querySelector('[data-testid="osm-preview-card"]');
+                                return { visible: !!card, textLen: card ? card.textContent.trim().length : 0 };
+                            }"""
+                        )
+                        details["mapPreviewCard"] = preview
+                        if not preview["visible"] or preview["textLen"] == 0:
+                            failures.append("Clicking map pin did not display non-empty osm-preview-card")
+                    except Exception as exc:
+                        warnings.append(f"Map pin click check warning: {str(exc)[:120]}")
+
+                # Map style toggle check
+                style_trigger = page.locator('[data-testid="osm-style-trigger"]')
+                if style_trigger.count() > 0:
+                    try:
+                        style_trigger.first.click(timeout=3000)
+                        page.wait_for_timeout(300)
+                        style_opts = page.locator('[data-testid^="osm-style-option-"]')
+                        if style_opts.count() > 1:
+                            style_opts.nth(1).click(timeout=3000)
+                            page.wait_for_timeout(500)
+                        elif style_opts.count() == 1:
+                            style_opts.first.click(timeout=3000)
+                            page.wait_for_timeout(400)
+                        details["mapStyleToggle"] = {"triggerFound": True, "options": style_opts.count()}
+                    except Exception as exc:
+                        warnings.append(f"Map style toggle warning: {str(exc)[:120]}")
+                else:
+                    details["mapStyleToggle"] = {"triggerFound": False}
+
+                # Public Add-Spot removal assertion on local dist/
+                if using_local_static:
+                    add_spot_count = page.evaluate(
+                        """() => ({
+                            heroAddBtn: document.querySelectorAll('[data-testid="hero-add-spot-btn"]').length,
+                            placeModal: document.querySelectorAll('[data-testid="place-modal"]').length
+                        })"""
+                    )
+                    details["addSpotRemoved"] = add_spot_count
+                    if add_spot_count["heroAddBtn"] > 0 or add_spot_count["placeModal"] > 0:
+                        failures.append(f"Public Add-Spot UI still present: {add_spot_count}")
 
         # Dark-mode OS GoogleSignInButton check (9e01e43 intentionally supports OS dark mode)
         if prof.get("check_dark_mode_signin"):
@@ -451,6 +542,20 @@ def audit_profile(
                     failures.append("Body scroll lock (data-scroll-locked) not active while modal open")
                 if not modal_info["miniCanvas"] and not modal_info["miniFallback"]:
                     failures.append("PlaceDetailOsmMap mini-map canvas collapsed (0px) without fallback")
+                if prof["name"] == "windows-desktop-chromium":
+                    dir_btn = page.locator('[data-testid="modal-directions-osm-btn"]')
+                    if dir_btn.count() > 0:
+                        try:
+                            dir_btn.first.click(timeout=3000)
+                            page.wait_for_timeout(2500)
+                            route_visible = page.locator('[data-testid="modal-osm-route-summary"]').count() > 0
+                            details["modalRouteCheck"] = {"btnFound": True, "routeSummaryVisible": route_visible}
+                            if not route_visible:
+                                warnings.append("modal-osm-route-summary not rendered within 2.5s (external routing API/location may be unavailable)")
+                        except Exception as exc:
+                            warnings.append(f"Modal directions click warning: {str(exc)[:120]}")
+                    else:
+                        details["modalRouteCheck"] = {"btnFound": False}
                 page.locator('[data-testid="close-place-detail-modal"]').first.click()
                 page.wait_for_timeout(300)
                 unlocked = page.evaluate("document.documentElement.dataset.scrollLocked === undefined")

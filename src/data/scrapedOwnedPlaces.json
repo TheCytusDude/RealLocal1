@@ -5069,5 +5069,78 @@
     "famousSinceVn": "Thường chỉ bán buổi trưa (khoảng 10:00–14:00) và đông kín bàn nhanh chóng.",
     "whatMakesItSpecial": "Smoky, caramelized charcoal-grilled pork paired with tightly balanced sweet-savory dipping broth.",
     "whatMakesItSpecialVn": "Miếng thịt nướng cháy cạnh ngậy thơm mùi than hoa, nước chấm chua ngọt đậm vị hài hòa hiếm có."
+  },
+  {
+    "id": "place-78",
+    "pinNumber": 78,
+    "ownedName": "Bún Ốc Thúy",
+    "scrapedName": "Bún Ốc Thúy",
+    "featuredDish": "Bún ốc cổ truyền",
+    "address": "11 Ng. Đồng Xuân, Phố cổ Hà Nội, Hoàn Kiếm, Hà Nội",
+    "zone": "Đồng Xuân",
+    "lat": 21.0374,
+    "lng": 105.8498,
+    "rating": 4.3,
+    "reviewCount": 1,
+    "googleReviewsText": "4,3 ★ Google Maps",
+    "googleCategory": "Quán ăn nhỏ",
+    "openHours": "07:30–17:30",
+    "phone": "+84 948 390 007",
+    "website": null,
+    "priceRange": "40.000 – 50.000 ₫",
+    "priceLevel": 1,
+    "cuisines": [
+      "Vietnamese",
+      "Street Food",
+      "Soups"
+    ],
+    "mealTypes": [
+      "Breakfast",
+      "Lunch"
+    ],
+    "dietary": [],
+    "dishes": [
+      "Bún ốc",
+      "Bún ốc chuối đậu"
+    ],
+    "badges": [
+      "Hidden Gem",
+      "Heritage Legend",
+      "Local Favorite"
+    ],
+    "description": "Three-generation alley stall tucked inside Ngõ Chợ Đồng Xuân serving purist Hanoi snail noodle soup with clear fermented rice-vinegar broth, plump freshwater snails, green banana, and fried tofu.",
+    "descriptionVn": "Quán bún ốc gia truyền 3 đời nằm sâu trong Ngõ Chợ Đồng Xuân, chỉ bán bún ốc truyền thống và bún ốc chuối đậu với nước dùng giấm bỗng thanh nhẹ, ốc giòn ngọt, không thêm giò chả hay thịt bò.",
+    "history": "Running for over 70 years from a 15m² alley kitchen with just 8 tables, Bún Ốc Thúy began as a street carrying-pole stall serving Đồng Xuân Market traders and has kept the original recipe unchanged for three generations.",
+    "historyVn": "Hơn 70 năm tồn tại trong căn quán nhỏ 15m² kê vỏn vẹn 8 bàn ở Ngõ Chợ Đồng Xuân, Bún Ốc Thúy khởi nguồn từ gánh hàng phục vụ tiểu thương chợ Đồng Xuân và giữ nguyên vị cổ truyền qua 3 thế hệ.",
+    "simpleMacros": {
+      "dishName": "Bún ốc cổ truyền (1 bát)",
+      "calories": 410,
+      "protein": 24,
+      "carbs": 58,
+      "fat": 9
+    },
+    "googleMapsUrl": "https://www.google.com/maps?cid=10450406749954603353",
+    "imageUrl": "https://lh3.googleusercontent.com/grass-cs/AL4_8WhCGqXjc385S4IcdRYsyPHMm9WLfgPQySY2Pp5xJpAa6MykJ2Bb8VpuhZ6OjngOd-hozpV0vPF0UXdigxhvQ43kScNX_sKHzbU6f9hF9cqD1a7xm8ytyU2KJJVCq17_LVKB9hVMC6u5f10O=w800-h500-k-no",
+    "images": [
+      "https://lh3.googleusercontent.com/grass-cs/AL4_8WhCGqXjc385S4IcdRYsyPHMm9WLfgPQySY2Pp5xJpAa6MykJ2Bb8VpuhZ6OjngOd-hozpV0vPF0UXdigxhvQ43kScNX_sKHzbU6f9hF9cqD1a7xm8ytyU2KJJVCq17_LVKB9hVMC6u5f10O=w800-h500-k-no"
+    ],
+    "recentReviews": [
+      {
+        "authorName": "Cộng đồng Review Hà Nội (Firecrawl)",
+        "authorMeta": "Tổng hợp đánh giá khu Ngõ Chợ Đồng Xuân",
+        "role": "Local resident",
+        "rating": 4,
+        "relativeTime": "Cập nhật 2026",
+        "comment": "Quán bún ốc gia truyền hơn 70 năm trong Ngõ Chợ Đồng Xuân, chỉ bán bún ốc truyền thống và chuối đậu với nước giấm bỗng thanh, dùng me hoặc sấu theo mùa thay chanh quất. Giá 40.000 – 50.000 ₫/bát."
+      }
+    ],
+    "scrapedAt": "2026-12-31T02:40:00.000Z",
+    "scraperEngine": "Firecrawl+PlaywrightGoogleMaps",
+    "whyFamous": "One of Hanoi's rare 70-year purist bún ốc kitchens hidden inside Đồng Xuân Market alley.",
+    "whyFamousVn": "Một trong số ít quán bún ốc 70 năm còn giữ trọn vị Hà Nội xưa ẩn mình trong Ngõ Chợ Đồng Xuân.",
+    "famousSince": "Over 70 years (3 family generations); busiest during lunch hours (11:30–13:30).",
+    "famousSinceVn": "Hơn 70 năm (3 thế hệ gia đình); đông kín bàn nhất vào khung giờ trưa 11:30–13:30.",
+    "whatMakesItSpecial": "Deliberately skips lime and kumquat, using seasonal tamarind or pickled dracontomelon (sấu) so citrus never masks the delicate fermented rice-vinegar (giấm bỗng) aroma.",
+    "whatMakesItSpecialVn": "Không dùng chanh hay quất mà chỉ nêm me hoặc sấu ủ theo mùa để vị chua dịu hòa quyện, không lấn át mùi thơm đặc trưng của giấm bỗng."
   }
 ]

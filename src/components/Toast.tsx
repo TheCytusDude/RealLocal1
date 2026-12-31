@@ -15,6 +15,7 @@ export interface ToastMessage {
 interface ToastProps {
   toasts: ToastMessage[];
   onDismiss: (id: string) => void;
+  lang?: 'en' | 'vn';
 }
 
 const RING_RADIUS = 8;
@@ -75,7 +76,7 @@ function UndoCountdownRing({ durationMs }: { durationMs: number }) {
   );
 }
 
-export function ToastContainer({ toasts, onDismiss }: ToastProps) {
+export function ToastContainer({ toasts, onDismiss, lang = 'en' }: ToastProps) {
   const shouldReduceMotion = Boolean(useReducedMotion());
 
   return (
@@ -133,7 +134,7 @@ export function ToastContainer({ toasts, onDismiss }: ToastProps) {
                 type="button"
                 onClick={() => onDismiss(toast.id)}
                 className="btn-tactile ml-1 opacity-80 hover:opacity-100 cursor-pointer shrink-0 p-1 rounded-md"
-                aria-label="Dismiss notification"
+                aria-label={lang === 'vn' ? 'Đóng thông báo' : 'Dismiss notification'}
               >
                 <X aria-hidden="true" className="w-4 h-4" />
               </button>

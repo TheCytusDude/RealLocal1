@@ -34,7 +34,8 @@ import {
   translateDietaryLabel,
   translateGoogleCategory,
   translateMealLabel,
-  translateRoleLabel
+  translateRoleLabel,
+  translateZoneLabel
 } from '../utils/i18n';
 
 interface PlaceDetailModalProps {
@@ -44,7 +45,6 @@ interface PlaceDetailModalProps {
   viewsCount?: number;
   onClose: () => void;
   onWriteReview: (placeId: string) => void;
-  onFillSlot: (place: Place) => void;
 }
 
 export function PlaceDetailModal({
@@ -53,8 +53,7 @@ export function PlaceDetailModal({
   reviews,
   viewsCount,
   onClose,
-  onWriteReview,
-  onFillSlot
+  onWriteReview
 }: PlaceDetailModalProps) {
   const t = getTranslations(lang).placeDetail;
   const tRev = getTranslations(lang).reviews;
@@ -103,7 +102,7 @@ export function PlaceDetailModal({
           <div className="flex items-start justify-between gap-4">
             <div className="flex flex-col gap-2.5">
               <span className="self-start inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--brand-soft-bg)] border border-[var(--brand-soft-border)] text-[var(--brand-soft-ink)] font-medium text-xs">
-                {tDir.slotLabel} #{place.pinNumber} · {place.zone}
+                {tDir.slotLabel} #{place.pinNumber} · {translateZoneLabel(place.zone, lang)}
               </span>
               <h3
                 id="place-detail-modal-title"
@@ -126,7 +125,7 @@ export function PlaceDetailModal({
           <div className="p-4 rounded-2xl bg-[var(--bg-subtle)] border border-dashed border-[var(--border-strong)] text-sm font-normal text-[var(--ink-body)] space-y-2">
             <p>
               <span className="font-medium text-[var(--ink-primary)]">{t.blankZoneLabel}</span>{' '}
-              {place.zone}
+              {translateZoneLabel(place.zone, lang)}
             </p>
             <p>
               <span className="font-medium text-[var(--ink-primary)]">{t.blankNameLabel}</span>{' '}
@@ -145,17 +144,6 @@ export function PlaceDetailModal({
               className="btn-tactile rl-btn-md rounded-xl bg-[var(--bg-subtle)] hover:bg-[var(--bg-muted)] text-[var(--ink-primary)] border border-[var(--border-subtle)] font-medium cursor-pointer"
             >
               {lang === 'vn' ? 'Đóng chi tiết' : 'Close details'}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                onFillSlot(place);
-              }}
-              className="cc-plunger-btn rl-btn-md rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-medium flex items-center gap-1.5 cursor-pointer shadow-layered-sm"
-            >
-              <span className="material-symbols-outlined text-[18px]">add_circle</span>
-              <span>{lang === 'vn' ? 'Thêm chi tiết quán' : 'Add spot details'}</span>
             </button>
           </div>
         </div>
@@ -268,7 +256,7 @@ export function PlaceDetailModal({
                   location_on
                 </span>
                 <span>
-                  {t.spotPrefix} #{place.pinNumber} · {place.zone}
+                  {t.spotPrefix} #{place.pinNumber} · {translateZoneLabel(place.zone, lang)}
                   {localizedCategory ? ` · ${localizedCategory}` : ''}
                 </span>
               </span>

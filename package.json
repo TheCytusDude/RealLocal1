@@ -8,7 +8,9 @@
     "start": "node server.ts",
     "build": "vite build",
     "lint": "tsc --noEmit",
-    "audit:platforms": "py scripts/cross_platform_audit.py"
+    "audit:platforms": "py scripts/cross_platform_audit.py",
+    "export:lakehouse": "node scripts/export_lakehouse_jsonl.mjs",
+    "backup:db": "node scripts/backup_database.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

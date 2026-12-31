@@ -31,6 +31,7 @@ import {
   translateMealLabel,
   translateCuisineLabel,
   translateDietaryLabel,
+  translateZoneLabel,
   formatZoneOptionLabel,
   toSentenceCaseLabel
 } from '../utils/i18n';
@@ -244,7 +245,7 @@ export function FilterBar({
   if (filters.zone !== 'all') {
     activePills.push({
       key: 'zone',
-      label: `${t.zoneChipPrefix}: ${filters.zone}`,
+      label: `${t.zoneChipPrefix}: ${translateZoneLabel(filters.zone, lang)}`,
       onClear: () => handleZoneChange('all')
     });
   }
@@ -343,7 +344,7 @@ export function FilterBar({
         {openSlotCount > 0 && (
           <div
             role="group"
-            aria-label="Filter by spot status"
+            aria-label={lang === 'vn' ? 'Lọc theo trạng thái quán' : 'Filter by spot status'}
             className="cc-capsule-track grid grid-cols-3 sm:inline-flex w-fit p-1 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border-subtle)] gap-1 shrink-0"
           >
             {(
@@ -412,22 +413,28 @@ export function FilterBar({
                 {lang === 'vn' ? 'Tất cả' : 'All'}
               </button>
 
-              {(['Phở', 'Bún chả', 'Cà phê trứng'] as const).map((dish) => {
-                const isActive = filters.dish === dish;
+              {(
+                [
+                  { val: 'Phở', en: 'Phở', vn: 'Phở' },
+                  { val: 'Bún chả', en: 'Bún chả', vn: 'Bún chả' },
+                  { val: 'Cà phê trứng', en: 'Egg coffee', vn: 'Cà phê trứng' }
+                ] as const
+              ).map((item) => {
+                const isActive = filters.dish === item.val;
                 return (
                   <button
-                    key={dish}
+                    key={item.val}
                     type="button"
-                    data-testid={`quick-dish-${dish}`}
+                    data-testid={`quick-dish-${item.val}`}
                     aria-pressed={isActive}
-                    onClick={() => handleDishToggle(dish)}
+                    onClick={() => handleDishToggle(item.val)}
                     className={`btn-tactile rl-btn-sm shrink-0 rounded-full whitespace-nowrap cursor-pointer transition-colors ${
                       isActive
                         ? 'bg-[var(--brand-primary)] text-[var(--brand-on-primary)] font-semibold shadow-layered-sm'
                         : 'text-[var(--ink-body)] font-normal hover:text-[var(--ink-primary)]'
                     }`}
                   >
-                    {dish}
+                    {lang === 'vn' ? item.vn : item.en}
                   </button>
                 );
               })}

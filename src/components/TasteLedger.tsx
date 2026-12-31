@@ -129,17 +129,19 @@ export function TasteLedger({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={onOpenWriteReview}
-            data-testid="open-write-review-modal-btn"
-            className="cc-plunger-btn rl-btn-md rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-medium flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap shadow-layered-sm"
-          >
-            <MessageSquarePlus aria-hidden="true" className="w-4 h-4" />
-            <span>{lang === 'vn' ? 'Viết đánh giá' : 'Write a review'}</span>
-          </button>
-        </div>
+        {webUserReviews.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={onOpenWriteReview}
+              data-testid="open-write-review-modal-btn"
+              className="cc-plunger-btn rl-btn-md rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-medium flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap shadow-layered-sm"
+            >
+              <MessageSquarePlus aria-hidden="true" className="w-4 h-4" />
+              <span>{t.writeReview}</span>
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Filter rows — hidden when there are no web-user reviews yet */}
@@ -267,7 +269,7 @@ export function TasteLedger({
                 data-testid="review-sort-select"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as ReviewSortOrder)}
-                className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[var(--bg-surface)] text-[var(--ink-primary)] text-xs font-normal border border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-accent)] cursor-pointer"
+                className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[var(--bg-surface)] text-[var(--ink-primary)] text-base sm:text-xs font-normal border border-[var(--border-subtle)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-accent)] cursor-pointer"
               >
                 <option value="recent">{t.sortRecent}</option>
                 <option value="worst-to-best">{t.sortWorstToBest}</option>
@@ -301,24 +303,23 @@ export function TasteLedger({
         ) : filteredReviews.length === 0 ? (
           <div
             data-testid="community-reviews-empty-state"
-            className="p-6 sm:p-7 rounded-2xl bg-[var(--bg-subtle)] text-left text-[var(--ink-body)] border border-[var(--border-subtle)] flex flex-col items-start gap-3.5 shadow-layered-sm"
+            className="p-5 sm:p-6 rounded-2xl bg-[var(--bg-subtle)] text-left text-[var(--ink-body)] border border-[var(--border-subtle)] flex flex-col items-start gap-3 shadow-layered-sm"
           >
-            <h3 className="font-bold text-lg text-[var(--ink-primary)] leading-[1.1]">
+            <h3 className="font-bold text-base sm:text-lg text-[var(--ink-primary)] leading-[1.2]">
               {hasActiveFilters ? t.noTierMatches : t.webUserEmptyTitle}
             </h3>
-            <p className="text-sm font-normal text-[var(--ink-muted)] max-w-lg leading-relaxed">
+            <p className="text-sm font-normal text-[var(--ink-muted)] max-w-xl leading-relaxed">
               {t.webUserEmptyBody}
             </p>
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
               <button
                 type="button"
                 onClick={onOpenWriteReview}
+                data-testid="open-write-review-modal-btn"
                 className="btn-tactile rl-btn-md rounded-xl bg-[var(--brand-primary)] hover:bg-[var(--brand-primary-hover)] text-[var(--brand-on-primary)] font-medium inline-flex items-center gap-1.5 cursor-pointer shadow-layered-sm"
               >
                 <MessageSquarePlus className="w-4 h-4" aria-hidden="true" />
-                <span>
-                  {lang === 'vn' ? 'Viết đánh giá đầu tiên' : 'Write the first review'}
-                </span>
+                <span>{t.writeReview}</span>
               </button>
 
               {hasActiveFilters && (

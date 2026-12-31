@@ -687,7 +687,7 @@ const EN_BUNDLE: TranslationBundle = {
     closePopout: 'Close review view',
     allPlacesLabel: 'All Hoàn Kiếm spots',
     webUserBadge: 'Web user',
-    webUsersPriorityNote: 'Reviews from users of this website (locals and visitors). Individual spot and dish reviews live inside each place’s details.',
+    webUsersPriorityNote: 'Honest notes from RealLocal readers — Hanoi locals and visitors.',
     placeDishReviewsTitle: 'Spot and dish reviews',
     webUserReviewsTab: 'Web users',
     sourceAllTab: 'All (web users first)',
@@ -695,8 +695,8 @@ const EN_BUNDLE: TranslationBundle = {
     sourcePlaceDishTab: 'Spot and dish reviews',
     openMoreInNewTab: 'See more reviews',
     openGoogleMapsReviews: 'Open Google Maps reviews',
-    webUserEmptyTitle: 'Be the first web user to review a Hoàn Kiếm spot',
-    webUserEmptyBody: 'Anyone visiting this site — Hanoi locals and travelers alike — can share honest notes here. Individual shop and dish reviews are shown inside each spot’s details.',
+    webUserEmptyTitle: 'No community reviews yet',
+    webUserEmptyBody: 'Share the first note on a Hoàn Kiếm spot, or browse verified Google Maps reviews for individual places.',
     browsePlaceReviewsNewTab: 'Browse all spot reviews'
   },
   starRating: {
@@ -1165,7 +1165,7 @@ const VN_BUNDLE: TranslationBundle = {
     closePopout: 'Đóng cửa sổ đánh giá',
     allPlacesLabel: 'Tất cả quán tại Hoàn Kiếm',
     webUserBadge: 'Người dùng web',
-    webUsersPriorityNote: 'Ưu tiên đánh giá từ mọi người dùng trên web này (người dân và du khách). Đánh giá riêng của quán và món ăn nằm trong mục chi tiết.',
+    webUsersPriorityNote: 'Chia sẻ thực tế từ người dùng RealLocal — người Hà Nội và du khách.',
     placeDishReviewsTitle: 'Đánh giá quán và món ăn',
     webUserReviewsTab: 'Người dùng web',
     sourceAllTab: 'Tất cả (ưu tiên người dùng web)',
@@ -1173,8 +1173,8 @@ const VN_BUNDLE: TranslationBundle = {
     sourcePlaceDishTab: 'Đánh giá quán và món',
     openMoreInNewTab: 'Xem thêm đánh giá',
     openGoogleMapsReviews: 'Xem đánh giá trên Google Maps',
-    webUserEmptyTitle: 'Hãy là người dùng web đầu tiên chia sẻ đánh giá',
-    webUserEmptyBody: 'Bất kỳ ai ghé trang web này — người Hà Nội hay du khách — đều có thể chia sẻ trải nghiệm thực tế tại đây. Đánh giá riêng của từng quán và món ăn nằm trong ô chi tiết.',
+    webUserEmptyTitle: 'Chưa có đánh giá cộng đồng',
+    webUserEmptyBody: 'Hãy viết đánh giá đầu tiên cho một quán ở Hoàn Kiếm, hoặc xem đánh giá Google Maps của từng quán.',
     browsePlaceReviewsNewTab: 'Xem toàn bộ đánh giá quán'
   },
   starRating: {
@@ -1537,12 +1537,19 @@ export function translateRoleLabel(role: ReviewerRole, lang: Language): string {
   return role === 'Local resident' ? 'Người Hà Nội' : 'Thực khách';
 }
 
+export function translateZoneLabel(zone: Zone | string, lang: Language): string {
+  if (lang === 'vn') {
+    if (zone === 'Old Quarter') return 'Phố Cổ';
+    if (zone === 'Lake Area') return 'Khu vực Bờ Hồ';
+    if (zone === 'French Quarter') return 'Khu Phố Pháp';
+    return zone;
+  }
+  if (zone === 'Nhà Thờ') return 'Cathedral Quarter';
+  return zone;
+}
+
 export function formatZoneOptionLabel(zone: { value: Zone; label: string }, lang: Language): string {
-  if (lang === 'en') return zone.label;
-  if (zone.value === 'Old Quarter') return 'Phố Cổ (Old Quarter)';
-  if (zone.value === 'Lake Area') return 'Khu vực Bờ Hồ (Lake Area)';
-  if (zone.value === 'French Quarter') return 'Khu Phố Pháp (French Quarter)';
-  return zone.label;
+  return translateZoneLabel(zone.value, lang);
 }
 
 export function formatReviewCountLabel(count: number, lang: Language): string {
