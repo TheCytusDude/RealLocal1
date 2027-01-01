@@ -1582,7 +1582,8 @@ const GOOGLE_CATEGORY_EN_MAP: Record<string, string> = {
   'quán trà': 'Tea House',
   'quán bún': 'Noodle Stall',
   'quán cháo': 'Porridge Stall',
-  'quán ốc': 'Snail & Seafood Stall'
+  'quán ốc': 'Snail & Seafood Stall',
+  'cửa hàng bán đồ ăn nấu sẵn': 'Prepared Food Shop'
 };
 
 export function translateGoogleCategory(
